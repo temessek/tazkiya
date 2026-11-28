@@ -3120,8 +3120,8 @@
     "human-r14", "human-r15", "human-r16", "human-r17", "human-r18", "sabiq-r9", "sabiq-r11", "sabiq-r12", "sabiq-r14", "sabiq-r15", "sabiq-r16"].flatMap(id => ["ar/" + id, "en/" + id]);
   // the adult edition's readings (28 Nov 2026, a mature narrator), recorded in both languages; NARRATED_F those of them whose
   // Arabic has a woman's wording, recorded again in it as ar/<id>.f
-  const NARRATED_ADULT = [];
-  const NARRATED_F = [];
+  const NARRATED_ADULT = ["az-r2", "az-r3", "az-r6", "az-r7", "az-r8", "az-r9", "ap-r1", "ap-r3", "ap-r4", "ap-r6", "ap-r7", "ap-r8", "ap-r10", "ap-r12", "am-r3", "am-r4", "am-r7", "am-r9", "am-r10", "am-r11", "ah-r5"];
+  const NARRATED_F = ["az-r3", "az-r9", "ap-r4", "ap-r7", "ap-r8", "ap-r10", "ap-r12", "am-r3", "am-r4", "am-r7", "am-r9", "am-r10", "am-r11", "ah-r5"];
   const RECORDED = NARRATED.concat(NARRATED_ADULT.flatMap(id => ["ar/" + id, "en/" + id]), NARRATED_F.map(id => "ar/" + id + ".f"));
   const STORY_AUDIO = new Set((Array.isArray(window.TZ_STORY_AUDIO) ? window.TZ_STORY_AUDIO : RECORDED).filter(x => typeof x === "string" && /^(ar|en)\/[\w.:-]{1,90}$/.test(x)));
   // a reading whose Arabic has its own wording for a woman (body.ar_f) has a second recording, "ar/<id>.f", for her;
