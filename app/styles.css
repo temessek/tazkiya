@@ -1499,6 +1499,8 @@ section.summit-sec > p.sub { margin: 0 0 12px; color: #6d5214; }
 .hg-s { font-size: 14px; line-height: 1.55; color: var(--ink); opacity: .85; }
 .hg-pc { font-size: 16px; font-weight: 700; }
 .tk-next { margin: 12px 0 6px; }
+.h1-prog { scroll-margin-top: calc(var(--top, 56px) + 12px); }
+.h1-prog > .h { margin-bottom: 0; }
 .me-h { font-size: 30px; margin: 6px 0 0; }
 .me-page .principle { padding: 0; }
 

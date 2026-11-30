@@ -1404,8 +1404,11 @@
     playFilm(true);
   }
   let filmBusy = false;
+  const FILMV = "tazkiya-film-visit";
+  const filmVisit = () => { try { return sessionStorage.getItem(FILMV) === "1"; } catch (e) { return true; } };
   function playFilm(first) {
     if (filmBusy) return; filmBusy = true;
+    try { sessionStorage.setItem(FILMV, "1"); } catch (e) {}
     // a story that could not load was not seen: the first open is recorded only after it played or was skipped
     const end = (skipped, failed) => { filmBusy = false; if (failed) { if (first && !S.tour) tourOrLater(); return; } filmDone(first, skipped); };
     const go = () => {
@@ -1424,7 +1427,7 @@
   }
   // a first open on another page (a shared reading, today's reading) keeps that page: the tour waits for the home page
   let tourLater = false;
-  function tourOrLater() { if (route().name === "home") startTour(); else tourLater = true; }
+  function tourOrLater() { if (route().name === "home" || handRoute()) startTour(); else tourLater = true; }
   function iosMoveSheet() {
     openSheet(`<div class="card ios-move"><p>${esc(u("iosMove"))}</p><button class="btn ghost" data-act="bkimport">${esc(u("bkImport"))}</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <div class="row"><button class="btn" data-act="introok">${esc(u("start"))}</button></div>`, { kind: "iosmove" });
@@ -2649,21 +2652,20 @@
     return `<div class="home1"><div class="h1-hero"><section class="hello"><h1 class="h">${esc(u(WELCOME_BACK ? "welcomeBack" : "hello"))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
         ${hmOn() ? hmBlock() : homeHands()}</div>
       <div class="h1-side">${handGuide(k)}
-        <a class="morelink" href="#/me">${esc(u("moreLink"))}</a>
+        <button class="morelink linkbtn" type="button" data-act="toprog">${esc(u("moreLink"))}</button>
         </div></div>
       <div class="wrap">
+        <section class="sec h1-prog" id="h1-prog"><h2 class="h">${esc(u("meAllT"))}</h2>${meBody()}</section>
         ${USING_FALLBACK ? `<p class="center meta" style="margin-top:14px"><span class="ph">${esc(u("fallbackNote"))}</span></p>` : ""}
         ${homeFoot()}
         ${P.list.length > 1 ? `<p class="center profline">${esc(profPhrase(P.active, S))} · <button class="linkbtn" type="button" data-act="settings">${esc(u("famOpen"))}</button></p>` : ""}
       </div>`;
   }
-  // everything the home page held before direction 1, in its old order; the evening reckoning appears once
-  function vMe() {
+  // all my progress, under the hand on the same page (owner's decision, 30 Nov 2026: never a page of its own); the evening
+  // reckoning appears once
+  function meBody() {
     const eve = new Date().getHours() >= 17 && !eveDone();
-    return `<div class="wrap me-page"><a class="back" href="#/">${BK()} ${esc(u("meTab"))}</a>
-        <h1 class="h me-h">${esc(u("meAllT"))}</h1>
-        <p class="principle">${esc(u("principle"))}</p>
-        ${!ACC.me && !SYNC && ACC.google && !signLater() ? accCard("home") : ""}
+    return `${!ACC.me && !SYNC && ACC.google && !signLater() ? accCard("home") : ""}
         <p class="sub center" style="margin:18px 0 6px">${esc(u("meSub"))}</p>
         <div class="mix memix" aria-hidden="true">${ORDER.map(k => `<i style="flex-basis:${S.mix[k]}%;background:${MC(k)}"></i>`).join("")}</div>
         <div class="legend melegend">${ORDER.map(k => `<a href="${workUrl(k)}"><i style="background:${MC(k)}"></i><em>${esc(nm(k))}</em><b>${S.mix[k]}%</b></a>`).join("")}</div>
@@ -2676,8 +2678,7 @@
         ${badgeBlock()}
         ${perFingerBlock()}
         ${eve ? "" : eveLink()}
-        <a class="card next" href="#/record" style="margin-top:14px"><span class="tx"><b>${esc(u("recOpen"))}</b><span class="m">${esc(u("recSubShort"))}</span></span><span class="arrow">→</span></a>
-      </div>`;
+        <a class="card next" href="#/record" style="margin-top:14px"><span class="tx"><b>${esc(u("recOpen"))}</b><span class="m">${esc(u("recSubShort"))}</span></span><span class="arrow">→</span></a>`;
   }
   function perFingerBlock() {
     return `<section class="sec"><h2 class="h">${esc(u("perFinger"))}</h2><div class="pf">${ORDER.slice().reverse().map(id => { const st = C.stages[id];
@@ -2708,9 +2709,10 @@
   // which moved to «مع أولادي»
   function vHandA() {
     const anon = ADU() && !(S.name || "").trim();
-    return `${adSeg("me")}<section class="hello"><h1 class="h">${esc(u(anon ? (WELCOME_BACK ? "welcomeBackA" : "helloA") : (WELCOME_BACK ? "welcomeBack" : "hello")))}</h1><p>${esc(u("helloSub"))}</p></section>
-      ${homeHands()}
-      <p class="principle">${esc(u("principle"))}</p>
+    // the hand with what it means beside it, as in the children's edition (owner's decision, 30 Nov 2026)
+    return `${adSeg("me")}<div class="home1"><div class="h1-hero"><section class="hello"><h1 class="h">${esc(u(anon ? (WELCOME_BACK ? "welcomeBackA" : "helloA") : (WELCOME_BACK ? "welcomeBack" : "hello")))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
+        ${homeHands()}</div>
+      <div class="h1-side">${handGuide(curFinger())}</div></div>
       <div class="wrap">
         ${!ACC.me && !SYNC && ACC.google && !signLater() ? accCard("home") : ""}
         ${eveCard()}
@@ -4166,6 +4168,7 @@
   }
   // adult content is a separate file, fetched the first time an adult profile needs it
   let adultState = ADULT() ? "ready" : "idle", adultWait = [];
+  let BOOTED = false;
   function applyEdition(cb) {
     const want = S.edition === "adult" ? "adult" : "kids";
     if (want === "adult" && adultState !== "ready") {
@@ -4174,21 +4177,27 @@
         adultState = "loading";
         const el = document.createElement("script");
         el.src = "content/content-adult.js?v=" + encodeURIComponent((RAW && RAW.version) || "1");
-        const done = () => { adultState = "ready"; const w = adultWait; adultWait = []; if (S.edition === "adult" && ADULT()) { buildC("adult"); QZ = null; DQ = null; BQ = {}; } w.forEach(f => f && f()); };
+        const done = () => { adultState = "ready"; const w = adultWait; adultWait = []; if (S.edition === "adult" && ADULT() && ED !== "adult") { buildC("adult"); QZ = null; DQ = null; BQ = {}; edRemap(); } w.forEach(f => f && f()); };
         el.onload = done; el.onerror = done;
         document.head.appendChild(el);
       }
       return;
     }
     const target = want === "adult" && ADULT() ? "adult" : "kids";
-    if (ED !== target) { buildC(target); QZ = null; DQ = null; BQ = {}; }
+    if (ED !== target) {
+      buildC(target); QZ = null; DQ = null; BQ = {}; edRemap();
+    }
     if (cb) cb();
   }
+  // switching editions from the hand (or from either home) lands on the other edition's hand (owner's decision, 30 Nov 2026)
+  function edRemap() { if (BOOTED && !TOUR && ["home", "me"].includes(route().name)) { try { history.replaceState(history.state, "", location.pathname + location.search + HANDH()); } catch (e) {} } }
+  let progPending = false;
+  const toProg = () => { const e = document.getElementById("h1-prog"); if (e) e.scrollIntoView({ block: "start" }); };
   function render(keepScroll) {
     const r = route();
     { // an unsaved evening answer on the adult home survives the re-render (direction 4)
       const w = document.getElementById("wirdTx"), b = w && view.querySelector('[data-act="wsave"]'); if (b) WDRAFT = w.value !== w.defaultValue || w.dataset.draft ? { id: wirdNoteId(b.dataset.s, b.dataset.d), v: w.value } : null; }
-    if (["library", "book", "chapter", "stage", "me", "record"].includes(r.name) || (r.name === "home" && Object.keys(S.bookRead || {}).length)) ensureBooks();
+    if (["library", "book", "chapter", "stage", "me", "record"].includes(r.name) || (r.name === "home" && (!ADU() || Object.keys(S.bookRead || {}).length))) ensureBooks();
     document.documentElement.lang = L(); document.documentElement.dir = L() === "ar" ? "rtl" : "ltr";
     document.title = r.name === "home" ? u("brand") + ": " + u("docTag") : u("brand"); document.body.dataset.route = r.name;
     document.body.dataset.ed = ADU() ? "adult" : "kids"; // feedback.js shows its entry in the adult edition only
@@ -4208,7 +4217,9 @@
     let h;
     switch (r.name) {
       case "home": h = vHome(); break;
-      case "me": h = TOUR ? vHome() : ADU() ? vHandA() : vMe(); break;
+      // children's edition: #/me is the progress under the hand, on the hand page itself (owner's decision, 30 Nov 2026)
+      case "me": if (!ADU() && !TOUR) { try { history.replaceState(history.state, "", location.pathname + location.search + "#/"); } catch (e) {} progPending = true; }
+        h = TOUR || !ADU() ? vHome() : vHandA(); break;
       case "kids": h = ADU() && !TOUR ? vKids() : vHome(); break;
       case "today": h = ADU() && !TOUR ? vWird() : vHome(); break;
       case "task": h = vTask(r.id, r.tid); break;
@@ -4237,6 +4248,7 @@
     const y = window.scrollY;
     view.innerHTML = h;
     hmAfter();
+    if (progPending) { progPending = false; setTimeout(toProg, 0); }
     if (!keepScroll) { view.classList.remove("fade"); void view.offsetWidth; view.classList.add("fade"); }
     if (keepScroll) window.scrollTo(0, y);
   }
@@ -4371,6 +4383,7 @@
       case "sc": { const d = today(); S.sc = S.sc || {}; S.sc[d] = S.sc[d] || {}; S.sc[d][el.dataset.q] = el.dataset.v; save(); render(true); break; }
       case "scstage": scStage = el.dataset.s; render(true); break;
       case "print": window.print(); break;
+      case "toprog": toProg(); break;
       case "share": shareCard(el.dataset.s); break;
       case "aloud": aloudIx = 0; aloudOn = !aloudOn; render(); window.scrollTo(0, 0); break;
       case "aloudnext": if (view.querySelector(".sbook")) { bookTurn(1); break; } ttsStop(); aloudIx++; render(true); break;
@@ -4648,6 +4661,7 @@
   if (params.get("tour") === "1") { S.intro = true; TOUR = { i: 0, hit: false }; }
   applyEdition(boot);
   function boot() {
+    BOOTED = true;
     // both editions open on the hand (owner's decision, 27 Nov 2026): the adult hand lives on #/me, so a plain open goes there
     if (ADU() && S.intro && !TOUR && !MOVE_IN && !window.TZ_MOVE && (location.hash === "" || location.hash === "#/")) { try { history.replaceState(null, "", location.pathname + location.search + "#/me"); } catch (e) {} }
     render(); accInit();
@@ -4659,9 +4673,12 @@
     else if (sel && isStage(sel) && handRoute() && hmOn() && params.get("deg") != null && C.stages[sel].degrees[+params.get("deg")]) openDegOnHand(sel, +params.get("deg"));
     else if (sel && isStage(sel) && handRoute() && fingerOf(sel)) { homeSel = "L:" + fingerOf(sel); homeDeg = params.get("deg") ? +params.get("deg") : -1; render(); stageSheet(sel, homeDeg); }
     else if (sel === "summit") summitSheet();
-    else if (params.get("intro") === "0") { S.intro = true; if (params.get("tour") !== "1") S.tour = true; save(); }
+    else if (params.get("intro") === "0") { S.intro = true; if (params.get("tour") !== "1") S.tour = true; save(); try { sessionStorage.setItem(FILMV, "1"); } catch (e) {} }
     // every first open gets the introduction, whatever page it lands on (owner's decision, 30 Nov 2026); only the printable poster is left alone
     else if (!S.intro && route().name !== "poster") introSheet();
+    // the story of the hand opens every visit, with Skip from the first second, so no one is left on a page they do not
+    // understand (owner's decision, 30 Nov 2026); once per visit, not on every reload, and never over another sheet
+    else if (!TOUR && !edLink && sheet.hidden && route().name !== "poster" && !filmVisit()) playFilm(false);
     setTimeout(sawCheck, 700);
     if (edLink) edLinkSheet(edLink);
     else if (edLinkNote) toast(fmt(U.linkSwitched, { p: profPhrase(P.active, S) + ((S.name || "").trim() || !ADU() ? " (" + u(ADU() ? "edAdult" : "edKids") + ")" : "") }), 4000);

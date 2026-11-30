@@ -599,10 +599,10 @@ async function ideaFlows(browser, base, content, AV) {
   await step("one clear step", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1", 900);
     // the hand page explains the whole hand (owner's decision, 30 Nov 2026); the next step moved to the tasks page
     const h = await page.evaluate(() => { const v = document.getElementById("view"), rows = [...v.querySelectorAll(".hguide .hg-row")];
-      return { cards: v.querySelectorAll(".nextstep").length, rows: rows.map(a => a.getAttribute("href")), now: (v.querySelector(".hg-row.now") || {}).textContent || "", more: [...v.querySelectorAll('a[href="#/me"]')].length,
-        gone: !v.querySelector(".pres, .pact, .stamps, .pf, .memix, .dash"), chips: v.querySelectorAll(".handbox .chip").length, sub: (v.querySelector(".h1-sub") || {}).textContent || "" }; });
+      return { cards: v.querySelectorAll(".nextstep").length, rows: rows.map(a => a.getAttribute("href")), now: (v.querySelector(".hg-row.now") || {}).textContent || "", more: v.querySelectorAll('[data-act="toprog"]').length,
+        under: [".pres", ".pact", ".stamps", ".pf", ".memix"].every(q => v.querySelector("#h1-prog " + q)), chips: v.querySelectorAll(".handbox .chip").length, sub: (v.querySelector(".h1-sub") || {}).textContent || "" }; });
     ok(h.cards === 0 && h.rows.join() === ["sabiq", "human", "monkey", "pig", "zombie"].map(k => "#/stage/" + k).join() && /الخنصر/.test(h.now), `1: the hand page explains the five fingers, thumb on top, the little finger marked as now, and holds no next-step card (${h.rows.length})`);
-    ok(h.more === 1 && h.gone && /الخنصر/.test(h.sub), "1: one link to everything else and a line on how to climb the hand; presence, pact, stamps, progress and the mix list left the home page");
+    ok(h.more === 1 && h.under && /الخنصر/.test(h.sub), "1: a line on how to climb the hand; all my progress (presence, pact, stamps, mix, per finger) sits under the hand on the same page, with one link down to it (owner's decision, 30 Nov 2026)");
     ok(h.chips === 5, "1: the hand keeps its five percentages");
     await go(page, "#/tasks"); const tn = await page.evaluate(() => { const c = document.querySelector("#view .tk-next a.nextstep"); return { go: c && c.getAttribute("href"), btns: c ? c.querySelectorAll(".btn, .nx-loop").length : -1 }; });
     ok(/^#\/read\/zombie\//.test(tn.go || "") && tn.btns === 0, `1: the tasks page opens with the next step as one quiet link row, a story on the little finger first (${tn.go})`);
@@ -972,7 +972,7 @@ async function ideaFlows(browser, base, content, AV) {
     if (await at(page, 10)) { await openMe(page, "&reset=1"); ok(!(await has(page, ".evecard")) && await has(page, '.evelink[href="#/evening"]'), "2: in the morning, a fixed link to the reckoning on #/me and no evening card"); }
     if (await at(page, 18)) { await openMe(page, "&reset=1"); ok(await has(page, '.evecard[href="#/evening"]') && (await page.locator('#view a[href="#/evening"]').count()) === 1, "2: after five in the evening the evening card shows, once (the duplicate link is gone)"); }
     else { await openMe(page, "&reset=1"); notesOut.push("2: Playwright has no page.clock; the 17:00 window was not tested"); }
-    await go(page, "#/"); ok(!(await has(page, '#view a[href="#/evening"]')) && await has(page, '#view a.morelink[href="#/me"]'), "2: the home page holds one link to everything else, and no evening entry of its own");
+    await go(page, "#/"); ok((await page.locator('#view a[href="#/evening"]').count()) <= 1 && await has(page, '#view [data-act="toprog"]'), "2: the hand page holds the evening entry once, in the progress under the hand");
     await go(page, "#/evening"); ok(/أين كنتَ اليوم أكثر الوقت/.test(await txt(page, "#view")), "2: step 1 asks where most of the day went");
     await page.click('#view [data-act="finger"][data-f="ring"]'); await page.waitForTimeout(250);
     ok(/سلوكيات الخنزير/.test(await txt(page, ".eve-pick")), "2: touching a finger shows its stage");
@@ -1942,6 +1942,21 @@ async function introFlows(browser, base) {
     await page.goto(`${base}?n=3#/`); await page.waitForTimeout(800);
     ok(await page.locator('#sheet [data-act="introed"]').count() === 3, "intro: the next open asks for the age group again");
     await ctx.close(); });
+  // 3d. the story of the hand opens on every visit, with Skip; once per visit (owner's decision, 30 Nov 2026)
+  await step("intro: every visit", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?intro=0&reset=1#/`); await page.waitForTimeout(500);
+    const p2 = await ctx.newPage(); await page.close(); await p2.goto(`${base}?n=v#/`); await p2.waitForTimeout(900);
+    const f = await film(p2); ok(f && f.skip, "intro: a return visit opens with the story of the hand, Skip visible");
+    await p2.click(".film-skip"); await p2.waitForTimeout(700);
+    ok(!(await film(p2)) && await p2.locator(".tour").count() === 0, "intro: Skip closes it, and a return visit gets no tour");
+    await p2.reload(); await p2.waitForTimeout(900); ok(!(await film(p2)), "intro: a reload in the same visit does not replay it");
+    await ctx.close(); });
+  await step("edition switch lands on the hand", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?intro=0&reset=1&ed=adult#/me`); await page.waitForTimeout(1200);
+    ok(await page.locator("#view .hguide .hg-row").count() === 5 && await page.locator("#view .handbox").count() === 1, "adults: the hand page has what the hand means beside it");
+    await page.click("#ageBtn"); await page.waitForTimeout(400); await page.click('#sheet [data-g="child"]'); await page.waitForTimeout(1500);
+    ok(/#\/$/.test(page.url()) && await page.locator("#view .hguide").count() === 1 && !(await page.locator("#view .adseg").count()), `adults to children from the hand lands on the children's hand (${page.url().replace(/^.*#/, "#")})`);
+    await page.goto(`${base}?intro=0&n=m#/me`); await page.waitForTimeout(1000);
+    ok(/#\/$/.test(page.url()) && await page.locator("#view #h1-prog").count() === 1, "children: #/me is the progress under the hand, never a page of its own");
+    await ctx.close(); });
   // 4. replay from Settings and from About; a replay never restarts the tour or touches progress
   await step("intro: replay", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?intro=0&reset=1#/`); await page.waitForTimeout(500);
     const before = JSON.stringify(await getS(page));
@@ -2075,7 +2090,7 @@ async function webkitFlows() {
     await step("webkit: second open", async () => {
       ctx = await open(); page = ctx.pages()[0] || await ctx.newPage(); errs = watch(page);
       const x = await go(page, root, 1500); ok(x.ctl, "webkit: the second open is served by the installed worker"); opened(x, "webkit: the second open shows the app");
-      ok(!x.ed && !x.film, "webkit: the second open does not repeat the first-open questions");
+      ok(!x.ed && x.film, "webkit: the second open does not ask the age group again, and opens with the story of the hand (every visit, owner's decision 30 Nov 2026)");
       await page.reload(); await page.waitForTimeout(1200); opened(await shown(page), "webkit: a reload shows the app");
       await offline(true); await page.reload(); await page.waitForTimeout(1200); opened(await shown(page), "webkit: the second open works offline too"); await offline(false);
       ok(!errs.length, "webkit: no errors on the second open (" + errs.slice(0, 3).join(" | ") + ")");
