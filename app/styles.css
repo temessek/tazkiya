@@ -1475,20 +1475,30 @@ section.summit-sec > p.sub { margin: 0 0 12px; color: #6d5214; }
 .fweek .dotc { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-inline-end: 8px; vertical-align: -1px; }
 .fweek b { font-weight: 600; }
 .h1-side { padding: 0 14px; }
-.nextstep { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 6px 14px; align-items: center; padding: 14px; margin: 0; box-shadow: 0 10px 30px -18px rgba(36,54,75,.5); }
-.nextstep .nx-art { width: 92px; height: 92px; object-fit: cover; border-radius: 16px; background: #f3dcc4; }
-.nextstep.alldone { grid-template-columns: minmax(0, 1fr); }
-.nx-k { font-size: 13px; color: var(--muted); }
-.nextstep .h { font-size: 22px; line-height: 1.35; margin: 2px 0 0; overflow-wrap: anywhere; }
-.nx-m { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
-.nx-loop { grid-column: 1 / -1; display: flex; gap: 6px; margin-top: 6px; }
-.nx-loop span { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 13px; padding: 6px 4px; border-radius: 10px; background: rgba(36,54,75,.06); color: var(--muted); }
-.nx-loop svg { width: 16px; height: 16px; flex: none; }
-.nx-loop span.on { background: var(--c); color: #24364b; font-weight: 600; }
-.nx-loop span.done { background: rgba(63,138,104,.14); color: #2f7d5f; }
-.nextstep .nx-go { grid-column: 1 / -1; margin-top: 8px; font-size: 17px; min-height: 52px; }
+.nextstep { margin: 0; border-inline-start: 5px solid var(--c, var(--line)); }
+.nextstep .nx-art { flex: none; width: 56px; height: 56px; object-fit: cover; border-radius: 12px; background: #f3dcc4; }
+.nextstep .dotc { width: 14px; height: 14px; }
+.nx-k { display: block; font-size: 12.5px; color: var(--muted); }
+.nextstep .tx b { font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; }
 .morelink { display: block; width: fit-content; margin: 16px auto 4px; padding: 8px; color: var(--ink); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-align: center; }
 .h1-path { display: none; }
+/* the hand page explains the whole hand (owner's decision, 30 Nov 2026) */
+.h1-sub { margin: 2px 0 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.hguide { padding: 16px 14px 10px; margin: 0; box-shadow: 0 10px 30px -18px rgba(36,54,75,.5); }
+.hguide > .h { font-size: 22px; margin: 0 0 4px; }
+.hg-p { margin: 0 0 10px; font-size: 15px; line-height: 1.7; }
+.hg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hg-row { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 14px; color: var(--ink); text-decoration: none; border-inline-start: 5px solid var(--c); background: rgba(255,255,255,.55); }
+.hg-row:hover, .hg-row:focus-visible { background: #fff; }
+.hg-row.now { background: #fff; box-shadow: 0 0 0 2px var(--c) inset; }
+.hg-sym { width: 46px; height: 46px; object-fit: contain; }
+.hg-tx { display: flex; flex-direction: column; min-width: 0; }
+.hg-f { font-size: 13px; color: var(--muted); }
+.hg-now { font-style: normal; font-weight: 700; color: var(--ink); background: var(--c); border-radius: 999px; padding: 0 8px; margin-inline-start: 4px; font-size: 12px; }
+.hg-tx > b { font-size: 17px; line-height: 1.35; }
+.hg-s { font-size: 14px; line-height: 1.55; color: var(--ink); opacity: .85; }
+.hg-pc { font-size: 16px; font-weight: 700; }
+.tk-next { margin: 12px 0 6px; }
 .me-h { font-size: 30px; margin: 6px 0 0; }
 .me-page .principle { padding: 0; }
 

@@ -597,12 +597,16 @@ async function ideaFlows(browser, base, content, AV) {
     await ctx.close(); });
   // direction 1 (owner's approval, 26 Nov 2026): one clear next step on the home, a path on the finger page, the loop story > question > task
   await step("one clear step", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1", 900);
-    const h = await page.evaluate(() => { const v = document.getElementById("view"), c = v.querySelector(".nextstep"), go = c && c.querySelector(".nx-go");
-      return { cards: v.querySelectorAll(".nextstep").length, go: go && go.getAttribute("href"), loop: c ? c.querySelectorAll(".nx-loop span").length : 0, more: [...v.querySelectorAll('a[href="#/me"]')].length,
-        gone: !v.querySelector(".pres, .pact, .stamps, .pf, .memix, .dash"), chips: v.querySelectorAll(".handbox .chip").length, fw: (v.querySelector(".fweek") || {}).textContent || "" }; });
-    ok(h.cards === 1 && /^#\/read\/zombie\//.test(h.go || "") && h.loop === 3, `1: one next-step card, a story on the little finger first, with the three-step strip (${h.go})`);
-    ok(h.more === 1 && h.gone, "1: one link to everything else; presence, pact, stamps, progress and the mix list left the home page");
-    ok(h.chips === 5 && /الخنصر/.test(h.fw), "1: the hand keeps its five percentages, and the line names this week's finger");
+    // the hand page explains the whole hand (owner's decision, 30 Nov 2026); the next step moved to the tasks page
+    const h = await page.evaluate(() => { const v = document.getElementById("view"), rows = [...v.querySelectorAll(".hguide .hg-row")];
+      return { cards: v.querySelectorAll(".nextstep").length, rows: rows.map(a => a.getAttribute("href")), now: (v.querySelector(".hg-row.now") || {}).textContent || "", more: [...v.querySelectorAll('a[href="#/me"]')].length,
+        gone: !v.querySelector(".pres, .pact, .stamps, .pf, .memix, .dash"), chips: v.querySelectorAll(".handbox .chip").length, sub: (v.querySelector(".h1-sub") || {}).textContent || "" }; });
+    ok(h.cards === 0 && h.rows.join() === ["sabiq", "human", "monkey", "pig", "zombie"].map(k => "#/stage/" + k).join() && /الخنصر/.test(h.now), `1: the hand page explains the five fingers, thumb on top, the little finger marked as now, and holds no next-step card (${h.rows.length})`);
+    ok(h.more === 1 && h.gone && /الخنصر/.test(h.sub), "1: one link to everything else and a line on how to climb the hand; presence, pact, stamps, progress and the mix list left the home page");
+    ok(h.chips === 5, "1: the hand keeps its five percentages");
+    await go(page, "#/tasks"); const tn = await page.evaluate(() => { const c = document.querySelector("#view .tk-next a.nextstep"); return { go: c && c.getAttribute("href"), btns: c ? c.querySelectorAll(".btn, .nx-loop").length : -1 }; });
+    ok(/^#\/read\/zombie\//.test(tn.go || "") && tn.btns === 0, `1: the tasks page opens with the next step as one quiet link row, a story on the little finger first (${tn.go})`);
+    await go(page, "#/");
     await go(page, "#/me"); ok(await has(page, "#view .pres") && await has(page, "#view .pact") && await has(page, "#view .stamps") && await has(page, "#view .pf") && await has(page, "#view .melegend") && await has(page, '#view a[href="#/record"]'), "1: #/me holds all of it");
     await go(page, "#/"); ok(!(await has(page, "#view .fpath")), "1: no path of stops under the hand: the hand is the way in (owner's decision, 27 Nov 2026)");
     await go(page, "#/stage/pig"); const p = await page.evaluate(() => { const v = document.getElementById("view"); return { path: !!v.querySelector("#sec-path"), quiz: !!v.querySelector("#sec-quiz"), read: !!v.querySelector("#sec-read") }; });
@@ -621,9 +625,9 @@ async function ideaFlows(browser, base, content, AV) {
     await go(page, "#/task/pig/" + encodeURIComponent(tid[0])); ok(await has(page, "#view .taskcard .status.ok"), "1: a task has its own page (#/task/...)");
     await go(page, "#/task/nope/x"); ok(/missing|404|nf/i.test(await page.evaluate(() => document.body.dataset.route)), "1: an unknown stage in #/task is a missing page");
     for (const [w, lang] of [[1280, "ar"], [1280, "en"], [320, "ar"]]) { await page.setViewportSize({ width: w, height: 820 }); await setS(page, `s.lang = '${lang}';`); await open(page, "", 700);
-      const d = await page.evaluate(() => { const t = document.getElementById("tabs").getBoundingClientRect(), hb = document.querySelector("#view .handbox").getBoundingClientRect(), c = document.querySelector("#view .nextstep").getBoundingClientRect();
+      const d = await page.evaluate(() => { const t = document.getElementById("tabs").getBoundingClientRect(), hb = document.querySelector("#view .handbox").getBoundingClientRect(), c = document.querySelector("#view .hguide").getBoundingClientRect();
         return { tabsTop: t.top, tabsH: t.height, side: Math.abs(hb.top - c.top) < 260 && (c.right <= hb.left + 4 || c.left >= hb.right - 4), over: document.documentElement.scrollWidth > innerWidth + 1, path: !!document.querySelector("#view .h1-path .pst.cur") && getComputedStyle(document.querySelector("#view .h1-path")).display !== "none" }; });
-      if (w >= 900) ok(d.tabsTop < 10 && d.side && !d.path && !d.over, `1: at ${w} (${lang}) two columns (hand beside the step, no path of stops) and the tabs sit in the top bar (tabs top ${Math.round(d.tabsTop)})`);
+      if (w >= 900) ok(d.tabsTop < 10 && d.side && !d.path && !d.over, `1: at ${w} (${lang}) two columns (hand beside its explanation, no path of stops) and the tabs sit in the top bar (tabs top ${Math.round(d.tabsTop)})`);
       else ok(!d.over && d.tabsTop > 700, `1: at ${w} (${lang}) one column, the tabs at the bottom, no overflow`); }
     ok(!page.errs.length, "1: no script errors (" + page.errs.slice(0, 1).join("") + ")");
     await ctx.close(); });
@@ -848,7 +852,7 @@ async function ideaFlows(browser, base, content, AV) {
     ok(after.s.tasks[now] === "ok" && after.s.mix.human === 31 && (after.f.seen || []).some(m => m.to === "p2" && m.from === "p1" && m.tk === now) && await has(page, "#view .kseen"),
       "4: «رأيته يفعلها» records the task on the child's profile with the confirmation logic, and the witness as a family message");
     await page.click('#view .kid [data-act="prof"]'); await page.waitForTimeout(1200);
-    ok(/رأى فيك/.test(await txt(page, "#sheet")) && await has(page, "#view .nextstep") && !(await has(page, "#view .wird")), "4: on the child's own profile the witness arrives, and the children's home is unchanged");
+    ok(/رأى فيك/.test(await txt(page, "#sheet")) && await has(page, "#view .hguide") && !(await has(page, "#view .wird")), "4: on the child's own profile the witness arrives, and the children's home is unchanged");
     // the children's edition keeps its order, with the new names
     await page.keyboard.press("Escape"); await go(page, "#/tasks", 500);
     const kt = await page.evaluate(() => ({ head: ((document.querySelector("#view .my .dash-h .h")) || {}).textContent || "", tag: [...document.querySelectorAll("#view .my li.mis .ttag")].map(x => x.textContent).join(""), read: !!document.querySelector("#view .my li.wread"), eve: !!document.querySelector("#view .my .wrev"), old: /قائمة اليوم|مهمة اليوم|ورد/.test(document.body.innerText) }));
@@ -869,27 +873,27 @@ async function ideaFlows(browser, base, content, AV) {
     const { C: KC } = loadContent(), nDeg = Object.values(KC.stages).reduce((a, st) => a + st.degrees.length, 0);
     const plain = s => s.replace(/[«»"“”]/g, "");
     const shot = async n => { if (SHOTS) await page.screenshot({ path: path.join(OUT, "shots", `handmap-${n}.jpg`), type: "jpeg", quality: 70 }); };
-    const off0 = await page.evaluate(() => ({ map: !!document.querySelector("#view .hmap"), hand: !!document.querySelector("#view .handbox"), card: !!document.querySelector("#view .nextstep") }));
-    ok(off0.map && !off0.hand && off0.card, "3: on by default (owner decision 27 Nov 2026): the home hand is the map, with the next step under it");
+    const off0 = await page.evaluate(() => ({ map: !!document.querySelector("#view .hmap"), hand: !!document.querySelector("#view .handbox"), card: !!document.querySelector("#view .hguide") }));
+    ok(off0.map && !off0.hand && off0.card, "3: on by default (owner decision 27 Nov 2026): the home hand is the map, with its explanation beside it");
     await page.click("#setBtn, [data-act='settings'] >> nth=0"); await page.waitForTimeout(350);
     const sw0 = await page.evaluate(() => { const b = document.querySelector('#sheet [data-act="hmset"]'), r = b && b.closest(".srow"); return b ? [b.getAttribute("aria-checked"), r.textContent.trim()] : null; });
     ok(sw0 && sw0[0] === "true" && sw0[1] === "اليد الخريطة", `3: the settings hold the switch «اليد الخريطة», on (${sw0})`);
     await page.click('#sheet [data-act="hmset"]'); await page.waitForTimeout(250);
     const swOff = await page.evaluate(() => [document.querySelector('#sheet [data-act="hmset"]').getAttribute("aria-checked"), localStorage.getItem("tazkiya-handmap")]);
     await page.click('#sheet [data-act="close"]'); await page.waitForTimeout(400); await open(page, "", 600);
-    const offH = await page.evaluate(() => ({ map: !!document.querySelector("#view .hmap"), chips: document.querySelectorAll("#view .handbox .chip").length, card: !!document.querySelector("#view .nextstep") }));
-    ok(swOff[0] === "false" && swOff[1] === "0" && !offH.map && offH.chips === 5 && offH.card, "3: switched off, the choice is kept after a reload, and the usual hand returns with its five percentages and the next step");
+    const offH = await page.evaluate(() => ({ map: !!document.querySelector("#view .hmap"), chips: document.querySelectorAll("#view .handbox .chip").length, card: !!document.querySelector("#view .hguide") }));
+    ok(swOff[0] === "false" && swOff[1] === "0" && !offH.map && offH.chips === 5 && offH.card, "3: switched off, the choice is kept after a reload, and the usual hand returns with its five percentages and its explanation");
     await page.click("#setBtn, [data-act='settings'] >> nth=0"); await page.waitForTimeout(350);
     await page.click('#sheet [data-act="hmset"]'); await page.waitForTimeout(250);
     const sw1 = await page.evaluate(() => [document.querySelector('#sheet [data-act="hmset"]').getAttribute("aria-checked"), localStorage.getItem("tazkiya-handmap")]);
     await page.click('#sheet [data-act="close"]'); await page.waitForTimeout(400);
     const on0 = await page.evaluate(() => ({ map: !!document.querySelector("#view .hmap"), hand: !!document.querySelector("#view .handbox"), j: document.querySelectorAll("#view .hmj").length, lit: document.querySelectorAll("#view .hmj.lit").length,
-      dotted: [...document.querySelectorAll("#view .hmj:not(.lit) .jr")].every(c => c.getAttribute("stroke-dasharray")), chips: [...document.querySelectorAll("#view .hmsvg .chip text")].map(x => x.textContent), card: !!document.querySelector("#view .nextstep"), fw: !!document.querySelector("#view .fweek") }));
+      dotted: [...document.querySelectorAll("#view .hmj:not(.lit) .jr")].every(c => c.getAttribute("stroke-dasharray")), chips: [...document.querySelectorAll("#view .hmsvg .chip text")].map(x => x.textContent), card: !!document.querySelector("#view .hguide") }));
     const mix = (await getS(page)).mix || {};
     ok(sw1[0] === "true" && sw1[1] === "1" && on0.map && !on0.hand, "3: switched on again, the home hand is the map");
     ok(on0.j === nDeg && on0.lit === 0 && on0.dotted, `3: ${on0.j} joints, one for each degree (${nDeg}); with no progress all are dotted circles`);
     ok(on0.chips.length === 5 && ["zombie", "pig", "monkey", "human", "sabiq"].every(k => on0.chips.includes(mix[k] + "%")), `3: the five percentages stay on the fingers (${on0.chips.join(" ")})`);
-    ok(on0.card && on0.fw, "3: the next-step card and this week's finger stay under the map (direction 1)");
+    ok(on0.card, "3: the explanation of the hand stays beside the map");
     await shot("ar-375-hand");
     // the lit rule: a joint lights when every stop the finger's path puts under that degree is done
     const st0 = KC.stages.zombie;
@@ -937,7 +941,7 @@ async function ideaFlows(browser, base, content, AV) {
     // sizes and languages: no horizontal overflow, the names inside the picture
     for (const [w, lang] of [[320, "ar"], [320, "en"], [375, "en"], [1280, "ar"], [1280, "en"]]) {
       await page.setViewportSize({ width: w, height: w > 900 ? 820 : 700 }); await setS(page, `s.lang = '${lang}';`); await open(page, "", 700);
-      const a = await page.evaluate(() => ({ over: document.documentElement.scrollWidth > innerWidth + 1, h: document.querySelector("#view .hm-stage").getBoundingClientRect().height, card: !!document.querySelector("#view .nextstep") }));
+      const a = await page.evaluate(() => ({ over: document.documentElement.scrollWidth > innerWidth + 1, h: document.querySelector("#view .hm-stage").getBoundingClientRect().height, card: !!document.querySelector("#view .hguide") }));
       const bad = [];
       for (const k of ["monkey", "human", "sabiq"]) {
         await page.evaluate(k => document.querySelector(`#view .hmsvg .hit[data-s="${k}"]`).dispatchEvent(new MouseEvent("click", { bubbles: true })), k); await page.waitForTimeout(850);
@@ -1919,6 +1923,24 @@ async function introFlows(browser, base) {
     ok(!(await film(page)), "intro: Escape skips");
     await page.goto(`${base}?n=2#/`); await page.waitForTimeout(800);
     ok(!(await film(page)), "intro: an existing profile does not see it again on its own");
+    await ctx.close(); });
+  // 3b. a first open on a shared reading also gets the introduction, and stays on that reading (owner's decision, 30 Nov 2026)
+  await step("intro: first open on another page", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?reset=1#/read/pig/pig-r1`); await page.waitForTimeout(600);
+    ok(await page.locator('#sheet [data-act="introed"]').count() === 3, "intro: a first open on a reading asks for the age group");
+    await page.click('#sheet [data-act="introed"][data-g="child"]'); await page.waitForTimeout(1100);
+    ok(!!(await film(page)), "intro: the story plays on a first open from a reading");
+    await page.click(".film-skip"); await page.waitForTimeout(800);
+    ok(!(await film(page)) && (await getS(page)).intro === true, "intro: recorded after Skip");
+    ok(/#\/read\/pig\/pig-r1$/.test(page.url()) && await page.locator(".tour").count() === 0, "intro: the reader stays on the reading; the tour waits for the home page");
+    await page.evaluate(() => { location.hash = "#/"; }); await page.waitForTimeout(800);
+    ok(await page.locator(".tour").count() === 1, "intro: the tour starts on reaching the home page");
+    await ctx.close(); });
+  // 3c. closing the age-group question without an answer asks again on the next open
+  await step("intro: age group closed", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?reset=1#/`); await page.waitForTimeout(600);
+    await page.click('#sheet [data-act="close"]'); await page.waitForTimeout(600);
+    ok((await getS(page)).intro !== true, "intro: closing the age group does not record the introduction");
+    await page.goto(`${base}?n=3#/`); await page.waitForTimeout(800);
+    ok(await page.locator('#sheet [data-act="introed"]').count() === 3, "intro: the next open asks for the age group again");
     await ctx.close(); });
   // 4. replay from Settings and from About; a replay never restarts the tour or touches progress
   await step("intro: replay", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?intro=0&reset=1#/`); await page.waitForTimeout(500);

@@ -295,7 +295,8 @@
     tasksSub: ["ابدأ بمهام اليوم، ثم ادخل مرحلة من بابيها.", "Start with today's tasks, then enter a stage through one of its two doors."],
     tStagesT: ["مراحلك", "Your stages"], tStagesSub: ["لكل مرحلة بابان: افهم وتعلّم، ثم إلى العمل.", "Each stage has two doors: understand and learn, then to work."],
     // one clear step (redesign direction 1, 26 Nov 2026): the home's next step, the finger's path and the page of everything else
-    nxT: ["خطوتك التالية", "Your next step"], fWeek: ["إصبعك هذا الأسبوع:", "This week's finger:"],
+    hgT: ["ماذا تعني يدك؟", "What your hand means"], hgNow: ["نعمل عليه الآن", "Working on it now"],
+    nxT: ["خطوتك التالية", "Your next step"],fWeek: ["إصبعك هذا الأسبوع:", "This week's finger:"],
     lpRead: ["قصة", "Story"], lpAsk: ["سؤال", "Question"], lpTask: ["مهمة", "Task"],
     nxGoRead: ["اقرأ القصة", "Read the story"], nxGoAsk: ["أجب عن السؤال", "Answer the question"], nxGoTask: ["اعرف مهمتك", "See your task"],
     nxAskOn: ["سؤال عن القصة", "A question on the story"], nxHomeTask: ["مهمة في البيت", "A task at home"],
@@ -1105,7 +1106,7 @@
     const back = sheet.contains(document.activeElement), lf0 = lastFocus, sel0 = lastFocusSel; lastFocus = null;
     clearTimeout(closeT); closeT = setTimeout(() => { sheet.hidden = true; sheet.classList.remove("closing"); }, 300);
     const was = sheetState; sheetState = null;
-    if (was && was.kind === "intro" && !S.intro) { S.intro = true; save(); }
+    // closing the age-group question without an answer is not having seen the introduction: the next open asks again (owner's decision, 30 Nov 2026)
     if (was && ["stage", "virtue", "slot", "prophets"].includes(was.kind) && handRoute()) { homeSel = null; homeDeg = -1; render(true); }
     if (was && was.kind === "joint") { HM.d = -1; HM.story = false; if (handRoute()) render(true); }
     if (back) { let lf = lf0 && document.contains(lf0) ? lf0 : (sel0 ? view.querySelector(sel0) : null); (lf || view).focus({ preventScroll: true }); }
@@ -1405,21 +1406,25 @@
   let filmBusy = false;
   function playFilm(first) {
     if (filmBusy) return; filmBusy = true;
-    const end = skipped => { filmBusy = false; filmDone(first, skipped); };
+    // a story that could not load was not seen: the first open is recorded only after it played or was skipped
+    const end = (skipped, failed) => { filmBusy = false; if (failed) { if (first && !S.tour) tourOrLater(); return; } filmDone(first, skipped); };
     const go = () => {
-      if (!window.TZINTRO) { end(true); return; }
+      if (!window.TZINTRO) { end(true, true); return; }
       let reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
       window.TZINTRO.play({ lang: L(), adult: ADU(), fem: S.gender === "f", reduce, speed: +params.get("filmspeed") || 1, fx: FX, onEnd: end });
     };
     if (window.TZINTRO) { go(); return; }
-    const sc = document.createElement("script"); sc.src = "intro.js?v=1"; sc.onload = go; sc.onerror = () => end(true); document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = "intro.js?v=1"; sc.onload = go; sc.onerror = () => end(true, true); document.head.appendChild(sc);
   }
   function filmDone(first, skipped) {
     if (!first) return;
     S.intro = true; save();
     if (IOS && STANDALONE() && !hasProgress(S)) { iosMoveSheet(); return; }
-    if (!S.tour) startTour();
+    if (!S.tour) tourOrLater();
   }
+  // a first open on another page (a shared reading, today's reading) keeps that page: the tour waits for the home page
+  let tourLater = false;
+  function tourOrLater() { if (route().name === "home") startTour(); else tourLater = true; }
   function iosMoveSheet() {
     openSheet(`<div class="card ios-move"><p>${esc(u("iosMove"))}</p><button class="btn ghost" data-act="bkimport">${esc(u("bkImport"))}</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <div class="row"><button class="btn" data-act="introok">${esc(u("start"))}</button></div>`, { kind: "iosmove" });
@@ -2621,29 +2626,29 @@
     const open = id => fingerOf(id) && stations(id).some(s => !s.done);
     return best && open(best) ? best : (ORDER.find(open) || null);
   }
-  const PIC = { read: IC.book, ask: svgI('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.2h.01"/>'),
-    task: svgI('<path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1V5a1.5 1.5 0 0 1 3 0v5m0 0V6a1.5 1.5 0 0 1 3 0v6m0-3.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L4.6 15a1.5 1.5 0 0 1 2.3-1.9L8 14.3"/>'),
-    done: svgI('<path d="m5 12.5 4.5 4.5L19 7.5"/>') };
+  // the next step on the tasks page: one quiet link row like the app's others (owner's decision, 30 Nov 2026), the whole row is the link
   function nextCard(id) {
-    if (!id) return `<article class="card nextstep alldone"><div class="nx-tx"><div class="nx-k">${esc(u("nxT"))}</div><h2 class="h">${esc(u("nxAllDone"))}</h2><p class="nx-m">${esc(u("nxAllDoneSub"))}</p></div>
-      <a class="btn block nx-go" href="#/library">${esc(u("nxToLib"))}</a></article>`;
-    const sts = stations(id), s = sts.find(x => !x.done), r = s.r, li = s.kind === "read" ? 0 : s.kind === "ask" ? 1 : 2;
-    const hasAsk = r && C.stages[id].quiz.some(q => q.readingId === r.id);
+    if (!id) return `<a class="card next nextstep alldone" href="#/library"><span class="tx"><span class="nx-k">${esc(u("nxT"))}</span><b>${esc(u("nxAllDone"))}</b><span class="m">${esc(u("nxAllDoneSub"))}</span></span><span class="arrow">→</span></a>`;
+    const s = stations(id).find(x => !x.done), r = s.r;
     const title = s.kind === "task" ? u("nxHomeTask") : t(r.title);
     const meta = s.kind === "read" ? u("lpRead") + (r.minutes ? ` · ${r.minutes} ${u("minutes")}` : "") : s.kind === "ask" ? u("nxAskOn") : t(s.tk);
-    const lp = (i, k) => `<span class="${li > i || (i === 1 && !hasAsk && li > 0) ? "done" : li === i ? "on" : ""}">${PIC[["read", "ask", "task"][i]]}${esc(u(k))}</span>`;
     const art = storyArt(id, r);
-    return `<article class="card nextstep" style="--c:${G[id].color}">${art ? `<img class="nx-art" src="${art}" alt="" loading="lazy" decoding="async">` : ""}
-      <div class="nx-tx"><div class="nx-k">${esc(u("nxT"))}</div><h2 class="h">${esc(title)}</h2><p class="nx-m">${esc(meta)}</p></div>
-      <div class="nx-loop" aria-hidden="true">${lp(0, "lpRead")}${lp(1, "lpAsk")}${lp(2, "lpTask")}</div>
-      <a class="btn block nx-go" href="${stHref(id, s)}">${esc(u(s.kind === "read" ? "nxGoRead" : s.kind === "ask" ? "nxGoAsk" : "nxGoTask"))}</a></article>`;
+    return `<a class="card next nextstep" href="${stHref(id, s)}" style="--c:${G[id].color}">${art ? `<img class="nx-art" src="${art}" alt="" loading="lazy" decoding="async">` : `<i class="dotc" style="background:${G[id].color}"></i>`}
+      <span class="tx"><span class="nx-k">${esc(u("nxT"))}</span><b>${esc(title)}</b><span class="m">${esc(meta)}</span></span><span class="arrow">→</span></a>`;
+  }
+  // what the hand means, finger by finger, thumb on top as in the picture (owner's decision, 30 Nov 2026): the hand page explains
+  // the whole hand, each row opens its finger's page; the next step moved to the tasks page
+  function handGuide(k) {
+    return `<section class="card hguide"><h2 class="h">${esc(u("hgT"))}</h2><p class="hg-p">${esc(u("principle"))}</p>
+      <ol class="hg-list">${ORDER.slice().reverse().map(id => `<li><a class="hg-row${id === k ? " now" : ""}" href="#/stage/${id}" style="--c:${G[id].color}">${symImg(id, "hg-sym")}
+        <span class="hg-tx"><span class="hg-f">${esc(fing(id))}${id === k ? ` <em class="hg-now">${esc(u("hgNow"))}</em>` : ""}</span><b style="color:${darker(id)}">${esc(nm(id))}</b><span class="hg-s">${esc(t(C.stages[id].short))}</span></span>
+        <b class="hg-pc" dir="ltr">${S.mix[id]}%</b></a></li>`).join("")}</ol></section>`;
   }
   function vHomeKids() {
     const k = curFinger();
-    return `<div class="home1"><div class="h1-hero"><section class="hello"><h1 class="h">${esc(u(WELCOME_BACK ? "welcomeBack" : "hello"))}</h1></section>
-        ${hmOn() ? hmBlock() : homeHands()}
-        ${k ? `<a class="fweek" href="#/stage/${k}"><i class="dotc" style="background:${G[k].color}"></i><span>${esc(u("fWeek"))} <b>${esc(fing(k))}</b> · ${esc(nm(k))}</span></a>` : ""}</div>
-      <div class="h1-side">${nextCard(k)}
+    return `<div class="home1"><div class="h1-hero"><section class="hello"><h1 class="h">${esc(u(WELCOME_BACK ? "welcomeBack" : "hello"))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
+        ${hmOn() ? hmBlock() : homeHands()}</div>
+      <div class="h1-side">${handGuide(k)}
         <a class="morelink" href="#/me">${esc(u("moreLink"))}</a>
         </div></div>
       <div class="wrap">
@@ -3779,7 +3784,7 @@
   }
   function vTasks() {
     return `<div class="wrap"><h1 class="h" style="font-size:30px;margin:6px 0 2px">${esc(u("tasksTab"))}</h1><p class="sub" style="margin-top:0">${esc(u("tasksSub"))}</p>
-      ${todayList()}${stageList()}
+      ${ADU() ? "" : `<div class="tk-next">${nextCard(curFinger())}</div>`}${todayList()}${stageList()}
       ${ADU() ? `${!ACC.me && !SYNC && ACC.google && !signLater() ? accCard("home") : ""}
         ${USING_FALLBACK ? `<p class="center meta" style="margin-top:14px"><span class="ph">${esc(u("fallbackNote"))}</span></p>` : ""}
         ${homeFoot()}
@@ -4636,6 +4641,7 @@
     if (pendingSummit) { pendingSummit = false; summitSheet(); }
     if (pendingDeg) { const pd = pendingDeg; pendingDeg = null; openDegOnHand(pd.id, pd.i); }
     if (pendingIntro) { pendingIntro = false; introSheet(); }
+    else if (tourLater && route().name === "home" && !S.tour && !TOUR) { tourLater = false; startTour(); }
   });
 
   if (params.get("map") && MAPS[params.get("map")]) { S.map = params.get("map"); save(); }
@@ -4654,7 +4660,8 @@
     else if (sel && isStage(sel) && handRoute() && fingerOf(sel)) { homeSel = "L:" + fingerOf(sel); homeDeg = params.get("deg") ? +params.get("deg") : -1; render(); stageSheet(sel, homeDeg); }
     else if (sel === "summit") summitSheet();
     else if (params.get("intro") === "0") { S.intro = true; if (params.get("tour") !== "1") S.tour = true; save(); }
-    else if (!S.intro && route().name === "home") introSheet();
+    // every first open gets the introduction, whatever page it lands on (owner's decision, 30 Nov 2026); only the printable poster is left alone
+    else if (!S.intro && route().name !== "poster") introSheet();
     setTimeout(sawCheck, 700);
     if (edLink) edLinkSheet(edLink);
     else if (edLinkNote) toast(fmt(U.linkSwitched, { p: profPhrase(P.active, S) + ((S.name || "").trim() || !ADU() ? " (" + u(ADU() ? "edAdult" : "edKids") + ")" : "") }), 4000);
