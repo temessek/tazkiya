@@ -289,16 +289,16 @@ window.AKHLAQ_CONTENT.stages.zombie = {
       },
       "options": [
         {
-          "ar": "مصباح في يده",
-          "en": "A lamp in the hand"
+          "ar": "مصباح يحمله في يده ليرى طريقه في الليل",
+          "en": "A lamp carried in the hand to see the way at night"
         },
         {
           "ar": "الهداية التي تجعل القلب يرى",
           "en": "Guidance that makes the heart see"
         },
         {
-          "ar": "ضوء الشمس",
-          "en": "Sunlight"
+          "ar": "ضوء الشمس الذي يملأ الطريق في النهار",
+          "en": "The sunlight that fills the road by day"
         }
       ],
       "correct": 1,
@@ -729,12 +729,12 @@ window.AKHLAQ_CONTENT.stages.pig = {
       },
       "options": [
         {
-          "ar": "يعطون ما لا يحبونه",
-          "en": "They give what they do not like"
+          "ar": "يعطون ما لا يحبونه من الطعام ويبقون الأطيب لهم",
+          "en": "They give the food they don't like and keep the best for themselves"
         },
         {
-          "ar": "يعطون لمن يحبونهم فقط",
-          "en": "They give only to people who love them"
+          "ar": "يعطون لمن يحبونهم فقط من الأهل والأصحاب",
+          "en": "They give only to family and friends who love them"
         },
         {
           "ar": "يعطون وهم يحبون الطعام ويشتهونه",
@@ -841,16 +841,16 @@ window.AKHLAQ_CONTENT.stages.pig = {
       },
       "options": [
         {
-          "ar": "آكل قبل أن ينتهي.",
-          "en": "Eat before it is gone."
+          "ar": "آكل منه قليلًا قبل أن يجلسوا حتى لا ينتهي.",
+          "en": "Eat a little before they sit down, so it won't run out."
         },
         {
           "ar": "أنتظر وأعد إلى عشرة وأنظر حولي.",
           "en": "Wait, count to ten and look around."
         },
         {
-          "ar": "أخفي نصيبي.",
-          "en": "Hide my portion."
+          "ar": "أضع نصيبي في صحني وأخفيه.",
+          "en": "Put my share on my plate and hide it."
         }
       ],
       "correct": 1,
@@ -1706,16 +1706,16 @@ window.AKHLAQ_CONTENT.stages.human = {
       },
       "options": [
         {
-          "ar": "غني، ومتوسط، وفقير",
-          "en": "Rich, middle, poor"
+          "ar": "غني بالمال، ومتوسط الحال، وفقير محتاج",
+          "en": "The rich, the middling and the poor in need"
         },
         {
           "ar": "ظالم لنفسه، ومقتصد، وسابق بالخيرات",
           "en": "Wronging themselves, moderate, racing to good"
         },
         {
-          "ar": "صغير، وكبير، وشيخ",
-          "en": "Young, adult, elderly"
+          "ar": "صغير في السن، وكبير، وشيخ طاعن في السن",
+          "en": "The young, the grown-up and the very old"
         }
       ],
       "correct": 1,
@@ -2842,7 +2842,7 @@ window.AKHLAQ_CONTENT.virtues = [
       why: { ar: 'العين اليقظة ترى الناس وتفرح بهم، وهكذا يستيقظ القلب.', en: 'Wakeful eyes see people and are glad of them; that is how the heart wakes up.' } },
     { id: 'zombie-q10', readingId: 'zombie-r6', type: 'situation',
       q: { ar: 'ترى السماء ملوّنة وقت المغرب. ماذا تقول؟', en: 'You see the sky full of colour at sunset. What do you say?' },
-      options: [ { ar: 'لا أقول شيئًا.', en: 'I say nothing.' }, { ar: 'أقول: هذا ممل.', en: 'I say: this is boring.' }, { ar: 'أقول: سبحان الله، ما أجملها!', en: 'I say: Subhanallah, how beautiful!' } ],
+      options: [ { ar: 'لا أقول شيئًا، وأكمل ما كنت أفعله.', en: 'I say nothing and carry on with what I was doing.' }, { ar: 'أقول: رأيتها أمس، وهي هكذا كل يوم.', en: 'I say: I saw it yesterday; it\'s like that every day.' }, { ar: 'أقول: سبحان الله، ما أجملها!', en: 'I say: Subhanallah, how beautiful!' } ],
       correct: 2,
       why: { ar: 'حين نرى الجمال ونذكر الله، يصير قلبنا حيًّا فرحًا.', en: 'When we see beauty and remember Allah, our heart comes alive with joy.' } }
   );
@@ -3268,7 +3268,7 @@ window.AKHLAQ_CONTENT.virtues = [
     'monkey-q10.q': 'أبوك يقول: «حان وقت النوم»، وأنتِ تلعبين. ماذا تفعلين؟',
     'monkey.parent0': 'سمات الوسطى هي الاندفاع: الصوت العالي، والحركة العنيفة، وعدم التوقف. وهي أشد ما تكون حين تكون الطفلة متعبة أو جائعة أو منفعلة، فاختر لحظة الهدوء للتعليم، ولحظة الانفعال للتوقيف فقط.',
     'monkey.parent1': 'في لحظة الانفعال: صوتك المنخفض أقوى من صوتها العالي. أشِر إلى الوسطى بلا كلام كثير، وقل كلمة واحدة: «توقفي»، ثم اجلس معها.',
-    'monkey.parent2': 'قل مثلًا بعد أن تهدأ: «رفع الصوت قبل قليل كان من سمات الوسطى. ما الذي أغضبك؟ وماذا نفعل في المرة القادمة: قِف، تنفّس، اختر؟».',
+    'monkey.parent2': 'قل مثلًا بعد أن تهدأ: «رفع الصوت قبل قليل كان من سمات الوسطى. ما الذي أغضبكِ؟ وماذا نفعل في المرة القادمة: قِف، تنفّس، اختر؟».',
     'monkey.parent3': 'وتجنّب أن تقول وأنت غاضب: «أنتِ قردة لا تسمعين أبدًا». حين نرفع أصواتنا عليها نعلّمها ما نريد أن تتركه. وكلمة «أبدًا» تقول لها إن المحاولة لا فائدة منها.',
     'monkey.parent4': 'وحين تتوقف من نفسها، احتفل بذلك: «توقفتِ فورًا، هذه درجة جديدة».',
 
@@ -3567,7 +3567,7 @@ window.AKHLAQ_CONTENT.virtues = [
     zombie: [
       { id: 'zombie-q11', readingId: 'zombie-r7', type: 'comprehension', correct: 1,
         q: { ar: 'عمّ كان النبي صلى الله عليه وآله وسلم يسأل أبا عمير؟', en: 'What did the Prophet, peace and blessings be upon him and his family, ask Abu Umayr about?' },
-        options: [{ ar: 'عن واجباته المدرسية', en: 'His homework' }, { ar: 'عن طائره الصغير الذي يلعب به', en: 'The little bird he played with' }, { ar: 'عن طعامه', en: 'His food' }],
+        options: [{ ar: 'عن السور التي حفظها من القرآن', en: 'The surahs of the Quran he had memorised' }, { ar: 'عن طائره الصغير الذي يلعب به', en: 'The little bird he played with' }, { ar: 'عن طعامه وماذا أكل في يومه', en: 'His food and what he had eaten that day' }],
         why: { ar: 'سأله عن الشيء الذي يهمّه هو. والقلب الحاضر يعرف ما يحبه الآخر.', en: 'He asked about the thing that mattered to the boy. A present heart knows what others love.' } },
       { id: 'zombie-q12', readingId: 'zombie-r7', type: 'comprehension', correct: 2,
         q: { ar: 'ما عكس سمات الخنصر في هذه القصة؟', en: 'What is the opposite of the little-finger trait in this story?' },
@@ -3760,7 +3760,7 @@ window.AKHLAQ_DEG('zombie', [
     step: {"ar": "قبل أن تمسك أي شاشة في الصباح، قل «الحمد لله» وانظر من النافذة.", "ar_f": "قبل أن تمسكي أي شاشة في الصباح، قولي «الحمد لله» وانظري من النافذة.", "en": "Before you touch any screen in the morning, say “al-hamdu lillah” and look out of the window."},
     turnName: {"ar": "التركيز والخشوع", "en": "Focus and khushu'"},
     turn: {"ar": "القدرة نفسها على الانغماس، إذا وُجّهت، تصير تركيزًا في التعلّم وخشوعًا في الصلاة.", "en": "The same power to be absorbed, once it is directed, becomes focus in learning and khushu' in prayer."},
-    q: {"readingId": null, "correct": 1, "q": {"ar": "استيقظت صباحًا، والجهاز بجانب سريرك. ما أول شيء تفعله؟", "ar_f": "استيقظتِ صباحًا، والجهاز بجانب سريرك. ما أول شيء تفعلينه؟", "en": "You wake up and the tablet is next to your bed. What do you do first?"}, "options": [{"ar": "أفتح الجهاز فورًا", "en": "Turn the tablet on straight away"}, {"ar": "أقول «الحمد لله» وأنظر حولي", "en": "Say “al-hamdu lillah” and look around"}, {"ar": "أعود إلى النوم", "en": "Go back to sleep"}], "why": {"ar": "كلمة شكر واحدة توقظ القلب قبل أن تأخذه الشاشة.", "en": "One word of thanks wakes the heart before the screen takes it."}}
+    q: {"readingId": null, "correct": 1, "q": {"ar": "استيقظت صباحًا، والجهاز بجانب سريرك. ما أول شيء تفعله؟", "ar_f": "استيقظتِ صباحًا، والجهاز بجانب سريرك. ما أول شيء تفعلينه؟", "en": "You wake up and the tablet is next to your bed. What do you do first?"}, "options": [{"ar": "أفتح الجهاز فورًا لأرى ما فاتني في الليل", "en": "Turn the tablet on straight away to see what I missed overnight"}, {"ar": "أقول «الحمد لله» وأنظر حولي", "en": "Say “al-hamdu lillah” and look around"}, {"ar": "أعود إلى النوم", "en": "Go back to sleep"}], "why": {"ar": "كلمة شكر واحدة توقظ القلب قبل أن تأخذه الشاشة.", "en": "One word of thanks wakes the heart before the screen takes it."}}
   },
 
   {
@@ -4220,8 +4220,8 @@ window.AKHLAQ_CONTENT.choices = [
   q9.type = 'comprehension';
   q9.q = { ar: 'ماذا رأى آدم حين رفع عينيه؟', en: 'What did Adam see when he lifted his eyes?' };
   q9.options = [{ ar: 'الطائر الأصفر وجدته والسماء الزرقاء', en: 'The yellow bird, his grandmother and the blue sky' },
-    { ar: 'قطة تنام على السور', en: 'A cat asleep on the wall' },
-    { ar: 'صديقه يلعب في الحديقة', en: 'His friend playing in the park' }];
+    { ar: 'قطة بيضاء تنام على سور الحديقة في الشمس', en: 'A white cat asleep on the garden wall in the sun' },
+    { ar: 'صديقه يلعب بالكرة في الحديقة', en: 'His friend playing ball in the park' }];
   q9.correct = 0;
   q9.why = { ar: 'كان ذلك كله هناك من قبل، ورآه آدم حين رفع عينيه.', en: 'All of it was there before; Adam saw it once he lifted his eyes.' };
 
@@ -4261,7 +4261,7 @@ window.AKHLAQ_CONTENT.choices = [
     { id: 'zombie-q14', readingId: 'zombie-r9', type: 'comprehension', correct: 0,
       q: { ar: 'ماذا طلب هادي في المجموعة تلك الليلة؟', en: 'What did Hadi ask for in the group that night?' },
       options: [{ ar: 'أن يشرح له أحد المسألة الرابعة قبل اختبار الإعادة', en: 'Someone to explain question four before the resit' },
-        { ar: 'أن يرسل له أحد صور الدرس الذي فاته', en: 'Someone to send him photos of the lesson he missed' },
+        { ar: 'أن يرسل له أحد صور درس الرياضيات الذي فاته حين كان مريضًا', en: 'Someone to send him photos of the maths lesson he missed while ill' },
         { ar: 'أن يخبر أحد المعلم بأنه مريض', en: 'Someone to tell the teacher he was ill' }],
       why: { ar: 'سؤال واحد صادق ضاع بين النكات والملصقات، والجميع متصل.', en: 'One honest request was lost among the jokes and stickers while everyone was online.' } },
     { id: 'zombie-q15', readingId: 'zombie-r9', type: 'comprehension', correct: 2,
@@ -5169,7 +5169,7 @@ window.AKHLAQ_CONTENT.choices = [
   r8.body.en[2] = 'Jabir came and told him about the promise. Abu Bakr scooped up a double handful for him; Jabir counted it and it was five hundred, and Abu Bakr told him: take twice as much again.';
   r8.body.en[3] = 'Abu Bakr, may Allah be pleased with him, kept the Prophet\'s promise after his passing, and sent a caller out to find the person it was owed to. The index finger is keeping your own small promise; imagine keeping someone else\'s.';
   var q12 = Q('human-q12');
-  q12.options = [{ ar: 'ليجمع المال في بيت المال أولًا', en: 'To gather the wealth into the treasury first' },
+  q12.options = [{ ar: 'ليجمع المال في بيت المال أولًا، ثم يقسمه على الفقراء', en: 'To gather all the wealth into the treasury first, and then share it out among the poor' },
     { ar: 'ليسأل الناس كيف يقسم المال', en: 'To ask people how to divide the wealth' },
     { ar: 'ليفي بما وعد به النبي صلى الله عليه وآله وسلم', en: 'To keep what the Prophet, peace and blessings be upon him and his family, had promised' }];
   q12.correct = 2;
@@ -5335,7 +5335,7 @@ window.AKHLAQ_CONTENT.choices = [
   r4.body.en[2] = 'The plan: every evening, write one hidden good deed you will do tomorrow: filling your brother\'s water bottle before school, folding your grandmother\'s prayer mat, praying for a friend by name.';
   var q7 = Q('sabiq-q7');
   q7.options = [{ ar: 'أكتبه في دفتري، ولا أخبر به أحدًا', en: 'Note it in my notebook and tell no one' },
-    { ar: 'أخبر صديقي المقرّب وحده', ar_f: 'أخبر صديقتي المقرّبة وحدها', en: 'Tell only my closest friend' },
+    { ar: 'أخبر صديقي المقرّب وحده، وأطلب منه أن يكتمه', ar_f: 'أخبر صديقتي المقرّبة وحدها، وأطلب منها أن تكتمه', en: 'Tell only my closest friend, and ask them to keep it secret' },
     { ar: 'أنشره ليقلّدني الآخرون', en: 'Post it so others copy me' }];
   q7.correct = 0;
 
@@ -5587,7 +5587,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "كلما رأى حذاءً جديدًا زاد ضيقه، ولم يرَ ما عنده.", en: "Every new shoe he saw made him feel worse, and he did not see what he had." } },
     { id: "zombie-q19", readingId: "zombie-r11", correct: 0,
       q: { ar: "ما الذي فعله مازن في الليل فغيّر نظرته؟", en: "What did Mazin do that night that changed how he saw things?" },
-      options: O([["حرّك أصابع قدميه في الظلام وتذكّر ركضه", "Wiggled his toes in the dark and remembered running"], ["بحث عن حكاية سعدي في الهاتف", "Looked up Saadi's story on his phone"], ["كتب لأبيه رسالة يعتذر فيها", "Wrote his father a message to apologise"]]),
+      options: O([["حرّك أصابع قدميه في الظلام وتذكّر ركضه", "Wiggled his toes in the dark and remembered running"], ["بحث عن حكاية سعدي في الهاتف ليعرف آخرها", "Looked up Saadi's story on his phone to find out how it ended"], ["كتب لأبيه رسالة يعتذر فيها عن إغلاق الباب بقوة", "Wrote his father a message to apologise for slamming the door"]]),
       why: { ar: "حين أحسّ بقدميه رأى النعمة التي حكت عنها جدّته.", en: "When he felt his feet, he saw the blessing his grandmother had told him about." } },
     { id: "zombie-q20", readingId: "zombie-r12", correct: 1,
       q: { ar: "ما الذي كان أمام أهل المجموعة، وفاتهم؟", en: "What was right in front of everyone in the group chat, yet they missed it?" },
@@ -5692,7 +5692,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "كان هذه المرة هو الأكبر، فأعطى.", en: "This time he was the older one, so he gave." } },
     { id: "pig-q18", readingId: "pig-r11", correct: 1,
       q: { ar: "لماذا جمع الأب أنانسي الحكمة كلها في الجرّة؟", en: "Why did Father Anansi gather all the wisdom into the pot?" },
-      options: O([["ليحفظها من المطر والريح", "To keep it safe from rain and wind"], ["ليخفيها عن أهل القرية وتبقى له وحده", "To hide it from the villagers and keep it for himself"], ["ليعطيها لابنه وحده", "To give it to his son alone"]]),
+      options: O([["ليحفظها من المطر والريح حتى يقسمها على الناس", "To keep it safe from rain and wind until he could share it out"], ["ليخفيها عن أهل القرية وتبقى له وحده", "To hide it from the villagers and keep it for himself"], ["ليعطيها لابنه الصغير حين يكبر", "To give it to his little son when he grew up"]]),
       why: { ar: "غضب منهم، فأراد أن تكون الحكمة كلها له.", en: "He was angry with them, and wanted all the wisdom to be his." } },
     { id: "pig-q19", readingId: "pig-r11", correct: 2,
       q: { ar: "ماذا اقترح كويكو على أبيه؟", en: "What did Kweku suggest to his father?" },
@@ -5704,7 +5704,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "دهنت زوجته قاع المكيال بشحم، فرجع المكيال ومعه الدليل.", en: "His wife had smeared the bottom of the measure with suet, and it came back with the proof." } },
     { id: "pig-q21", readingId: "pig-r12", correct: 2,
       q: { ar: "لماذا لم ينفتح الصخر لقاسم وهو يريد الخروج؟", en: "Why would the rock not open when Qasim wanted to get out?" },
-      options: O([["لأن اللصوص غيّروا الكلمة", "Because the thieves had changed the word"], ["لأن الأكياس سدّت الباب", "Because the sacks blocked the door"], ["لأنه نسي الكلمة، ورأسه مزدحم بالأكياس", "Because he forgot the word, his head crowded with sacks"]]),
+      options: O([["لأن اللصوص غيّروا الكلمة قبل أن يدخل المغارة", "Because the thieves had changed the word before he went into the cave"], ["لأن الأكياس الثقيلة سدّت الباب من الداخل", "Because the heavy sacks blocked the door from inside"], ["لأنه نسي الكلمة، ورأسه مزدحم بالأكياس", "Because he forgot the word, his head crowded with sacks"]]),
       why: { ar: "ملأ رأسه بما يريد حمله، فضاعت منه الكلمة الصغيرة التي يخرج بها.", en: "He filled his head with what he wanted to carry, and lost the small word that would let him out." } }
   ]);
 
@@ -5809,7 +5809,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "استدعاه رسول الملك، ولم يجد من يترك عنده ابنه.", en: "The king's messenger called him away, and he had no one to leave his son with." } },
     { id: "monkey-q21", readingId: "monkey-r12", correct: 2,
       q: { ar: "لماذا كان ابن عرس يدور فرحًا حول قدمي الناسك؟", en: "Why was the weasel circling the hermit's feet so gladly?" },
-      options: O([["كان جائعًا يطلب الطعام", "It was hungry and wanted food"], ["كان خائفًا من الحية", "It was afraid of the snake"], ["كأنه يريد أن يخبره أنه حمى الطفل", "As if it wanted to tell him it had protected the baby"]]),
+      options: O([["كان جائعًا يطلب الطعام من صاحبه بعد يوم طويل", "It was hungry and wanted food from its master after a long day"], ["كان خائفًا من الحية", "It was afraid of the snake"], ["كأنه يريد أن يخبره أنه حمى الطفل", "As if it wanted to tell him it had protected the baby"]]),
       why: { ar: "جاء يحكي ما فعل، والدم الذي على فمه دم الحية.", en: "It came to tell what it had done; the blood on its mouth was the snake's." } }
   ]);
 
@@ -5908,7 +5908,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "سكت الشيخ خوفًا، ثم فهم تشو تشو الجواب من فرح الناس.", en: "The old man kept quiet out of fear; Zhou Chu understood the answer from the people's celebration." } },
     { id: "human-q18", readingId: "human-r11", correct: 2,
       q: { ar: "ما الذي جعل تشو تشو يقرر أن يتغير؟", en: "What made Zhou Chu decide to change?" },
-      options: O([["خسارته أمام النمر", "Losing to the tiger"], ["أمر من حاكم القرية", "An order from the village governor"], ["سماعه فرح الناس حين ظنوه مات", "Hearing the people celebrate when they thought he was dead"]]),
+      options: O([["خسارته أمام النمر الذي في الجبل", "Losing to the tiger on the mountain"], ["أمر من حاكم القرية بأن يغادرها", "An order from the village governor telling him to leave the village"], ["سماعه فرح الناس حين ظنوه مات", "Hearing the people celebrate when they thought he was dead"]]),
       why: { ar: "رأى نفسه في عيون الناس لأول مرة.", en: "For the first time he saw himself through the people's eyes." } },
     { id: "human-q19", readingId: "human-r12", correct: 1,
       q: { ar: "لماذا أُجلس جحا في صدر المجلس في المرة الثانية؟", en: "Why was Juha seated at the top of the room the second time?" },
@@ -6019,7 +6019,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "أرادت أن يخرج الجميع، ووثقت أن صديقها لن يتركها.", en: "She wanted everyone out, and trusted her friend not to leave her." } },
     { id: "sabiq-q21", readingId: "sabiq-r12", correct: 1,
       q: { ar: "لماذا أحرق غوهي أكوام أرزه؟", en: "Why did Gohei set fire to his rice stacks?" },
-      options: O([["ليحتفل بعيد الحصاد مع القرية", "To celebrate the harvest festival with the village"], ["ليصعد الناس إلى التل قبل أن يرجع البحر", "To bring the people up the hill before the sea came back"], ["لأن الأرز تلف في الهزة", "Because the rice was ruined in the tremor"]]),
+      options: O([["ليحتفل بعيد الحصاد مع أهل القرية على الشاطئ", "To celebrate the harvest festival with the villagers on the beach"], ["ليصعد الناس إلى التل قبل أن يرجع البحر", "To bring the people up the hill before the sea came back"], ["لأن الأرز تلف في الهزة", "Because the rice was ruined in the tremor"]]),
       why: { ar: "صوته لا يصل إليهم، فأوصلت النار ما يريد أن يقوله.", en: "His voice could not reach them, so the fire carried what he needed to say." } },
     { id: "sabiq-q22", readingId: "sabiq-r12", correct: 2,
       q: { ar: "ماذا ظن تادا حين رأى جدّه يشعل النار؟", en: "What did Tada think when he saw his grandfather lighting the fire?" },
@@ -6127,7 +6127,7 @@ window.AKHLAQ_CONTENT.choices = [
   Q("zombie", [
     { id: "zombie-q22", readingId: "zombie-r13", correct: 1,
       q: { ar: "ماذا قال الرجل لجحا وهو تحت الشجرة؟", en: "What did the man tell Juha from under the tree?" },
-      options: O([["إن المنشار مكسور", "That the saw was broken"], ["إنه جالس على الغصن الذي يقطعه", "That he was sitting on the branch he was cutting"], ["إن الشجرة ليست له", "That the tree wasn't his"]]),
+      options: O([["إن المنشار مكسور ولن يقطع الغصن", "That the saw was broken and wouldn't cut the branch"], ["إنه جالس على الغصن الذي يقطعه", "That he was sitting on the branch he was cutting"], ["إن الشجرة ليست له، وصاحبها سيغضب منه", "That the tree wasn't his and its owner would be angry"]]),
       why: { ar: "نبّهه الرجل مرتين، وجحا يقول «سمعت» ولا يسمع.", en: "The man warned him twice, and Juha said “I heard” without listening." } },
     { id: "zombie-q23", readingId: "zombie-r13", correct: 2,
       q: { ar: "ماذا فعل جحا في الغد؟", en: "What did Juha do the next day?" },
@@ -6139,7 +6139,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "العلامة صحيحة في لحظتها، ثم تغيّر كل شيء حولها.", en: "The mark was right at that moment; then everything around it changed." } },
     { id: "zombie-q25", readingId: "zombie-r14", correct: 1,
       q: { ar: "ما «العلامة على القارب» عند طلال؟", en: "What was Talal's “mark on the boat”?" },
-      options: O([["أنه نام متأخرًا قبل الامتحان", "That he slept late before the exam"], ["حفظ الأمثلة المحلولة كما كان يفعل منذ الصف الرابع", "Memorising worked examples, as he had since Year 4"], ["أنه نسي كتاب أخته", "That he forgot his sister's book"]]),
+      options: O([["أنه نام متأخرًا ليلة الامتحان، فلم يركّز في الأسئلة الجديدة", "That he went to bed late the night before the exam and could not focus on the new questions"], ["حفظ الأمثلة المحلولة كما كان يفعل منذ الصف الرابع", "Memorising worked examples, as he had since Year 4"], ["أنه نسي كتاب أخته", "That he forgot his sister's book"]]),
       why: { ar: "تغيّرت الأسئلة، وبقيت طريقته كما هي.", en: "The questions changed, and his method stayed the same." } },
     { id: "zombie-q26", readingId: "zombie-r15", correct: 2,
       q: { ar: "لماذا مدح الوزير العجوز قماشًا لم يره؟", en: "Why did the old minister praise cloth he could not see?" },
@@ -6147,7 +6147,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "خوف كل واحد على صورته أغلق عيون الجميع.", en: "Each one's fear for his image closed everyone's eyes." } },
     { id: "zombie-q27", readingId: "zombie-r15", correct: 0,
       q: { ar: "ماذا فعل الإمبراطور بعد أن صاحت المدينة؟", en: "What did the emperor do after the city cried out?" },
-      options: O([["أكمل الموكب أشدّ استقامة من قبل", "Went on with the procession, walking even straighter"], ["رجع إلى القصر يجري", "Ran back to the palace"], ["أمر بالقبض على الطفل", "Ordered the child to be arrested"]]),
+      options: O([["أكمل الموكب أشدّ استقامة من قبل", "Went on with the procession, walking even straighter"], ["رجع إلى القصر يجري وهو يغطي نفسه بيديه", "Ran back to the palace, covering himself with his hands"], ["أمر بالقبض على الطفل الذي صاح أولًا", "Ordered the child who spoke first to be arrested"]]),
       why: { ar: "عرف الحقيقة، وكان الاعتراف بها أصعب عليه من المشي.", en: "He knew the truth, and admitting it was harder for him than walking on." } }
   ]);
 
@@ -6238,7 +6238,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "سمعت ما يحتاج إلى يد، فمدّت يدها.", en: "She heard something that needed a hand, and gave hers." } },
     { id: "pig-q23", readingId: "pig-r13", correct: 2,
       q: { ar: "ماذا فعلت سارة في آخر الحكاية؟", en: "What did Sara do at the end of the story?" },
-      options: O([["نزلت البئر مرة ثالثة", "Went down the well a third time"], ["أخذت ذهب أختها", "Took her sister's gold"], ["أخذت المغزل وجلست تغزل بجانب أختها", "Took a spindle and sat spinning beside her sister"]]),
+      options: O([["نزلت البئر مرة أخرى لعلها تعود بالذهب هذه المرة", "Went down the well again, hoping to come back with gold this time"], ["أخذت ذهب أختها", "Took her sister's gold"], ["أخذت المغزل وجلست تغزل بجانب أختها", "Took a spindle and sat spinning beside her sister"]]),
       why: { ar: "رأت الفرق بين اليومين، فبدأت تعمل.", en: "She saw the difference between the two stays, and started working." } },
     { id: "pig-q24", readingId: "pig-r14", correct: 1,
       q: { ar: "لماذا ترك الفلاح محراثه؟", en: "Why did the farmer leave his plough?" },
@@ -6246,7 +6246,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "ظن أن الحظ الذي جاء مرة سيأتي كل يوم.", en: "He thought luck that came once would come every day." } },
     { id: "pig-q25", readingId: "pig-r14", correct: 0,
       q: { ar: "ما الذي رآه يمان في طريقه فغيّر رأيه؟", en: "What did Yaman see on his way home that changed his mind?" },
-      options: O([["عامل الحديقة يقلّب التراب حول الأشجار", "The gardener turning the soil around the trees"], ["أرنبًا يجري في الحديقة", "A hare running in the park"], ["زين يلعب الكرة", "Zain playing football"]]),
+      options: O([["عامل الحديقة يقلّب التراب حول الأشجار", "The gardener turning the soil around the trees"], ["أرنبًا يجري في الحديقة ثم يصطدم بجذع شجرة", "A hare running in the park and crashing into a tree trunk"], ["زين يلعب الكرة", "Zain playing football"]]),
       why: { ar: "رأى من يعمل ولا ينتظر، فتذكّر الحكاية.", en: "He saw someone working rather than waiting, and remembered the tale." } },
     { id: "pig-q26", readingId: "pig-r15", correct: 2,
       q: { ar: "ماذا كان يتغيّر في البحر كلما رجع الصياد بطلب جديد؟", en: "What changed in the sea each time the fisherman came back with a new wish?" },
@@ -6347,7 +6347,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "قالت كلمات كثيرة، إلا الكلمة الصحيحة.", en: "She said lots of words, but not the right one." } },
     { id: "monkey-q23", readingId: "monkey-r13", correct: 0,
       q: { ar: "إلى أين وصلت العصيدة؟", en: "How far did the porridge get?" },
-      options: O([["إلى الشارع والبيت المجاور", "Into the street and the house next door"], ["إلى الطاولة فقط", "Only onto the table"], ["إلى غرفة البنت", "Into the girl's room"]]),
+      options: O([["إلى الشارع والبيت المجاور", "Into the street and the house next door"], ["إلى الطاولة فقط، ثم توقفت وحدها", "Only onto the table, then it stopped by itself"], ["إلى غرفة البنت وهي نائمة", "Into the girl's room while she slept"]]),
       why: { ar: "ما لا يتوقف في وقته يكبر حتى يملأ الشارع.", en: "What doesn't stop in time grows until it fills the street." } },
     { id: "monkey-q24", readingId: "monkey-r14", correct: 2,
       q: { ar: "بماذا كان التلميذ الثاني يفكر في الدرس؟", en: "What was the second pupil thinking about in the lesson?" },
@@ -6359,11 +6359,11 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "كلمة صغيرة تعيدها إلى الدرس حين يشرد قلبها.", en: "A small word to bring her back to the lesson when her heart wandered." } },
     { id: "monkey-q26", readingId: "monkey-r15", correct: 0,
       q: { ar: "ماذا تغيّر في ابن الجار بعد أن وجد الرجل فأسه؟", en: "What changed in the neighbour's son after the man found his axe?" },
-      options: O([["لا شيء فيه؛ تغيّرت نظرة الرجل", "Nothing in him; the man's way of seeing changed"], ["صار يمشي مشية أخرى", "He started walking differently"], ["اعتذر للرجل", "He apologised to the man"]]),
+      options: O([["لا شيء فيه؛ تغيّرت نظرة الرجل", "Nothing in him; the man's way of seeing changed"], ["صار يمشي مشية أخرى ولا ينظر في عينيه", "He started walking differently and avoided the man's eyes"], ["اعتذر للرجل وأعاد إليه الفأس", "He apologised to the man and gave the axe back"]]),
       why: { ar: "الفتى لم يأخذ الفأس. كان الظن في رأس الرجل، فصار يراه في كل حركة.", en: "The boy never took the axe. The suspicion was in the man's head, so he saw it in every move." } },
     { id: "monkey-q27", readingId: "monkey-r15", correct: 2,
       q: { ar: "ما الذي أوقف يزن قبل أن يرسل الرسالة؟", en: "What stopped Yazan before he sent the message?" },
-      options: O([["رأى السمّاعتين مع ماجد", "He saw the earbuds with Majid"], ["نفدت بطارية هاتفه", "His phone battery died"], ["كلّم نفسه باسمه: ماذا رأيت بعينك؟", "He spoke to himself by name: what did you see with your own eyes?"]]),
+      options: O([["رأى السمّاعتين مع ماجد فعرف أنه هو الذي أخذهما", "He saw the earbuds with Majid, and knew that Majid was the one who had taken them"], ["نفدت بطارية هاتفه قبل أن يضغط إرسال", "His phone battery died before he could press send"], ["كلّم نفسه باسمه: ماذا رأيت بعينك؟", "He spoke to himself by name: what did you see with your own eyes?"]]),
       why: { ar: "حين كلّم نفسه من مسافة، رأى أنه لم يرَ شيئًا، وإنما ظنّ.", en: "When he spoke to himself from a distance, he saw that he had seen nothing, only guessed." } }
   ]);
 
@@ -6446,7 +6446,7 @@ window.AKHLAQ_CONTENT.choices = [
   Q("human", [
     { id: "human-q21", readingId: "human-r13", correct: 2,
       q: { ar: "ماذا فعلت ليان بدل أن تصيح؟", en: "What did Layan do instead of shouting?" },
-      options: O([["شدّت أمها من ثوبها", "Pulled at her mother's clothes"], ["أخذت الهاتف من أمها", "Took the phone from her mother"], ["وضعت يدها على كتف أمها وانتظرت", "Put her hand on her mother's shoulder and waited"]]),
+      options: O([["شدّت أمها من ثوبها حتى تلتفت إليها", "Pulled at her mother's clothes until she turned round"], ["أخذت الهاتف من يد أمها ووضعته جانبًا", "Took the phone from her mother's hand and put it aside"], ["وضعت يدها على كتف أمها وانتظرت", "Put her hand on her mother's shoulder and waited"]]),
       why: { ar: "تذكّرت ما تدرّبت عليه في الروضة، ففعلته.", en: "She remembered what she had practised at nursery, and did it." } },
     { id: "human-q22", readingId: "human-r13", correct: 0,
       q: { ar: "كيف عرفت ليان أن أمها رأتها؟", en: "How did Layan know her mother had seen her?" },
@@ -6454,11 +6454,11 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "يد على يد: «رأيتك، وسأكون معك بعد لحظة».", en: "A hand on a hand: “I see you, and I'll be with you in a moment.”" } },
     { id: "human-q23", readingId: "human-r14", correct: 1,
       q: { ar: "ماذا قال الضفدع الكبير للأولاد؟", en: "What did the big frog say to the boys?" },
-      options: O([["إن البركة ملك الضفادع", "That the pond belonged to the frogs"], ["إن ما هو لعب عندهم موت عند الضفادع", "That what was play to them was death to the frogs"], ["إنه سيشكوهم إلى آبائهم", "That he would tell their parents"]]),
+      options: O([["إن البركة ملك الضفادع، وليس للأولاد أن يقتربوا منها", "That the pond belonged to the frogs and the boys had no right to come near it"], ["إن ما هو لعب عندهم موت عند الضفادع", "That what was play to them was death to the frogs"], ["إنه سيشكوهم إلى آبائهم إن لم يتوقفوا", "That he would tell their parents if they didn't stop"]]),
       why: { ar: "اللعبة نفسها لها وجهان: وجه من يرمي، ووجه من يُرمى.", en: "The same game has two faces: the thrower's and the one being hit." } },
     { id: "human-q24", readingId: "human-r14", correct: 2,
       q: { ar: "ما الذي جعل فارس ينتبه إلى أن «اللعب» يؤذي؟", en: "What made Faris notice that the “joke” was hurting?" },
-      options: O([["عاقبه المعلم", "The teacher punished him"], ["خرج عمر من المجموعة", "Omar left the group"], ["رأى الرسائل «قُرئت» وعمر ساكت، ثم رآه وحده في الفسحة", "He saw the messages “seen” and Omar silent, then saw him alone at break"]]),
+      options: O([["عاقبه المعلم حين قرأ الرسائل في المجموعة", "The teacher punished him after reading the group messages"], ["خرج عمر من المجموعة غاضبًا، وكتب أنه لن يرجع إليها أبدًا", "Omar left the group in anger and wrote that he would never come back"], ["رأى الرسائل «قُرئت» وعمر ساكت، ثم رآه وحده في الفسحة", "He saw the messages “seen” and Omar silent, then saw him alone at break"]]),
       why: { ar: "صمت عمر كان صوته، كما كان صوت الضفدع.", en: "Omar's silence was his voice, as the frog's words were his." } },
     { id: "human-q25", readingId: "human-r15", correct: 0,
       q: { ar: "ماذا فعل الملك حين تذكّر كلام مستشاره في المدينة الصغيرة؟", en: "What did the king do when he remembered his adviser's words in the small town?" },
@@ -6565,11 +6565,11 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "سبقها قلبها إلى صديقها قبل أن تسبقه رجلاها.", en: "Her heart raced to her friend ahead of her feet." } },
     { id: "sabiq-q26", readingId: "sabiq-r14", correct: 2,
       q: { ar: "ما خطة زيرك لإنقاذ السلحفاة؟", en: "What was Zirak's plan to save the tortoise?" },
-      options: O([["أن يعضّ الصياد في قدمه", "To bite the hunter's foot"], ["أن يطلب العون من الحمام", "To ask the doves for help"], ["أن يُبعد الظبي والغراب الصياد، ويقرض هو الحبل", "For the gazelle and the crow to draw the hunter away while he gnawed the rope"]]),
+      options: O([["أن يعضّ الصياد في قدمه حتى يترك السلحفاة ويهرب", "To bite the hunter on the foot so that he would let the tortoise go and run away"], ["أن يطلب العون من الحمام الذي أنقذه من الشبكة", "To ask for help from the doves he had freed from the net"], ["أن يُبعد الظبي والغراب الصياد، ويقرض هو الحبل", "For the gazelle and the crow to draw the hunter away while he gnawed the rope"]]),
       why: { ar: "لكل صديق دور بما يقدر عليه، والخطة جمعتهم.", en: "Each friend had a part he could play, and the plan joined them." } },
     { id: "sabiq-q27", readingId: "sabiq-r15", correct: 1,
       q: { ar: "ماذا عرض دامون على الطاغية؟", en: "What did Damon offer the tyrant?" },
-      options: O([["أن يدفع مالًا بدل صديقه", "To pay money instead of his friend"], ["أن يبقى في السجن مكانه، ويموت إن لم يرجع", "To stay in prison in his place, and die if he didn't return"], ["أن يذهب مع صديقه ويرجعا معًا", "To go with his friend and come back together"]]),
+      options: O([["أن يدفع مالًا كثيرًا فداءً لصديقه حتى يُطلق", "To pay a large ransom for his friend so he would be freed"], ["أن يبقى في السجن مكانه، ويموت إن لم يرجع", "To stay in prison in his place, and die if he didn't return"], ["أن يذهب مع صديقه إلى أهله، ثم يرجعا معًا قبل الموعد", "To go with his friend to his family, and come back together before the deadline"]]),
       why: { ar: "سبق إلى الخير قبل أن يطلبه أحد، ووضع نفسه مكان صديقه.", en: "He moved to do good before anyone asked, and put himself in his friend's place." } },
     { id: "sabiq-q28", readingId: "sabiq-r15", correct: 0,
       q: { ar: "ماذا طلب الطاغية في آخر الحكاية؟", en: "What did the tyrant ask for at the end?" },
@@ -6715,7 +6715,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "ظنّ يوسف أن رفع الصحون عمل أخته وحدها، حتى رأى أباه يقوم.", en: "Yusuf thought clearing the plates was his sister's job alone, until he saw his father get up." } },
     { id: "human-q28", readingId: "human-r16", correct: 0,
       q: { ar: "ماذا فعل يوسف في آخر القصة؟", en: "What did Yusuf do at the end of the story?" },
-      options: O([["حمل صحنه وصحن أخته، وقال إنه سيمسح الطاولة", "Carried his plate and his sister's, and offered to wipe the table"], ["ذهب إلى غرفته يلعب", "Went to his room to play"], ["طلب من هدى أن تمسح الطاولة", "Asked Huda to wipe the table"]]),
+      options: O([["حمل صحنه وصحن أخته، وقال إنه سيمسح الطاولة", "Carried his plate and his sister's, and offered to wipe the table"], ["ذهب إلى غرفته يلعب", "Went to his room to play"], ["طلب من أخته هدى أن تمسح الطاولة لأن الدور دورها", "Asked his sister Huda to wipe the table because it was her turn"]]),
       why: { ar: "فهم أن البيت بيت الجميع، فقام يساعد كما قام أبوه.", en: "He understood the house belongs to everyone, so he got up to help as his father had." } }
   ]);
 
@@ -6755,7 +6755,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "أحسّ بابا بتعب ماما، فقام عنها بعملها حتى تستريح.", en: "Baba felt how tired Mama was, so he did her work for her until she could rest." } },
     { id: "sabiq-q30", readingId: "sabiq-r16", correct: 0,
       q: { ar: "ماذا علّق يحيى على باب الثلاجة؟", en: "What did Yahya stick on the fridge door?" },
-      options: O([["قلبًا كبيرًا فيه اسما بابا وماما", "A big heart with Baba's and Mama's names in it"], ["طريقة طبخ الحساء", "The recipe for the soup"], ["رسمة لجزرة حمراء", "A drawing of a red carrot"]]),
+      options: O([["قلبًا كبيرًا فيه اسما بابا وماما", "A big heart with Baba's and Mama's names in it"], ["ورقة فيها طريقة الحساء الذي طبخه بابا لماما", "A note with the recipe for the soup Baba made for Mama"], ["رسمة لجزرة حمراء مثل التي قطّعها بابا", "A drawing of a red carrot like the ones Baba chopped"]]),
       why: { ar: "رأى يحيى المودة والرحمة بين أبيه وأمه، ففرح بها ورسمها.", en: "Yahya saw the love and mercy between his father and mother, and was so glad of it that he drew it." } }
   ]);
 
@@ -6795,7 +6795,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "كان عمل أمه أمامه كل يوم، ولم يكن يراه، حتى كتبه.", en: "His mother's work was in front of him every day, and he didn't see it until he wrote it down." } },
     { id: "zombie-q31", readingId: "zombie-r17", correct: 2,
       q: { ar: "ماذا فهم حمزة حين امتلأت الورقة؟", en: "What did Hamza understand when the paper was full?" },
-      options: O([["أن أمه تحتاج إلى خادمة تساعدها", "That his mother needed a maid to help her"], ["أن يوم السبت أصعب الأيام", "That Saturday is the hardest day"], ["أن عمل أمه لا يُرى لأنها تتمّه كله، وأن من حقها أن يُشكر", "That his mother's work goes unseen because she finishes all of it, and that she has a right to be thanked"]]),
+      options: O([["أن أمه تحتاج إلى خادمة تساعدها، لأن العمل أكثر من أن تقوم به وحدها", "That his mother needed a maid to help her, because there was far too much work in the house for her to do alone"], ["أن يوم السبت أصعب الأيام", "That Saturday is the hardest day"], ["أن عمل أمه لا يُرى لأنها تتمّه كله، وأن من حقها أن يُشكر", "That his mother's work goes unseen because she finishes all of it, and that she has a right to be thanked"]]),
       why: { ar: "العمل الذي يُتمّ بحب لا يترك شيئًا ناقصًا يلفت النظر، فيحتاج إلى عين تراه ولسان يشكره.", en: "Work finished with love leaves nothing undone to catch the eye, so it needs eyes that see it and words that thank it." } }
   ]);
 
@@ -6837,7 +6837,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "لم يكن عند زياد سبب من حاجته، فلما سأله أبوه عن علاقة ذلك بالغرفة لم يجد جوابًا.", en: "Ziyad had no reason from his own need, so when his father asked what that had to do with the room, he had no answer." } },
     { id: "pig-q29", readingId: "pig-r16", correct: 0,
       q: { ar: "ماذا رأى زياد في الصباح فغيّر رأيه؟", en: "What did Ziyad see in the morning that changed his mind?" },
-      options: O([["سارة تصفّ أصصها عند نافذة الدرج الضيقة تبحث لها عن شمس", "Sara lining up her pots at the narrow stairwell window, looking for sun"], ["أباه يحمل حقيبته إلى الغرفة الصغيرة", "His father carrying his bag to the small room"], ["أن الغرفة الكبيرة باردة في الليل", "That the big room was cold at night"]]),
+      options: O([["سارة تصفّ أصصها عند نافذة الدرج الضيقة تبحث لها عن شمس", "Sara lining up her pots at the narrow stairwell window, looking for sun"], ["أباه يحمل حقيبته إلى الغرفة الصغيرة", "His father carrying his bag to the small room"], ["أن الغرفة الكبيرة باردة في الليل، وأن نافذتها لا تدخلها الشمس", "That the big room was cold at night and got no sun through its window"]]),
       why: { ar: "حين رأى حاجة أخته بعينه، أحب لها ما كان يحبه لنفسه.", en: "When he saw his sister's need with his own eyes, he wanted for her what he had wanted for himself." } }
   ]);
 
@@ -6911,7 +6911,7 @@ window.AKHLAQ_CONTENT.choices = [
   Q("pig", [
     { id: "pig-q30", readingId: "pig-r17", correct: 2,
       q: { ar: "ما الذي بقي كما هو في معاملة الأم لزوجها بعد أن خسر عمله؟", en: "What stayed the same in the way the mother treated her husband after he lost his job?" },
-      options: O([["أعطته كل ما ادّخرته من مال", "She gave him all the money she had saved"], ["طلبت منه ألا يخبر أحدًا", "She asked him not to tell anyone"], ["كانت تسأله رأيه في أمر الأولاد كما كانت تسأله", "She asked his opinion about the children as she always had"]]),
+      options: O([["أعطته كل ما ادّخرته من مال، وقالت له: لا تحمل همًّا", "She gave him all the money she had saved and told him not to worry"], ["طلبت منه ألا يخبر أحدًا", "She asked him not to tell anyone"], ["كانت تسأله رأيه في أمر الأولاد كما كانت تسأله", "She asked his opinion about the children as she always had"]]),
       why: { ar: "لم يتغير مكانه عندها، لأنها كانت ترى الرجل نفسه بأخلاقه وعمله.", en: "His place with her didn't change, because she saw the man himself, his character and his work." } },
     { id: "pig-q31", readingId: "pig-r17", correct: 0,
       q: { ar: "ماذا سألت هالة في مجموعة البنات؟", en: "What did Hala ask in the girls' group chat?" },

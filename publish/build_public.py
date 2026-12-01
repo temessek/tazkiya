@@ -142,6 +142,14 @@ Sitemap: {SITE}/sitemap.xml
 # lastmod (26 Nov 2026): the newest of the page and, for the app pages, the files that make up what a visitor reads
 import datetime
 def lastmod(files):
+    # the last commit that changed any of the files (a fresh checkout makes every file's mtime "today"); a build from a
+    # git-archive export names the repository in TAZKIYA_GIT_DIR (its .git folder); mtime when neither is there
+    gd = os.environ.get("TAZKIYA_GIT_DIR") or os.path.join(ROOT, ".git")
+    try:
+        out = subprocess.run(["git", "--git-dir", gd, "log", "-1", "--format=%cs", "HEAD", "--"] + ["app/" + f for f in files],
+                             capture_output=True, text=True, timeout=30).stdout.strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", out): return out
+    except Exception: pass
     ts = max(os.path.getmtime(os.path.join(APP, f)) for f in files)
     return datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%d")
 APP_FILES = ["app.js", "content/content.js", "content/content-adult.js", "content/books.js"]

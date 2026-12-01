@@ -132,6 +132,7 @@
     comp: ["فهم", "Understanding"], sit: ["ماذا تفعل؟", "What would you do?"],
     right: ["أحسنت", "Well done"], wrong: ["ليس تمامًا", "Not quite"],
     optRight: ["الإجابة الصحيحة", "the right answer"], optMine: ["اختيارك", "your choice"],
+    fsDown: ["A−، خط أصغر", "A−, smaller text"], fsUp: ["A+، خط أكبر", "A+, larger text"],
     next: ["التالي", "Next"], finish: ["النتيجة", "See result"],
     result: ["النتيجة", "Result"], again: ["أعد الاختبار", "Try again"],
     already: ["أجبت عنه من قبل، فلا يتغير المزيج.", "Answered before, so the mix doesn't change."],
@@ -2886,7 +2887,7 @@
       const wq = st.quiz.find(x => x.readingId === r.id), rsl = st.readings, k = rsl.indexOf(r);
       const nr = rsl.slice(k + 1).concat(rsl.slice(0, k)).find(x => !S.read[x.id]);
       main = `<div class="wtop"><p class="wk">${esc(u("wirdK"))} · ${esc(fing(f))} · ${esc(nm(f))}</p>
-          <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn(r.id, 1, body.length)}<button data-act="fs" data-d="-2" aria-label="A−">A−</button><button data-act="fs" data-d="2" aria-label="A+">A+</button></div></div>
+          <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn(r.id, 1, body.length)}<button data-act="fs" data-d="-2" aria-label="${esc(u("fsDown"))}">A−</button><button data-act="fs" data-d="2" aria-label="${esc(u("fsUp"))}">A+</button></div></div>
         <h1 class="h">${esc(t(r.title))}</h1>
         <p class="wmeta">${r.minutes ? `${esc(String(r.minutes))} ${esc(u("minutes"))}` : ""}</p>
         <div class="body">${bodyHtml(r.id, body)}</div>
@@ -3410,7 +3411,7 @@
     if (young && aloudOn && body.length) return vStoryBook(id, r, body, rs, hasQ);
     return `<div class="wrap article${r.summit === true ? " summit-read" : ""}" style="--fs:${S.fs}px">
       <div class="reader-bar"><a class="back" href="#/stage/${id}">${BK()} ${esc(nm(id))}</a>
-        <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn(r.id, 1, body.length)}<button data-act="fs" data-d="-2" aria-label="A−">A−</button><button data-act="fs" data-d="2" aria-label="A+">A+</button></div></div>
+        <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn(r.id, 1, body.length)}<button data-act="fs" data-d="-2" aria-label="${esc(u("fsDown"))}">A−</button><button data-act="fs" data-d="2" aria-label="${esc(u("fsUp"))}">A+</button></div></div>
       ${(() => { const src = storyArt(id, r); return src ? `<figure class="rd-art" aria-hidden="true"><img src="${src}" alt="" decoding="async"></figure>` : ""; })()}
       <h1 class="h">${esc(t(r.title))}</h1>${r.origin ? `<p class="origin">${esc(t(r.origin))}</p>` : ""}
       <div class="meta"><span>${r.minutes ? r.minutes + " " + esc(u("minutes")) : ""}</span>${ADU() ? "" : `<span>${esc(u("ages"))}: ${agesHtml(r.ages)}</span>`}${young ? `<button class="small-btn" data-act="aloud">${esc(u("aloud"))}</button>` : ""}</div>
@@ -3632,7 +3633,7 @@
     const nextHref = k < b.chapters.length ? `#/book/${encodeURIComponent(b.id)}/${k + 1}` : `#/book/${encodeURIComponent(b.id)}`;
     if (b.picture) return `<div class="wrap article chapter picbook" style="--fs:${S.fs}px">
       <div class="reader-bar"><a class="back" href="#/book/${encodeURIComponent(b.id)}">${BK()} ${esc(t(b.title))}</a>
-        <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn(chAid(b, k), 1, body.length)}<button data-act="fs" data-d="-2" aria-label="A−">A−</button><button data-act="fs" data-d="2" aria-label="A+">A+</button></div></div>
+        <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn(chAid(b, k), 1, body.length)}<button data-act="fs" data-d="-2" aria-label="${esc(u("fsDown"))}">A−</button><button data-act="fs" data-d="2" aria-label="${esc(u("fsUp"))}">A+</button></div></div>
       <div class="pb-page"><p class="pb-n">${esc(fmt(U.pgOf, { a: k, b: b.chapters.length }))}</p>
         ${symImg(b.stage, "pb-art")}
         <h1 class="h">${esc(t(c.title))}</h1>
@@ -3642,7 +3643,7 @@
       <a class="btn block" id="nextCh" style="margin-top:12px" href="${nextHref}" ${rs.done || k >= b.chapters.length ? "" : 'aria-disabled="true" tabindex="-1"'}>${esc(u(k < b.chapters.length ? "pgNext" : "chDone"))}</a></div>`;
     return `<div class="wrap article chapter" style="--fs:${S.fs}px">
       <div class="reader-bar"><a class="back" href="#/book/${encodeURIComponent(b.id)}">${BK()} ${esc(t(b.title))}</a>
-        <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn(chAid(b, k), 1, body.length)}<button data-act="fs" data-d="-2" aria-label="A−">A−</button><button data-act="fs" data-d="2" aria-label="A+">A+</button></div></div>
+        <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn(chAid(b, k), 1, body.length)}<button data-act="fs" data-d="-2" aria-label="${esc(u("fsDown"))}">A−</button><button data-act="fs" data-d="2" aria-label="${esc(u("fsUp"))}">A+</button></div></div>
       <p class="meta" style="margin:0"><span>${esc(fmt(U.chOf, { a: k, b: b.chapters.length }))}</span></p>
       <h1 class="h">${esc(t(c.title))}</h1>
       <div class="body">${bodyHtml(chAid(b, k), body)}</div><div class="read-end"></div>${readStat(rs)}
@@ -4092,7 +4093,7 @@
     const rd = v.reading || {}, body = (rd.body && t(rd.body)) || [];
     return `<div class="wrap article" style="--fs:${S.fs}px">
       <div class="reader-bar"><a class="back" href="#/stage/sabiq">${BK()} ${esc(u("rightT"))}</a>
-        <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn("v-" + vid, 1, body.length)}<button data-act="fs" data-d="-2" aria-label="A−">A−</button><button data-act="fs" data-d="2" aria-label="A+">A+</button></div></div>
+        <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn("v-" + vid, 1, body.length)}<button data-act="fs" data-d="-2" aria-label="${esc(u("fsDown"))}">A−</button><button data-act="fs" data-d="2" aria-label="${esc(u("fsUp"))}">A+</button></div></div>
       
       <h1 class="h">${esc(t(v.name))}</h1>
       ${rd.title ? `<p class="meta" style="font-size:15px">${esc(t(rd.title))}</p>` : ""}
