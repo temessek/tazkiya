@@ -3127,9 +3127,14 @@
     "human-r14", "human-r15", "human-r16", "human-r17", "human-r18", "sabiq-r9", "sabiq-r11", "sabiq-r12", "sabiq-r14", "sabiq-r15", "sabiq-r16"].flatMap(id => ["ar/" + id, "en/" + id]);
   // the adult edition's readings (28 Nov 2026, a mature narrator), recorded in both languages; NARRATED_F those of them whose
   // Arabic has a woman's wording, recorded again in it as ar/<id>.f
-  const NARRATED_ADULT = ["az-r2", "az-r3", "az-r6", "az-r7", "az-r8", "az-r9", "ap-r1", "ap-r3", "ap-r4", "ap-r6", "ap-r7", "ap-r8", "ap-r10", "ap-r12", "am-r3", "am-r4", "am-r7", "am-r9", "am-r10", "am-r11", "ah-r5"];
-  const NARRATED_F = ["az-r3", "az-r9", "ap-r4", "ap-r7", "ap-r8", "ap-r10", "ap-r12", "am-r3", "am-r4", "am-r7", "am-r9", "am-r10", "am-r11", "ah-r5"];
-  const RECORDED = NARRATED.concat(NARRATED_ADULT.flatMap(id => ["ar/" + id, "en/" + id]), NARRATED_F.map(id => "ar/" + id + ".f"));
+  const NARRATED_ADULT = ["az-r1", "az-r2", "az-r3", "az-r4", "az-r5", "az-r6", "az-r7", "az-r8", "az-r9", "az-r10", "az-r11", "ap-r1", "ap-r2", "ap-r3", "ap-r4", "ap-r5", "ap-r6", "ap-r7", "ap-r8", "ap-r9", "ap-r10", "ap-r11", "ap-r12", "am-r1", "am-r2", "am-r3", "am-r4", "am-r5", "am-r6", "am-r7", "am-r8", "am-r9", "am-r10", "am-r11", "ah-r1", "ah-r2", "ah-r3", "ah-r4", "ah-r5", "ah-r6", "ah-r7", "ah-r8", "ah-r9", "ah-r10", "ah-r12", "as-r1", "as-r2", "as-r3", "as-r4", "as-r5", "as-r6", "as-r7", "as-r8", "as-r9", "as-r10", "as-r11"];
+  const NARRATED_F = ["az-r3", "az-r5", "az-r9", "az-r10", "az-r11", "ap-r2", "ap-r4", "ap-r5", "ap-r7", "ap-r8", "ap-r9", "ap-r10", "ap-r11", "ap-r12", "am-r1", "am-r2", "am-r3", "am-r4", "am-r5", "am-r6", "am-r7", "am-r9", "am-r10", "am-r11", "ah-r1", "ah-r3", "ah-r4", "ah-r5", "ah-r6", "ah-r7", "ah-r9", "ah-r10", "ah-r12", "as-r1", "as-r2", "as-r3", "as-r5", "as-r6", "as-r7", "as-r8", "as-r9", "as-r10", "as-r11"];
+  // 1 Dec 2026: NARRATED_KF the children's readings (in NARRATED) recorded again in a girl's or woman's Arabic wording, and
+  // NARRATED_BOOKS the library chapters "<book id>-c<n>" recorded in both languages, in the children's voices
+  const NARRATED_KF = [];
+  const NARRATED_BOOKS = [];
+  const RECORDED = NARRATED.concat(NARRATED_ADULT.flatMap(id => ["ar/" + id, "en/" + id]), NARRATED_F.map(id => "ar/" + id + ".f"),
+    NARRATED_KF.map(id => "ar/" + id + ".f"), NARRATED_BOOKS.flatMap(id => ["ar/" + id, "en/" + id]));
   const STORY_AUDIO = new Set((Array.isArray(window.TZ_STORY_AUDIO) ? window.TZ_STORY_AUDIO : RECORDED).filter(x => typeof x === "string" && /^(ar|en)\/[\w.:-]{1,90}$/.test(x)));
   // a reading whose Arabic has its own wording for a woman (body.ar_f) has a second recording, "ar/<id>.f", for her;
   // without it she gets no button, since the timings are for the other wording's words
@@ -3144,7 +3149,16 @@
      {"verse": [first word, last word]}, {"say": "<n>.2"}, ...]}, each "say" a clip <n>.k.mp3 with its own timings. At a verse the
      paragraph shows it marked, with a button that goes on to the next clip (VSTOP). */
   let VSTOP = null;
-  const verseAt = (id, n) => ADU() && Object.values(C.stages).some(st => (st.readings || []).some(r => r.id === id && r.body && Array.isArray(r.body.ar) && /﴿/.test(r.body.ar[n - 1] || "")));
+  /* 1 Dec 2026: the same stop in the children's readings and the library chapters (a chapter's recording is "<book id>-c<n>").
+     VQUOTE: paragraphs that quote the Qur'an's own words without the ﴿﴾ marks, stopped at too. */
+  const VQUOTE = new Set(["zombie-r2:3", "human-r2:1", "human-r2:2", "human-r2:3", "human-r2:4", "pig-r2:1", "sabiq-r2:1"]);
+  const chAid = (b, k) => b.id + "-c" + k;
+  function arOf(id) {
+    for (const st of Object.values(C.stages)) for (const r of st.readings || []) if (r.id === id) return r.body && r.body.ar;
+    const m = /^(.+)-c(\d+)$/.exec(id || ""), b = m && bookOf(m[1]), c = b && b.chapters[+m[2] - 1];
+    return c && c.body && c.body.ar;
+  }
+  const verseAt = (id, n) => { const a = arOf(id); return Array.isArray(a) && (/﴿/.test(a[n - 1] || "") || VQUOTE.has(id + ":" + n)); };
   // a reading's paragraphs, the one stopped at a verse with the verse marked and the button to go on
   function bodyHtml(id, body) {
     return body.map((p, i) => {
@@ -3164,6 +3178,7 @@
     fetch(audioSrc(id, n) + ".json").then(r => (r.ok ? r.json() : null)).then(j => {
       if (seq !== bkSeq) return;
       const ps = j && Array.isArray(j.parts) ? j.parts.filter(p => p && ((typeof p.say === "string" && /^\d+\.\d+$/.test(p.say)) || (Array.isArray(p.verse) && p.verse.every(Number.isInteger)))) : [];
+      if (!ps.length && Array.isArray(j)) return clip(id, n, String(n), ws, done, seq); // this language reads the paragraph whole
       if (!ps.length) return fail();
       const step = k => {
         if (seq !== bkSeq) return;
@@ -3585,20 +3600,20 @@
     const nextHref = k < b.chapters.length ? `#/book/${encodeURIComponent(b.id)}/${k + 1}` : `#/book/${encodeURIComponent(b.id)}`;
     if (b.picture) return `<div class="wrap article chapter picbook" style="--fs:${S.fs}px">
       <div class="reader-bar"><a class="back" href="#/book/${encodeURIComponent(b.id)}">${BK()} ${esc(t(b.title))}</a>
-        <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn("c-" + chKey(b, k), 1, body.length)}<button data-act="fs" data-d="-2" aria-label="A−">A−</button><button data-act="fs" data-d="2" aria-label="A+">A+</button></div></div>
+        <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn(chAid(b, k), 1, body.length)}<button data-act="fs" data-d="-2" aria-label="A−">A−</button><button data-act="fs" data-d="2" aria-label="A+">A+</button></div></div>
       <div class="pb-page"><p class="pb-n">${esc(fmt(U.pgOf, { a: k, b: b.chapters.length }))}</p>
         ${symImg(b.stage, "pb-art")}
         <h1 class="h">${esc(t(c.title))}</h1>
-        <div class="body">${body.map(p => `<p>${esc(p)}</p>`).join("")}</div><div class="read-end"></div>${readStat(rs)}</div>
+        <div class="body">${bodyHtml(chAid(b, k), body)}</div><div class="read-end"></div>${readStat(rs)}</div>
       ${qs.length ? `<section class="sec ch-q"><h2 class="h" style="font-size:21px">${esc(u(qs.length === 1 ? "pgQ" : "chQ"))}</h2>${qHtml}</section>` : ""}
       <div class="pb-dots" aria-hidden="true">${b.chapters.map((x, i) => `<i class="${i + 1 === k ? "on" : S.bookRead && S.bookRead[chKey(b, i + 1)] ? "done" : ""}"></i>`).join("")}</div>
       <a class="btn block" id="nextCh" style="margin-top:12px" href="${nextHref}" ${rs.done || k >= b.chapters.length ? "" : 'aria-disabled="true" tabindex="-1"'}>${esc(u(k < b.chapters.length ? "pgNext" : "chDone"))}</a></div>`;
     return `<div class="wrap article chapter" style="--fs:${S.fs}px">
       <div class="reader-bar"><a class="back" href="#/book/${encodeURIComponent(b.id)}">${BK()} ${esc(t(b.title))}</a>
-        <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn("c-" + chKey(b, k), 1, body.length)}<button data-act="fs" data-d="-2" aria-label="A−">A−</button><button data-act="fs" data-d="2" aria-label="A+">A+</button></div></div>
+        <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn(chAid(b, k), 1, body.length)}<button data-act="fs" data-d="-2" aria-label="A−">A−</button><button data-act="fs" data-d="2" aria-label="A+">A+</button></div></div>
       <p class="meta" style="margin:0"><span>${esc(fmt(U.chOf, { a: k, b: b.chapters.length }))}</span></p>
       <h1 class="h">${esc(t(c.title))}</h1>
-      <div class="body">${body.map(p => `<p>${esc(p)}</p>`).join("")}</div><div class="read-end"></div>${readStat(rs)}
+      <div class="body">${bodyHtml(chAid(b, k), body)}</div><div class="read-end"></div>${readStat(rs)}
       ${qs.length ? `<section class="sec ch-q"><h2 class="h" style="font-size:21px">${esc(u(qs.length === 1 ? "chQ1" : "chQ"))}</h2>${qHtml}</section>` : ""}
       <a class="btn block" id="nextCh" style="margin-top:16px" href="${nextHref}" ${rs.done || k >= b.chapters.length ? "" : 'aria-disabled="true" tabindex="-1"'}>${esc(u(k < b.chapters.length ? "chNext" : "chDone"))}</a></div>`;
   }

@@ -713,41 +713,49 @@ async function ideaFlows(browser, base, content, AV) {
     ok(!calls.length && !(await has(page, '[data-act="toursay"]')), "voice: the tour and the book never touch the browser's speech engine (" + calls.slice(0, 3).join(",") + ")");
     ok(!/speechSynthesis|SpeechSynthesisUtterance/.test(["app.js", "fx.js", "intro.js", "boot.js", "index.html"].map(f => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n")), "voice: no served file mentions the browser's speech engine");
     ok(!/assets\/audio\//.test(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8")), "voice: recordings stay out of the service worker's install list");
-    // the real recordings: every page of every narrated story has its .mp3 and timings that fit its words
-    { const { C: KC } = loadContent(), src = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
-      const ids = JSON.parse((src.match(/const NARRATED = (\[[^\]]*\])/) || [0, "[]"])[1]), bad = [];
-      const find = id => { for (const st of Object.values(KC.stages)) { const r = st.readings.find(x => x.id === id); if (r) return r; } return null; };
-      for (const id of ids) for (const lang of ["ar", "en"]) { const r = find(id), pages = r ? r.body[lang] : [];
-        if (!pages.length) bad.push(id + ": no reading");
-        pages.forEach((p, i) => { const b = path.join(ROOT, "assets", "audio", lang, id, String(i + 1)), nw = p.split(/\s+/).filter(Boolean).length;
-          if (!fs.existsSync(b + ".mp3") || fs.statSync(b + ".mp3").size < 2000) { bad.push(`${lang}/${id}/${i + 1}.mp3`); return; }
-          let tm = null; try { tm = JSON.parse(fs.readFileSync(b + ".json", "utf8")); } catch (e) {}
-          if (!Array.isArray(tm) || !tm.length || tm.some((x, k) => typeof x.t !== "number" || !Number.isInteger(x.w) || x.w < 0 || x.w >= nw || (k && (x.t < tm[k - 1].t || x.w <= tm[k - 1].w)))) bad.push(`${lang}/${id}/${i + 1}.json`); }); }
-      ok(ids.length === 59 && !bad.length, `voice: the 21 storybook stories and 38 readings are recorded page by page in both languages, with timings for their words (${ids.length}; ${bad.slice(0, 3).join(" ")})`);
-      // the adult edition (28 Nov 2026): each listed reading in both languages, and in a woman's Arabic wording as ar/<id>.f
-      const { A: KA } = loadContent(), list = name => JSON.parse((src.match(new RegExp("const " + name + " = (\\[[^\\]]*\\])")) || [0, "null"])[1]);
-      const ad = list("NARRATED_ADULT"), af = list("NARRATED_F"), badA = [];
-      const findA = id => { for (const st of Object.values(KA.stages)) { const r = st.readings.find(x => x.id === id); if (r) return r; } return null; };
+    // the real recordings: every page or paragraph of every narrated reading or chapter has its .mp3 and timings that fit its words
+    { const { C: KC, A: KA, B: KB } = loadContent(), src = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+      const list = name => JSON.parse((src.match(new RegExp("const " + name + " = (\\[[^\\]]*\\])")) || [0, "null"])[1]);
+      const ids = list("NARRATED") || [], bad = [];
+      const findIn = K => id => { for (const st of Object.values(K.stages)) { const r = st.readings.find(x => x.id === id); if (r) return r; } return null; };
+      const find = findIn(KC), findA = findIn(KA);
       const fem = r => !!(r && r.body.ar_f && r.body.ar.some((p, i) => p !== r.body.ar_f[i]));
       // a clip and its timings: words of the page, in order, none of them inside [lo, hi] (a verse span), or none outside it
       const clipOk = (b, nw, from, to) => { if (!fs.existsSync(b + ".mp3") || fs.statSync(b + ".mp3").size < 2000) return false;
         let tm = null; try { tm = JSON.parse(fs.readFileSync(b + ".json", "utf8")); } catch (e) {}
         return Array.isArray(tm) && tm.length && !tm.some((x, k) => typeof x.t !== "number" || !Number.isInteger(x.w) || x.w < from || x.w > to || x.w >= nw || (k && (x.t < tm[k - 1].t || x.w <= tm[k - 1].w))); };
-      // a paragraph with a Quranic verse (the Arabic has ﴿﴾) is read up to the verse and after it: <n>.json lists its parts, the
-      // clips <n>.k say the prose between the verses, and no clip's words fall inside a verse (owner decision, 28 Nov 2026)
-      const files = (key, pages, arPages) => pages.forEach((p, i) => { const b = path.join(ROOT, "assets", "audio", ...key.split("/"), String(i + 1)), nw = p.split(/\s+/).filter(Boolean).length;
-        if (!/﴿/.test(arPages[i] || "")) { if (!clipOk(b, nw, 0, nw - 1)) badA.push(`${key}/${i + 1}`); return; }
+      // a paragraph with a Quranic verse (the Arabic has ﴿﴾, or its <n>.json lists parts: the Qur'an's words quoted without the
+      // marks) is read up to the verse and after it: <n>.json lists its parts, the clips <n>.k say the prose between the verses,
+      // and no clip's words fall inside a verse (owner decision, 28 Nov 2026; children's readings and chapters, 1 Dec 2026)
+      const files = (bad, key, pages, arPages) => pages.forEach((p, i) => { const b = path.join(ROOT, "assets", "audio", ...key.split("/"), String(i + 1)), nw = p.split(/\s+/).filter(Boolean).length;
         let m = null; try { m = JSON.parse(fs.readFileSync(b + ".json", "utf8")); } catch (e) {}
+        if (!/﴿/.test(arPages[i] || "") && !(m && Array.isArray(m.parts))) { if (!clipOk(b, nw, 0, nw - 1)) bad.push(`${key}/${i + 1}`); return; }
         const ps = m && Array.isArray(m.parts) ? m.parts : [], vs = ps.filter(x => Array.isArray(x.verse)), says = ps.filter(x => typeof x.say === "string");
-        if (!vs.length || !says.length || fs.existsSync(b + ".mp3")) { badA.push(`${key}/${i + 1}: no verse parts`); return; }
-        let at = 0; for (const x of ps) { if (x.verse) { if (x.verse[0] < at || x.verse[1] < x.verse[0]) badA.push(`${key}/${i + 1}: verse order`); at = x.verse[1] + 1; continue; }
+        if (!vs.length || !says.length || fs.existsSync(b + ".mp3")) { bad.push(`${key}/${i + 1}: no verse parts`); return; }
+        let at = 0; for (const x of ps) { if (x.verse) { if (x.verse[0] < at || x.verse[1] < x.verse[0]) bad.push(`${key}/${i + 1}: verse order`); at = x.verse[1] + 1; continue; }
           const nx = ps[ps.indexOf(x) + 1], to = nx && nx.verse ? nx.verse[0] - 1 : nw - 1;
-          if (!/^\d+\.\d+$/.test(x.say) || !clipOk(path.join(path.dirname(b), x.say), nw, at, to)) badA.push(`${key}/${x.say}`); } });
+          if (!/^\d+\.\d+$/.test(x.say) || !clipOk(path.join(path.dirname(b), x.say), nw, at, to)) bad.push(`${key}/${x.say}`); } });
+      // the children's edition: each listed reading in both languages, and in a woman's or girl's Arabic wording as ar/<id>.f
+      const kf = list("NARRATED_KF") || [];
+      for (const id of ids) { const r = find(id); if (!r) { bad.push(id + ": no reading"); continue; }
+        files(bad, "ar/" + id, r.body.ar, r.body.ar); files(bad, "en/" + id, r.body.en, r.body.ar);
+        if (fem(r) !== kf.includes(id)) bad.push(id + (fem(r) ? ": a woman's wording without its recording" : ": listed in NARRATED_KF without one"));
+        if (fem(r)) files(bad, "ar/" + id + ".f", r.body.ar_f, r.body.ar_f); }
+      ok(ids.length >= 59 && kf.every(id => ids.includes(id)) && !bad.length, `voice: the storybook stories and the children's readings are recorded paragraph by paragraph in both languages, with timings for their words (${ids.length}, ${kf.length} .f; ${bad.slice(0, 3).join(" ")})`);
+      // the adult edition (28 Nov 2026): each listed reading in both languages, and in a woman's Arabic wording as ar/<id>.f
+      const ad = list("NARRATED_ADULT"), af = list("NARRATED_F"), badA = [];
       for (const id of ad || []) { const r = findA(id); if (!r) { badA.push(id + ": no adult reading"); continue; }
-        files("ar/" + id, r.body.ar, r.body.ar); files("en/" + id, r.body.en, r.body.ar);
+        files(badA, "ar/" + id, r.body.ar, r.body.ar); files(badA, "en/" + id, r.body.en, r.body.ar);
         if (fem(r) !== (af || []).includes(id)) badA.push(id + (fem(r) ? ": a woman's wording without its recording" : ": listed in NARRATED_F without a woman's wording"));
-        if (fem(r)) files("ar/" + id + ".f", r.body.ar_f, r.body.ar_f); }
-      ok(Array.isArray(ad) && Array.isArray(af) && af.every(id => ad.includes(id)) && !badA.length, `voice: every recorded adult reading has its paragraphs and timings in both languages, and in the woman's wording where it differs (${(ad || []).length}, ${(af || []).length} .f; ${badA.slice(0, 3).join(" ")})`); }
+        if (fem(r)) files(badA, "ar/" + id + ".f", r.body.ar_f, r.body.ar_f); }
+      ok(Array.isArray(ad) && Array.isArray(af) && af.every(id => ad.includes(id)) && !badA.length, `voice: every recorded adult reading has its paragraphs and timings in both languages, and in the woman's wording where it differs (${(ad || []).length}, ${(af || []).length} .f; ${badA.slice(0, 3).join(" ")})`);
+      // the library (1 Dec 2026): each listed chapter "<book id>-c<n>" in both languages (the books have no woman's wording)
+      const bl = list("NARRATED_BOOKS") || [], badB = [];
+      for (const id of bl) { const m = /^(.+)-c(\d+)$/.exec(id), b = m && (KB || []).find(x => x.id === m[1]), c = b && b.chapters[+m[2] - 1];
+        if (!c) { badB.push(id + ": no chapter"); continue; }
+        if (c.body.ar_f) badB.push(id + ": a woman's wording, not recorded");
+        files(badB, "ar/" + id, c.body.ar, c.body.ar); files(badB, "en/" + id, c.body.en, c.body.ar); }
+      ok(Array.isArray(bl) && !badB.length, `voice: every recorded library chapter has its paragraphs and timings in both languages (${bl.length}; ${badB.slice(0, 3).join(" ")})`); }
     ok(!errs.length, "voice: no script errors (" + errs.slice(0, 1).join("") + ")");
     await ctx.close();
     // and one real recording plays in the book, in each language, lighting its words
