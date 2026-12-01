@@ -860,7 +860,7 @@ async function ideaFlows(browser, base, content, AV) {
     const now = k.saw.find(x => x !== "zombie-t1");
     await page.click(`#view [data-act="kidsaw"][data-t="${now}"]`); await page.waitForTimeout(500);
     const after = await page.evaluate(() => ({ s: JSON.parse(localStorage.getItem("akhlaq-app-v1:p2")), f: JSON.parse(localStorage.getItem("tazkiya-family") || "{}") }));
-    ok(after.s.tasks[now] === "ok" && after.s.mix.human === 31 && (after.f.seen || []).some(m => m.to === "p2" && m.from === "p1" && m.tk === now) && await has(page, "#view .kseen"),
+    ok(after.s.tasks[now] === "ok" && after.s.mix.human === 32 && (after.f.seen || []).some(m => m.to === "p2" && m.from === "p1" && m.tk === now) && await has(page, "#view .kseen"),
       "4: «رأيته يفعلها» records the task on the child's profile with the confirmation logic, and the witness as a family message");
     await page.click('#view .kid [data-act="prof"]'); await page.waitForTimeout(1200);
     ok(/رأى فيك/.test(await txt(page, "#sheet")) && await has(page, "#view .hguide") && !(await has(page, "#view .wird")), "4: on the child's own profile the witness arrives, and the children's home is unchanged");
@@ -984,9 +984,12 @@ async function ideaFlows(browser, base, content, AV) {
     if (await at(page, 18)) { await openMe(page, "&reset=1"); ok(await has(page, '.evecard[href="#/evening"]') && (await page.locator('#view a[href="#/evening"]').count()) === 1, "2: after five in the evening the evening card shows, once (the duplicate link is gone)"); }
     else { await openMe(page, "&reset=1"); notesOut.push("2: Playwright has no page.clock; the 17:00 window was not tested"); }
     await go(page, "#/"); ok((await page.locator('#view a[href="#/evening"]').count()) <= 1 && await has(page, '#view [data-act="toprog"]'), "2: the hand page holds the evening entry once, in the progress under the hand");
-    await go(page, "#/evening"); ok(/أين كنتَ اليوم أكثر الوقت/.test(await txt(page, "#view")), "2: step 1 asks where most of the day went");
+    await go(page, "#/evening"); ok(/لحظة أحببت فيها ما فعلت اليوم/.test(await txt(page, "#view")), "2: step 1 asks for a moment liked today (1 Dec 2026)");
+    await page.fill("#eveM", "ساعدت أخي"); await page.click('[data-act="evenext"]'); await page.waitForTimeout(250);
+    ok(/لحظة تفعلها غدًا بطريقة أخرى/.test(await txt(page, "#view")), "2: step 2 asks, if you like, for a moment to do differently tomorrow");
+    await page.fill("#eveW", "رفعت صوتي");
     await page.click('#view [data-act="finger"][data-f="ring"]'); await page.waitForTimeout(250);
-    ok(/سلوكيات الخنزير/.test(await txt(page, ".eve-pick")), "2: touching a finger shows its stage");
+    ok(/سلوكيات الخنزير/.test(await txt(page, ".eve-pick")) && await page.inputValue("#eveW") === "رفعت صوتي", "2: touching a finger shows its stage and keeps the line");
     await page.click('[data-act="evenext"]'); await page.waitForTimeout(250);
     await page.fill("#eveG", `<img src=x onerror="window.__pwn=7"> ضحكة أخي ` + "ب".repeat(200)); await page.click('[data-act="evenext"]'); await page.waitForTimeout(250);
     ok(await has(page, '[data-act="evesay"]'), "2: step 3 is one touch of «أستغفر الله»");
@@ -994,7 +997,7 @@ async function ideaFlows(browser, base, content, AV) {
     ok(/آتِ نَفْسِي تَقْوَاهَا/.test(await txt(page, "#view")) && /مسلم 2722/.test(await txt(page, "#view")), "2: the closing supplication with its reference");
     await page.click('[data-act="evefinish"]'); await page.waitForTimeout(300);
     const e = await getS(page), dk = Object.keys(e.eve || {})[0], ev = dk && e.eve[dk];
-    ok(ev && ev.f === "pig" && ev.g && ev.g.length <= 120 && !/[<>]/.test(ev.g), "2: the night is saved with its finger and a cleaned line of thanks");
+    ok(ev && ev.f === "pig" && ev.m === "ساعدت أخي" && ev.w === "رفعت صوتي" && ev.g && ev.g.length <= 120 && !/[<>]/.test(ev.g), "2: the night is saved with its moments, the finger and a cleaned line of thanks");
     ok(!(await page.evaluate(() => !!window.__pwn || !!document.querySelector("#view img[src='x']"))), "2: the line of thanks never runs as markup");
     await go(page, "#/me"); ok(!(await has(page, ".evecard")) && await has(page, ".evelink"), "2: the card disappears once done (the fixed link stays)");
     ok((await page.evaluate(() => document.querySelector(".pres .m.ok") !== null)), "2: the night counts as presence for the day");
@@ -1007,14 +1010,30 @@ async function ideaFlows(browser, base, content, AV) {
     ok(/SUMMARY:محاسبة المساء · تزكية/.test(ics.replace(/\r\n /g, "")) && /URL:https:\/\/tazkiya\.family\/#\/evening/.test(ics), "2: title and link as specified");
     ok(ics.split("\r\n").every(l => Buffer.byteLength(l, "utf8") <= 75), "2: lines are folded at 75 octets");
     await setS(page, "s.gender = 'f'; s.eve = { '2020-01-01': { f: '<b>' }, 'bad': { f: 'pig' }, '2020-01-02': { f: 'monkey', g: '<i>' + 'x'.repeat(300) } };"); await open(page); await go(page, "#/evening");
-    ok(/أين كنتِ/.test(await txt(page, "#view")), "2: feminine wording");
+    ok(/أحببتِ فيها/.test(await txt(page, "#view")), "2: feminine wording");
     const e2 = (await getS(page)).eve; ok(Object.keys(e2).join() === "2020-01-02" && e2["2020-01-02"].g.length <= 120 && !/[<>]/.test(e2["2020-01-02"].g), "2: stored nights are checked (day keys, stage, text)");
     ok(!page.errs.length, "2: no script errors (" + page.errs.slice(0, 1).join("") + ")");
     await ctx.close(); });
+  // owner's decisions of 1 Dec 2026: a question that comes back without points, the morning's plan, stamps that name a deed
+  await step("recall, plan and stamps", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1");
+    ok((await page.locator("#view .stamps .stamp").count()) === 0, "1dec: stamps not yet earned are not shown");
+    const KC = content.C, pr = KC.stages.pig.readings[0], tk = KC.stages.pig.tasks[0];
+    await setS(page, `s.read = { "${pr.id}": Date.now() - 3 * 864e5 };`); await open(page);
+    const m0 = (await getS(page)).mix;
+    const rq = await page.evaluate(() => { const b = document.querySelector('#view .recall [data-act="recall"]'); return b ? b.dataset.q : ""; }), pq = KC.stages.pig.quiz.find(q => q.id === rq);
+    ok(pq && pq.readingId === pr.id, `1dec: a story read three days ago brings back one of its questions (${rq})`);
+    await page.click(`#view .recall [data-act="recall"][data-i="${pq.correct}"]`); await page.waitForTimeout(300);
+    const s1 = await getS(page);
+    ok(s1.recall && s1.recall.q === pq.id && JSON.stringify(s1.mix) === JSON.stringify(m0) && await has(page, "#view .recall .fb.ok"), "1dec: the answer is shown and the mix does not move");
+    await go(page, "#/task/pig/" + encodeURIComponent(tk.id)); await page.click('#view [data-act="tkwhen"][data-w="bed"]'); await page.waitForTimeout(250);
+    ok((await getS(page)).plan && (await getS(page)).plan.w === "bed" && await has(page, '#view [data-act="tkwhen"][data-w="bed"][aria-pressed="true"]'), "1dec: a task gets a «when?» in one tap");
+    await go(page, "#/evening"); ok(/قبل النوم/.test(await txt(page, "#view .eve-plan")), "1dec: the evening asks about the planned task");
+    ok(!page.errs.length, "1dec: no script errors (" + page.errs.slice(0, 1).join("") + ")");
+    await ctx.close(); });
   await step("evening reckoning (adults)", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1&ed=adult", 900); await go(page, "#/evening");
-    ok(/ارجع إلى يومك من أوله/.test(await txt(page, "#view")), "2a: the adult question");
+    ok(/لحظة من يومك أحببت فيها/.test(await txt(page, "#view")), "2a: the adult question");
     await setS(page, "s.lang = 'en';"); await open(page, "", 900); await go(page, "#/evening");
-    ok(/where did most of it go/.test(await txt(page, "#view")), "2a: English adult question");
+    ok(/A moment in your day when you liked/.test(await txt(page, "#view")), "2a: English adult question");
     ok(!page.errs.length, "2a: no script errors (" + page.errs.slice(0, 1).join("") + ")");
     await ctx.close(); });
   // 3. the hidden deed: since Tadwin v2 (23 Nov 2026) a written line among «نِعَم الله عليّ», marked 🤲
@@ -1152,7 +1171,8 @@ async function ideaFlows(browser, base, content, AV) {
     await page.fill("#twTx", "نعمة معدّلة"); await page.click('#sheet [data-act="twsave"]'); await page.waitForTimeout(350);
     s = await getS(page); ok(s.bless.length === 3 && s.bless.some(e => e.tx === "نعمة معدّلة" && e.u), "tw: editing changes the line in place");
     // the evening's blessing
-    await go(page, "#/evening"); await page.click('#view [data-act="finger"][data-f="ring"]'); await page.waitForTimeout(200); await page.click('[data-act="evenext"]'); await page.waitForTimeout(200);
+    await go(page, "#/evening"); await page.click('[data-act="evenext"]'); await page.waitForTimeout(200);
+    await page.click('#view [data-act="finger"][data-f="ring"]'); await page.waitForTimeout(200); await page.click('[data-act="evenext"]'); await page.waitForTimeout(200);
     await page.fill("#eveG", "نزول المطر"); await page.click('[data-act="evenext"]'); await page.waitForTimeout(200); await page.click('[data-act="evesay"]'); await page.waitForTimeout(200);
     await page.click('[data-act="evefinish"]'); await page.waitForTimeout(300);
     ok(await has(page, '#view a.eve-tw[href="#/tadwin"]') && /نِعَم الله عليّ/.test(await txt(page, "#view")), "tw: the evening's last screen points to «نِعَم الله عليّ»");

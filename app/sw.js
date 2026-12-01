@@ -10,14 +10,14 @@
  * content-adult.js and books.js are listed without ?v= here; build_public.py writes each one's content hash into the
  * published copy (and app.js asks for the same address), so a changed file gets a new address and an unchanged one is kept.
  * Release: bump CACHE, and keep the ?v= numbers below equal to those in index.html (the smoke test checks this). */
-const CACHE = "tazkiya-2026-12-01d";
+const CACHE = "tazkiya-2026-12-01e";
 const CORE = [
-  "./", "manifest.json", "boot.js?v=1", "styles.css?v=110", "app.js?v=131", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=41",
+  "./", "manifest.json", "boot.js?v=1", "styles.css?v=111", "app.js?v=132", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=42",
   "content/content-adult.js", "content/books.js", "feedback.js?v=2",
   "assets/hand.webp", "assets/right-hand-virtues.webp", "intro.js?v=1",
   "assets/intro/s1-fitra.webp", "assets/intro/s2-toddler.webp", "assets/intro/s3-child.webp", "assets/intro/s4-guide.webp",
   "assets/intro/ov-mist.webp", "assets/intro/ov-plate.webp", "assets/intro/ov-knot.webp",
-  "assets/icon-180.png", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png",
+  "assets/grain.png", "assets/icon-180.png", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png",
   "assets/fonts/plex-400-ar.woff2", "assets/fonts/plex-600-ar.woff2", "assets/fonts/plex-400-la.woff2",
   "assets/fonts/plex-600-la.woff2", "assets/fonts/amiri-400.woff2", "assets/fonts/amiri-700.woff2", "assets/fonts/cormorant-var.woff2",
   // the finger pictures at the exact addresses app.js asks for (ART in app.js), so they show offline

@@ -18,8 +18,7 @@ body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink)
   -webkit-font-smoothing: antialiased; padding-bottom: calc(var(--tabs) + env(safe-area-inset-bottom)); overflow-x: hidden; }
 button { font: inherit; color: inherit; }
 a { color: inherit; }
-.grain { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .5; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.grain { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: url("assets/grain.png") 0 0 / 160px 160px; } /* a still tile (1 Dec 2026): no blending on every scroll frame */
 .h { font-family: var(--ar-h); font-weight: 700; }
 [lang="en"] .h { font-family: var(--en-h); font-weight: 600; }
 
@@ -155,6 +154,9 @@ main { position: relative; z-index: 2; outline: none; }
   .fsz button, .small-btn { position: relative; }
   .fsz button::after { content: ""; position: absolute; inset: -2px; }
   .small-btn::after { content: ""; position: absolute; inset: -3px -2px; }
+  .signbtns .btn, details.faq summary, details.parent summary, .stagetasks summary, .qsrc, .acc .acc-priv { position: relative; }
+  .signbtns .btn::after, .qsrc::after, .acc .acc-priv::after { content: ""; position: absolute; inset: -2px; }
+  details.faq summary::after, details.parent summary::after, .stagetasks summary::after { content: ""; position: absolute; inset: -6px 0; }
 }
 .article .h { font-size: 30px; line-height: 1.3; margin: 8px 0 4px; }
 .article .meta { color: var(--muted); font-size: 13px; display: flex; gap: 10px; flex-wrap: wrap; }
@@ -174,7 +176,7 @@ main { position: relative; z-index: 2; outline: none; }
 .qhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px; color: var(--muted); font-size: 13px; }
 .progress { height: 6px; border-radius: 9px; background: var(--line); overflow: hidden; margin: 8px 0 16px; }
 .progress i { display: block; height: 100%; background: var(--gold); border-radius: 9px; transition: width .4s; }
-.qtype { display: inline-block; font-size: 12px; border-radius: 99px; padding: 2px 10px; background: rgba(57,175,198,.14); color: #1f6f80; }
+.qtype { display: inline-block; font-size: 12px; border-radius: 99px; padding: 2px 10px; background: rgba(57,175,198,.14); color: #1b6372; }
 .qtype.sit { background: rgba(152,123,193,.16); color: #5d4688; }
 .qtext { font-size: 21px; line-height: 1.5; margin: 10px 0 16px; font-weight: 600; }
 .opts { display: grid; gap: 10px; }
@@ -306,7 +308,7 @@ details.parent p { margin: 8px 0; font-size: 14.5px; line-height: 1.75; }
 .pc-art { margin: 8px -18px 4px; }
 .pc-art .hand { width: 100% !important; min-width: 0 !important; }
 .pc-h { font-size: 20px; margin: 16px 0 4px; }
-.pcard footer { text-align: center; color: var(--faint); font-size: 12px; margin-top: 10px; }
+.pcard footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 10px; }
 .mission { border-color: rgba(230,175,63,.5); }
 .aloud .aloud-page { min-height: 46vh; display: grid; place-items: center; text-align: center; }
 .aloud .aloud-page p { font-size: var(--fs); line-height: 1.85; margin: 0; }
@@ -1299,11 +1301,11 @@ html[lang=en] .ye-hamd { font-family: var(--en-h); }
 body[data-route]:not([data-route="home"]) .sitefoot, body.sheet-open .sitefoot { display: none; }
 
 /* the stage page as cards (owner notes, 23 Nov 2026): three named reading kinds, role models after the traits, quizzes per story */
-.kind { display: flex; gap: 10px; align-items: flex-start; margin: 22px 0 10px; --k: #2f7891; }
+.kind { display: flex; gap: 10px; align-items: flex-start; margin: 22px 0 10px; --k: #286a80; }
 .kind .kic { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--k); background: color-mix(in srgb, var(--k) 14%, var(--card)); }
 .kind .h { font-size: 19px; margin: 0; line-height: 1.3; color: var(--k); }
 .kind p { margin: 1px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
-.kind.k-short { --k: #b4532a; } .kind.k-choice { --k: #6a4f9c; }
+.kind.k-short { --k: #9e4824; } .kind.k-choice { --k: #6a4f9c; }
 .shelf.row { flex-wrap: nowrap; gap: 12px; margin-inline: -16px; padding: 4px 16px 10px; scroll-padding-inline: 16px; scrollbar-width: none; }
 .shelf.row::-webkit-scrollbar { display: none; }
 .shelf.row .book { flex: 0 0 clamp(150px, 56%, 196px); }
@@ -1749,3 +1751,17 @@ ol.path::before { content: ""; position: absolute; inset-block: 24px; inset-inli
 .body mark.vstop { background: color-mix(in srgb, var(--gold) 26%, transparent); color: inherit; border-radius: 4px; padding: 1px 2px;
   box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--gold) 75%, transparent); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .body .vgo { margin: -6px 0 14px; }
+
+/* 1 Dec 2026, owner-approved audit items: the task's «when?», a question that comes back, before sleep, this month's look, the evening plan */
+.tk-when { margin-top: 12px; display: grid; gap: 6px; }
+.tk-when .m { font-size: 13px; color: var(--muted); }
+.tk-when .tog, .eve-plan .tog, .kobs .tog { min-height: 44px; }
+.tk-if { margin-top: 4px; min-height: 46px; }
+.recall .rc-q { font-weight: 600; margin: 6px 0 8px; line-height: 1.6; }
+.bed-s { margin: 6px 0 8px; padding-inline-start: 22px; line-height: 2; }
+.bed-s a { text-decoration: underline; text-underline-offset: 3px; }
+.kobs .kob { display: grid; gap: 2px; margin: 10px 0; }
+.kobs .kob > span { font-size: 14px; font-weight: 600; }
+.eve-plan { border: 1.5px dashed var(--line); border-radius: 14px; padding: 10px 12px; margin: 4px 0 16px; }
+.eve-plan p { margin: 0; }
+#eveM { margin: 10px 0 12px; }
