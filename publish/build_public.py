@@ -67,17 +67,19 @@ def lazy_versions():
     hv = {}
     for k, f in (("books", "content/books.js"), ("adult", "content/content-adult.js")):
         with open(os.path.join(OUT, f), "rb") as fh: hv[k] = hashlib.sha256(fh.read()).hexdigest()[:10]
-    def sub(f, old, new):
+    import re
+    def sub(f, pat, new):
         p = os.path.join(OUT, f)
         with open(p, encoding="utf-8") as fh: t = fh.read()
-        if t.count(old) != 1: raise SystemExit(f"lazy_versions: {old!r} not found once in {f}")
-        with open(p, "w", encoding="utf-8", newline="\n") as fh: fh.write(t.replace(old, new))
-    sub("app.js", 'const FILEV = { books: "", adult: "" };', f'const FILEV = {{ books: "{hv["books"]}", adult: "{hv["adult"]}" }};')
-    sub("sw.js", '"content/content-adult.js", "content/books.js"', f'"content/content-adult.js?v={hv["adult"]}", "content/books.js?v={hv["books"]}"')
+        if len(re.findall(pat, t)) != 1: raise SystemExit(f"lazy_versions: {pat!r} not found once in {f}")
+        with open(p, "w", encoding="utf-8", newline="\n") as fh: fh.write(re.sub(pat, lambda m: new, t))
+    # runs after minify(), which writes app.js afresh from the source: matches the plain and the minified form
+    sub("app.js", r'books:\s*"",\s*adult:\s*""', f'books:"{hv["books"]}",adult:"{hv["adult"]}"')
+    sub("sw.js", re.escape('"content/content-adult.js", "content/books.js"'), f'"content/content-adult.js?v={hv["adult"]}", "content/books.js?v={hv["books"]}"')
     print(f"lazy files: books {hv['books']}, adult {hv['adult']}")
-lazy_versions()
 
 minify()
+lazy_versions()
 
 # security headers for a static site (Cloudflare Pages). Cloudflare Web Analytics (anonymous visit counts, approved by
 # the owner on 23 Nov 2026) is the one outside script, with its beacon endpoint. The one outside image host is Google's, for the
