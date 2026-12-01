@@ -3162,12 +3162,10 @@
   // Arabic has a woman's wording, recorded again in it as ar/<id>.f
   const NARRATED_ADULT = ["az-r1", "az-r2", "az-r3", "az-r4", "az-r5", "az-r6", "az-r7", "az-r8", "az-r9", "az-r10", "az-r11", "ap-r1", "ap-r2", "ap-r3", "ap-r4", "ap-r5", "ap-r6", "ap-r7", "ap-r8", "ap-r9", "ap-r10", "ap-r11", "ap-r12", "am-r1", "am-r2", "am-r3", "am-r4", "am-r5", "am-r6", "am-r7", "am-r8", "am-r9", "am-r10", "am-r11", "ah-r1", "ah-r2", "ah-r3", "ah-r4", "ah-r5", "ah-r6", "ah-r7", "ah-r8", "ah-r9", "ah-r10", "ah-r12", "as-r1", "as-r2", "as-r3", "as-r4", "as-r5", "as-r6", "as-r7", "as-r8", "as-r9", "as-r10", "as-r11"];
   const NARRATED_F = ["az-r3", "az-r5", "az-r9", "az-r10", "az-r11", "ap-r2", "ap-r4", "ap-r5", "ap-r7", "ap-r8", "ap-r9", "ap-r10", "ap-r11", "ap-r12", "am-r1", "am-r2", "am-r3", "am-r4", "am-r5", "am-r6", "am-r7", "am-r9", "am-r10", "am-r11", "ah-r1", "ah-r3", "ah-r4", "ah-r5", "ah-r6", "ah-r7", "ah-r9", "ah-r10", "ah-r12", "as-r1", "as-r2", "as-r3", "as-r5", "as-r6", "as-r7", "as-r8", "as-r9", "as-r10", "as-r11"];
-  // 1 Dec 2026: NARRATED_KF the children's readings (in NARRATED) recorded again in a girl's or woman's Arabic wording, and
-  // NARRATED_BOOKS the library chapters "<book id>-c<n>" recorded in both languages, in the children's voices
-  const NARRATED_KF = [];
-  const NARRATED_BOOKS = [];
-  const RECORDED = NARRATED.concat(NARRATED_ADULT.flatMap(id => ["ar/" + id, "en/" + id]), NARRATED_F.map(id => "ar/" + id + ".f"),
-    NARRATED_KF.map(id => "ar/" + id + ".f"), NARRATED_BOOKS.flatMap(id => ["ar/" + id, "en/" + id]));
+  // 1 Dec 2026: the rest of the children's readings and the library chapters "<book id>-c<n>", in the children's voices, listed
+  // per language as each is ready ("ar/<id>", "en/<id>"), with "ar/<id>.f" for a girl's or woman's Arabic wording
+  const NARRATED_MORE = ["ar/zombie-r2", "ar/zombie-r4", "ar/zombie-r4.f", "ar/zombie-r5", "ar/zombie-r5.f", "ar/zombie-r7", "ar/zombie-r7.f", "ar/pig-r7", "ar/pig-r7.f", "ar/monkey-r2", "ar/monkey-r2.f", "ar/monkey-r3", "ar/monkey-r3.f", "ar/monkey-r4", "ar/monkey-r4.f", "ar/human-r2", "ar/sabiq-r8", "ar/book-zombie-c3", "ar/book-zombie-c4", "ar/book-zombie-c5", "ar/book-pig-c3", "ar/book-pig-c4", "ar/book-pig-c5", "ar/book-monkey-c1", "ar/book-monkey-c2", "ar/book-monkey-c3", "ar/book-monkey-c4", "ar/book-monkey-c5", "ar/book-human-c1", "ar/book-human-c2", "ar/book-human-c3", "ar/book-human-c4"];
+  const RECORDED = NARRATED.concat(NARRATED_ADULT.flatMap(id => ["ar/" + id, "en/" + id]), NARRATED_F.map(id => "ar/" + id + ".f"), NARRATED_MORE);
   const STORY_AUDIO = new Set((Array.isArray(window.TZ_STORY_AUDIO) ? window.TZ_STORY_AUDIO : RECORDED).filter(x => typeof x === "string" && /^(ar|en)\/[\w.:-]{1,90}$/.test(x)));
   // a reading whose Arabic has its own wording for a woman (body.ar_f) has a second recording, "ar/<id>.f", for her;
   // without it she gets no button, since the timings are for the other wording's words

@@ -735,13 +735,10 @@ async function ideaFlows(browser, base, content, AV) {
         let at = 0; for (const x of ps) { if (x.verse) { if (x.verse[0] < at || x.verse[1] < x.verse[0]) bad.push(`${key}/${i + 1}: verse order`); at = x.verse[1] + 1; continue; }
           const nx = ps[ps.indexOf(x) + 1], to = nx && nx.verse ? nx.verse[0] - 1 : nw - 1;
           if (!/^\d+\.\d+$/.test(x.say) || !clipOk(path.join(path.dirname(b), x.say), nw, at, to)) bad.push(`${key}/${x.say}`); } });
-      // the children's edition: each listed reading in both languages, and in a woman's or girl's Arabic wording as ar/<id>.f
-      const kf = list("NARRATED_KF") || [];
+      // the children's edition: each listed reading in both languages
       for (const id of ids) { const r = find(id); if (!r) { bad.push(id + ": no reading"); continue; }
-        files(bad, "ar/" + id, r.body.ar, r.body.ar); files(bad, "en/" + id, r.body.en, r.body.ar);
-        if (fem(r) !== kf.includes(id)) bad.push(id + (fem(r) ? ": a woman's wording without its recording" : ": listed in NARRATED_KF without one"));
-        if (fem(r)) files(bad, "ar/" + id + ".f", r.body.ar_f, r.body.ar_f); }
-      ok(ids.length >= 59 && kf.every(id => ids.includes(id)) && !bad.length, `voice: the storybook stories and the children's readings are recorded paragraph by paragraph in both languages, with timings for their words (${ids.length}, ${kf.length} .f; ${bad.slice(0, 3).join(" ")})`);
+        files(bad, "ar/" + id, r.body.ar, r.body.ar); files(bad, "en/" + id, r.body.en, r.body.ar); }
+      ok(ids.length >= 59 && !bad.length, `voice: the storybook stories and the children's readings are recorded paragraph by paragraph in both languages, with timings for their words (${ids.length}; ${bad.slice(0, 3).join(" ")})`);
       // the adult edition (28 Nov 2026): each listed reading in both languages, and in a woman's Arabic wording as ar/<id>.f
       const ad = list("NARRATED_ADULT"), af = list("NARRATED_F"), badA = [];
       for (const id of ad || []) { const r = findA(id); if (!r) { badA.push(id + ": no adult reading"); continue; }
@@ -749,13 +746,19 @@ async function ideaFlows(browser, base, content, AV) {
         if (fem(r) !== (af || []).includes(id)) badA.push(id + (fem(r) ? ": a woman's wording without its recording" : ": listed in NARRATED_F without a woman's wording"));
         if (fem(r)) files(badA, "ar/" + id + ".f", r.body.ar_f, r.body.ar_f); }
       ok(Array.isArray(ad) && Array.isArray(af) && af.every(id => ad.includes(id)) && !badA.length, `voice: every recorded adult reading has its paragraphs and timings in both languages, and in the woman's wording where it differs (${(ad || []).length}, ${(af || []).length} .f; ${badA.slice(0, 3).join(" ")})`);
-      // the library (1 Dec 2026): each listed chapter "<book id>-c<n>" in both languages (the books have no woman's wording)
-      const bl = list("NARRATED_BOOKS") || [], badB = [];
-      for (const id of bl) { const m = /^(.+)-c(\d+)$/.exec(id), b = m && (KB || []).find(x => x.id === m[1]), c = b && b.chapters[+m[2] - 1];
-        if (!c) { badB.push(id + ": no chapter"); continue; }
-        if (c.body.ar_f) badB.push(id + ": a woman's wording, not recorded");
-        files(badB, "ar/" + id, c.body.ar, c.body.ar); files(badB, "en/" + id, c.body.en, c.body.ar); }
-      ok(Array.isArray(bl) && !badB.length, `voice: every recorded library chapter has its paragraphs and timings in both languages (${bl.length}; ${badB.slice(0, 3).join(" ")})`); }
+      // 1 Dec 2026: the rest of the children's readings and the library chapters, listed per language as each is ready; an Arabic
+      // reading with a woman's or girl's wording goes live only with its ar/<id>.f, and the chapters have no such wording
+      const more = list("NARRATED_MORE"), badM = [];
+      for (const key of more || []) { const m = /^(ar|en)\/([\w-]+?)(\.f)?$/.exec(key); if (!m) { badM.push(key + ": bad key"); continue; }
+        const [, lang, id, f] = m, cm = /^(.+)-c(\d+)$/.exec(id), b = cm && (KB || []).find(x => x.id === cm[1]), c = b && b.chapters[+cm[2] - 1];
+        const body = c ? c.body : (find(id) || {}).body;
+        if (!body) { badM.push(key + ": no reading or chapter"); continue; }
+        if (!c && ids.includes(id)) badM.push(key + ": already in NARRATED");
+        const fm = !!(body.ar_f && body.ar.some((p, i) => p !== body.ar_f[i]));
+        if (f && (lang !== "ar" || !fm)) badM.push(key + ": no woman's wording to record");
+        if (lang === "ar" && !f && fm && !more.includes(key + ".f")) badM.push(key + ": a woman's wording without its recording");
+        files(badM, key, f ? body.ar_f : body[lang], f ? body.ar_f : body.ar); }
+      ok(Array.isArray(more) && !badM.length, `voice: every recorded children's reading and library chapter has its paragraphs and timings, and the woman's wording where it differs (${(more || []).length}; ${badM.slice(0, 3).join(" ")})`); }
     ok(!errs.length, "voice: no script errors (" + errs.slice(0, 1).join("") + ")");
     await ctx.close();
     // and one real recording plays in the book, in each language, lighting its words
