@@ -41,7 +41,7 @@
         },
         quiz: Q('zombie', 1, [
           { correct: 1, q: { ar: 'لماذا لم يلعب طارق الكرة مع جاد؟', en: 'Why did Tariq not play football with Jad?' },
-            options: [{ ar: 'لأنه كان مريضًا', en: 'Because he was ill' }, { ar: 'لأنه قال «بعد هذه الجولة» حتى ذهب جاد', en: 'Because he kept saying "after this round" until Jad left' }, { ar: 'لأن الساحة كانت مغلقة', en: 'Because the square was closed' }],
+            options: [{ ar: 'لأنه كان مريضًا', en: 'Because he was ill' }, { ar: 'لأنه قال «بعد هذه الجولة» حتى ذهب جاد', en: 'Because he said "after this round" and Jad went home' }, { ar: 'لأن الساحة كانت مغلقة', en: 'Because the square was closed' }],
             why: { ar: 'الجهاز أخذ وقته دون أن يشعر، وهذه من سمات الخنصر.', en: 'The screen took his time without him noticing: a little-finger trait.' } },
           { correct: 0, q: { ar: 'بماذا شعر طارق حين سألته جدته عن أجمل شيء في يومه؟', en: 'How did Tariq feel when his grandmother asked about the loveliest thing in his day?' },
             options: [{ ar: 'أن يومه كان ورقة بيضاء بلا أثر', en: 'That his day had been a blank page with no mark' }, { ar: 'أنه كان أسعد يوم في حياته', en: 'That it had been the happiest day of his life' }, { ar: 'أنه لم يسمع السؤال', en: 'That he had not heard the question' }],
@@ -68,7 +68,7 @@
         quiz: Q('zombie', 2, [
           { correct: 2, q: { ar: 'لماذا بقي الجهاز بجانب صحن طارق مع أنه قال «حسنًا»؟', en: 'Why was the tablet still beside Tariq\'s plate even though he had said "okay"?' },
             options: [{ ar: 'لأنه أراد أن يغضب جدته', en: 'Because he wanted to upset his grandmother' }, { ar: 'لأن جدته غيّرت رأيها', en: 'Because his grandmother changed her mind' }, { ar: 'لأن النصيحة وصلت إلى أذنه ولم تدخل قلبه', en: 'Because the advice reached his ear but not his heart' }],
-            why: { ar: 'هذه سمة «الأذن المغلقة»: تصل النصيحة ولا تدخل القلب.', en: 'This is the «closed ear» trait: the advice arrives but does not reach the heart.' } },
+            why: { ar: 'هذه سمة «الأذن المغلقة»: تصل النصيحة ولا تدخل القلب.', en: 'This is the “closed ear” trait: the advice arrives but does not reach the heart.' } },
           { correct: 0, q: { ar: 'ما «أول شق في النافذة المغلقة»؟', en: 'What was "the first crack in the closed window"?' },
             options: [{ ar: 'سؤال طارق لنفسه: لماذا لا تبقى النصيحة عندي؟', en: 'Tariq asking himself: why doesn\'t advice stay with me?' }, { ar: 'سقوط هناء في الممر', en: 'Hana tripping in the hallway' }, { ar: 'علبة الألوان الجديدة', en: 'The new box of colours' }],
             why: { ar: 'اليقظة تبدأ بسؤال صادق للنفس.', en: 'Waking begins with an honest question to oneself.' } }
@@ -144,11 +144,11 @@
           ]
         },
         quiz: Q('zombie', 5, [
-          { correct: 2, q: { ar: 'كيف عرف طارق أن جاد حزين؟', en: 'How did Tariq know Jad was sad?' },
+          { correct: 2, q: { ar: 'كيف عرف طارق أن جادًا حزين؟', en: 'How did Tariq know Jad was sad?' },
             options: [{ ar: 'أخبرته هناء', en: 'Hana told him' }, { ar: 'أرسل له جاد رسالة', en: 'Jad sent him a message' }, { ar: 'لاحظ كتفيه المنخفضتين وأنه لم يحمل الكرة', en: 'He noticed his drooping shoulders and that he had not brought the ball' }],
             why: { ar: 'القلب اليقظ يرى ما لا يُقال.', en: 'A wakeful heart sees what is not said.' } },
           { correct: 1, q: { ar: 'ماذا رأى طارق لأول مرة حين وصل إليه صحن الحلوى؟', en: 'What did Tariq see for the first time when the plate of sweets reached him?' },
-            options: [{ ar: 'أن الحلوى لا تكفي الجميع', en: 'That there were not enough sweets for everyone' }, { ar: 'يده هو وهي تمتد إلى أكبر قطعة قبل الجميع', en: 'His own hand reaching for the biggest piece ahead of everyone' }, { ar: 'أن جاد لا يحب الحلوى', en: 'That Jad did not like sweets' }],
+            options: [{ ar: 'أن الحلوى لا تكفي الجميع', en: 'That there were not enough sweets for everyone' }, { ar: 'يده هو وهي تمتد إلى أكبر قطعة قبل الجميع', en: 'His own hand reaching for the biggest piece ahead of everyone' }, { ar: 'أن جادًا لا يحب الحلوى', en: 'That Jad did not like sweets' }],
             why: { ar: 'العين اليقظة ترى الناس، ثم ترى صاحبها. ورغبته في أن يأخذ أولًا هي باب البنصر.', en: 'Waking eyes see other people, then see their owner. His wish to take first is the door to the ring finger.' } }
         ]) }
     ]
@@ -207,10 +207,10 @@
         quiz: Q('pig', 2, [
           { correct: 1, q: { ar: 'متى قام كريم لمساعدة خالته؟', en: 'When did Karim get up to help his aunt?' },
             options: [{ ar: 'حين رآها عند الباب', en: 'When he saw her at the door' }, { ar: 'حين قالت له أمه', en: 'When his mother told him to' }, { ar: 'حين سمعها تتنفس بصعوبة', en: 'When he heard her breathing hard' }],
-            why: { ar: 'هذه سمة «الكسل»: نجلس مرتاحين، ولا نرى تعب غيرنا حتى يذكّرنا أحد.', en: 'This is the «laziness» trait: we sit comfortably and do not see others getting tired until someone reminds us.' } },
+            why: { ar: 'هذه سمة «الكسل»: نجلس مرتاحين، ولا نرى تعب غيرنا حتى يذكّرنا أحد.', en: 'This is the “laziness” trait: we sit comfortably and do not see others getting tired until someone reminds us.' } },
           { correct: 1, q: { ar: 'ماذا كتب كريم على ظهر يده تلك الليلة؟', en: 'What did Karim write on the back of his hand that night?' },
             options: [{ ar: 'اسم خالته سعاد', en: 'His Aunt Su\'ad\'s name' }, { ar: 'كلمة واحدة: انظر', en: 'One word: look' }, { ar: 'كلمة واحدة: انتظر', en: 'One word: wait' }],
-            why: { ar: 'كلمة صغيرة على اليد رفعت عينيه في الصباح، فرأى أمه وحمل عنها قبل أن تطلب.', en: 'One small word on his hand lifted his eyes in the morning, and he saw his mother and carried for her before she asked.' } }
+            why: { ar: 'كلمة صغيرة على اليد رفعت عينيه في الصباح، فرأى أمه وحمل عنها قبل أن تطلب.', en: 'One small word on his hand lifted his eyes in the morning, and he saw his mother and took the basket from her before she asked.' } }
         ]) },
 
       { title: { ar: 'انتظر ثم انظر', en: 'Wait, then look' },
@@ -235,7 +235,7 @@
             options: [{ ar: 'أن تأخذ من الطرف القريب منك', en: 'Take from the side nearest you' }, { ar: 'أن تأكل قبل أن يبرد الطعام', en: 'Eat before the food goes cold' }, { ar: 'أن تبدأ بأطيب اللقم قبل غيرك', en: 'Start with the tastiest bites before others' }],
             why: { ar: 'أدب الطعام يعلّم أن نرى نصيب غيرنا.', en: 'Table manners teach us to see others\' share.' } },
           { correct: 1, q: { ar: 'ماذا رأى كريم حين عدّ ونظر في لعبة «انتظر ثم انظر»؟', en: 'What did Karim see when he counted and looked in the "wait, then look" game?' },
-            options: [{ ar: 'أن في الصحن برتقالة واحدة كبيرة', en: 'That there was only one big orange' }, { ar: 'أن أنس لا يصل إلى الصحن وأمه لم تجلس', en: 'That Anas couldn\'t reach the bowl and his mother hadn\'t sat down' }, { ar: 'أن البرتقال لم ينضج بعد كما يجب', en: 'That the oranges were not properly ripe yet' }],
+            options: [{ ar: 'أن في الصحن برتقالة واحدة كبيرة', en: 'That there was only one big orange' }, { ar: 'أن أنسًا لا يصل إلى الصحن وأمه لم تجلس', en: 'That Anas couldn\'t reach the bowl and his mother hadn\'t sat down' }, { ar: 'أن البرتقال لم ينضج بعد كما يجب', en: 'That the oranges were not properly ripe yet' }],
             why: { ar: 'العد يعطي القلب وقتًا ليرى من حوله.', en: 'Counting gives the heart time to see who is around.' } }
         ]) },
 
@@ -343,7 +343,7 @@
             why: { ar: 'إيقاف اليدين أولًا يمنع الأذى قبل أن يقع.', en: 'Stopping the hands first prevents harm before it happens.' } },
           { correct: 0, q: { ar: 'لماذا لم تكتف سارة بما حققته في التدريب؟', en: 'Why was Sara not satisfied with what she managed at practice?' },
             options: [{ ar: 'لأنها أرادت أن تتوقف قبل أن يقولها أحد', en: 'She wanted to stop before anyone had to say it' }, { ar: 'لأن رنا لم تكلمها بعد التدريب', en: 'Rana did not talk to her after practice' }, { ar: 'لأن المدرب لم يلاحظ أنها توقفت', en: 'The coach did not notice she had stopped' }],
-            why: { ar: 'كانت تتوقف حين يناديها المدرب. وأرادت أن تصل إلى يوم تتوقف فيه وحدها، قبل أن يقولها أحد.', en: 'She was already stopping when the coach called out. She wanted to reach the day she would stop on her own, before anyone said it.' } }
+            why: { ar: 'كانت تتوقف حين يقولها لها مالك. وأرادت أن تصل إلى يوم تتوقف فيه وحدها، قبل أن يقولها أحد.', en: 'She was already stopping when Malik said it. She wanted to reach the day she would stop on her own, before anyone said it.' } }
         ]) },
 
       { title: { ar: 'القوي الحقيقي', en: 'The truly strong one' },
@@ -384,12 +384,12 @@
             'The team won by one point. After the match the player who had pushed her came and apologised, and Sara shook her hand. Uncle Yusuf came over and said: this time you got there before the word, Sara. And Malik said, laughing: I nearly said it, but you were faster than me this time!'
           ] },
         quiz: Q('monkey', 4, [
-          { correct: 0, q: { ar: 'ما الذي اختلف في البطولة عن مباراة التدريب الأولى؟', en: 'What was different at the tournament from the first practice match?' },
+          { correct: 0, q: { ar: 'ما الذي اختلف في البطولة عن مباراة التدريب في الفصل الأول؟', en: 'What was different at the tournament from the practice match in chapter one?' },
             options: [{ ar: 'توقفت بنفسها قبل أن يقولها أحد', en: 'She stopped herself before anyone said it' }, { ar: 'لم تدفعها أي لاعبة هذه المرة', en: 'No player pushed her this time' }, { ar: 'قال لها مالك «توقفي» في الوقت المناسب', en: 'Malik said "stop" just in time' }],
             why: { ar: 'هذا ملك النفس قبل الطلب، وبه صار الاندفاع قوة في الملعب.', en: 'This is self-mastery before being asked, and with it the rush became strength on the court.' } },
           { correct: 1, q: { ar: 'ماذا قالت سارة للحكمة بعد أن قامت؟', en: 'What did Sara say to the referee after she got up?' },
             options: [{ ar: 'صرخت بأن المنافسة تغش', en: 'She shouted that her opponent was cheating' }, { ar: 'قالت بصوت عادي: لقد دفعتني', en: 'She said in an ordinary voice: she pushed me' }, { ar: 'سكتت وعادت إلى مكانها', en: 'She kept quiet and went back to her place' }],
-            why: { ar: 'قالت سارة الحق كاملًا، بصوت لا يؤذي أحدًا.', en: 'Sara said all of what was true, in a voice that hurt no one.' } }
+            why: { ar: 'قالت سارة الحق كاملًا، بصوت لا يؤذي أحدًا.', en: 'Sara told the whole truth, in a voice that hurt no one.' } }
         ]) },
 
       { title: { ar: 'اعتذار لرنا', en: 'An apology to Rana' },
@@ -440,7 +440,7 @@
           ] },
         quiz: Q('human', 1, [
           { correct: 1, q: { ar: 'لماذا مسح يحيى الوجه الضاحك قبل أن يرسله؟', en: 'Why did Yahya delete the laughing face before sending it?' },
-            options: [{ ar: 'لأن أباه كان ينظر إلى هاتفه', en: 'Because his father was looking at his phone' }, { ar: 'لأنه تذكّر بكاء أخته حين سخرت منها البنات', en: 'Because he remembered his sister crying when the girls mocked her' }, { ar: 'لأن هشام طلب منه ألا يضحك', en: 'Because Hisham asked him not to laugh' }],
+            options: [{ ar: 'لأن أباه كان ينظر إلى هاتفه', en: 'Because his father was looking at his phone' }, { ar: 'لأنه تذكّر بكاء أخته حين سخرت منها البنات', en: 'Because he remembered his sister crying when the girls mocked her' }, { ar: 'لأن هشامًا طلب منه ألا يضحك', en: 'Because Hisham asked him not to laugh' }],
             why: { ar: 'من يتذكر ألم غيره يكفّ أذاه.', en: 'Whoever remembers another person\'s pain holds back from hurting.' } },
           { correct: 0, q: { ar: 'كيف شرح الأب أن الحديث يشمل المجموعة على الهاتف؟', en: 'How did the father explain that the hadith includes the group on the phone?' },
             options: [{ ar: 'قال إن اللسان اليوم يكتب أيضًا، والوجه الضاحك يجرح كالكلمة', en: 'He said the tongue types too today, and a laughing face wounds like a word' }, { ar: 'قال إن الذنب على من كتب النكتة وحده، لا على من ضحك', en: 'He said the blame is only on whoever wrote the joke, not on those who laughed' }, { ar: 'قال إن الأفضل أن يخرج يحيى من المجموعة ويرتاح', en: 'He said Yahya had better leave the group and be done with it' }],
@@ -532,11 +532,11 @@
           ] },
         quiz: Q('human', 5, [
           { correct: 2, q: { ar: 'ما الذي جعل يحيى يسأل نفسه إن كان «ألا يؤذي» يكفي؟', en: 'What made Yahya ask himself whether "not hurting" was enough?' },
-            options: [{ ar: 'أن ندى أخبرته أن زينب حزينة', en: 'Nada told him Zaynab was sad' }, { ar: 'أن المعلمة طلبت منه أن يرافقها', en: 'The teacher asked him to keep her company' }, { ar: 'أنه تذكّر العم منصور: ما كان أحد يؤذيه، وكان وحيدًا', en: 'He remembered Uncle Mansour: nobody was hurting him, and he was lonely' }],
+            options: [{ ar: 'أن ندى أخبرته أن زينب حزينة', en: 'Nada told him Zaynab was sad' }, { ar: 'أن المعلمة طلبت منه أن يرافقها', en: 'The teacher asked him to keep her company' }, { ar: 'أنه تذكّر العم منصورًا: ما كان أحد يؤذيه، وكان وحيدًا', en: 'He remembered Uncle Mansour: nobody was hurting him, and he was lonely' }],
             why: { ar: 'كان العم منصور لا يؤذيه أحد، ومع ذلك عاش وحيدًا. فعرف يحيى أن بعض الناس يحتاجون من يطرق بابهم.', en: 'Nobody ever hurt Uncle Mansour, and still he lived alone. Yahya realised that some people need someone to come knocking.' } },
           { correct: 0, q: { ar: 'ماذا فعل يحيى حين رأى ولدًا يقف وحده عند السور؟', en: 'What did Yahya do when he saw a boy standing alone by the wall?' },
             options: [{ ar: 'دعاه ليجلس معهم ويحل المسألة', en: 'He invited him to sit with them and solve the problem' }, { ar: 'أخبر المعلم ليبحث له عن أصدقاء', en: 'He told the teacher to find him some friends' }, { ar: 'انتظر أن يقترب الولد وحده', en: 'He waited for the boy to come over by himself' }],
-            why: { ar: 'سبق يحيى إلى الخير قبل أن يُطلب منه، وهذا أول باب الإبهام.', en: 'Yahya reached out with good before anyone asked him, and that is the first door of the thumb.' } }
+            why: { ar: 'سبق يحيى إلى الخير قبل أن يُطلب منه، وهذا أول باب الإبهام.', en: 'Yahya reached out with good before anyone asked him, and that is the first door to the thumb.' } }
         ]) }
     ]
   });
@@ -568,7 +568,7 @@
             why: { ar: 'هذه الدرجة الأولى في الإبهام: مبادرة بالخير قبل الطلب.', en: 'This is the first degree of the thumb: starting the good before being asked.' } },
           { correct: 2, q: { ar: 'ما السؤال الذي كتبته أسماء على الورقة المطوية؟', en: 'What question did Asma write on the folded note?' },
             options: [{ ar: 'هل يحتاج أبو سليم إلى مساعدة كل جمعة؟', en: 'Does Abu Salim need help every Friday?' }, { ar: 'لماذا لا يرتب الناس المسجد بعد الصلاة؟', en: 'Why do people not tidy the mosque after the prayer?' }, { ar: 'هل فرحت بشكر أبي سليم، أم بعمل الخير نفسه؟', en: 'Was she happy because Abu Salim thanked her, or because of the good deed itself?' }],
-            why: { ar: 'فرحت أسماء بشكر أبي سليم، ثم سألت نفسها: لمن كنتُ أعمل؟', en: 'Asma was glad of Abu Salim’s thanks, then asked herself who she had really been working for.' } }
+            why: { ar: 'فرحت أسماء بشكر أبي سليم، ثم سألت نفسها: لمن كنتُ أعمل؟', en: 'Asma was glad of Abu Salim\'s thanks, then asked herself who she had really been working for.' } }
         ]) },
 
       { title: { ar: 'الخير الخفي', en: 'The hidden good' },
@@ -587,7 +587,7 @@
           ] },
         quiz: Q('sabiq', 2, [
           { correct: 1, q: { ar: 'ما القاعدة الوحيدة للخير الخفي في دفتر أسماء؟', en: 'What was the only rule for the hidden good in Asma\'s notebook?' },
-            options: [{ ar: 'أن تكتب كل خير بعد أن تفعله', en: 'To write down each good deed after doing it' }, { ar: 'ألا تخبر به أحدًا، ولا حتى زياد', en: 'To tell nobody, not even Ziyad' }, { ar: 'أن تفعل خيرًا واحدًا كل أسبوع', en: 'To do one good deed every week' }],
+            options: [{ ar: 'أن تكتب كل خير بعد أن تفعله', en: 'To write down each good deed after doing it' }, { ar: 'ألا تخبر به أحدًا، ولا حتى زيادًا', en: 'To tell nobody, not even Ziyad' }, { ar: 'أن تفعل خيرًا واحدًا كل أسبوع', en: 'To do one good deed every week' }],
             why: { ar: 'الخير الخفي يعلّم القلب أن يعمل لله.', en: 'Hidden good teaches the heart to act for Allah.' } },
           { correct: 0, q: { ar: 'ماذا كتبت أسماء تحت سؤالها في مساء اليوم الثامن؟', en: 'What did Asma write under her question on the evening of the eighth day?' },
             options: [{ ar: '«عرفت»', en: '"Now I know"' }, { ar: '«لا أعرف بعد»', en: '"I don\'t know yet"' }, { ar: '«أسأل جدتي غدًا»', en: '"I\'ll ask Grandma tomorrow"' }],
@@ -633,10 +633,10 @@
           ] },
         quiz: Q('sabiq', 4, [
           { correct: 0, q: { ar: 'ما الذي تعلّمته أسماء من طريقة أمها مع زياد؟', en: 'What did Asma learn from the way her mother spoke to Ziyad?' },
-            options: [{ ar: 'أن اللوم يغلق الباب، والكلمة الطيبة تفتحه', en: 'That blame shuts the door, and a kind word opens it' }, { ar: 'أن زياد يحتاج إلى عقاب أشد', en: 'That Ziyad needed a stricter punishment' }, { ar: 'أن تترك زياد وحده حتى يهدأ', en: 'That she should leave Ziyad alone until he calmed down' }],
+            options: [{ ar: 'أن اللوم يغلق الباب، والكلمة الطيبة تفتحه', en: 'That blame shuts the door, and a kind word opens it' }, { ar: 'أن زيادًا يحتاج إلى عقاب أشد', en: 'That Ziyad needed a stricter punishment' }, { ar: 'أن تترك زيادًا وحده حتى يهدأ', en: 'That she should leave Ziyad alone until he calmed down' }],
             why: { ar: 'السابق يعين غيره بالكلمة الطيبة لا باللوم.', en: 'Someone racing to good helps others with kind words, not blame.' } },
           { correct: 2, q: { ar: 'لماذا بدأت أسماء اللعبة بقصة غضبها هي؟', en: 'Why did Asma start the game with a story of her own anger?' },
-            options: [{ ar: 'لتفوز في اللعبة من أول مرة', en: 'To win the game the very first time' }, { ar: 'لأن زياد رفض أن يبدأ', en: 'Because Ziyad refused to go first' }, { ar: 'ليرى زياد أنها تتمرن مثله', en: 'So Ziyad would see she was practising too' }],
+            options: [{ ar: 'لتفوز في اللعبة من أول مرة', en: 'To win the game the very first time' }, { ar: 'لأن زيادًا رفض أن يبدأ', en: 'Because Ziyad refused to go first' }, { ar: 'ليرى زياد أنها تتمرن مثله', en: 'So Ziyad would see she was practising too' }],
             why: { ar: 'هذه الدرجة الثانية: أن تعين غيرك على الصعود، بلا تكبر.', en: 'This is the second degree: helping others climb, without pride.' } }
         ]) },
 
@@ -712,7 +712,7 @@
           en: ['Reem came home with her eyes wide open.', 'She saw her grandma holding her back as she carried the bread basket.', 'Reem ran and said: "Let me carry it for you, Grandma!"', 'Her grandma laughed: "Who taught you that?" Reem said: "The bird!"'] },
         quiz: Q('zombie-kids', 5, [{ correct: 0, q: { ar: 'ماذا رأت ريم حين رجعت إلى البيت؟', en: 'What did Reem see when she came home?' },
           options: [{ ar: 'جدتها متعبة تحمل سلة الخبز', en: 'Her grandma, tired, carrying the bread basket' }, { ar: 'أمها تطبخ الغداء', en: 'Her mother cooking lunch' }, { ar: 'القطة نائمة على الباب', en: 'The cat asleep by the door' }],
-          why: { ar: 'رفعت ريم رأسها فرأت جدتها متعبة، والسلة ثقيلة في يدها. ومن هنا يبدأ البنصر: أن ترى حاجة غيرك.', en: 'Reem looked up and saw her grandmother tired, the basket heavy in her hand. This is where the ring finger begins: seeing someone else’s need.' } }]) }
+          why: { ar: 'رفعت ريم رأسها فرأت جدتها متعبة، والسلة ثقيلة في يدها. ومن هنا يبدأ البنصر: أن ترى حاجة غيرك.', en: 'Reem looked up and saw her grandmother tired, the basket heavy in her hand. This is where the ring finger begins: seeing someone else\'s need.' } }]) }
     ]
   });
 })();
@@ -738,7 +738,7 @@
       { title: { ar: 'انتظر وانظر', en: 'Wait and look' },
         body: { ar: ['جلست ماما بجانب فارس وقالت: «لنلعب لعبة».', '«قبل أن تأخذ شيئًا، عُدّ على أصابعك إلى عشرة».', '«وفي أثناء العدّ، انظر حولك: هل أخذ الجميع؟».', 'رفع فارس أصابعه العشرة وقال: «هذه لعبة سهلة!».'],
           en: ['Mama sat beside Faris and said: "Let\'s play a game."', '"Before you take something, count to ten on your fingers."', '"And while you count, look around: has everyone had some?"', 'Faris held up all ten fingers and said: "That\'s an easy game!"'] },
-        quiz: Q('pig-kids', 3, [{ correct: 0, q: { ar: 'إلى كم يعدّ فارس قبل أن يأخذ؟', en: 'How far does Faris count before he takes?' },
+        quiz: Q('pig-kids', 3, [{ correct: 0, q: { ar: 'إلى كم يعدّ فارس قبل أن يأخذ؟', en: 'How far does Faris count before he takes something?' },
           options: [{ ar: 'إلى عشرة', en: 'To ten' }, { ar: 'إلى ثلاثة', en: 'To three' }, { ar: 'إلى عشرين', en: 'To twenty' }],
           why: { ar: 'العدّ يعطينا وقتًا لنرى غيرنا.', en: 'Counting gives us time to see others.' } }]) },
       { title: { ar: 'واحدة لي وواحدة لكِ', en: 'One for me, one for you' },
@@ -763,7 +763,7 @@
     id: 'book-monkey-kids', stage: 'monkey', ages: '4-8', picture: true,
     title: { ar: 'جود والبرج الملوّن', en: 'Joud and the colourful tower' },
     chapters: [
-      { title: { ar: 'برج عال جدًّا', en: 'A very tall tower' },
+      { title: { ar: 'برج عالٍ جدًّا', en: 'A very tall tower' },
         body: { ar: [
             'بنت جود برجًا من المكعبات: أحمر، ثم أزرق، ثم أصفر.',
             'ووقفت على أطراف أصابعها، ووضعت المكعب الأخير.',
@@ -778,7 +778,7 @@
         quiz: Q('monkey-kids', 1, [
           { correct: 1, q: { ar: 'كيف وضعت جود المكعب الأخير؟', en: 'How did Joud put on the last block?' },
             options: [{ ar: 'صعدت على كرسي المطبخ', en: 'She climbed on a kitchen chair' }, { ar: 'وقفت على أطراف أصابعها', en: 'She stood on tiptoe' }, { ar: 'رفعها أبوها إلى أعلى', en: 'Her father lifted her up high' }],
-            why: { ar: 'تعبت جود في برجها حتى صار أطول منها، ففرحت به.', en: 'Joud worked on her tower until it was taller than her, so she was proud of it.' } }
+            why: { ar: 'تعبت جود في برجها حتى صار أطول منها، ففرحت به.', en: 'Joud worked on her tower until it was taller than her, so she was happy with it.' } }
         ]) },
 
       { title: { ar: 'طاخ!', en: 'Crash!' },
@@ -832,7 +832,7 @@
         quiz: Q('monkey-kids', 4, [
           { correct: 0, q: { ar: 'ماذا فعل عمر حين جلست جود وتنفست؟', en: 'What did Omar do when Joud sat and breathed?' },
             options: [{ ar: 'جلس مثلها ونفخ خدّيه', en: 'He sat like her and puffed his cheeks' }, { ar: 'أخذ المكعب الأحمر وهرب', en: 'He took the red block and crawled off' }, { ar: 'بكى ونادى أمه', en: 'He cried and called for Mum' }],
-            why: { ar: 'الصغار يقلّدون ما يرون. رأى عمر أخته تهدأ، فهدأ مثلها.', en: 'Little ones copy what they see. Omar saw his sister calm down, and calmed down like her.' } }
+            why: { ar: 'الصغار يقلّدون ما يرون. رأى عمر أخته تجلس وتتنفس، ففعل مثلها.', en: 'Little ones copy what they see. Omar saw his sister sit and breathe, and did the same.' } }
         ]) },
 
       { title: { ar: 'برج أجمل', en: 'A lovelier tower' },
@@ -881,7 +881,7 @@
         quiz: Q('human-kids', 1, [
           { correct: 0, q: { ar: 'ماذا قال العم سليم عن صوت صالح؟', en: 'What did Uncle Saleem say about Saleh\'s voice?' },
             options: [{ ar: 'أيقظ العصافير', en: 'It woke up the sparrows' }, { ar: 'عالٍ جدًّا في الصباح', en: 'It is too loud in the morning' }, { ar: 'يشبه صوت أبيه', en: 'It sounds like his father\'s' }],
-            why: { ar: 'سلّم صالح بصوت واضح، ففرح جاره وضحك.', en: 'Saleh greeted him in a clear voice, and his neighbour was glad and laughed.' } }
+            why: { ar: 'سلّم صالح بصوت واضح، ففرح جاره وابتسم.', en: 'Saleh greeted him in a clear voice, and his neighbour was glad and smiled.' } }
         ]) },
 
       { title: { ar: 'الأكياس الثقيلة', en: 'The heavy bags' },
@@ -937,7 +937,7 @@
             'So he switched off the screen, picked up the can and said to the cat: "The promise comes first!"'
           ] },
         quiz: Q('human-kids', 4, [
-          { correct: 2, q: { ar: 'ما الذي جعل صالح يتذكّر وعده؟', en: 'What made Saleh remember his promise?' },
+          { correct: 2, q: { ar: 'ما الذي جعل صالحًا يتذكّر وعده؟', en: 'What made Saleh remember his promise?' },
             options: [{ ar: 'نادته أمه من المطبخ', en: 'His mother called him from the kitchen' }, { ar: 'انتهت حلقة الكرتون', en: 'The cartoon episode ended' }, { ar: 'أوقعت القطة الإبريق', en: 'The cat knocked over the watering can' }],
             why: { ar: 'رأى صالح الإبريق الذي وضعه بنفسه، فقدّم وعده على الكرتون.', en: 'Saleh saw the can he had put there himself, and put his promise before the cartoon.' } }
         ]) },
@@ -961,7 +961,7 @@
         quiz: Q('human-kids', 5, [
           { correct: 0, q: { ar: 'ماذا فعل صالح بالزهرة الذابلة خلف الحائط؟', en: 'What did Saleh do with the drooping flower behind the wall?' },
             options: [{ ar: 'سقاها ولم يخبر أحدًا', en: 'He watered it and told no one' }, { ar: 'قطفها وأعطاها لأمه', en: 'He picked it and gave it to his mother' }, { ar: 'نقلها إلى الشمس', en: 'He moved it into the sun' }],
-            why: { ar: 'سقاها دون أن يطلب منه أحد، فتفتّحت حمراء. والخير الخفي يفتح باب الإبهام.', en: 'He watered it without being asked, and it opened red. Hidden kindness opens the door of the thumb.' } }
+            why: { ar: 'سقاها دون أن يطلب منه أحد، فتفتّحت حمراء. والخير الخفي يفتح باب الإبهام.', en: 'He watered it without being asked, and it opened red. Hidden kindness opens the door to the thumb.' } }
         ]) }
     ]
   });
@@ -1337,7 +1337,7 @@
             why: { ar: 'خُلقت الشهوة لفائدة، والرياضة أن تتحرك حين يحركها صاحبها وتقف حين يوقفها.', en: 'Desire was created for a purpose; training means it moves when its owner moves it and stops when he stops it.' } },
           { correct: 0, q: { ar: 'ماذا جمع زياد في الظرف بعد شهر؟', en: 'What had Ziyad gathered in the envelope after a month?' },
             options: [{ ar: 'ثمن دورة في البرمجة، وحذاء مريح لأمه', en: 'The price of a programming course, and comfortable shoes for his mother' }, { ar: 'ثمن الأسود والذهبي حين عاد إلى المخزون', en: 'The price of the black-and-gold pair when it came back in stock' }, { ar: 'ثمن حذاء كرة لبشر، وهدية لنادر', en: 'The price of football boots for Bishr, and a gift for Nader' }],
-            why: { ar: 'ما زال زياد يجمع المال بالحرص نفسه، لكنه صار يجمعه لدورة البرمجة ولحذاء أمه: «احْرِصْ عَلَى مَا يَنْفَعُكَ». وبقي سؤال النار في يده، وهو باب الوسطى.', en: 'Ziyad still saves with the same eagerness, but now it goes to a coding course and his mother’s shoes: "be eager for what benefits you". The fire in his hand is still a question, and it is the door to the middle finger.' } }
+            why: { ar: 'ما زال زياد يجمع المال بالحرص نفسه، لكنه صار يجمعه لدورة البرمجة ولحذاء أمه: «احْرِصْ عَلَى مَا يَنْفَعُكَ». وبقي سؤال النار في يده، وهو باب الوسطى.', en: 'Ziyad still saves with the same eagerness, but now it goes to a coding course and his mother\'s shoes: "be eager for what benefits you". The fire in his hand is still a question, and it is the door to the middle finger.' } }
         ]) }
     ]
   });
@@ -1465,9 +1465,9 @@
         quiz: Q('monkey-adult', 5, [
           { correct: 0, q: { ar: 'ماذا طلبت هبة حين سألتها رغد ماذا تريد؟', en: 'What did Hiba ask for when Raghad asked what she wanted?' },
             options: [{ ar: 'أن يتوقفوا عن تشغيل المقطع', en: 'That they stop playing the clip' }, { ar: 'أن تعتذر رغد في مقطع للجميع', en: 'That Raghad apologise in a clip for everyone' }, { ar: 'أن تبتعد عنها رغد بقية السنة', en: 'That Raghad keep away from her for the rest of the year' }],
-            why: { ar: 'سألت رغد قبل أن تصلح، فأصلحت ما تحتاجه هبة، وحفظت وجهها.', en: 'Raghad asked before she repaired, so she mended what Hiba needed, and spared her face.' } },
+            why: { ar: 'سألت رغد قبل أن تصلح، فأصلحت ما تحتاجه هبة، وحفظت وجهها.', en: 'Raghad asked before she repaired, so she mended what Hiba needed, and spared her further exposure.' } },
           { correct: 1, q: { ar: 'أي درجات الغضب محمودة عند الغزالي؟', en: 'Which degree of anger does al-Ghazali praise?' },
-            options: [{ ar: 'التفريط، أن يفقد الإنسان غضبه', en: 'Deficiency, losing one\'s anger' }, { ar: 'الاعتدال بين التفريط والإفراط', en: 'Balance, between deficiency and excess' }, { ar: 'الإفراط، إذا كان الغضب للحق', en: 'Excess, when the anger is for what is right' }],
+            options: [{ ar: 'التفريط، أن يفقد الإنسان غضبه', en: 'Deficiency, losing one\'s anger' }, { ar: 'الاعتدال بين التفريط والإفراط', en: 'Balance between deficiency and excess' }, { ar: 'الإفراط، إذا كان الغضب للحق', en: 'Excess, when the anger is for what is right' }],
             why: { ar: 'غضبت رغد لهبة بقدر، وقالت الحق باسمها، وكفاها على ركبتيها. ومن يسلم الناس من لسانه ويده يقف عند باب السبابة.', en: 'Raghad was angry for Hiba in due measure, spoke up under her own name, palms on her knees. Whoever keeps people safe from their tongue and hand stands at the door of the index finger.' } }
         ]) }
     ]
@@ -1518,7 +1518,7 @@
             'On Sunday after asr Layth stood at the door of Ustadh Fuad\'s room at the mosque. When the Ustadh saw him he said: "Glad to see you well." Layth said quickly, before he could back out: "I didn\'t have a fever, Ustadh. I went to the match, and I lied to you." Ustadh Fuad was silent for a long time. Then he opened his drawer, took out a sheet of paper folded many times over, and handed it to him: "This is Yusuf\'s sheet. He left it for you at the door. As for whether he believes you next Saturday, that is something you will have to earn." Layth unfolded it on the way home: every fraction solved, and at the bottom, in slanting handwriting: "For Layth."'
           ] },
         quiz: Q('human-adult', 2, [
-          { correct: 2, q: { ar: 'ماذا عدّ ليث على أصابعه ليلة النهائي؟', en: 'What did Layth count on his fingers on the night of the final?' },
+          { correct: 2, q: { ar: 'ماذا عدّ ليث على أصابعه في الليلة التي تلت النهائي؟', en: 'What did Layth count on his fingers on the night after the final?' },
             options: [{ ar: 'الركلات التي صدّها في النهائي', en: 'The shots he saved in the final' }, { ar: 'السبوت الباقية حتى آخر الفصل', en: 'The Saturdays left until the end of term' }, { ar: 'خصلتين من حديث «آية المنافق» في رسالة واحدة', en: 'Two traits from the hadith on "the signs of the hypocrite" in one message' }],
             why: { ar: 'رأى في رسالة واحدة وعدًا أخلفه وكلامًا كذب فيه، فبدأت نفسه تلومه.', en: 'In one message he saw a promise broken and a word that was a lie, and his soul began to reproach him.' } },
           { correct: 1, q: { ar: 'ماذا أعطى الأستاذ فؤاد ليثًا بعد أن اعترف؟', en: 'What did Ustadh Fuad give Layth after he owned up?' },
@@ -1646,7 +1646,7 @@
             options: [{ ar: '«بلا وجوه وبلا أبواب، وأنا آخذ المخزن»', en: '"No faces and no doors, and I\'ll take the storeroom"' }, { ar: '«انشري مقطعي القديم مع مقطعكِ الجديد»', en: '"Post my old clip along with your new one"' }, { ar: '«احذفي مقطع الأرز، فهو للمدح لا للخير»', en: '"Delete the rice clip, it is for praise, not for good"' }],
             why: { ar: 'تركت الضوء لصاحبتها ولم تحكم على نيتها، واختارت العمل الذي لا يراه أحد.', en: 'She left the spotlight to her friend without judging her intention, and chose the work nobody sees.' } },
           { correct: 2, q: { ar: 'ماذا يُروى في نزول آيات سورة الإنسان، كما حكت المعلمة؟', en: 'What is narrated about the verses of Surat al-Insan, as the teacher told it?' },
-            options: [{ ar: 'أن قومًا أطعموا الفقراء يوم العيد، فشكرتهم المدينة كلها', en: 'That some people fed the poor on Eid, and the whole city thanked them' }, { ar: 'أن رجلًا تصدق بماله كله في يوم واحد، ثم أخفى ذلك', en: 'That a man gave away all his wealth in a single day, then hid it' }, { ar: 'أن عليًّا وفاطمة عليهما السلام أعطوا إفطارهم ثلاث ليال، وأفطروا على الماء', en: 'That Ali and Fatima, peace be upon them, gave away their iftar three evenings and broke their fast on water' }],
+            options: [{ ar: 'أن قومًا أطعموا الفقراء يوم العيد، فشكرتهم المدينة كلها', en: 'That some people fed the poor on Eid, and the whole city thanked them' }, { ar: 'أن رجلًا تصدق بماله كله في يوم واحد، ثم أخفى ذلك', en: 'That a man gave away all his wealth in a single day, then hid it' }, { ar: 'أن عليًّا وفاطمة عليهما السلام وأهل بيتهما أعطوا إفطارهم ثلاث ليال، وأفطروا على الماء', en: 'That Ali and Fatima, peace be upon them, and their household gave away their iftar three evenings and broke their fast on water' }],
             why: { ar: 'أعطوا ما يحبون، ولم يريدوا جزاءً ولا شكورًا.', en: 'They gave what they loved and wanted neither reward nor thanks.' } }
         ]) },
 
@@ -1787,7 +1787,7 @@ window.AKHLAQ_BQ = function (bid, ci, list) {
             why: { ar: 'ست ساعات وعشرون دقيقة كانت رقم اليوم الواحد، وفي الأسبوع تقارب يومين كاملين.', en: 'Six hours twenty was the figure for one day; over a week it comes close to two whole days.' } },
           { correct: 2, q: { ar: 'ما السؤال الذي أرادت المعلمة أن يأخذه التلاميذ إلى البيت؟', en: 'What question did the teacher want the pupils to take home?' },
             options: [{ ar: 'كم ساعة قضيتم على الهاتف؟', en: 'How many hours did you spend on the phone?' }, { ar: 'ماذا شاهدتم في هذه الساعات؟', en: 'What did you watch in those hours?' }, { ar: 'في هذه الساعات كلها، أين كنتم أنتم؟', en: 'In all those hours, where were you?' }],
-            why: { ar: 'حسب التلاميذ ساعاتهم أمام الشاشة في دقيقة. أما سؤال المعلمة فأخذوه معهم إلى البيت: أين كانوا هم في تلك الساعات كلها؟', en: 'The pupils added up their screen hours in a minute. The teacher’s question went home with them: where had they themselves been in all those hours?' } }
+            why: { ar: 'حسب التلاميذ ساعاتهم أمام الشاشة في دقيقة. أما سؤال المعلمة فأخذوه معهم إلى البيت: أين كانوا هم في تلك الساعات كلها؟', en: 'The pupils added up their screen hours in a minute. The teacher\'s question went home with them: where had they themselves been in all those hours?' } }
         ]) },
       { title: { ar: 'يوم بلا شحن', en: 'A day without charge' },
         body: {
@@ -1859,7 +1859,7 @@ window.AKHLAQ_BQ = function (bid, ci, list) {
             why: { ar: 'العينان المستيقظتان ترَيان الناس.', en: 'Waking eyes see people.' } },
           { correct: 2, q: { ar: 'ما الذي أسهر سلمى في آخر الكتاب؟', en: 'What kept Salma awake at the end of the book?' },
             options: [{ ar: 'هاتفها، لأنها أخذته إلى غرفتها من جديد', en: 'Her phone, because she had taken it back into her room' }, { ar: 'غضبها من أمها', en: 'Her anger with her mother' }, { ar: 'رغبة قوية في هاتف جديد، وهاتفها يعمل جيدًا', en: 'A strong wish for a new phone, though her own worked well' }],
-            why: { ar: 'صارت سلمى ترى رغبتها في الهاتف بوضوح، وهاتفها يعمل جيدًا. وماذا تفعل بهذه الرغبة؟ هذا سؤال البنصر.', en: 'Salma could now see her wish for a new phone clearly, though hers worked fine. What to do with that wish is the ring finger’s question.' } }
+            why: { ar: 'صارت سلمى ترى رغبتها في الهاتف بوضوح، وهاتفها يعمل جيدًا. وماذا تفعل بهذه الرغبة؟ هذا سؤال البنصر.', en: 'Salma could now see her wish for a new phone clearly, though hers worked fine. What to do with that wish is the ring finger\'s question.' } }
         ]) }
     ]
   });
@@ -2096,7 +2096,7 @@ window.AKHLAQ_BQ = function (bid, ci, list) {
           ] },
         quiz: Q('monkey-2', 4, [
           { correct: 0, q: { ar: 'لماذا اعتذرت شهد لنوال مع أن نوال بدأت؟', en: 'Why did Shahd apologise to Nawal though Nawal started it?' },
-            options: [{ ar: 'لأن خطأ نوال لا يجعل كلامها صوابًا', en: 'Nawal\'s mistake did not make her own words right' }, { ar: 'لأن المعلمة طلبت منها ذلك', en: 'The teacher asked her to' }, { ar: 'لأن ديما اشترطت ذلك لتسامحها', en: 'Dima made it a condition of forgiving her' }],
+            options: [{ ar: 'لأن خطأ نوال لا يجعل كلامها هي صوابًا', en: 'Nawal\'s mistake did not make her own words right' }, { ar: 'لأن المعلمة طلبت منها ذلك', en: 'The teacher asked her to' }, { ar: 'لأن ديما اشترطت ذلك لتسامحها', en: 'Dima made it a condition of forgiving her' }],
             why: { ar: 'كل واحد مسؤول عن كلماته هو.', en: 'Each person answers for their own words.' } },
           { correct: 2, q: { ar: 'أين أرسلت شهد اعتذارها لنوال؟', en: 'Where did Shahd send her apology to Nawal?' },
             options: [{ ar: 'في المجموعة أمام الجميع', en: 'In the group in front of everyone' }, { ar: 'في ورقة وضعتها في حقيبة نوال', en: 'In a note slipped into Nawal\'s bag' }, { ar: 'في رسالة خاصة بعد ثلاث دقائق', en: 'In a private message, after three minutes' }],
@@ -2258,7 +2258,7 @@ window.AKHLAQ_BQ = function (bid, ci, list) {
             why: { ar: 'كان لكل واحد في الفريق مكان حقيقي.', en: 'Every member of the team had a real place in it.' } },
           { correct: 1, q: { ar: 'ماذا فعل معاذ حين رأى إيادًا في المكتبة؟', en: 'What did Muadh do when he saw Iyad in the library?' },
             options: [{ ar: 'أخبر المعلم أن إيادًا يحتاج دروس تقوية', en: 'He told the teacher Iyad needed extra lessons' }, { ar: 'جلس بجانبه ليقرآ معًا دون أن يطلب منه أحد', en: 'He sat beside him to read together, without anyone asking' }, { ar: 'أعطاه دفترًا فيه كلمات المشروع', en: 'He gave him a notebook with the project words' }],
-            why: { ar: 'الخير قبل أن يُطلب هو باب الإبهام.', en: 'Good done before anyone asks is the door of the thumb.' } }
+            why: { ar: 'الخير قبل أن يُطلب هو باب الإبهام.', en: 'Good done before anyone asks is the door to the thumb.' } }
         ]) }
     ]
   });
@@ -2318,7 +2318,7 @@ window.AKHLAQ_BQ = function (bid, ci, list) {
             why: { ar: 'لم تكتب اسمها، لأن خيرها لله لا للناس.', en: 'She left out her name, because her good was for Allah, not for people.' } },
           { correct: 2, q: { ar: 'بماذا دعت الحاجة نفيسة لمن وضع المصباح؟', en: 'What did Hajja Nafisa pray for whoever left the lamp?' },
             options: [{ ar: 'أن تعرف من هو لتشكره', en: 'That she would find out who it was, to thank them' }, { ar: 'أن يُصلَح المصباح القديم قريبًا', en: 'That the old lamp would soon be fixed' }, { ar: 'أن يجزيه الله خيرًا وينوّر قلبه', en: 'That Allah reward them and light their heart' }],
-            why: { ar: 'دعاء من لا يعرفكِ في ظهر الغيب أجمل من الشكر.', en: 'A prayer from someone who does not know you is lovelier than thanks.' } }
+            why: { ar: 'دعاء من لا يعرفكِ في ظهر الغيب أجمل من الشكر.', en: 'A prayer made for you in your absence, by someone who does not know you, is lovelier than thanks.' } }
         ]) },
 
       { title: { ar: 'سباق مع يزن', en: 'A race with Yazan' },
@@ -2391,8 +2391,8 @@ window.AKHLAQ_BQ = function (bid, ci, list) {
           { correct: 1, q: { ar: 'ماذا قال الأب عما فوق الإبهام؟', en: 'What did her father say is above the thumb?' },
             options: [{ ar: 'جائزة لمن أكمل الأصابع كلها', en: 'A prize for whoever completes all the fingers' }, { ar: 'نور هو هدي الأنبياء عليهم السلام', en: 'A light: the guidance of the prophets, peace be upon them' }, { ar: 'درجة أخيرة يصل إليها من يجتهد', en: 'A last rank that whoever strives will reach' }],
             why: { ar: 'النور فوق الإبهام هو نور الهداية التي أتى بها الأنبياء عليهم السلام، نمشي في ضوئه ولا ينتهي.', en: 'The light above the thumb is the guidance the prophets, peace be upon them, brought; we walk by it, and it does not run out.' } },
-          { correct: 0, q: { ar: 'لماذا لم تقل الحاجة نفيسة إنها تعرف السر؟', en: 'Why did Hajja Nafisa not say she knew the secret?' },
-            options: [{ ar: 'لتحفظ السر كما حفظته دانة', en: 'To keep the secret as Dana had kept it' }, { ar: 'لأنها لم تعرف من كان يضع الخبز', en: 'Because she did not know who left the bread' }, { ar: 'لأنها أرادت أن تسأل أم دانة أولًا', en: 'Because she wanted to ask Dana\'s mother first' }],
+          { correct: 0, q: { ar: 'كما أحسّت دانة، لماذا اختارت الحاجة نفيسة ألا تقول إنها تعرف؟', en: 'As Dana sensed it, why did Hajja Nafisa choose not to say she knew?' },
+            options: [{ ar: 'لتحفظ السر كما حفظته دانة', en: 'To keep the secret as Dana had kept it' }, { ar: 'لأنها نسيت أمر الخبز', en: 'Because she had forgotten about the bread' }, { ar: 'لأنها أرادت أن تسأل أم دانة أولًا', en: 'Because she wanted to ask Dana\'s mother first' }],
             why: { ar: 'ستر الخير الخفي أدب جميل من الطرفين.', en: 'Keeping hidden good hidden is a fine courtesy on both sides.' } }
         ]) }
     ]
@@ -2416,7 +2416,7 @@ window.AKHLAQ_FAMILY({
       { ar: 'ماذا رأى طارق حين انقطعت الكهرباء ولم يكن رآه من قبل؟', en: 'What did Tariq see when the power went out that he had never seen before?' },
       { ar: 'ما الشيء الجميل في بيتنا أو في يومنا الذي قد نمر به دون أن ننتبه؟', en: 'What lovely thing in our home or our day might we pass without noticing?' }
     ],
-    act: { ar: 'مساء بلا شاشات مرة في الأسبوع: نطفئ الأجهزة ساعة، ونجلس معًا، ويحكي كل واحد عن نعمة رآها اليوم.', en: 'One screen-free evening this week: we switch devices off for an hour, sit together, and each tells of a blessing they noticed today.' }
+    act: { ar: 'مساء بلا شاشات مرة في الأسبوع: نطفئ الأجهزة ساعة، ونجلس معًا، ويحكي كل واحد عن نعمة رآها اليوم.', en: 'One screen-free evening a week: we switch devices off for an hour, sit together, and each tells of a blessing they noticed today.' }
   },
   'book-pig': {
     q: [
@@ -2436,7 +2436,7 @@ window.AKHLAQ_FAMILY({
   },
   'book-human': {
     q: [
-      { ar: 'لماذا نسي يحيى وعده لندى؟ وماذا شعرت ندى؟', en: 'Why did Yahya forget his promise to Nada? How did Nada feel?' },
+      { ar: 'لماذا نسي يحيى وعده لندى؟ وبماذا شعرت ندى؟', en: 'Why did Yahya forget his promise to Nada? How did Nada feel?' },
       { ar: 'ما العادة الصغيرة التي اختارها يحيى؟ وما العادة الصغيرة التي يمكن أن يختارها كل واحد منا؟', en: 'What small habit did Yahya choose? What small habit could each of us choose?' },
       { ar: 'متى وعدنا وعدًا ووفينا به رغم أنه كان صعبًا؟', en: 'When did we make a promise and keep it even though it was hard?' }
     ],
@@ -2464,15 +2464,15 @@ window.AKHLAQ_FAMILY({
   },
   'book-pig-kids': {
     q: [
-      { ar: 'كيف شعرت لمى حين رأت الصحن فارغًا؟', en: 'How did Lama feel when she saw the plate nearly empty?' },
-      { ar: 'لنلعب لعبة فارس: إلى كم نعدّ قبل أن نأخذ؟', en: 'Let\'s play Faris\'s game: how far do we count before we take?' },
-      { ar: 'ماذا شعر فارس حين أعطى أخته القطعة؟', en: 'How did Faris feel when he gave his sister the piece?' }
+      { ar: 'كيف شعرت لمى حين رأت في الصحن قطعة صغيرة جدًّا؟', en: 'How did Lama feel when she saw only a tiny piece left on the plate?' },
+      { ar: 'لنلعب لعبة فارس: إلى كم نعدّ قبل أن نأخذ؟', en: 'Let\'s play Faris\'s game: how far do we count before we take something?' },
+      { ar: 'بماذا شعر فارس حين أعطى أخته القطعة؟', en: 'How did Faris feel when he gave his sister the piece?' }
     ],
     act: { ar: 'كعكة القسمة: نصنع معًا كعكة صغيرة أو نشتري فاكهة، ويقسمها الصغير بيده على الجميع، ويأخذ نصيبه في الآخر.', en: 'The sharing cake: we make a small cake or buy some fruit together, and the youngest shares it out by hand to everyone, taking their own piece last.' }
   },
   'book-monkey-kids': {
     q: [
-      { ar: 'ماذا شعرت جود حين وقع البرج؟ وماذا أرادت يدها أن تفعل؟', en: 'How did Joud feel when the tower fell? What did her hand want to do?' },
+      { ar: 'بماذا شعرت جود حين وقع البرج؟ وماذا أرادت يدها أن تفعل؟', en: 'How did Joud feel when the tower fell? What did her hand want to do?' },
       { ar: 'ماذا فعلت جود لتهدأ؟ لنجرب معًا مثل عمر: نجلس، وننفخ نفسًا طويلًا.', en: 'What did Joud do to calm down? Let\'s try it together like Omar: we sit and blow out one long breath.' },
       { ar: 'قلّد عمر أخته حين هدأت. من في بيتنا يقلّدنا؟ وماذا نحب أن يرى منا؟', en: 'Omar copied his sister when she calmed down. Who copies us at home? What would we like them to see us do?' }
     ],
@@ -2480,7 +2480,7 @@ window.AKHLAQ_FAMILY({
   },
   'book-human-kids': {
     q: [
-      { ar: 'ماذا قال صالح حين رأى العم سليم؟ ومن نبدؤه نحن بالسلام غدًا؟', en: 'What did Saleh say when he saw Uncle Saleem? Whom shall we greet first tomorrow?' },
+      { ar: 'ماذا قال صالح حين رأى العم سليمًا؟ ومن نبدؤه نحن بالسلام غدًا؟', en: 'What did Saleh say when he saw Uncle Saleem? Whom shall we greet first tomorrow?' },
       { ar: 'لماذا وضع صالح الإبريق بجانب الباب؟ وماذا نضع نحن حتى لا ننسى وعدًا؟', en: 'Why did Saleh put the watering can by the door? What could we put out so we do not forget a promise?' },
       { ar: 'من الجار الذي نحب أن نسلّم عليه أو نساعده هذا الأسبوع؟', en: 'Which neighbour would we like to greet or help this week?' }
     ],
@@ -2525,7 +2525,7 @@ window.AKHLAQ_FAMILY({
   'book-human-adult': {
     q: [
       { ar: 'قال ليث «نعم» في ثانيتين، ثم غطّاها بكذبة في سطر. ما الوعود السريعة التي قلناها، كبارًا وصغارًا، هذا الشهر؟ وأيها ما زال صاحبه ينتظر؟', en: 'Layth said "yes" in two seconds, then covered it with a one-line lie. What quick promises have we made this month, adults and young people alike? Which of them is someone still waiting for?' },
-      { ar: 'قال ليث للأستاذ فؤاد: «ما كانت عندي حرارة». متى اعترفنا بخطأ وكان الاعتراف أثقل من العذر؟ وماذا حدث بعده؟', en: 'Layth told Ustadh Fuad: "I didn\'t have a fever." When did we own up to a mistake when the confession was heavier than the excuse? What happened afterwards?' },
+      { ar: 'قال ليث للأستاذ فؤاد: «ما كانت عندي حرارة». متى اعترفنا بخطأ وكان الاعتراف أثقل من العذر؟ وماذا حدث بعده؟', en: 'Layth told Ustadh Fuad: "I didn\'t have a fever." When did we own up to a mistake even though confessing was heavier than making an excuse? What happened afterwards?' },
       { ar: 'كتب ليث درجات عادلة في ورقة لا يراها أحد، ودفع ثمنها مع صاحبه. أين يُسأل كل واحد منا عن جهد غيره: في البيت، أو المدرسة، أو العمل؟', en: 'Layth wrote fair marks on a form nobody would see, and paid for it with his friend. Where is each of us asked about the effort of others: at home, at school, or at work?' }
     ],
     act: { ar: 'نعم بعد ليلة: نتفق هذا الأسبوع على أن كل وعد غير عاجل، من الكبار للصغار ومن الصغار للكبار، يُجاب عنه بعد أن ننظر في وقتنا: «أخبرك غدًا». وما وعدنا به نكتبه على ورقة على باب الثلاجة، ومن تأخر في وعد يعتذر بلا عذر جاهز، ويحدد موعدًا جديدًا. والكبار يبدؤون.', en: 'Yes after a night: this week we agree that every promise that is not urgent, from adults to children and from children to adults, is answered only after we check our time: "I\'ll tell you tomorrow." What we promise goes on a sheet on the fridge door, and whoever is late with a promise apologises without a ready-made excuse and sets a new time. The adults go first.' }

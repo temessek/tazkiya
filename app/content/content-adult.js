@@ -20,9 +20,9 @@ window.AKHLAQ_CONTENT_ADULT = {
     {
       title: { ar: "التزكية عمل يومي", en: "Purification is daily work" },
       body: {
-        ar: "قال الله تعالى: ﴿قَدْ أَفْلَحَ مَنْ زَكَّاهَا﴾ (الشمس 91:9). تقرأ قصة أو مقالة من حياتك اليومية، وتختبر فهمك، وتبدأ بخطوة صغيرة تكررها سبعة أيام حتى تصير عادة.",
-        ar_f: "قال الله تعالى: ﴿قَدْ أَفْلَحَ مَنْ زَكَّاهَا﴾ (الشمس 91:9). تقرئين قصة أو مقالة من حياتك اليومية، وتختبرين فهمك، وتبدئين بخطوة صغيرة تكررينها سبعة أيام حتى تصير عادة.",
-        en: "Allah says, in meaning: whoever purifies it has succeeded (ash-Shams 91:9). You read a story or an article from everyday life, check your understanding, and begin with a small step repeated for seven days until it becomes a habit."
+        ar: "قال الله تعالى: ﴿قَدْ أَفْلَحَ مَنْ زَكَّاهَا﴾ (الشمس 91:9). تقرأ قصة أو مقالة من حياتك اليومية، وتختبر فهمك، وتبدأ بخطوة صغيرة تكررها سبعة أيام، ثم تداوم عليها حتى تصير عادة.",
+        ar_f: "قال الله تعالى: ﴿قَدْ أَفْلَحَ مَنْ زَكَّاهَا﴾ (الشمس 91:9). تقرئين قصة أو مقالة من حياتك اليومية، وتختبرين فهمك، وتبدئين بخطوة صغيرة تكررينها سبعة أيام، ثم تداومين عليها حتى تصير عادة.",
+        en: "Allah says, in meaning: whoever purifies it has succeeded (ash-Shams 91:9). You read a story or an article from everyday life, check your understanding, and begin with a small step you repeat for seven days, then keep it up until it becomes a habit."
       }
     }
   ],
@@ -30,7 +30,7 @@ window.AKHLAQ_CONTENT_ADULT = {
     { id: "ad01", stage: "zombie", ar: "لا هاتف في أول عشر دقائق بعد الاستيقاظ.", en: "No phone in the first ten minutes after waking." },
     { id: "ad02", stage: "zombie", ar: "أتأمل في صلاة اليوم معنى آية واحدة.", en: "In today's prayers, reflect on the meaning of one verse." },
     { id: "ad03", stage: "zombie", ar: "أبدأ عملي اليوم بجملة نية.", en: "Begin today's work with a sentence of intention." },
-    { id: "ad04", stage: "zombie", ar: "قبل النوم أحاسب نفسي دقيقتين: ماذا قرّبني اليوم من الله، وماذا أبعدني؟", en: "Before sleep, review yourself for two minutes: what brought me closer to Allah today, and what took me further away?" }
+    { id: "ad04", stage: "zombie", ar: "قبل النوم أحاسب نفسي دقيقتين: ماذا قرّبني اليوم من الله، وماذا أبعدني؟", en: "Before sleep, spend two minutes reviewing yourself: what brought you closer to Allah today, and what took you further away?" }
   ]
 };
 
@@ -570,7 +570,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.zombie = {
         { ar: "لأن أباها كان يقاطعها ليصحّح طريقة كلامها", en: "Because her father kept interrupting to correct the way she spoke" },
         { ar: "لأن أمها طلبت منها ألا تشغل أباها وقت العشاء", en: "Because her mother asked her not to bother her father at dinner" }
       ],
-      why: { ar: "كان يسمعها وعيناه في الهاتف، فإذا سألته بعدها لم يذكر شيئًا مما قالت. فصارت تحكي لمن يحفظ.", en: "He listened with his eyes on the phone, and when she asked him later he remembered nothing she had said. So she started telling the one who did." }
+      why: { ar: "كان يسمعها وعيناه في الهاتف، فلما سألها في الأسبوع التالي عن صديقتها قالت: حكيت لك من قبل. فصارت تحكي لمن يسمع.", en: "He listened with his eyes on the phone, so when he asked about her friend the next week she said: I told you already. After that she told the one who listened." }
     },
     {
       id: "az-q11", readingId: "az-r7", type: "comprehension", correct: 0,
@@ -741,9 +741,9 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
         en: "Before any purchase today, ask yourself two questions: do I really need it? And would I buy it if there were no offer on it?"
       },
       week: {
-        ar: "سبعة أيام يبقى فيها كل ما تريد شراءه، عدا الضروري، في السلة يومين قبل أن تقرر. وفي الطعام، قم عن المائدة وفيك بقية من شهية.",
-        ar_f: "سبعة أيام يبقى فيها كل ما تريدين شراءه، عدا الضروري، في السلة يومين قبل أن تقرري. وفي الطعام، قومي عن المائدة وفيك بقية من شهية.",
-        en: "For seven days, everything you want to buy, apart from essentials, waits two days in the basket before you decide. At meals, get up while you still have some appetite."
+        ar: "سبعة أيام يبقى فيها كل ما تريد شراءه، عدا الضروري، في السلة ثلاثة أيام قبل أن تقرر. وفي الطعام، قم عن المائدة وفيك بقية من شهية.",
+        ar_f: "سبعة أيام يبقى فيها كل ما تريدين شراءه، عدا الضروري، في السلة ثلاثة أيام قبل أن تقرري. وفي الطعام، قومي عن المائدة وفيك بقية من شهية.",
+        en: "For seven days, everything you want to buy, apart from essentials, waits three days in the basket before you decide. At meals, get up while you still have some appetite."
       },
       habit: {
         ar: "حين تشتهي ما في أيدي الناس، فاجعل عادتك ما أرشد إليه النبي صلى الله عليه وآله وسلم: «انْظُرُوا إِلَى مَنْ أَسْفَلَ مِنْكُمْ وَلاَ تَنْظُرُوا إِلَى مَنْ هُوَ فَوْقَكُمْ فَهُوَ أَجْدَرُ أَنْ لاَ تَزْدَرُوا نِعْمَةَ اللَّهِ» (صحيح مسلم 2963).",
@@ -760,7 +760,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
         id: "ap-d2q", type: "situation", readingId: null, correct: 1,
         q: {
           ar: "وصلتك رسالة: «خصم 50% لمدة ساعتين فقط» على جهاز عندك مثله ويعمل جيدًا. ما الأقرب إلى العلاج؟",
-          en: "A message arrives: «50% off for two hours only» on a device you already own, and yours works well. What is closest to the cure?"
+          en: "A message arrives: «50% off for two hours only» on a device just like one you already have, which works fine. What is closest to the cure?"
         },
         options: [
           { ar: "أشتريه قبل أن ينتهي العرض", en: "Buy it before the offer ends" },
@@ -802,8 +802,8 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
         en: "Today, choose one job at home that someone else usually does, and do it yourself without being asked."
       },
       week: {
-        ar: "سبعة أيام لا تؤجل فيها عملًا يأخذ أقل من خمس دقائق: رسالة أمك، وما استعملته يعود إلى مكانه، والصغير يُنجز فور تذكّره.",
-        ar_f: "سبعة أيام لا تؤجلين فيها عملًا يأخذ أقل من خمس دقائق: رسالة أمك، وما استعملتِه يعود إلى مكانه، والصغير يُنجز فور تذكّره.",
+        ar: "سبعة أيام لا تؤجل فيها عملًا يأخذ أقل من خمس دقائق: رسالة أمك، وما استعملته يعود إلى مكانه، والعمل الصغير يُنجز فور تذكّره.",
+        ar_f: "سبعة أيام لا تؤجلين فيها عملًا يأخذ أقل من خمس دقائق: رسالة أمك، وما استعملتِه يعود إلى مكانه، والعمل الصغير يُنجز فور تذكّره.",
         en: "For seven days, put off nothing that takes under five minutes: your mother's message, putting back what you used, doing the small thing the moment you remember it."
       },
       habit: {
@@ -1365,12 +1365,12 @@ window.AKHLAQ_CONTENT_ADULT.stages.monkey = {
         ar: [
           "في اجتماعات القسم كان فراس يقاطع كل من يتكلم: «فهمتك، فهمتك»، ثم يعرض فكرته.",
           "وفي آخر أحد الاجتماعات قرأ المدير الخلاصة بصوت عالٍ، فإذا الحل الذي دافع عنه فراس عشرين دقيقة هو الحل الذي بدأ زميله سليم يقترحه في أول الاجتماع، قبل أن يقطعه فراس.",
-          "في الاجتماع التالي وضع فراس أمامه ورقة وقلمًا، وكلما خطرت له فكرة كتبها وانتظر. وبعد الاجتماع وقف سليم عند باب مكتبه وقال: «هذه أول مرة أكمل فيها فكرة أمامك»."
+          "في الاجتماع التالي وضع فراس أمامه ورقة وقلمًا، وكلما خطرت له فكرة كتبها وانتظر. وبعد الاجتماع وقف سليم عند باب مكتب فراس وقال: «هذه أول مرة أكمل فيها فكرة أمامك»."
         ],
         en: [
           "In department meetings Firas interrupted everyone who spoke: «I get it, I get it», then put forward his own idea.",
           "At the end of one meeting the manager read out the summary, and the solution Firas had argued for twenty minutes turned out to be the very one his colleague Salim had started to propose at the beginning, before Firas cut him off.",
-          "At the next meeting Firas put a sheet of paper and a pen in front of him, and whenever an idea came to him he wrote it down and waited. Afterwards Salim stopped at the door of his office and said: «That's the first time I've finished an idea in front of you»."
+          "At the next meeting Firas put a sheet of paper and a pen in front of him, and whenever an idea came to him he wrote it down and waited. Afterwards Salim stopped at the door of Firas's office and said: «That's the first time I've finished an idea in front of you»."
         ]
       },
       step: {
@@ -1866,7 +1866,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.monkey = {
         { ar: "أمر أن يُخرج من المسجد فلا يعود إليه", en: "He ordered him out of the mosque, never to return" },
         { ar: "تركه يمضي، ولم يكلمه في الأمر", en: "He let him go and said nothing to him about it" }
       ],
-      why: { ar: "«إِنَّمَا هِيَ لِذِكْرِ اللَّهِ عَزَّ وَجَلَّ وَالصَّلاَةِ وَقِرَاءَةِ الْقُرْآنِ»: وقف الأذى أولًا، ثم علّم بالكلمة الهادئة.", en: "«They are only for the remembrance of Allah, the prayer and the recitation of the Quran»: first he stopped the harm, then he taught with a calm word." }
+      why: { ar: "«إِنَّمَا هِيَ لِذِكْرِ اللَّهِ عَزَّ وَجَلَّ وَالصَّلاَةِ وَقِرَاءَةِ الْقُرْآنِ»: كفّ أصحابه عنه أولًا، ثم أمر بماء فصُبّ على المكان، ثم علّمه بالكلمة الهادئة.", en: "«They are only for the remembrance of Allah, the prayer and the recitation of the Quran»: first he held his Companions back, then had water poured over the place, then taught the man with a calm word." }
     },
     {
       id: "am-q11", readingId: "am-r8", type: "comprehension", correct: 2,
@@ -2008,7 +2008,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.human = {
           en: "In your group of friends someone starts mocking an absent colleague's accent, and everyone is laughing. What do you do?"
         },
         options: [
-          { ar: "أضحك معهم، فهو لن يعرف", ar_f: "أضحك معهن، فهي لن تعرف", en: "Laugh along; they'll never know" },
+          { ar: "أضحك معهم، فهو لن يعرف", ar_f: "أضحك معهن، فهي لن تعرف", en: "Laugh along; the colleague will never know" },
           { ar: "لا أشارك، وأقول بلطف: لنتكلم في شيء آخر", en: "Don't join in, and say gently: let's talk about something else" },
           {
             ar: "أنقل الكلام إلى الزميل ليعرف ما قيل عنه",
@@ -2473,13 +2473,13 @@ window.AKHLAQ_CONTENT_ADULT.stages.human = {
         en: "According to the article, how does a word on a screen differ from a word in company?"
       },
       options: [
-        { ar: "بأنها أخف أثرًا", en: "It has a lighter effect" },
-        { ar: "بأنها تبقى، وتصل إلى من لا تعرفه", en: "It stays, and reaches people you don't know" },
-        { ar: "بأنها لا تُحاسَب", en: "It is not held to account" }
+        { ar: "بأنها أخف أثرًا، لأن كاتبها لا يُرى", en: "It has a lighter effect, since its writer is not seen" },
+        { ar: "بأنها تبقى، وتصل إلى من لا تعرفه", ar_f: "بأنها تبقى، وتصل إلى من لا تعرفينه", en: "It stays, and reaches people you don't know" },
+        { ar: "بأنها تُنسى سريعًا، فلا يبقى لها أثر", en: "It is soon forgotten and leaves no trace" }
       ],
       why: {
         ar: "ما يُكتب يبقى ويصل بعيدًا، وكل قول محفوظ: ﴿مَا يَلْفِظُ مِنْ قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ﴾.",
-        en: "What is written stays and travels far, and every word is recorded."
+        en: "What is written stays and travels far, and every word is recorded. Allah says, meaning: not a word does one utter but there is a watcher ready beside him (Qaf 50:18)."
       }
     },
     {
@@ -2592,7 +2592,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.human = {
       type: "comprehension",
       correct: 1,
       q: {
-        ar: "بماذا سأل النبي صلى الله عليه وآله وسلم والد النعمان قبل أن يأمره بالعدل؟",
+        ar: "ماذا سأل النبي صلى الله عليه وآله وسلم والدَ النعمان قبل أن يأمره بالعدل؟",
         en: "What did the Prophet, peace and blessings be upon him and his family, ask an-Nu'man's father before telling him to be fair?"
       },
       options: [
@@ -2717,13 +2717,13 @@ window.AKHLAQ_CONTENT_ADULT.stages.human = {
       id: "ah-s3",
       q: {
         ar: "هل أعطي كل ذي حق حقه: ربي، وأهلي، وعملي، وأعدل بين أولادي في الكلمة والعطية؟",
-        en: "Do I give each its due, my Lord, my family, my work, and am I fair between my children in word and gift?"
+        en: "Do I give each their due (my Lord, my family, my work), and am I fair between my children in word and gift?"
       }
     },
     { id: "ah-s4", q: { ar: "هل أعتذر حين أخطئ، دون «لكن»؟", en: "Do I apologise when I'm wrong, without «but»?" } },
     {
       id: "ah-s5",
-      q: { ar: "هل أراجع يومي قبل النوم، وأصلح في الغد أمرًا واحدًا وجدته؟", en: "Do I review my day before sleep, and put right one thing I found the next day?" }
+      q: { ar: "هل أراجع يومي قبل النوم، وأصلح في الغد أمرًا واحدًا وجدته؟", en: "Do I review my day before sleep and, the next day, put right one thing I found?" }
     }
   ]
 };
@@ -3368,7 +3368,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
         { ar: "«بِإِذْنِ اللَّهِ» و«ذَٰلِكَ هُوَ الْفَضْلُ الْكَبِيرُ»", en: "«by Allah's leave» and «that is the great favour»" },
         { ar: "«فَاسْتَبِقُوا» و«الْخَيْرَاتِ»", en: "«race» and «good things»" }
       ],
-      why: { ar: "السبق إذن من الله وفضل منه، يشكره عليه صاحبه.", en: "The lead is Allah’s leave and favour, and the one ahead thanks Him for it." }
+      why: { ar: "السبق إذن من الله وفضل منه، يشكره عليه صاحبه.", en: "The lead is Allah's leave and favour, and the one ahead thanks Him for it." }
     },
     {
       id: "as-q9",
@@ -3397,7 +3397,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
       correct: 0,
       q: { ar: "متى كان النبي صلى الله عليه وآله وسلم أجود ما يكون؟", en: "When was the Prophet most generous?" },
       options: [
-        { ar: "في رمضان، حين يلقاه جبريل فيدارسه القرآن", en: "In Ramadan, when Jibril met him to study the Quran" },
+        { ar: "في رمضان، حين يلقاه جبريل عليه السلام فيدارسه القرآن", en: "In Ramadan, when Jibril met him to study the Quran" },
         { ar: "في أيام الغنائم، حين يكثر المال", en: "In times of spoils, when wealth was plentiful" },
         { ar: "في السفر، حين تكثر حاجة الناس", en: "On journeys, when people's needs were many" }
       ],
@@ -3930,7 +3930,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     source: { ar: "قصيدة «تلميذ الساحر» ليوهان فولفغانغ فون غوته (1797)، رويناها بالمعنى، ومعها «نموذج الدماغ في كف اليد» لدانيال سيغل (Parenting from the Inside Out، 2003، مع ماري هارتزل) كما تعلّمه «التربية الإيجابية» (positivediscipline.com).", en: "Johann Wolfgang von Goethe's poem “The Sorcerer's Apprentice” (1797), retold by meaning, with Daniel Siegel's “hand model of the brain” (Parenting from the Inside Out, 2003, with Mary Hartzell) as taught by Positive Discipline (positivediscipline.com)." } });
   Q("monkey", [
     { id: "am-q17", readingId: "am-r10", correct: 1,
-      q: { ar: "ما الذي نسيه التلميذ؟", en: "What had the apprentice failed to learn?" },
+      q: { ar: "ما الذي لم يحفظه التلميذ من كلام معلّمه؟", en: "What had the apprentice failed to learn?" },
       options: O([["كلمة البدء", "The word for starting"], ["كلمة التوقف", "The word for stopping"], ["طريق النهر", "The way to the river"]]),
       why: { ar: "عرف كيف يبدأ، ولم يعرف كيف يوقف ما بدأه.", en: "He knew how to start, and not how to stop what he had started." } },
     { id: "am-q18", readingId: "am-r10", correct: 2,
@@ -4161,7 +4161,11 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
       why: { ar: "عرفها حتى فهم غضبها من اسم واحد، ثم ذكره لها بلطف.", en: "He knew her so well that he understood her anger from a single name, then mentioned it to her gently." } },
     { id: "am-q20", readingId: "am-r11", type: "situation", correct: 0,
       q: { ar: "تقول زوجتك «براحتك» بنبرة باردة عن أمر يخصكما. ما الأقرب لما في القراءة؟", ar_f: "يقول زوجك «براحتك» بنبرة باردة عن أمر يخصكما. ما الأقرب لما في القراءة؟", en: "Your spouse says “suit yourself” in a cold tone about something that concerns you both. What is closest to the reading?" },
-      options: O([["أترك ما في يدي، وأجلس قبالتها، وأسأل بهدوء عما يتعبها", "Put down what I'm doing, sit facing them, and calmly ask what is wearing them out"], ["آخذ كلمتها على ظاهرها وأمضي فيما أريد", "Take the words at face value and carry on with what I want"], ["أرد بالبرود نفسه حتى تتكلم هي أولًا", "Answer just as coldly until they speak first"]]),
+      options: [
+        { ar: "أترك ما في يدي، وأجلس قبالتها، وأسأل بهدوء عما يتعبها", ar_f: "أترك ما في يدي، وأجلس قبالته، وأسأل بهدوء عما يتعبه", en: "Put down what I'm doing, sit facing them, and calmly ask what is wearing them out" },
+        { ar: "آخذ كلمتها على ظاهرها وأمضي فيما أريد", ar_f: "آخذ كلمته على ظاهرها وأمضي فيما أريد", en: "Take the words at face value and carry on with what I want" },
+        { ar: "أرد بالبرود نفسه حتى تتكلم هي أولًا", ar_f: "أرد بالبرود نفسه حتى يتكلم هو أولًا", en: "Answer just as coldly until they speak first" }
+      ],
       why: { ar: "الغضب المفهوم مبكرًا تطفئه كلمة، قبل أن يصير خلافًا عن شيء آخر.", en: "Anger understood early is put out with a word, before it becomes a quarrel about something else." } }
   ]);
 

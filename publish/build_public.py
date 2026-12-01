@@ -60,6 +60,23 @@ def minify():
         except Exception as e:
             shutil.copy2(src, dst); print(f"minify: {f} kept plain ({e})")
     print(f"minify: {saved // 1024} KB saved before compression")
+# the files loaded on demand get their content hash as their address (?v=), in app.js (FILEV) and in the service worker's
+# install list, so a text fix reaches every phone and an unchanged file is not downloaded again (audit, 1 Dec 2026)
+def lazy_versions():
+    import hashlib
+    hv = {}
+    for k, f in (("books", "content/books.js"), ("adult", "content/content-adult.js")):
+        with open(os.path.join(OUT, f), "rb") as fh: hv[k] = hashlib.sha256(fh.read()).hexdigest()[:10]
+    def sub(f, old, new):
+        p = os.path.join(OUT, f)
+        with open(p, encoding="utf-8") as fh: t = fh.read()
+        if t.count(old) != 1: raise SystemExit(f"lazy_versions: {old!r} not found once in {f}")
+        with open(p, "w", encoding="utf-8", newline="\n") as fh: fh.write(t.replace(old, new))
+    sub("app.js", 'const FILEV = { books: "", adult: "" };', f'const FILEV = {{ books: "{hv["books"]}", adult: "{hv["adult"]}" }};')
+    sub("sw.js", '"content/content-adult.js", "content/books.js"', f'"content/content-adult.js?v={hv["adult"]}", "content/books.js?v={hv["books"]}"')
+    print(f"lazy files: books {hv['books']}, adult {hv['adult']}")
+lazy_versions()
+
 minify()
 
 # security headers for a static site (Cloudflare Pages). Cloudflare Web Analytics (anonymous visit counts, approved by

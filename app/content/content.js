@@ -43,7 +43,7 @@ window.AKHLAQ_CONTENT.stages.zombie = {
     },
     {
       "ar": "نسيان الشكر على النعم لأنها لا تُرى.",
-      "en": "Does not give thanks for blessings, because they do not see them."
+      "en": "Does not give thanks for blessings, because they go unseen."
     }
   ],
   "climb": [
@@ -321,8 +321,8 @@ window.AKHLAQ_CONTENT.stages.zombie = {
           "en": "Yes"
         },
         {
-          "ar": "الآية لا تذكر ذلك",
-          "en": "The verse does not say"
+          "ar": "نعم، ولا يتغير حاله",
+          "en": "Yes, and nothing changes for him"
         },
         {
           "ar": "لا، بل أحياه الله",
@@ -439,7 +439,7 @@ window.AKHLAQ_CONTENT.stages.zombie = {
     {
       "id": "zombie-t4",
       "ar": "شرح نصيحة سُمعت اليوم لأحد أفراد البيت.",
-      "en": "Repeated a piece of advice heard today in their own words."
+      "en": "Explained a piece of advice heard today to someone at home, in their own words."
     }
   ]
 };
@@ -781,7 +781,7 @@ window.AKHLAQ_CONTENT.stages.pig = {
       "type": "comprehension",
       "q": {
         "ar": "كيف نصح النبي صلى الله عليه وآله وسلم الغلام؟",
-        "en": "How did the Prophet, peace be upon him and his family, advise the boy?"
+        "en": "How did the Prophet, peace and blessings be upon him and his family, advise the boy?"
       },
       "options": [
         {
@@ -911,7 +911,7 @@ window.AKHLAQ_CONTENT.stages.pig = {
     },
     {
       "id": "pig-t5",
-      "ar": "الأكل جلوسًا مما يلي، وحمد الله بعد الطعام.",
+      "ar": "الأكل جلوسًا مما يليه، وحمد الله بعد الطعام.",
       "en": "Ate sitting down from what was near them, and praised Allah after."
     }
   ]
@@ -997,7 +997,7 @@ window.AKHLAQ_CONTENT.stages.monkey = {
       },
       "desc": {
         "ar": "الكلام يُقاطَع، وكلمة «توقف» لا تُسمع، والاندفاع يستمر حتى بعد الطلب.",
-        "en": "Others are interrupted, the word «stop» goes unheard, and the rush carries on even after being asked."
+        "en": "Others are interrupted, the word “stop” goes unheard, and the rush carries on even after being asked."
       }
     },
     {
@@ -1232,7 +1232,7 @@ window.AKHLAQ_CONTENT.stages.monkey = {
       "type": "situation",
       "q": {
         "ar": "غضبت وأنت واقف. ماذا علّمنا النبي صلى الله عليه وآله وسلم أن نفعل؟",
-        "en": "You get angry while standing. What did the Prophet, peace be upon him and his family, teach us to do?"
+        "en": "You get angry while standing. What did the Prophet, peace and blessings be upon him and his family, teach us to do?"
       },
       "options": [
         {
@@ -2280,7 +2280,7 @@ window.AKHLAQ_CONTENT.virtues = [
     },
     "desc": {
       "ar": "يسلّم أمره لله، ويؤدي الفرائض، ويسلم الناس من أذاه.",
-      "en": "Gives themself over to Allah, does the obligations, and keeps people safe from harm."
+      "en": "Gives themself over to Allah, does the obligations, and people are safe from their harm."
     },
     "ref": "الأحزاب 33:35",
     "verify": true
@@ -2310,7 +2310,7 @@ window.AKHLAQ_CONTENT.virtues = [
     },
     "desc": {
       "ar": "يداوم على الطاعة بخشوع وهدوء، لا مرة ويترك.",
-      "en": "Keeps up obedience calmly and humbly, not once and then stops."
+      "en": "Keeps up obedience calmly and humbly, not doing it once and then stopping."
     },
     "ref": "الأحزاب 33:35",
     "verify": true
@@ -2685,7 +2685,7 @@ window.AKHLAQ_CONTENT.virtues = [
       'Little-finger traits are heedlessness: time passing while the heart is absent. Screens bring it to all of us, so start with yourself as the example before pointing it out to your child.',
       'Point to the little finger calmly and with a smile, describe the behaviour rather than the child, then open the way up straight away.',
       'Say, for example: "I can see the screen has taken an hour from you; that is a little-finger trait. Come, let\'s stop for a minute and count three blessings together."',
-      'Avoid saying: "You are a zombie who understands nothing." Say instead: “I called you three times and you didn’t look up from the screen; that’s a little-finger trait.” They hear it as news about a moment that has passed, something they can change next time.'
+      'Avoid saying: "You are a zombie who understands nothing." Say instead: “I called you three times and you didn\'t look up from the screen; that\'s a little-finger trait.” They hear it as news about a moment that has passed, something they can change next time.'
     ]
   };
 
@@ -2708,7 +2708,7 @@ window.AKHLAQ_CONTENT.virtues = [
       'Ring-finger traits are being centred on wanting: "I want" before the child sees anyone else. Young children naturally see themselves first, so we patiently teach them to see the people around them.',
       'Point to the ring finger when you see the behaviour, then help them look: at a sibling\'s face, a grandmother\'s tiredness, someone else\'s share.',
       'Say, for example: "Taking the biggest piece before everyone else is a ring-finger trait. Look around: has your brother had some? What will you do now?"',
-      'Avoid saying: "You are a pig who only thinks about your stomach." Try saying instead: “You took the big piece before anyone sat down.” Sometimes you’ll see them put it back without being asked.',
+      'Avoid saying: "You are a pig who only thinks about your stomach." Try saying instead: “You took the big piece before anyone sat down.” Sometimes you\'ll see them put it back without being asked.',
       'Praise them with the higher finger when they do well: "What you just did is an index-finger trait."'
     ]
   };
@@ -2755,7 +2755,7 @@ window.AKHLAQ_CONTENT.virtues = [
       'The index finger is the balanced human: keeps harm away, does what is due, apologises when wrong. It is the finger you will often point to in praise, so make pointing to it a joy that repeats.',
       'When you see human behaviour, point to the index finger and name the exact action; specific praise fixes a behaviour better than general praise.',
       'Say, for example: "You owned up to breaking the cup and apologised; that is an index-finger trait. I\'m proud of your honesty."',
-      'Avoid saying: "Finally you\'ve become a human!" It suggests they were not human before. They have been an honoured human being since the day they were born. Praise the act itself: “You waited your turn on the swing; that’s an index-finger trait.”'
+      'Avoid saying: "Finally you\'ve become a human!" It suggests they were not human before. They have been an honoured human being since the day they were born. Praise the act itself: “You waited your turn on the swing; that\'s an index-finger trait.”'
     ]
   };
 
@@ -2776,7 +2776,7 @@ window.AKHLAQ_CONTENT.virtues = [
     en: [
       'The thumb is Racing to good: acting before being asked and taking others by the hand. The danger here is a child learning to do good in order to be praised, so keep praise brief and quiet at this stage, and give the thanks to Allah.',
       'Point to the thumb when they take the initiative, and link the action to a prophet\'s example, peace be upon them, rather than comparing them with siblings.',
-      'Say, for example: "You cleared the cups before I asked; that is a thumb trait. Praise be to Allah who guided you to it. The Prophet used to help his family like that too."',
+      'Say, for example: "You cleared the cups before I asked; that is a thumb trait. Praise be to Allah who guided you to it. The Prophet, peace and blessings be upon him and his family, used to help his family like that too."',
       'Avoid saying: "You\'re better than your brother; he\'s still on the middle finger." One child walks away a little proud and the other sad. Ask the first to help their brother with his task instead; that is a thumb trait.'
     ]
   };
@@ -3096,7 +3096,7 @@ window.AKHLAQ_CONTENT.virtues = [
     'افعل اليوم ما كنت ستفعله لو كان أبوك أو أمك يراك، وأنت تعلم أن الله يراك.', 'Today, do what you would do if your parent were watching, knowing that Allah sees you.');
 
   add('v-shahid', { ar: 'الشهيد: أشهد بالحق', en: 'Witness: I stand up for what is true' },
-    ['الشهيد في القرآن معانٍ، منها أن تشهد بالحق بين الناس وتقوم به.', 'يقول الحق حين يُظلم أحد، ولو كان المظلوم لا يعرفه.', 'مثال: اتُّهم طفل في الصف بشيء لم يفعله، فقالت ليلى بهدوء: «رأيت ما حدث، لم يكن هو».'],
+    ['للشهيد في القرآن معانٍ، منها أن تشهد بالحق بين الناس وتقوم به.', 'يقول الحق حين يُظلم أحد، ولو كان المظلوم لا يعرفه.', 'مثال: اتُّهم طفل في الصف بشيء لم يفعله، فقالت ليلى بهدوء: «رأيت ما حدث، لم يكن هو».'],
     ['In the Quran "witness" has several meanings; one is bearing witness to the truth among people and standing by it.', 'They speak up when someone is treated unfairly, even someone they do not know.', 'Example: a child in class was blamed for something he did not do. Layla said calmly: "I saw what happened; it wasn\'t him."'],
     'إذا رأيت اليوم أحدًا يُظلم، قل الحق بلطف أو أخبر الكبار.', 'If you see someone treated unfairly today, speak the truth kindly or tell an adult.');
 
@@ -3122,7 +3122,7 @@ window.AKHLAQ_CONTENT.virtues = [
     { q: { ar: 'هل ينزل طفلي إذا أخطأ؟', en: 'Does my child go down when they make a mistake?' },
       a: { ar: 'تنزل النسبة الإنسانية ببطء شديد، وتصعد بسرعة أكبر بالاعتذار والإصلاح والحسنة بعد السيئة. والفكرة أن يعرف الطفل أن الباب مفتوح دائمًا، فيخطئ اليوم، ويعتذر غدًا، ويكمل صعوده.', en: 'The human share drops only slowly, and rises faster through apologising, repairing and following a bad deed with a good one. The point is for the child to know the door is always open: a mistake today, an apology tomorrow, and the climb goes on.' } },
     { q: { ar: 'ما دوري في تأكيد المهام؟', en: 'What is my role in confirming tasks?' },
-      a: { ar: 'أنت الشاهد على السلوك الحقيقي في البيت. أكّد المهمة حين تراها فعلًا، وسمِّ الفعل بالتحديد حين تمدحه. ولا تؤكد ما لم يحدث لتفرحه، فالصدق هنا جزء من التربية. وإن لم ينجز المهمة فقل: «نجرّبها غدًا».', en: 'You are the witness of real behaviour at home. Confirm a task when you have actually seen it, and name the exact action when you praise it. Do not confirm something that did not happen just to please them; honesty here is part of the upbringing. If they did not manage it, just say: “We’ll try it again tomorrow.”' } },
+      a: { ar: 'أنت الشاهد على السلوك الحقيقي في البيت. أكّد المهمة حين تراها فعلًا، وسمِّ الفعل بالتحديد حين تمدحه. ولا تؤكد ما لم يحدث لتفرحه، فالصدق هنا جزء من التربية. وإن لم ينجز المهمة فقل: «نجرّبها غدًا».', en: 'You are the witness of real behaviour at home. Confirm a task when you have actually seen it, and name the exact action when you praise it. Do not confirm something that did not happen just to please them; honesty here is part of the upbringing. If they did not manage it, just say: “We\'ll try it again tomorrow.”' } },
     { q: { ar: 'كيف أستعمل إشارة الإصبع خارج التطبيق؟', en: 'How do I use the finger sign outside the app?' },
       a: { ar: 'أشِر إلى الإصبع بهدوء وابتسامة، بلا صراخ ولا أمام الغرباء. «هذه من سمات الوسطى» تكفي، ثم افتح باب الصعود: «ماذا نفعل الآن؟». واستعملها في المدح أكثر من التنبيه: «هذا الذي فعلته من سمات الإبهام!». وحين يبدأ الطفل يشير إلى إصبعه بنفسه، فقد بدأ يرى سلوكه.', en: 'Point to the finger calmly and with a smile, never shouting and never in front of strangers. "That\'s a middle-finger trait" is enough; then open the way up: "What shall we do now?" Use it for praise more than for correction: "What you did is a thumb trait!" When the child starts pointing to their own finger, they have begun to see their behaviour.' } },
     { q: { ar: 'وماذا عن سلوكي أنا بوصفي والدًا؟', en: 'What about my own behaviour as a parent?' },
@@ -3190,7 +3190,7 @@ window.AKHLAQ_CONTENT.virtues = [
       title: { ar: 'اليد اليمنى والقمة', en: 'The right hand and the summit' },
       steps: {
         ar: ['افتتاح (دقيقتان): نقرأ «فبهداهم اقتده»: النور فوق اليد هو نور الهداية التي أتى بها الأنبياء عليهم السلام، وبنورهم ورسالاتهم يُهتدى.', 'سؤال (3 دقائق): أي خلق من أخلاق الأنبياء عليهم السلام نحب أن نعيشه أسبوعًا كاملًا؟', 'تمرين (4 دقائق): نختار معًا فضيلة واحدة من فضائل اليد اليمنى المقترحة، ونقرأ وصفها، ويتعهد كل واحد بتمرينها هذا الأسبوع.', D2.ar],
-        en: ['Opening (2 min): read "So follow their guidance": the light above the hand is the light of guidance the prophets, peace be upon them, brought; by their light and their messages we are guided.', 'Question (3 min): which quality of the prophets, peace be upon them, would we like to live for a whole week?', 'Practice (4 min): together choose one of the proposed right-hand virtues, read its description, and each of us commits to its practice this week.', D2.en]
+        en: ['Opening (2 min): read "Follow their guidance": the light above the hand is the light of guidance the prophets, peace be upon them, brought; by their light and their messages we are guided.', 'Question (3 min): which quality of the prophets, peace be upon them, would we like to live for a whole week?', 'Practice (4 min): together choose one of the proposed right-hand virtues, read its description, and each of us commits to its practice this week.', D2.en]
       } }
   ];
 })();
@@ -3221,7 +3221,7 @@ window.AKHLAQ_CONTENT.virtues = [
     'zombie.parent0': 'سمات الخنصر هي الغفلة: أن يمضي الوقت والقلب غائب. وهي أكثر ما يصيبنا جميعًا مع الشاشات، فابدأ بنفسك قدوةً قبل أن تنبّه طفلتك.',
     'zombie.parent1': 'أشِر إلى الخنصر بهدوء وابتسامة، وصِف السلوك لا الطفلة، ثم افتح لها باب الصعود فورًا.',
     'zombie.parent2': 'قل مثلًا: «أرى أن الشاشة أخذتك ساعة، وهذه من سمات الخنصر. تعالي نتوقف دقيقة ونعدّ ثلاث نعم معًا».',
-    'zombie.parent3': 'وتجنّب أن تقول: «أنتِ زومبي لا تفهمين شيئًا». قل بدلها: «ناديتك ثلاث مرات ولم ترفع عينيك عن الشاشة، وهذه من سمات الخنصر». يسمعها خبرًا عن لحظة مضت، يقدر أن يغيّرها في المرة القادمة.',
+    'zombie.parent3': 'وتجنّب أن تقول: «أنتِ زومبي لا تفهمين شيئًا». قل بدلها: «ناديتكِ ثلاث مرات ولم ترفعي عينيكِ عن الشاشة، وهذه من سمات الخنصر». تسمعها خبرًا عن لحظة مضت، تقدر أن تغيّرها في المرة القادمة.',
 
     /* البنصر */
     'pig-r2.b2': 'سلوك الخنزير يقول: «طعامي لي». وهذه الآية تعلّمنا العكس: أجمل العطاء أن تعطي الشيء الذي تحبينه أنتِ.',
@@ -3269,7 +3269,7 @@ window.AKHLAQ_CONTENT.virtues = [
     'monkey.parent0': 'سمات الوسطى هي الاندفاع: الصوت العالي، والحركة العنيفة، وعدم التوقف. وهي أشد ما تكون حين تكون الطفلة متعبة أو جائعة أو منفعلة، فاختر لحظة الهدوء للتعليم، ولحظة الانفعال للتوقيف فقط.',
     'monkey.parent1': 'في لحظة الانفعال: صوتك المنخفض أقوى من صوتها العالي. أشِر إلى الوسطى بلا كلام كثير، وقل كلمة واحدة: «توقفي»، ثم اجلس معها.',
     'monkey.parent2': 'قل مثلًا بعد أن تهدأ: «رفع الصوت قبل قليل كان من سمات الوسطى. ما الذي أغضبك؟ وماذا نفعل في المرة القادمة: قِف، تنفّس، اختر؟».',
-    'monkey.parent3': 'وتجنّب أن تقول وأنت غاضب: «أنتِ قردة لا تسمعين أبدًا». حين نرفع أصواتنا عليه نعلّمه ما نريد أن يتركه. وكلمة «أبدًا» تقول له إن المحاولة لا فائدة منها.',
+    'monkey.parent3': 'وتجنّب أن تقول وأنت غاضب: «أنتِ قردة لا تسمعين أبدًا». حين نرفع أصواتنا عليها نعلّمها ما نريد أن تتركه. وكلمة «أبدًا» تقول لها إن المحاولة لا فائدة منها.',
     'monkey.parent4': 'وحين تتوقف من نفسها، احتفل بذلك: «توقفتِ فورًا، هذه درجة جديدة».',
 
     /* السبابة */
@@ -3494,7 +3494,7 @@ window.AKHLAQ_CONTENT.virtues = [
           'The ring-finger trait is saying "mine" before we see anyone else. The summit is giving the very thing you need, because you saw your brother\'s or sister\'s need.',
           'Nobody asks you to give everything. Start with one small thing you love, and give it gladly.']
       },
-      quote: { ar: '«فَأَخَذَهَا النَّبِيُّ صلى الله عليه وسلم مُحْتَاجًا إِلَيْهَا»', en: 'Meaning: the Prophet took it, needing it.', ref: 'صحيح البخاري 2093، عن سهل بن سعد', checked: CHK, verify: true },
+      quote: { ar: '«فَأَخَذَهَا النَّبِيُّ صلى الله عليه وسلم مُحْتَاجًا إِلَيْهَا»', en: 'Meaning: the Prophet took it, needing it.', ref: 'صحيح البخاري (1277 و2093 و5810)، عن سهل بن سعد', checked: CHK, verify: true },
       source: SRC
     },
     monkey: {
@@ -3582,23 +3582,23 @@ window.AKHLAQ_CONTENT.virtues = [
     ],
     monkey: [
       { id: 'monkey-q11', readingId: 'monkey-r7', type: 'comprehension', correct: 2,
-        q: { ar: 'ماذا فعل النبي صلى الله عليه وآله وسلم حين جذبه الأعرابي بقوة؟', en: 'What did the Prophet do when the Bedouin tugged him hard?' },
+        q: { ar: 'ماذا فعل النبي صلى الله عليه وآله وسلم حين جذبه الأعرابي بقوة؟', en: 'What did the Prophet, peace and blessings be upon him and his family, do when the Bedouin tugged him hard?' },
         options: [{ ar: 'دفعه بعيدًا', en: 'Pushed him away' }, { ar: 'رفع صوته عليه', en: 'Raised his voice at him' }, { ar: 'التفت إليه وضحك وأمر له بعطاء', en: 'Turned to him, laughed, and ordered him a gift' }],
         why: { ar: 'أمسك المقود فلم يقده الغضب، ثم أحسن إلى من أساء.', en: 'He held the wheel so anger did not drive him, then was good to the one who did wrong.' } }
     ],
     human: [
       { id: 'human-q11', readingId: 'human-r7', type: 'comprehension', correct: 1,
-        q: { ar: 'ماذا طلب النبي صلى الله عليه وآله وسلم من بشير؟', en: 'What did the Prophet ask of Bashir?' },
+        q: { ar: 'ماذا طلب النبي صلى الله عليه وآله وسلم من بشير؟', en: 'What did the Prophet, peace and blessings be upon him and his family, ask of Bashir?' },
         options: [{ ar: 'أن يعطي النعمان أكثر', en: 'To give al-Nu\'man more' }, { ar: 'أن يعدل بين أولاده كلهم', en: 'To be fair between all his children' }, { ar: 'أن يخفي العطية', en: 'To hide the gift' }],
         why: { ar: '«اعدلوا بين أولادكم»: العدل حق لكل طفل في البيت.', en: '"Be fair between your children": fairness is every child\'s right at home.' } }
     ],
     sabiq: [
       { id: 'sabiq-q11', readingId: 'sabiq-r7', type: 'comprehension', correct: 0,
-        q: { ar: 'لماذا أسرع النبي صلى الله عليه وآله وسلم إلى بيته بعد الصلاة؟', en: 'Why did the Prophet hurry home after the prayer?' },
+        q: { ar: 'لماذا أسرع النبي صلى الله عليه وآله وسلم إلى بيته بعد الصلاة؟', en: 'Why did the Prophet, peace and blessings be upon him and his family, hurry home after the prayer?' },
         options: [{ ar: 'ليأمر بقسمة ذهب كان عنده على المحتاجين', en: 'To have some gold he had shared out to those in need' }, { ar: 'ليرتاح', en: 'To rest' }, { ar: 'ليأكل', en: 'To eat' }],
         why: { ar: 'تذكّر ذهبًا بقي في بيته، فكره أن يبقى عنده، فأمر بقسمته في الحال.', en: 'He remembered some gold left in his house, disliked keeping it, and had it shared out at once.' } },
       { id: 'sabiq-q12', readingId: 'sabiq-r7', type: 'comprehension', correct: 1,
-        q: { ar: 'بماذا أجاب النبي صلى الله عليه وآله وسلم حين سألته السيدة عائشة عن قيامه الطويل؟', en: 'How did the Prophet answer when Lady Aisha asked about his long night prayer?' },
+        q: { ar: 'بماذا أجاب النبي صلى الله عليه وآله وسلم حين سألته السيدة عائشة عن قيامه الطويل؟', en: 'How did the Prophet, peace and blessings be upon him and his family, answer when Lady Aisha asked about his long night prayer?' },
         options: [{ ar: 'إنه يخاف أن يُعاقب', en: 'That he was afraid of punishment' }, { ar: 'إنه يحب أن يكون عبدًا شكورًا', en: 'That he loved to be a grateful servant' }, { ar: 'إنه لا يستطيع النوم', en: 'That he could not sleep' }],
         why: { ar: 'عبادة القمة شكر لله على نعمه.', en: 'Worship at the summit is thanking Allah for His blessings.' } }
     ]
@@ -3708,10 +3708,10 @@ window.AKHLAQ_CONTENT.virtues = [
   var Q = {
     zombie: [{ id: 'zombie-q13', readingId: 'zombie-r8', type: 'comprehension', correct: 2,
       q: { ar: 'لماذا خاف حنظلة رضي الله عنه على نفسه؟', en: 'Why was Hanzala worried about himself?' },
-      options: [{ ar: 'لأنه لم يكن يحضر مجلس النبي صلى الله عليه وآله وسلم', en: 'Because he did not attend the Prophet\'s gatherings' }, { ar: 'لأنه لا يحب أولاده', en: 'Because he did not love his children' }, { ar: 'لأنه لاحظ أنه ينسى حين ينشغل في بيته', en: 'Because he noticed he forgot when busy at home' }],
+      options: [{ ar: 'لأنه لم يكن يحضر مجلس النبي صلى الله عليه وآله وسلم', en: 'Because he did not attend the gatherings of the Prophet, peace and blessings be upon him and his family' }, { ar: 'لأنه لا يحب أولاده', en: 'Because he did not love his children' }, { ar: 'لأنه لاحظ أنه ينسى حين ينشغل في بيته', en: 'Because he noticed he forgot when busy at home' }],
       why: { ar: 'كان قلبه حاضرًا في مجلس النبي صلى الله عليه وآله وسلم، فإذا رجع إلى بيته ولاعب الأولاد نسي كثيرًا. لاحظ ذلك في نفسه فخاف.', en: 'His heart was present when he sat with the Prophet (peace and blessings be upon him and his family), but back home, playing with the children, he forgot a great deal. He noticed this in himself, and it frightened him.' } }],
     pig: [{ id: 'pig-q12', readingId: 'pig-r8', type: 'comprehension', correct: 0,
-      q: { ar: 'ماذا علّم النبي صلى الله عليه وآله وسلم فاطمة وعليًّا عليهما السلام بدل الخادم؟', en: 'What did the Prophet teach Fatima and Ali, peace be upon them, instead of a servant?' },
+      q: { ar: 'ماذا علّم النبي صلى الله عليه وآله وسلم فاطمة وعليًّا عليهما السلام بدل الخادم؟', en: 'What did the Prophet, peace and blessings be upon him and his family, teach Fatima and Ali, peace be upon them, instead of a servant?' },
       options: [{ ar: 'التكبير والتسبيح والتحميد عند النوم', en: 'Saying Allahu akbar, Subhan Allah and al-hamdu lillah at bedtime' }, { ar: 'أن يتركا العمل في البيت', en: 'To stop working at home' }, { ar: 'أن يشتريا رحى جديدة', en: 'To buy a new hand-mill' }],
       why: { ar: 'الذكر قوة للقلب، وقال إنه خير لهما من خادم.', en: 'Remembrance strengthens the heart, and he said it was better for them than a servant.' } }],
     monkey: [{ id: 'monkey-q12', readingId: 'monkey-r8', type: 'comprehension', correct: 1,
@@ -3757,22 +3757,22 @@ window.AKHLAQ_DEG('zombie', [
     desc: {"ar": "يمرّ اليوم بين الشاشة والنوم، ولا يُذكر الله فيه، ولا يُحَسّ بالوقت.", "en": "The day slips by between screen and sleep, without remembering Allah or feeling the time pass."},
     looks: {"ar": "انغماس كامل في اللعب أو الشاشة: النداء لا يُسمع، والطعام لا يُتذوَّق.", "en": "Total absorption in a game or a screen: calls go unheard and food goes untasted."},
     story: {"ar": ["استيقظ يوسف، وأمسك الجهاز قبل أن يفتح عينيه جيدًا.", "أكل فطوره ولم يعرف ماذا أكل، ونادته أمه ثلاث مرات فلم يسمع.", "وفي المساء سأله أبوه: ماذا كان أجمل شيء اليوم؟ ففكّر طويلًا ولم يجد جوابًا."], "en": ["Yusuf woke up and grabbed the tablet before his eyes were properly open.", "He ate breakfast without knowing what he ate, and his mother called him three times but he did not hear.", "In the evening his father asked: what was the loveliest thing today? He thought for a long time and found no answer."]},
-    step: {"ar": "قبل أن تمسك أي شاشة في الصباح، قل «الحمد لله» وانظر من النافذة.", "ar_f": "قبل أن تمسكي أي شاشة في الصباح، قولي «الحمد لله» وانظري من النافذة.", "en": "Before you touch any screen in the morning, say «al-hamdu lillah» and look out of the window."},
+    step: {"ar": "قبل أن تمسك أي شاشة في الصباح، قل «الحمد لله» وانظر من النافذة.", "ar_f": "قبل أن تمسكي أي شاشة في الصباح، قولي «الحمد لله» وانظري من النافذة.", "en": "Before you touch any screen in the morning, say “al-hamdu lillah” and look out of the window."},
     turnName: {"ar": "التركيز والخشوع", "en": "Focus and khushu'"},
     turn: {"ar": "القدرة نفسها على الانغماس، إذا وُجّهت، تصير تركيزًا في التعلّم وخشوعًا في الصلاة.", "en": "The same power to be absorbed, once it is directed, becomes focus in learning and khushu' in prayer."},
-    q: {"readingId": null, "correct": 1, "q": {"ar": "استيقظت صباحًا، والجهاز بجانب سريرك. ما أول شيء تفعله؟", "ar_f": "استيقظتِ صباحًا، والجهاز بجانب سريرك. ما أول شيء تفعلينه؟", "en": "You wake up and the tablet is next to your bed. What do you do first?"}, "options": [{"ar": "أفتح الجهاز فورًا", "en": "Turn the tablet on straight away"}, {"ar": "أقول «الحمد لله» وأنظر حولي", "en": "Say «al-hamdu lillah» and look around"}, {"ar": "أعود إلى النوم", "en": "Go back to sleep"}], "why": {"ar": "كلمة شكر واحدة توقظ القلب قبل أن تأخذه الشاشة.", "en": "One word of thanks wakes the heart before the screen takes it."}}
+    q: {"readingId": null, "correct": 1, "q": {"ar": "استيقظت صباحًا، والجهاز بجانب سريرك. ما أول شيء تفعله؟", "ar_f": "استيقظتِ صباحًا، والجهاز بجانب سريرك. ما أول شيء تفعلينه؟", "en": "You wake up and the tablet is next to your bed. What do you do first?"}, "options": [{"ar": "أفتح الجهاز فورًا", "en": "Turn the tablet on straight away"}, {"ar": "أقول «الحمد لله» وأنظر حولي", "en": "Say “al-hamdu lillah” and look around"}, {"ar": "أعود إلى النوم", "en": "Go back to sleep"}], "why": {"ar": "كلمة شكر واحدة توقظ القلب قبل أن تأخذه الشاشة.", "en": "One word of thanks wakes the heart before the screen takes it."}}
   },
 
   {
     name: {"ar": "الأذن المغلقة", "en": "The closed ear"},
     desc: {"ar": "تصل النصيحة إلى الأذن ثم تخرج من الأخرى، ولا تغيّر شيئًا.", "en": "Advice comes in one ear and goes out of the other, changing nothing."},
-    looks: {"ar": "يقول «حسنًا» ويكمل ما كان يفعل، ثم يعود إلى الخطأ نفسه في الغد.", "en": "Says «okay», carries on, and is back at the same mistake the next day."},
+    looks: {"ar": "يقول «حسنًا» ويكمل ما كان يفعل، ثم يعود إلى الخطأ نفسه في الغد.", "en": "Says “okay”, carries on, and is back at the same mistake the next day."},
     story: {"ar": ["قالت المعلمة لليلى: لا تتركي حقيبتك في الممر، قد يتعثر بها أحد.", "قالت ليلى: حسنًا، ثم تركتها في المكان نفسه في اليوم التالي.", "تعثر بها أخوها الصغير، فنظرت ليلى إلى الحقيبة وتذكرت: لقد سمعتُ هذا من قبل!"], "en": ["The teacher told Layla: don't leave your bag in the corridor, someone might trip over it.", "Layla said: okay, and left it in the same place the next day.", "Her little brother tripped over it, and Layla looked at the bag and remembered: I have heard this before!"]},
     step: {"ar": "حين ينصحك أحد، أعِد نصيحته بكلماتك، ثم افعلها مرة واحدة اليوم.", "ar_f": "حين ينصحك أحد، أعيدي نصيحته بكلماتك، ثم افعليها مرة واحدة اليوم.", "en": "When someone gives you advice, say it back in your own words, then do it once today."},
     turnName: {"ar": "الإعراض عن اللغو", "en": "Turning away from idle talk"},
     turn: {"ar": "الأذن التي تعرف كيف تُغلَق تستطيع أن تُغلَق عن الكلام السيئ واللغو، وتنفتح للنصيحة. قال الله تعالى: ﴿وَالَّذِينَ هُمْ عَنِ اللَّغْوِ مُعْرِضُونَ﴾ (المؤمنون 23:3).", "en": "An ear that knows how to close can close to bad and idle talk, and open to good advice. Allah says, in meaning: and those who turn away from idle talk (al-Mu'minun 23:3)."},
     turnVerify: true,
-    q: {"readingId": null, "correct": 2, "q": {"ar": "قالت لك أمك: «أغلق الباب بهدوء». ماذا تفعل لتتأكد أنك سمعت حقًّا؟", "ar_f": "قالت لك أمك: «أغلقي الباب بهدوء». ماذا تفعلين لتتأكدي أنك سمعتِ حقًّا؟", "en": "Your mother says: «Close the door gently». What do you do to make sure you really heard?"}, "options": [{"ar": "أقول «حسنًا» وأكمل ما أفعل", "en": "Say «okay» and carry on"}, {"ar": "أغلقه بقوة كالعادة", "en": "Slam it as usual"}, {"ar": "أقول: «أغلقه بهدوء»، ثم أفعل", "en": "Say: «close it gently», then do it"}], "why": {"ar": "إعادة النصيحة بكلماتك تنقلها من الأذن إلى القلب.", "en": "Saying the advice back moves it from the ear to the heart."}}
+    q: {"readingId": null, "correct": 2, "q": {"ar": "قالت لك أمك: «أغلق الباب بهدوء». ماذا تفعل لتتأكد أنك سمعت حقًّا؟", "ar_f": "قالت لك أمك: «أغلقي الباب بهدوء». ماذا تفعلين لتتأكدي أنك سمعتِ حقًّا؟", "en": "Your mother says: “Close the door gently”. What do you do to make sure you really heard?"}, "options": [{"ar": "أقول «حسنًا» وأكمل ما أفعل", "en": "Say “okay” and carry on"}, {"ar": "أغلقه بقوة كالعادة", "en": "Slam it as usual"}, {"ar": "أقول: «أغلقه بهدوء»، ثم أفعل", "en": "Say: “close it gently”, then do it"}], "why": {"ar": "إعادة النصيحة بكلماتك تنقلها من الأذن إلى القلب.", "en": "Saying the advice back moves it from the ear to the heart."}}
   },
 
   {
@@ -3793,13 +3793,13 @@ window.AKHLAQ_DEG('pig', [
   {
     name: {"ar": "«أنا أولًا»", "en": "\"Me first\""},
     desc: {"ar": "لا يُرى إلا ما أريد: الدور الأول، والمكان الأول، والطلب قبل الجميع.", "en": "Only what I want is seen: the first turn, the first place, asking before everyone."},
-    looks: {"ar": "«أنا جئت أولًا!» في كل طابور ولعبة، والانزعاج إن لم تتحقق الرغبة فورًا.", "en": "«I came first!» in every queue and game, and upset if the wish is not met at once."},
+    looks: {"ar": "«أنا جئت أولًا!» في كل طابور ولعبة، والانزعاج إن لم تتحقق الرغبة فورًا.", "en": "“I came first!” in every queue and game, and upset if the wish is not met at once."},
     story: {"ar": ["كانت سارة تلعب بالأرجوحة، فجاءت طفلة صغيرة ووقفت تنتظر.", "أرادت سارة أن تكمل، وشعرت بشيء يقول: أنا جئت أولًا!", "لكنها توقفت، ونزلت، وقالت للطفلة: تفضلي. ثم انتظرت دورها بهدوء."], "en": ["Sara was on the swing when a little girl came and stood waiting.", "Sara wanted to keep going, and felt something inside say: I came first!", "But she stopped, got off, and said to the girl: here you go. Then she waited for her turn calmly."]},
-    step: {"ar": "حين تشعر بـ«أنا أولًا» تشتد في صدرك، توقف ثانية واسأل: ماذا يريد غيري؟", "en": "When «me first» grows strong in your chest, stop for one second and ask: what does the other person want?", "ar_f": "حين تشعرين بـ«أنا أولًا» تشتد في صدرك، توقفي ثانية واسألي: ماذا يريد غيري؟"},
+    step: {"ar": "حين تشعر بـ«أنا أولًا» تشتد في صدرك، توقف ثانية واسأل: ماذا يريد غيري؟", "en": "When “me first” grows strong in your chest, stop for one second and ask: what does the other person want?", "ar_f": "حين تشعرين بـ«أنا أولًا» تشتد في صدرك، توقفي ثانية واسألي: ماذا يريد غيري؟"},
     turnName: {"ar": "التنافس في الخير", "en": "Competing in good"},
     turn: {"ar": "حب السبق نفسه يصير سبقًا إلى العطاء: أن أكون أول من يعطي، وأول من يساعد. قال الله تعالى: ﴿وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ﴾ (المطففين 83:26).", "en": "The same love of being first becomes being first to give and first to help. Allah says, in meaning: so for this let the competitors compete (al-Mutaffifin 83:26)."},
     turnVerify: true,
-    q: {"readingId": null, "correct": 0, "q": {"ar": "أنت على الأرجوحة، وطفل صغير ينتظر، وتريد أن تكمل. ماذا تفعل؟", "en": "You are on the swing, a little child is waiting, and you want to keep going. What do you do?", "ar_f": "أنتِ على الأرجوحة، وطفل صغير ينتظر، وتريدين أن تكملي. ماذا تفعلين؟"}, "options": [{"ar": "أتوقف ثانية، وأمسك رغبتي، وأعطيه دوره", "en": "Stop for a second, hold my wish back, and give him his turn"}, {"ar": "أصرخ: أنا جئت أولًا!", "en": "Shout: I came first!"}, {"ar": "أتظاهر أني لم أره", "en": "Pretend I didn't see him"}], "why": {"ar": "ثانية واحدة تمسك فيها «أنا أولًا» تفتح عينك على غيرك.", "en": "One second of holding back «me first» opens your eyes to someone else."}}
+    q: {"readingId": null, "correct": 0, "q": {"ar": "أنت على الأرجوحة، وطفل صغير ينتظر، وتريد أن تكمل. ماذا تفعل؟", "en": "You are on the swing, a little child is waiting, and you want to keep going. What do you do?", "ar_f": "أنتِ على الأرجوحة، وطفل صغير ينتظر، وتريدين أن تكملي. ماذا تفعلين؟"}, "options": [{"ar": "أتوقف ثانية، وأمسك رغبتي، وأعطيه دوره", "en": "Stop for a second, hold my wish back, and give him his turn"}, {"ar": "أصرخ: أنا جئت أولًا!", "en": "Shout: I came first!"}, {"ar": "أتظاهر أني لم أره", "en": "Pretend I didn't see him"}], "why": {"ar": "ثانية واحدة تمسك فيها «أنا أولًا» تفتح عينك على غيرك.", "en": "One second of holding back “me first” opens your eyes to someone else."}}
   },
 
   {
@@ -3809,15 +3809,15 @@ window.AKHLAQ_DEG('pig', [
     story: {"ar": ["جاءت الفطائر ساخنة من الفرن، فركض آدم وأخذ أكبرها.", "ثم أخذ الثانية قبل أن تجلس أخته هدى.", "نظرت هدى إلى الصحن، فلم يبقَ إلا قطعة صغيرة محروقة."], "en": ["The pastries came hot out of the oven. Adam ran and grabbed the biggest one.", "Then he took a second before his sister Huda had even sat down.", "Huda looked at the plate: only one small burnt piece was left."]},
     step: {"ar": "قبل أن تأخذ، اسأل سؤالًا واحدًا: هل أخذ الجميع؟", "ar_f": "قبل أن تأخذي، اسألي سؤالًا واحدًا: هل أخذ الجميع؟", "en": "Before you take, ask one question: has everyone had some?"},
     turnName: {"ar": "الحرص على ما ينفع", "en": "Eagerness for what benefits"},
-    turn: {"ar": "الرغبة القوية نفسها، إذا وُجّهت، تصير حرصًا على العلم والخير ورضا الله. وفي الحديث: «احرص على ما ينفعك» (رواه مسلم).", "en": "The same strong wanting, once it is directed, becomes eagerness for knowledge, for good and for Allah's pleasure. In the hadith: «Be eager for what benefits you» (Muslim)."},
+    turn: {"ar": "الرغبة القوية نفسها، إذا وُجّهت، تصير حرصًا على العلم والخير ورضا الله. وفي الحديث: «احرص على ما ينفعك» (رواه مسلم).", "en": "The same strong wanting, once it is directed, becomes eagerness for knowledge, for good and for Allah's pleasure. In the hadith: “Be eager for what benefits you” (Muslim)."},
     turnVerify: true,
-    q: {"readingId": null, "correct": 2, "q": {"ar": "وُضعت الفطائر على المائدة، ولم تجلس أختك بعد. ماذا تفعل؟", "ar_f": "وُضعت الفطائر على المائدة، ولم تجلس أختك بعد. ماذا تفعلين؟", "en": "Pastries are on the table and your sister has not sat down yet. What do you do?"}, "options": [{"ar": "آخذ أكبر قطعة بسرعة", "en": "Quickly take the biggest piece"}, {"ar": "آخذ قطعتين", "en": "Take two pieces"}, {"ar": "أنتظر حتى تجلس ويأخذ الجميع", "en": "Wait until she sits and everyone takes"}], "why": {"ar": "سؤال «هل أخذ الجميع؟» أول خطوة خارج «أنا أولًا».", "en": "Asking «has everyone had some?» is the first step out of «me first»."}}
+    q: {"readingId": null, "correct": 2, "q": {"ar": "وُضعت الفطائر على المائدة، ولم تجلس أختك بعد. ماذا تفعل؟", "ar_f": "وُضعت الفطائر على المائدة، ولم تجلس أختك بعد. ماذا تفعلين؟", "en": "Pastries are on the table and your sister has not sat down yet. What do you do?"}, "options": [{"ar": "آخذ أكبر قطعة بسرعة", "en": "Quickly take the biggest piece"}, {"ar": "آخذ قطعتين", "en": "Take two pieces"}, {"ar": "أنتظر حتى تجلس ويأخذ الجميع", "en": "Wait until she sits and everyone takes"}], "why": {"ar": "سؤال «هل أخذ الجميع؟» أول خطوة خارج «أنا أولًا».", "en": "Asking “has everyone had some?” is the first step out of “me first”."}}
   },
 
   {
     name: {"ar": "الكسل", "en": "Laziness"},
     desc: {"ar": "تأجيل العمل وترك الثقيل للآخرين: أريح كرسي وأسهل عمل لي، ولا يُرى تعب الأم.", "en": "Putting work off and leaving the heavy jobs to others: the comfiest chair and the easiest job for me, without seeing how tired Mum is."},
-    looks: {"ar": "جلوس مريح والأم تحمل الثقيل، و«بعد قليل» جواب كل طلب.", "en": "Sitting comfortably while Mum carries the heavy things, and «in a minute» is the answer to every request."},
+    looks: {"ar": "جلوس مريح والأم تحمل الثقيل، و«بعد قليل» جواب كل طلب.", "en": "Sitting comfortably while Mum carries the heavy things, and “in a minute” is the answer to every request."},
     story: {"ar": ["كانت أم رَيّان تحمل سلة الغسيل الثقيلة، وريّان يلوّن.", "قال أبوه: ريّان، أمك تحتاج مساعدة. فقام فورًا وحمل طرف السلة.", "ثم سأل نفسه: لماذا لم أرَها قبل أن يقول أبي؟"], "en": ["Rayyan's mother was carrying the heavy laundry basket while Rayyan was colouring.", "His father said: Rayyan, your mother needs help. He got up at once and took one side of the basket.", "Then he asked himself: why didn't I see her before Dad said so?"]},
     step: {"ar": "كل ساعة، ارفع عينيك وانظر إلى وجوه من في البيت: هل فيها تعب؟", "ar_f": "كل ساعة، ارفعي عينيك وانظري إلى وجوه من في البيت: هل فيها تعب؟", "en": "Every hour, lift your eyes and look at the faces at home: is anyone tired?"},
     turnName: {"ar": "الإيثار", "en": "Putting others first"},
@@ -3836,21 +3836,21 @@ window.AKHLAQ_DEG('monkey', [
     story: {"ar": ["بدأت هالة ترسم شجرة، ثم تركتها لتبني برجًا من المكعبات.", "ثم تركت البرج لتقفز على الكنبة، والمعلمة تشرح الدرس على الشاشة.", "وفي آخر اليوم نظرت حولها، فوجدت أشياء كثيرة بدأتها، ولم يكتمل منها شيء."], "en": ["Hala started drawing a tree, then left it to build a tower of blocks.", "Then she left the tower to jump on the sofa while the teacher was explaining the lesson on the screen.", "At the end of the day she looked around and saw many things she had started, and not one of them was finished."]},
     step: {"ar": "اختر عملًا واحدًا، ولا تبدأ غيره حتى تتمه، ولو كان صغيرًا.", "en": "Choose one task, and do not start another until it is finished, however small it is.", "ar_f": "اختاري عملًا واحدًا، ولا تبدئي غيره حتى تتمّيه، ولو كان صغيرًا."},
     turnName: {"ar": "المسارعة إلى الخير", "en": "Hastening to good"},
-    turn: {"ar": "الخفة والحيوية نفسها، إذا اجتمعت على هدف، تصير نشاطًا ومسارعة إلى الخير. قال الله تعالى: ﴿وَسَارِعُوا إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ﴾ (آل عمران 3:133).", "en": "The same quickness and energy, once gathered on one aim, become liveliness and hastening to good. Allah says, in meaning: and hasten to forgiveness from your Lord (Al 'Imran 3:133)."},
+    turn: {"ar": "الخفة والحيوية نفسها، إذا اجتمعت على هدف، تصير نشاطًا ومسارعة إلى الخير. قال الله تعالى: ﴿وَسَارِعُوا إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ﴾ (آل عمران 3:133).", "en": "The same quickness and energy, once gathered on one aim, become liveliness and hastening to good. Allah says, in meaning: and hasten to forgiveness from your Lord (Al Imran 3:133)."},
     turnVerify: true,
     q: {"readingId": null, "correct": 1, "q": {"ar": "تكتب واجبك، وسمعت أخاك يلعب في الغرفة الأخرى. ماذا تفعل؟", "en": "You are writing your homework and hear your brother playing in the next room. What do you do?", "ar_f": "تكتبين واجبك، وسمعتِ أخاك يلعب في الغرفة الأخرى. ماذا تفعلين؟"}, "options": [{"ar": "أركض إليه وأترك الواجب", "en": "Run to him and leave the homework"}, {"ar": "أتم الواجب أولًا، ثم ألعب", "en": "Finish the homework first, then play"}, {"ar": "أكتب سطرًا، وأقفز، ثم أعود", "en": "Write a line, jump up, then come back"}], "why": {"ar": "إتمام العمل الواحد أول علاج التشتت.", "en": "Finishing one task is the first cure for scattered attention."}}
   },
 
   {
     name: {"ar": "لا يسمع ولا يتوقف", "en": "Not listening, not stopping"},
-    desc: {"ar": "الكلام يُقاطَع، وكلمة «توقف» لا تُسمع، والاندفاع يستمر حتى بعد الطلب.", "en": "Others are interrupted, the word «stop» goes unheard, and the rush carries on even after being asked."},
+    desc: {"ar": "الكلام يُقاطَع، وكلمة «توقف» لا تُسمع، والاندفاع يستمر حتى بعد الطلب.", "en": "Others are interrupted, the word “stop” goes unheard, and the rush carries on even after being asked."},
     looks: {"ar": "يُطلب منه التوقف مرة ومرتين، والحركة مستمرة، والرد يأتي قبل أن ينتهي الكلام.", "en": "Asked to stop once, then twice, and the movement goes on; the reply comes before the other person has finished."},
     story: {"ar": ["بنى بلال قلعة من الوسائد، فمرّ أخوه خالد وأسقط واحدة.", "صرخ بلال ورمى وسادة على خالد، ثم أخرى.", "قالت أمه: توقف يا بلال. لكنه لم يتوقف حتى بكى خالد."], "en": ["Bilal built a castle of cushions, and his brother Khalid walked past and knocked one down.", "Bilal shouted and threw a cushion at Khalid, then another.", "His mother said: stop, Bilal. But he did not stop until Khalid was crying."]},
-    step: {"ar": "اتفق مع أهلك على كلمة «توقف»: حين تسمعها، جمّد يديك أولًا، ثم تكلم.", "ar_f": "اتفقي مع أهلك على كلمة «توقف»: حين تسمعينها، جمّدي يديك أولًا، ثم تكلمي.", "en": "Agree on the word «stop» with your family: when you hear it, freeze your hands first, then talk."},
+    step: {"ar": "اتفق مع أهلك على كلمة «توقف»: حين تسمعها، جمّد يديك أولًا، ثم تكلم.", "ar_f": "اتفقي مع أهلك على كلمة «توقف»: حين تسمعينها، جمّدي يديك أولًا، ثم تكلمي.", "en": "Agree on the word “stop” with your family: when you hear it, freeze your hands first, then talk."},
     turnName: {"ar": "العزيمة والثبات", "en": "Resolve and steadiness"},
-    turn: {"ar": "الاندفاع الذي لا يتوقف، إذا اتجه إلى الخير، يصير عزيمة تمضي حتى يتم الخير، وثباتًا لا يتركه عند أول تعب. قال الله تعالى: ﴿فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ﴾ (آل عمران 3:159).", "en": "The drive that will not stop, once it turns to good, becomes resolve that keeps going until the good is done, and steadiness that does not quit at the first tiredness. Allah says, in meaning: and once you have resolved, rely on Allah (Al 'Imran 3:159)."},
+    turn: {"ar": "الاندفاع الذي لا يتوقف، إذا اتجه إلى الخير، يصير عزيمة تمضي حتى يتم الخير، وثباتًا لا يتركه عند أول تعب. قال الله تعالى: ﴿فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ﴾ (آل عمران 3:159).", "en": "The drive that will not stop, once it turns to good, becomes resolve that keeps going until the good is done, and steadiness that does not quit at the first tiredness. Allah says, in meaning: and once you have resolved, rely on Allah (Al Imran 3:159)."},
     turnVerify: true,
-    q: {"readingId": null, "correct": 1, "q": {"ar": "أنت غاضب جدًا، وقال أبوك: «توقف». ماذا تفعل؟", "ar_f": "أنتِ غاضبة جدًا، وقال أبوك: «توقفي». ماذا تفعلين؟", "en": "You are very angry and your father says: «stop». What do you do?"}, "options": [{"ar": "أكمل لأنه هو الذي بدأ", "en": "Carry on, because he started it"}, {"ar": "أجمّد يديّ فورًا، ثم أشرح", "en": "Freeze my hands at once, then explain"}, {"ar": "أصرخ أعلى", "en": "Shout louder"}], "why": {"ar": "التوقف حين نسمع «توقف» هو أول مخرج من سمات الوسطى.", "en": "Stopping when we hear «stop» is the first way out of the middle-finger trait."}}
+    q: {"readingId": null, "correct": 1, "q": {"ar": "أنت غاضب جدًا، وقال أبوك: «توقف». ماذا تفعل؟", "ar_f": "أنتِ غاضبة جدًا، وقال أبوك: «توقفي». ماذا تفعلين؟", "en": "You are very angry and your father says: “stop”. What do you do?"}, "options": [{"ar": "أكمل لأنه هو الذي بدأ", "en": "Carry on, because he started it"}, {"ar": "أجمّد يديّ فورًا، ثم أشرح", "en": "Freeze my hands at once, then explain"}, {"ar": "أصرخ أعلى", "en": "Shout louder"}], "why": {"ar": "التوقف حين نسمع «توقف» هو أول مخرج من سمات الوسطى.", "en": "Stopping when we hear “stop” is the first way out of the middle-finger trait."}}
   },
 
   {
@@ -3860,7 +3860,7 @@ window.AKHLAQ_DEG('monkey', [
     story: {"ar": ["غضبت آمنة حين أخذت صديقتها قلمها الأزرق، ورفعت يدها.", "قالت المعلمة: آمنة، توقفي. فتوقفت آمنة، وأنزلت يدها.", "وفي الطريق إلى البيت فكرت: لو توقفتُ قبل أن تقول المعلمة، لكان أجمل."], "en": ["Amina got angry when her friend took her blue pencil, and she raised her hand.", "The teacher said: Amina, stop. And Amina stopped and lowered her hand.", "On the way home she thought: it would have been even better if I had stopped before the teacher said so."]},
     step: {"ar": "حين تشعر بأول الغضب (حرارة في الوجه، أو قبضة في اليد)، غيّر مكانك وتنفّس ببطء ثلاث مرات.", "en": "When you feel anger starting (a hot face, a fist), change where you are and breathe slowly three times.", "ar_f": "حين تشعرين بأول الغضب (حرارة في الوجه، أو قبضة في اليد)، غيّري مكانك وتنفّسي ببطء ثلاث مرات."},
     turnName: {"ar": "الشجاعة في الحق", "en": "Courage for what is right"},
-    turn: {"ar": "قوة الغضب، إذا ملكها صاحبها، تصير شجاعة في نصرة المظلوم، وقولًا للحق بهدوء. وقال النبي صلى الله عليه وآله وسلم: «ليس الشديد بالصُّرَعة، إنما الشديد الذي يملك نفسه عند الغضب» (متفق عليه).", "en": "The strength of anger, once it is mastered, becomes courage to stand up for the wronged and to say what is true, calmly. The Prophet, peace and blessings be upon him and his family, said: «The strong one is not the one who throws others down; the strong one is the one who masters himself when angry» (Bukhari and Muslim)."},
+    turn: {"ar": "قوة الغضب، إذا ملكها صاحبها، تصير شجاعة في نصرة المظلوم، وقولًا للحق بهدوء. وقال النبي صلى الله عليه وآله وسلم: «ليس الشديد بالصُّرَعة، إنما الشديد الذي يملك نفسه عند الغضب» (متفق عليه).", "en": "The strength of anger, once it is mastered, becomes courage to stand up for the wronged and to say what is true, calmly. The Prophet, peace and blessings be upon him and his family, said: “The strong one is not the one who throws others down; the strong one is the one who masters himself when angry” (Bukhari and Muslim)."},
     turnVerify: true,
     q: {"readingId": null, "correct": 1, "q": {"ar": "دفعك طفل في الملعب، وشعرت بالغضب يصعد. ماذا تفعل؟", "en": "A child pushed you in the playground and you feel anger rising. What do you do?", "ar_f": "دفعك طفل في الملعب، وشعرتِ بالغضب يصعد. ماذا تفعلين؟"}, "options": [{"ar": "أدفعه أقوى منه", "en": "Push him back harder"}, {"ar": "أجلس وأتنفس، ثم أقول له بهدوء ما حدث", "en": "Sit and breathe, then tell him calmly what happened"}, {"ar": "أصرخ عليه أمام الجميع", "en": "Shout at him in front of everyone"}], "why": {"ar": "من ملك غضبه صار قويًّا حقًّا.", "en": "Whoever masters their anger has become truly strong."}}
   }
@@ -3886,10 +3886,10 @@ window.AKHLAQ_DEG('human', [
       options: [{ ar: "أرتب أولًا لأني وعدت، ثم ألعب", en: "Tidy first because I promised, then play" }, { ar: "ألعب وأنسى الوعد", en: "Play and forget the promise" }, { ar: "أخبئ الألعاب تحت السرير", en: "Hide the toys under the bed" }],
       why: { ar: "حفظ الوعد الصغير دون تذكير هو قلب السبابة.", en: "Keeping a small promise without a reminder is the heart of the index finger." } } },
 
-  { looks: { ar: "خطأ يقع، ثم اعتراف سريع: «أخطأتُ، آسف»، وإصلاح لما فسد. وهنا باب الإبهام: من رجع عن خطئه بدأ يسارع إلى الخير.", en: "A mistake happens, then a quick «I got it wrong, sorry», and putting right what was spoilt. This is the door to the thumb: whoever turns back from a mistake starts hurrying to good." },
+  { looks: { ar: "خطأ يقع، ثم اعتراف سريع: «أخطأتُ، آسف»، وإصلاح لما فسد. وهنا باب الإبهام: من رجع عن خطئه بدأ يسارع إلى الخير.", en: "A mistake happens, then a quick “I got it wrong, sorry”, and putting right what was spoilt. This is the door to the thumb: whoever turns back from a mistake starts hurrying to good." },
     story: { ar: ["استعار زياد كتاب أخته، فتمزقت منه صفحة وهو يلعب.", "فكّر أن يعيده إلى مكانه ولا يقول شيئًا، فلن يعرف أحد.", "لكنه ذهب إليها وقال: أخطأتُ، تمزقت صفحة من كتابك، أنا آسف. ثم ألصقها معها بعناية، فابتسمت أخته وقالت: شكرًا لأنك صدقتني."],
       en: ["Ziyad borrowed his sister's book, and a page tore while he was playing.", "He thought of putting it back and saying nothing: nobody would know.", "But he went to her and said: I got it wrong, a page of your book tore, I'm sorry. Then he carefully taped it with her, and his sister smiled and said: thank you for telling me the truth."] },
-    step: { ar: "إذا أخطأت، قل: «أخطأتُ، آسف»، وأصلح ما تستطيع، واستغفر الله كما استغفر أبونا آدم عليه السلام.", ar_f: "إذا أخطأتِ، قولي: «أخطأتُ، آسفة»، وأصلحي ما تستطيعين، واستغفري الله كما استغفر أبونا آدم عليه السلام.", en: "When you get something wrong, say «I got it wrong, sorry», put right what you can, and ask Allah's forgiveness as our father Adam, peace be upon him, did." },
+    step: { ar: "إذا أخطأت، قل: «أخطأتُ، آسف»، وأصلح ما تستطيع، واستغفر الله كما استغفر أبونا آدم عليه السلام.", ar_f: "إذا أخطأتِ، قولي: «أخطأتُ، آسفة»، وأصلحي ما تستطيعين، واستغفري الله كما استغفر أبونا آدم عليه السلام.", en: "When you get something wrong, say “I got it wrong, sorry”, put right what you can, and ask Allah's forgiveness as our father Adam, peace be upon him, did." },
     q: { readingId: null, correct: 1,
       q: { ar: "مزّقتَ صفحة من كتاب أختك دون قصد، ولم يرك أحد. ماذا تفعل؟", ar_f: "مزّقتِ صفحة من كتاب أختك دون قصد، ولم يرك أحد. ماذا تفعلين؟", en: "You tore a page of your sister's book by accident, and nobody saw. What do you do?" },
       options: [{ ar: "أعيده إلى مكانه ولا أقول شيئًا", en: "Put it back and say nothing" }, { ar: "أقول لها: أخطأتُ، وأصلحه معها", en: "Tell her: I got it wrong, and fix it with her" }, { ar: "أقول إن أخي هو الذي فعلها", en: "Say my brother did it" }],
@@ -3909,7 +3909,7 @@ window.AKHLAQ_DEG('sabiq', [
 
   { looks: { ar: "سباق إلى الخير، ويد ممدودة لغيره ليصعد معه. وهنا الباب إلى اليد اليمنى، والنور فوقها: نور الهداية التي أتى بها الأنبياء عليهم السلام، وبنورهم ورسالاتهم يُهتدى.", en: "Racing to good, with a hand held out so others can climb too. This is the door to the right hand, with the light above it: the light of guidance the prophets, peace be upon them, brought; by their light and their messages we are guided." },
     story: { ar: ["تعلّم خالد أن يقول «بسم الله» قبل الأكل، فصار يذكّر أخاه الصغير بلطف كل يوم.", "وفي يوم نسي خالد نفسه، فقال له أخوه الصغير: بسم الله يا خالد!", "ضحك خالد وقال: صرتَ تسبقني! وفرح، لأن الخير الذي علّمه صار يعود إليه."],
-      en: ["Khalid learned to say «Bismillah» before eating, and began gently reminding his little brother every day.", "One day Khalid forgot himself, and his little brother said: Bismillah, Khalid!", "Khalid laughed and said: now you're ahead of me! And he was glad, because the good he had taught was coming back to him."] },
+      en: ["Khalid learned to say “Bismillah” before eating, and began gently reminding his little brother every day.", "One day Khalid forgot himself, and his little brother said: Bismillah, Khalid!", "Khalid laughed and said: now you're ahead of me! And he was glad, because the good he had taught was coming back to him."] },
     step: { ar: "إلى القمة: اختر خلقًا واحدًا من أخلاق النبي صلى الله عليه وآله وسلم، وعِشه يومًا كاملًا، وتذكّر أنك تحتاج الهداية كل يوم.", ar_f: "إلى القمة: اختاري خلقًا واحدًا من أخلاق النبي صلى الله عليه وآله وسلم، وعيشيه يومًا كاملًا، وتذكّري أنك تحتاجين الهداية كل يوم.", en: "Towards the summit: choose one quality of the Prophet, peace and blessings be upon him and his family, live it for a whole day, and remember that you need guidance every day." },
     q: { readingId: null, correct: 0,
       q: { ar: "صرت تفعل الخير من نفسك، وأخوك الصغير يراك. كيف تصعد معه؟", ar_f: "صرتِ تفعلين الخير من نفسك، وأخوك الصغير يراكِ. كيف تصعدين معه؟", en: "You now do good on your own, and your little brother is watching. How do you climb together?" },
@@ -4012,7 +4012,7 @@ window.AKHLAQ_CONTENT.choices = [
         out: { ar: "صلّى رامي بجانب أبيه، وسمع الإمام يقرأ آية لم ينتبه لها من قبل. ثم عاد، فوجد الحلقة تنتظره حيث تركها.", en: "Rami prayed beside his father and heard the imam recite a verse he had never noticed before. Then he came back, and the episode was waiting exactly where he had left it." },
         why: { ar: "الشاشة تنتظر، أما وقت الصلاة فلا ينتظر أحدًا.", en: "The screen can wait; prayer time waits for no one." } },
       { t: { ar: "أكمل الحلقة أولًا، ثم أصلي.", en: "Finish the episode first, then pray." }, weak: true,
-        out: { ar: "انتهت الحلقة، فبدأت التالية وحدها بعد خمس ثوانٍ. ورفع رامي رأسه بعد قليل فإذا الظلام قد نزل، وأبوه قد رجع من المسجد، وفي صدره ثقل لا يعرف سببه.", en: "The episode ended and the next one started by itself five seconds later. When Rami looked up, it was dark, his father was back from the mosque, and he felt a heaviness he couldn't explain." },
+        out: { ar: "انتهت الحلقة، فبدأت التالية وحدها بعد خمس ثوانٍ. ورفع رامي رأسه بعد قليل فإذا الظلام قد نزل، وأبوه قد رجع من المسجد. ووجد رامي في صدره ثقلًا لا يعرف سببه.", en: "The episode ended and the next one started by itself five seconds later. When Rami looked up, it was dark, his father was back from the mosque, and he felt a heaviness he couldn't explain." },
         why: { ar: "«بعد قليل» تكبر وحدها حين نتركها للشاشة.", en: "“In a minute” grows by itself when we leave it to the screen." } },
       { t: { ar: "أطفئ الجهاز، وأطلب من أبي أن نكمل الحلقة معًا بعد الصلاة.", en: "Switch it off and ask Dad to watch the rest together after prayer." },
         out: { ar: "ضحك أبوه وقال: «اتفقنا». صلّيا معًا، ثم جلسا يشاهدان النهاية، وكان السر الكبير أجمل وهما معًا.", en: "His father laughed and said, “Deal.” They prayed together, then sat down to watch the ending, and the big secret was even better shared." },
@@ -4263,7 +4263,7 @@ window.AKHLAQ_CONTENT.choices = [
       options: [{ ar: 'أن يشرح له أحد المسألة الرابعة قبل اختبار الإعادة', en: 'Someone to explain question four before the resit' },
         { ar: 'أن يرسل له أحد صور الدرس الذي فاته', en: 'Someone to send him photos of the lesson he missed' },
         { ar: 'أن يخبر أحد المعلم بأنه مريض', en: 'Someone to tell the teacher he was ill' }],
-      why: { ar: 'سؤال واحد صادق ضاع بين مئات الرسائل، والجميع متصل.', en: 'One honest request was lost among hundreds of messages while everyone was online.' } },
+      why: { ar: 'سؤال واحد صادق ضاع بين النكات والملصقات، والجميع متصل.', en: 'One honest request was lost among the jokes and stickers while everyone was online.' } },
     { id: 'zombie-q15', readingId: 'zombie-r9', type: 'comprehension', correct: 2,
       q: { ar: 'ماذا فعل زياد حين وجد الرسالة؟', en: 'What did Ziyad do when he found the message?' },
       options: [{ ar: 'كتب اعتذارًا طويلًا في المجموعة ليراه الجميع', en: 'Wrote a long apology in the group for everyone to see' },
@@ -4485,7 +4485,7 @@ window.AKHLAQ_CONTENT.choices = [
   };
   r7.body.ar_f = r7.body.ar.slice();
   r7.body.ar_f[4] = 'في سمات البنصر نقول «لي» قبل أن ننظر حولنا. والنبي صلى الله عليه وآله وسلم كان محتاجًا إلى البُردة يوم لبسها، ثم طواها وأرسلها إلى من طلبها. ابدئي بشيء صغير تحبينه، وأعطيه بوجه راضٍ.';
-  r7.source = { ar: 'حديث في صحيح البخاري (1277 و5810)، يرويه سهل بن سعد رضي الله عنه.', en: 'A hadith in Sahih al-Bukhari (1277 and 5810), narrated by Sahl ibn Sa\'d, may Allah be pleased with him.' };
+  r7.source = { ar: 'حديث في صحيح البخاري (1277 و2093 و5810)، يرويه سهل بن سعد رضي الله عنه.', en: 'A hadith in Sahih al-Bukhari (1277, 2093 and 5810), narrated by Sahl ibn Sa\'d, may Allah be pleased with him.' };
   var q11 = Q('pig-q11');
   q11.options = [{ ar: 'كانت عنده بردة أخرى أجمل منها', en: 'He had another, finer cloak' },
     { ar: 'طلب الرجل أن يشتريها بثمنها', en: 'The man offered to buy it at its price' },
@@ -4874,7 +4874,7 @@ window.AKHLAQ_CONTENT.choices = [
       options: [{ ar: 'طلب المعلم من الصف حذف الملصق', en: 'The teacher told the class to delete the sticker' },
         { ar: 'سبقه فارس بملصق أضحك من ملصقه', en: 'Faris beat him to it with a funnier sticker' },
         { ar: 'أرسل سليم وجهًا ضاحكًا واحدًا بعد تردد', en: 'Salim sent a single laughing face after hesitating' }],
-      why: { ar: 'كتب سليم ثم مسح مرتين، ثم ضحك على نفسه مع الجميع، ويامن رآه أمس يتدرب في المكتبة.', en: 'Salim typed and deleted twice, then laughed at himself along with everyone, and Yamen had seen him rehearsing in the library the day before.' } },
+      why: { ar: 'كتب سليم ثم مسح مرتين، ثم ضحك ليخفي جرحه، ويامن رآه أمس يتدرب في المكتبة.', en: 'Salim typed and deleted twice, then laughed to hide his hurt, and Yamen had seen him rehearsing in the library the day before.' } },
     { id: 'monkey-q15', readingId: 'monkey-r9', type: 'comprehension', correct: 1,
       q: { ar: 'ماذا فعل يامن بالرد الحاد الذي كتبه لفارس؟', en: 'What did Yamen do with the sharp reply he typed to Faris?' },
       options: [{ ar: 'أرسله إلى فارس في رسالة خاصة', en: 'Sent it to Faris in a private message' },
@@ -5171,7 +5171,7 @@ window.AKHLAQ_CONTENT.choices = [
   var q12 = Q('human-q12');
   q12.options = [{ ar: 'ليجمع المال في بيت المال أولًا', en: 'To gather the wealth into the treasury first' },
     { ar: 'ليسأل الناس كيف يقسم المال', en: 'To ask people how to divide the wealth' },
-    { ar: 'ليفي بما وعد به النبي صلى الله عليه وآله وسلم', en: 'To keep what the Prophet had promised' }];
+    { ar: 'ليفي بما وعد به النبي صلى الله عليه وآله وسلم', en: 'To keep what the Prophet, peace and blessings be upon him and his family, had promised' }];
   q12.correct = 2;
 
   /* ch-human-1: الخيار الصحيح بطول غيره */
@@ -5590,7 +5590,7 @@ window.AKHLAQ_CONTENT.choices = [
       options: O([["حرّك أصابع قدميه في الظلام وتذكّر ركضه", "Wiggled his toes in the dark and remembered running"], ["بحث عن حكاية سعدي في الهاتف", "Looked up Saadi's story on his phone"], ["كتب لأبيه رسالة يعتذر فيها", "Wrote his father a message to apologise"]]),
       why: { ar: "حين أحسّ بقدميه رأى النعمة التي حكت عنها جدّته.", en: "When he felt his feet, he saw the blessing his grandmother had told him about." } },
     { id: "zombie-q20", readingId: "zombie-r12", correct: 1,
-      q: { ar: "ما الذي كان أمام أهل المجموعة، وفاتهم؟", en: "What was right in front of the group chat, and missed?" },
+      q: { ar: "ما الذي كان أمام أهل المجموعة، وفاتهم؟", en: "What was right in front of everyone in the group chat, yet they missed it?" },
       options: O([["صورة كريم مع الوجه الضاحك", "Karim's photo with the laughing emoji"], ["رسالة أنس: «لم يدفعني»", "Anas's message: “He didn't push me”"], ["رسالة نور الأولى التي مسحتها", "Nour's first message, the one she deleted"]]),
       why: { ar: "سمعوا المقطع، ولم يسمعوا صاحب الشأن نفسه، كمن لمس جزءًا من الفيل.", en: "They heard the clip, and not the person it was about, like the men who each touched one part of the elephant." } },
     { id: "zombie-q21", readingId: "zombie-r12", correct: 0,
@@ -5737,7 +5737,7 @@ window.AKHLAQ_CONTENT.choices = [
     ask: { ar: "متى رأيتَ الكلام الهادئ يفعل ما لا يفعله الصراخ؟", ar_f: "متى رأيتِ الكلام الهادئ يفعل ما لا يفعله الصراخ؟", en: "When have you seen quiet words do what shouting can't?" },
     source: { ar: "حكاية «ريح الشمال والشمس» من حكايات إيسوب اليونانية، وحكاها لافونتين شعرًا، أعدنا حكايتها بكلماتنا.", en: "“The North Wind and the Sun” from Aesop's Greek fables, also told in verse by La Fontaine; retold in our own words." } });
   R("monkey", { id: "monkey-r11", minutes: 3, ages: "9-14",
-    title: { ar: "السلحفاة التي أرادت أن تردّ", en: "The tortoise who had to answer back" },
+    title: { ar: "السلحفاة التي أرادت أن تردّ", en: "The tortoise who wanted to answer back" },
     origin: { ar: "حكاية هندية من «بنجاتنترا»", en: "An Indian tale from the Panchatantra" },
     body: {
       ar: ["كانت في الغدير سلحفاة تحب الكلام، ومعها صديقتان بطّتان تسكنان الغدير منذ سنين. ثم جاء صيف حار، فجفّ الغدير حتى صار طينًا.",
@@ -6360,7 +6360,7 @@ window.AKHLAQ_CONTENT.choices = [
     { id: "monkey-q26", readingId: "monkey-r15", correct: 0,
       q: { ar: "ماذا تغيّر في ابن الجار بعد أن وجد الرجل فأسه؟", en: "What changed in the neighbour's son after the man found his axe?" },
       options: O([["لا شيء فيه؛ تغيّرت نظرة الرجل", "Nothing in him; the man's way of seeing changed"], ["صار يمشي مشية أخرى", "He started walking differently"], ["اعتذر للرجل", "He apologised to the man"]]),
-      why: { ar: "الفتى لم يأخذ الفأس. كان الظن في رأس الرجل، فصار يراه في كل حركة.", en: "The boy never took the axe. The suspicion was in the man’s head, so he saw it in every move." } },
+      why: { ar: "الفتى لم يأخذ الفأس. كان الظن في رأس الرجل، فصار يراه في كل حركة.", en: "The boy never took the axe. The suspicion was in the man's head, so he saw it in every move." } },
     { id: "monkey-q27", readingId: "monkey-r15", correct: 2,
       q: { ar: "ما الذي أوقف يزن قبل أن يرسل الرسالة؟", en: "What stopped Yazan before he sent the message?" },
       options: O([["رأى السمّاعتين مع ماجد", "He saw the earbuds with Majid"], ["نفدت بطارية هاتفه", "His phone battery died"], ["كلّم نفسه باسمه: ماذا رأيت بعينك؟", "He spoke to himself by name: what did you see with your own eyes?"]]),
@@ -6557,7 +6557,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "كل عصا وحدها رفيعة، ومعًا صارت قوية.", en: "Each stick alone was thin; together they were strong." } },
     { id: "sabiq-q24", readingId: "sabiq-r13", correct: 2,
       q: { ar: "ماذا فعل الإخوة في آخر الحكاية؟", en: "What did the brothers do at the end of the story?" },
-      options: O([["تشاجروا على الحزمة", "Fought over the bundle"], ["رموا الحزمة في الحديقة", "Threw the bundle into the garden"], ["حملوها معًا إلى المدفأة", "Carried it together to the fire"]]),
+      options: O([["تشاجروا على الحزمة", "Fought over the bundle"], ["رموا الحزمة في الحديقة", "Threw the bundle into the garden"], ["حملوها معًا إلى المدفأة", "Carried it together to the stove"]]),
       why: { ar: "ما لم يستطعه واحد، حمله الثلاثة معًا.", en: "What none could manage alone, the three carried together." } },
     { id: "sabiq-q25", readingId: "sabiq-r14", correct: 0,
       q: { ar: "لماذا جاءت السلحفاة وهي تعرف أنها بطيئة؟", en: "Why did the tortoise come, knowing she was slow?" },
@@ -6609,14 +6609,14 @@ window.AKHLAQ_CONTENT.choices = [
           "العداد يعدّ الثواني: 58:41، 58:40، 58:39... وصديقه زياد كتب في المجموعة: «اشتريته! أنت؟»."],
         en: ["Khalid collected two hundred in Eid money. He put it in his drawer; for months he had been dreaming of a new bike costing five hundred.",
           "That evening a flashing red advert popped up in his favourite game: “Golden Hero Skin! 50% off! Offer ends in 59 minutes.” The price: one hundred and fifty.",
-          "The timer counted the seconds: 58:41, 58:40, 58:39... And his friend Ziad wrote in the group: “Bought it! You?”"] },
+          "The timer counted the seconds: 58:41, 58:40, 58:39... And his friend Ziyad wrote in the group: “Bought it! You?”"] },
       q: { ar: "لو كنتَ مكان خالد، ماذا تفعل؟", ar_f: "لو كنتِ مكان خالد، ماذا تفعلين؟", en: "If you were Khalid, what would you do?" },
       opts: [
         { t: { ar: "أشتريه الآن قبل أن ينتهي العرض.", en: "Buy it now before the offer ends." }, weak: true,
           out: { ar: "لبس بطله الزيّ الذهبي، وكان جميلًا ساعة. وفي الصباح جاء إعلان جديد: «الزي الماسي! خصم 60%!». ونظر خالد إلى الدرج: خمسون فقط، والدراجة أبعد من قبل.", en: "His hero wore the golden skin, and it looked great for an hour. Next morning a new advert came: “Diamond Skin! 60% off!” Khalid looked in his drawer: only fifty left, and the bike further away than ever." },
           why: { ar: "العدّاد صُنع ليمنعك من التفكير. والعروض لا تنتهي، تتغيّر فقط.", en: "The timer is built to stop you thinking. Offers never really end; they just change." } },
         { t: { ar: "أغلق اللعبة، وأنام، وأسأل نفسي غدًا: هل ما زلت أريده؟", en: "Close the game, sleep, and ask myself tomorrow: do I still want it?" },
-          out: { ar: "انتهى العرض وهو نائم. وفي الصباح لم يتذكره إلا حين رأى رسالة زياد. فتح الدرج، وعدّ المئتين، وكتب على ورقة: «الدراجة: 200 من 500»، وألصقها على باب خزانته.", en: "The offer ended while he slept. In the morning he only remembered it when he saw Ziad's message. He opened the drawer, counted the two hundred, and wrote on a note: “Bike: 200 of 500”, and stuck it on his wardrobe door." },
+          out: { ar: "انتهى العرض وهو نائم. وفي الصباح لم يتذكره إلا حين رأى رسالة زياد. فتح الدرج، وعدّ المئتين، وكتب على ورقة: «الدراجة: 200 من 500»، وألصقها على باب خزانته.", en: "The offer ended while he slept. In the morning he only remembered it when he saw Ziyad's message. He opened the drawer, counted the two hundred, and wrote on a note: “Bike: 200 of 500”, and stuck it on his wardrobe door." },
           why: { ar: "ليلة واحدة تفصل بين الرغبة والقرار.", en: "One night puts a space between wanting and deciding." } },
         { t: { ar: "أقسم المال: جزء للدراجة، وجزء أهدي به أمي، وشيء صغير ألعب به.", en: "Split the money: some for the bike, some for a present for Mum, and a little for the game." },
           out: { ar: "وضع مئة وخمسين للدراجة، واشترى لأمه وردة وعلبة حلوى بثلاثين، واشترى في اللعبة شيئًا صغيرًا بعشرين. لم يحصل على الزيّ الذهبي، ورأى أمه تضع الوردة في كأس على المائدة، فنسي الزيّ تمامًا.", en: "He put a hundred and fifty towards the bike, bought his mother a flower and a box of sweets for thirty, and something small in the game for twenty. He didn't get the golden skin, but he saw his mother put the flower in a glass on the table, and forgot the skin completely." },
@@ -6701,7 +6701,7 @@ window.AKHLAQ_CONTENT.choices = [
         "Yusuf understood that the house belongs to everyone, and that his sister is not there to serve him. A strong man gets up and helps, the way his father did.",
         "Yusuf got up, picked up his own plate and Huda's too, and said, “And I'll wipe the table!”"]
     },
-    ask: { ar: "ما العمل الذي نتقاسمه في بيتنا؟ وأيّ عمل تختاره أنت؟", en: "Which jobs do we share at home? Which one will you choose?" },
+    ask: { ar: "ما العمل الذي نتقاسمه في بيتنا؟ وأيّ عمل تختاره أنت؟", ar_f: "ما العمل الذي نتقاسمه في بيتنا؟ وأيّ عمل تختارينه أنتِ؟", en: "Which jobs do we share at home? Which one will you choose?" },
     quote: {
       ar: "«كَانَ يَكُونُ فِي مِهْنَةِ أَهْلِهِ، تَعْنِي خِدْمَةَ أَهْلِهِ، فَإِذَا حَضَرَتِ الصَّلَاةُ خَرَجَ إِلَى الصَّلَاةِ»",
       en: "Meaning: He used to be busy serving his family, and when the time for prayer came, he went out to pray.",
@@ -6715,7 +6715,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "ظنّ يوسف أن رفع الصحون عمل أخته وحدها، حتى رأى أباه يقوم.", en: "Yusuf thought clearing the plates was his sister's job alone, until he saw his father get up." } },
     { id: "human-q28", readingId: "human-r16", correct: 0,
       q: { ar: "ماذا فعل يوسف في آخر القصة؟", en: "What did Yusuf do at the end of the story?" },
-      options: O([["حمل صحنه وصحن أخته، ومسح الطاولة", "Carried his plate and his sister's, and wiped the table"], ["ذهب إلى غرفته يلعب", "Went to his room to play"], ["طلب من هدى أن تمسح الطاولة", "Asked Huda to wipe the table"]]),
+      options: O([["حمل صحنه وصحن أخته، وقال إنه سيمسح الطاولة", "Carried his plate and his sister's, and offered to wipe the table"], ["ذهب إلى غرفته يلعب", "Went to his room to play"], ["طلب من هدى أن تمسح الطاولة", "Asked Huda to wipe the table"]]),
       why: { ar: "فهم أن البيت بيت الجميع، فقام يساعد كما قام أبوه.", en: "He understood the house belongs to everyone, so he got up to help as his father had." } }
   ]);
 
@@ -6751,7 +6751,7 @@ window.AKHLAQ_CONTENT.choices = [
   Q("sabiq", [
     { id: "sabiq-q29", readingId: "sabiq-r16", correct: 2,
       q: { ar: "ماذا فعل بابا حين مرضت ماما؟", en: "What did Baba do when Mama was ill?" },
-      options: O([["ذهب بها إلى الطبيب ثم إلى العمل", "Took her to the doctor and then went to work"], ["طلب من يحيى أن يطبخ", "Asked Yahya to cook"], ["لبس المريلة وطبخ لها حساءً ساخنًا", "Put on the apron and made her a hot soup"]]),
+      options: O([["ذهب بها إلى الطبيب ثم إلى العمل", "Took her to the doctor and then went to work"], ["طلب من يحيى أن يطبخ", "Asked Yahya to cook"], ["لبس المئزر وطبخ لها حساءً ساخنًا", "Put on the apron and made her a hot soup"]]),
       why: { ar: "أحسّ بابا بتعب ماما، فقام عنها بعملها حتى تستريح.", en: "Baba felt how tired Mama was, so he did her work for her until she could rest." } },
     { id: "sabiq-q30", readingId: "sabiq-r16", correct: 0,
       q: { ar: "ماذا علّق يحيى على باب الثلاجة؟", en: "What did Yahya stick on the fridge door?" },
@@ -6921,7 +6921,7 @@ window.AKHLAQ_CONTENT.choices = [
 
   /* ── 15+: نظرة الشاب إلى أخته وإلى المرأة ── */
   R("human", { id: "human-r18", minutes: 4, ages: "15+",
-    title: { ar: "اعملي لي شايًا", en: "Make me a tea" },
+    title: { ar: "اعملي لي شايًا", en: "Make me some tea" },
     origin: { ar: "على معنى حديث «استوصوا بالنساء خيرًا»", en: "On the hadith “Treat women well”" },
     body: {
       ar: ["رجع أنس من التدريب، ورمى نفسه على الكنبة، وقال من غير أن يلتفت: «مريم، اعملي لي شايًا».",
@@ -6955,7 +6955,7 @@ window.AKHLAQ_CONTENT.choices = [
       why: { ar: "كان وقتها مشغولًا بما يهمها، كما كان وقته مشغولًا بتدريبه.", en: "Her time was taken up with something that mattered to her, just as his was with training." } },
     { id: "human-q32", readingId: "human-r18", correct: 1,
       q: { ar: "ماذا فعل الجد بعد كلام أنس؟", en: "What did the grandfather do after Anas spoke?" },
-      options: O([["وبّخ أنس أمام أخته", "Told Anas off in front of his sister"], ["عمل الشاي للثلاثة، وحكى عن جدتهم", "Made tea for all three of them and told them about their grandmother"], ["طلب من مريم أن تعمل الشاي ثم تذاكر", "Told Maryam to make the tea and then revise"]]),
+      options: O([["وبّخ أنسًا أمام أخته", "Told Anas off in front of his sister"], ["عمل الشاي للثلاثة، وحكى عن جدتهم", "Made tea for all three of them and told them about their grandmother"], ["طلب من مريم أن تعمل الشاي ثم تذاكر", "Told Maryam to make the tea and then revise"]]),
       why: { ar: "أراه الجد بفعله قبل كلامه أن الرجل يقوم ويخدم أهله.", en: "The grandfather showed him by doing it, before saying anything, that a man gets up and serves his family." } }
   ]);
 

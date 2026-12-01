@@ -131,6 +131,7 @@
     toQuiz: ["اختبر فهمك", "Check your understanding"],
     comp: ["فهم", "Understanding"], sit: ["ماذا تفعل؟", "What would you do?"],
     right: ["أحسنت", "Well done"], wrong: ["ليس تمامًا", "Not quite"],
+    optRight: ["الإجابة الصحيحة", "the right answer"], optMine: ["اختيارك", "your choice"],
     next: ["التالي", "Next"], finish: ["النتيجة", "See result"],
     result: ["النتيجة", "Result"], again: ["أعد الاختبار", "Try again"],
     already: ["أجبت عنه من قبل، فلا يتغير المزيج.", "Answered before, so the mix doesn't change."],
@@ -452,7 +453,10 @@
     return loadOf(P.active);
   }
   function loadOf(id) {
-    try { const s = cleanState(JSON.parse(localStorage.getItem(keyOf(id)) || "null")); if (s) return Object.assign(fresh(), s); } catch (e) {}
+    let raw = null;
+    try { raw = localStorage.getItem(keyOf(id)); const s = cleanState(JSON.parse(raw || "null")); if (s) return Object.assign(fresh(), s); } catch (e) {}
+    // saved data that cannot be read is about to be replaced: keep one copy of it beside, for a later repair (audit, 1 Dec 2026)
+    try { const k = keyOf(id) + ":unreadable"; if (raw && raw.length < 3e6 && !localStorage.getItem(k)) localStorage.setItem(k, raw); } catch (e) {}
     if (MEM[id]) return Object.assign(fresh(), MEM[id]);
     return fresh();
   }
@@ -517,12 +521,14 @@
   let swWaiting = null, swReload = false;
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     try {
-      navigator.serviceWorker.register("sw.js").then(reg => {
+      // registered once the page has loaded, so its install downloads do not compete with the first view
+      const swReg = () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
         const offer = w => { if (w && navigator.serviceWorker.controller) { swWaiting = w; updateBar(); } };
         if (reg.waiting) offer(reg.waiting);
         reg.addEventListener("updatefound", () => { const w = reg.installing; if (w) w.addEventListener("statechange", () => { if (w.state === "installed") offer(w); }); });
         document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
       }).catch(() => {});
+      if (document.readyState === "complete") swReg(); else window.addEventListener("load", swReg, { once: true });
       navigator.serviceWorker.addEventListener("controllerchange", () => { if (swReload) { swReload = false; location.reload(); } });
     } catch (e) {}
   }
@@ -973,22 +979,26 @@
     const line = kidsBook ? u("climbSmall") : fmt(deg ? (L() === "ar" && GEN() === "f" ? UF.climbDeg : U.climbDeg) : (L() === "ar" && GEN() === "f" ? UF.climbStep : U.climbStep), { f: fn, s: nm(b) });
     const R = !f, g = R ? GR.thumb : GF[f], src = R ? "assets/right-hand-virtues.webp" : "assets/hand.webp";
     const old = document.querySelector(".climb"); if (old) old.remove();
-    const d = document.createElement("div"); d.className = "climb"; d.setAttribute("role", "status");
+    const d = document.createElement("div"); d.className = "climb"; d.setAttribute("aria-hidden", "true");
     d.innerHTML = `<div class="mini"><img src="${src}" alt=""><svg viewBox="0 0 1448 1086" aria-hidden="true">
       <circle class="bloom" cx="${g.chip[0]}" cy="${g.chip[1]}" r="120" fill="${G[b].color}"/>
       <circle class="bloom b2" cx="${g.chip[0]}" cy="${g.chip[1]}" r="120" fill="none" stroke="#24364b" stroke-width="10"/></svg></div>
       <p>${esc(line)}${route().name === "quiz" || route().name === "read" || kidsBook ? "" : `<span>${esc(moveText(up))}</span>`}</p>`;
-    document.body.appendChild(d);
+    document.body.appendChild(d); say(d.textContent.trim().replace(/\s+/g, " "));
     let reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
     const bye = () => { d.classList.add("out"); setTimeout(() => d.remove(), 450); document.removeEventListener("pointerdown", bye, true); };
     setTimeout(() => document.addEventListener("pointerdown", bye, true), 50);
     setTimeout(bye, reduce ? 3200 : 3000);
     return true;
   }
+  // one polite live region present from the start: screen readers miss a region that appears already filled
+  const srLive = document.createElement("div"); srLive.className = "vh"; srLive.setAttribute("aria-live", "polite"); srLive.id = "srLive";
+  document.body.appendChild(srLive);
+  function say(msg) { srLive.textContent = ""; setTimeout(() => { srLive.textContent = msg; }, 60); }
   function toast(msg, ms) {
     const old = document.querySelector(".toast"); if (old) old.remove();
-    const d = document.createElement("div"); d.className = "toast" + (ms ? " long" : ""); d.setAttribute("role", "status"); d.textContent = msg;
-    document.body.appendChild(d); setTimeout(() => d.remove(), ms || 2700);
+    const d = document.createElement("div"); d.className = "toast" + (ms ? " long" : ""); d.setAttribute("aria-hidden", "true"); d.textContent = msg;
+    document.body.appendChild(d); setTimeout(() => d.remove(), ms || 2700); say(msg);
   }
 
   // returning on a later day: a warm welcome only, the mix never changes for being away (owner decision, 17 Nov)
@@ -1086,13 +1096,36 @@
   function openSheet(html, st) {
     clearTimeout(closeT);
     document.body.classList.remove("intro-open");
+    const sfk = !sheet.hidden && sheetState && st && sheetState.kind === st.kind ? focusKey(sheet) : null;
     sheet.classList.remove("tall", "movefull"); sheet.classList.toggle("expanded", !!(st && st.expanded)); sheetState = st; sheet.innerHTML = `<button class="grab" data-act="sheetmore" aria-label="${esc(u("more"))}" tabindex="-1"></button><button class="x" data-act="close" aria-label="${esc(u("close"))}">×</button>` + html;
     sheet.hidden = false; scrim.hidden = !(st && st.kind === "pin"); sheet.classList.remove("closing"); document.body.classList.add("sheet-open");
     setInert(!(st && HAND_SHEETS.includes(st.kind)));
     if (st && ["stage", "virtue", "slot", "prophets"].includes(st.kind) && !st.expanded) keepHandInView();
     const hd = sheet.querySelector("h2"); if (hd) { hd.id = "sheetT"; hd.tabIndex = -1; sheet.setAttribute("aria-labelledby", "sheetT"); } else sheet.removeAttribute("aria-labelledby");
     const ae = document.activeElement; if (ae && ae !== document.body && ae !== view && !sheet.contains(ae)) rememberFocus(ae);
+    a11yAfter(sheet, sfk);
     setTimeout(() => { const f = hd || sheet.querySelector(".btn, button, a"); if (f && !sheet.contains(document.activeElement)) f.focus({ preventScroll: true }); }, 50);
+  }
+  /* keyboard focus across a redraw (a11y audit, 1 Dec 2026): the control that had focus gets it back; if it is gone or now
+     disabled (an answered option), the answer's feedback, else the page heading, so Tab goes on from where the person was */
+  const FKEYS = ["side", "f", "s", "i", "k", "v", "q", "g", "a", "p", "e", "d", "m", "n", "id"];
+  function focusKey(host) {
+    const ae = document.activeElement;
+    if (!ae || ae === document.body || !host.contains(ae)) return null;
+    if (ae.id) return "#" + CSS.escape(ae.id);
+    if (ae.dataset && ae.dataset.act) return `[data-act="${CSS.escape(ae.dataset.act)}"]` + FKEYS.filter(k => ae.dataset[k] != null).map(k => `[data-${k}="${CSS.escape(ae.dataset[k])}"]`).join("");
+    if (ae.getAttribute && ae.getAttribute("href")) return `a[href="${CSS.escape(ae.getAttribute("href"))}"]`;
+    return "";
+  }
+  function a11yAfter(host, fk) {
+    // right and wrong are not told by colour alone
+    host.querySelectorAll(".opt.right, .opt.wrong").forEach(o => { if (!o.querySelector(".vh")) o.insertAdjacentHTML("beforeend", `<span class="vh"> (${esc(u(o.classList.contains("right") ? "optRight" : "optMine"))})</span>`); });
+    host.querySelectorAll('.fb[role="status"]').forEach(f => { f.tabIndex = -1; });
+    if (fk == null) return;
+    let n = null; try { n = fk ? host.querySelector(fk) : null; } catch (e) {}
+    if (!n || n.disabled || n.offsetParent === null) n = host.querySelector('.fb[role="status"]') || null;
+    if (!n) { const h = host.querySelector("h1, h2"); if (h) { if (!h.hasAttribute("tabindex")) h.tabIndex = -1; n = h; } }
+    if (n) try { n.focus({ preventScroll: true }); } catch (e) {}
   }
   let lastFocus = null, lastFocusSel = null;
   function rememberFocus(el) { lastFocus = el; lastFocusSel = el.dataset && el.dataset.act ? `[data-act="${el.dataset.act}"]` + ["side", "f", "s", "i"].filter(k => el.dataset[k] != null).map(k => `[data-${k}="${el.dataset[k]}"]`).join("") : null; }
@@ -1127,7 +1160,7 @@
     return `<a class="door ${k}${on ? " on" : ""}${full ? " full" : ""}" href="${k === "learn" ? "#/stage/" + id : workUrl(id)}" data-act="go"${on ? ' aria-current="page"' : ""}>
       <span class="dic">${DOOR_IC[k]}</span><span class="dtx"><b>${esc(u(L1))}</b><span>${esc(u(L1 + "Sub"))}</span></span></a>`;
   }
-  function doors(id, cur) { return `<nav class="doors${cur ? " here" : ""}" aria-label="${esc(u("navDoors"))}">${door(id, "learn", cur)}${door(id, "work", cur)}</nav>`; }
+  function doors(id, cur) { return `<nav class="doors${cur ? " here" : ""}" aria-label="${esc(nm(id) + ": " + u("navDoors"))}">${door(id, "learn", cur)}${door(id, "work", cur)}</nav>`; }
   function stageSheet(id, i) {
     const st = C.stages[id];
     openSheet(`<div class="meta"><span>${esc(fing(id))}</span><span>·</span><span>${esc(u("yourShare"))}: <b dir="ltr">${S.mix[id]}%</b></span></div>
@@ -1736,7 +1769,7 @@
     const tx = (document.getElementById("sawTx") || {}).value || "";
     openSheet(`<h2 class="h">${esc(u("sawWhat"))}</h2><p class="short">${esc(sawName(SAW.to))} · ${esc(u("sawWhatSub"))}</p>
       <div class="pact-opts">${allTraits().map(tr => `<button class="tog ${SAW.v === tr.s + ":" + tr.i ? "on" : ""}" data-act="sawv" data-v="${tr.s}:${tr.i}" aria-pressed="${SAW.v === tr.s + ":" + tr.i}">${esc(tr.label)}</button>`).join("")}</div>
-      <input id="sawTx" class="eve-in" type="text" maxlength="120" autocomplete="off" dir="auto" value="${esc(tx)}" placeholder="${esc(u("sawPh"))}">
+      <input id="sawTx" class="eve-in" type="text" maxlength="120" autocomplete="off" dir="auto" value="${esc(tx)}" placeholder="${esc(u("sawPh"))}" aria-label="${esc(u("sawPh"))}">
       <button class="btn block" data-act="sawsend">${esc(u("sawSend"))}</button>`, { kind: "saw", expanded: true });
   }
   // new messages for the profile now open: one quiet sheet, then they stay in "What my family saw in me"
@@ -1950,7 +1983,7 @@
   }
   function dropProfile(id) { // deleted on another device of the account
     if (id === "p1" || !P.list.includes(id)) return;
-    try { localStorage.removeItem(keyOf(id)); } catch (e) {} delete MEM[id];
+    try { localStorage.removeItem(keyOf(id)); localStorage.removeItem(keyOf(id) + ":unreadable"); } catch (e) {} delete MEM[id];
     P.list = P.list.filter(x => x !== id); if (SYNC) delete SYNC.base[id];
     if (P.active === id) { const lang = S.lang; P.active = "p1"; S = loadOf("p1"); S.lang = lang; }
     saveProfiles(); F.seen = F.seen.filter(m => m.to !== id && m.from !== id); saveFamily();
@@ -2303,7 +2336,7 @@
         <figcaption class="ref"><bdi>${esc(u("khRef"))}</bdi></figcaption></figure><p class="sub">${esc(u("khNote"))}</p>`
       : `<h2 class="h">${esc(u(TWD.id ? "twEditLine" : TW_SH[k][0]))}</h2>`;
     const fs = k === "kh" ? "" : `<p class="tw-fl">${esc(u(k === "chal" ? "twFingerCh" : "twFinger"))}</p><div class="pact-opts tw-fs">${ORDER.map(s => `<button class="tog${TWD.f === s ? " on" : ""}" data-act="twf" data-s="${s}" aria-pressed="${TWD.f === s}"><i class="dotc" style="background:${G[s].color}"></i> ${esc(fing(s))}</button>`).join("")}</div>`;
-    openSheet(`${head}<textarea id="twTx" class="eve-in tw-in" rows="3" maxlength="${TW_LEN}" autocomplete="off" dir="auto" placeholder="${esc(u(TW_SH[k][1]))}">${esc(tx)}</textarea>
+    openSheet(`${head}<textarea id="twTx" class="eve-in tw-in" rows="3" maxlength="${TW_LEN}" autocomplete="off" dir="auto" placeholder="${esc(u(TW_SH[k][1]))}" aria-label="${esc(u(TW_SH[k][1]))}">${esc(tx)}</textarea>
       ${fs}<button class="btn block" data-act="${k === "kh" ? "khsave" : "twsave"}">${esc(u(k === "kh" && !TWD.id ? "khSave" : "twSave"))}</button>`, { kind: "tw", expanded: true });
   }
   function twSave() {
@@ -2398,7 +2431,7 @@
         <button class="linkbtn eve-rem" data-act="everemind">${esc(u("eveRemind"))}</button>`;
     } else if (i === 1) {
       b = `<h1 class="h eve-q">${esc(u("eveQ2"))}</h1><p class="sub eve-s">${esc(u("eveQ2s"))}</p>
-        <input id="eveG" class="eve-in" type="text" maxlength="120" autocomplete="off" dir="auto" value="${esc(EVE.g)}" placeholder="${esc(u("eveQ2ph"))}">
+        <input id="eveG" class="eve-in" type="text" maxlength="120" autocomplete="off" dir="auto" value="${esc(EVE.g)}" placeholder="${esc(u("eveQ2ph"))}" aria-label="${esc(u("eveQ2ph"))}">
         <div class="row eve-row"><button class="btn ghost" data-act="eveskip">${esc(u("eveSkip"))}</button><button class="btn" data-act="evenext">${esc(u("eveNext"))}</button></div>`;
     } else if (i === 2) {
       b = `<h1 class="vh">${esc(u("eveQ3"))}</h1><p class="sub eve-s" style="margin-top:22px">${esc(u("eveQ3s"))}</p>
@@ -3207,7 +3240,7 @@
   // the readers' listen button: paragraphs (or the page) from..from+n-1 of a narration, only where it is recorded
   function ttsBtn(id, from, n) {
     if (!audioOf(id)) return "";
-    return `<button data-act="tts" data-id="${esc(id)}" data-f="${from || 1}" data-n="${n || 1}" class="${speaking ? "on" : ""}" aria-pressed="${speaking}" aria-label="${esc(u(speaking ? "ttsStop" : "ttsPlay"))}" title="${esc(u(speaking ? "ttsStop" : "ttsPlay"))}">${speaking ? "■" : "🔊"}</button>`;
+    return `<button data-act="tts" data-id="${esc(id)}" data-f="${from || 1}" data-n="${n || 1}" class="${speaking ? "on" : ""}" aria-label="${esc(u(speaking ? "ttsStop" : "ttsPlay"))}" title="${esc(u(speaking ? "ttsStop" : "ttsPlay"))}">${speaking ? "■" : "🔊"}</button>`;
   }
   function ttsStop() { bookStop(); setPlaying(false); }
   function ttsGo() { const v = VSTOP; if (!v || !speaking) { VSTOP = null; render(true); return; } v.go(); render(true); }
@@ -3273,7 +3306,7 @@
   let pendingImport = null;
   // a backup is read as data only: size and type are checked first, then every profile and state is rebuilt
   // through cleanProfiles/cleanState, so only known fields with sane values can ever be restored
-  const BK_MAX = 5 * 1024 * 1024;
+  const BK_MAX = 20 * 1024 * 1024; // a long journal's own backup must fit (a profile may hold up to 1000 notes)
   function parseBackup(text) {
     let d = null; try { d = JSON.parse(text); } catch (e) { return null; }
     if (!isObj(d) || d.app !== "tazkiya" || !isObj(d.states)) return null;
@@ -3566,6 +3599,7 @@
     const b = bookOf(bid); if (!b) return booksState === "ready" ? vMissing() : booksWait();
     const pr = bookProgress(b), next = b.chapters.findIndex((c, i) => !(S.bookRead && S.bookRead[chKey(b, i + 1)]));
     return `<div class="wrap"><a class="back" href="${C.stages[b.stage] ? "#/stage/" + b.stage : "#/library"}">${BK()} ${esc(C.stages[b.stage] ? nm(b.stage) : u("libT"))}</a>
+      <h1 class="vh">${esc(t(b.title))}</h1>
       <div class="book-hero">${bookCover(b, true)}</div>
       <p class="sub center">${esc(fmt(u(b.picture ? "bookProgP" : "bookProg"), { a: pr.done, b: pr.all }))}</p>
       <a class="btn block" href="#/book/${encodeURIComponent(b.id)}/${next < 0 ? 1 : next + 1}">${esc(u(next < 0 ? "bookAgain" : pr.done ? "bookCont" : "bookStart"))}</a>
@@ -3717,7 +3751,7 @@
     return `<section class="sec card my"><div class="dash-h">${wnH(1, "tTodayT")}<b class="m" dir="ltr">${done}/${tot}</b></div>
       <ul class="mylist">${rows.join("")}</ul>
       ${ADU() ? "" : activeBlock(act, actNext) + allDone}
-      <div class="myadd"><input id="myNew" type="text" maxlength="60" autocomplete="off" placeholder="${esc(u("myPh"))}"><button class="small-btn dark" data-act="myadd">${esc(u("myAdd"))}</button></div>
+      <div class="myadd"><input id="myNew" type="text" maxlength="60" autocomplete="off" placeholder="${esc(u("myPh"))}" aria-label="${esc(u("myPh"))}"><button class="small-btn dark" data-act="myadd">${esc(u("myAdd"))}</button></div>
       <details class="myopts"><summary>${esc(u("tMore"))}</summary>
         <div class="fpick mylink"><span class="m">${esc(u("myLink"))}</span><button class="tog ${!myStage ? "on" : ""}" data-act="mystage" data-s="" aria-pressed="${!myStage}">${esc(u("myNone"))}</button>${ORDER.map(k => `<button class="tog ${myStage === k ? "on" : ""}" data-act="mystage" data-s="${k}" aria-pressed="${myStage === k}"><i class="dotc" style="background:${G[k].color}"></i>${esc(sNm(k))}</button>`).join("")}</div>
         ${sugs.length ? `<div class="mysug">${sugs.map(x => `<button class="tog" data-act="mysug" data-i="${SUGS().indexOf(x)}">+ ${esc(t(x))}</button>`).join("")}</div>` : ""}
@@ -4172,28 +4206,56 @@
     wird: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5V19"/></svg>',
     me: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v8.5l6 6"/></svg>'
   };
+  // the address of each file loaded on demand: build_public.py writes the file's content hash here, so a changed file gets a
+  // new address (the content version alone stayed the same across text fixes); unbuilt, the content version serves
+  const FILEV = { books: "", adult: "" };
+  const lazySrc = (f, k) => f + "?v=" + encodeURIComponent(FILEV[k] || (RAW && RAW.version) || "1");
+  // a load that failed (no signal for a moment) is tried again: after 4 s, 16 s, 64 s, and whenever the device is back online
+  const retryIn = n => 4000 * Math.pow(4, Math.min(n, 3));
+  let booksTries = 0, booksTimer = 0;
+  const BOOK_ROUTES = ["library", "book", "chapter", "stage", "me", "record", "home"];
   function ensureBooks() {
     if (booksState !== "idle") return;
-    booksState = "loading";
+    booksState = "loading"; clearTimeout(booksTimer);
     const el = document.createElement("script");
-    el.src = "content/books.js?v=" + encodeURIComponent((RAW && RAW.version) || "1");
-    el.onload = () => { if (Array.isArray(window.AKHLAQ_BOOKS)) C.books = okBooks(window.AKHLAQ_BOOKS); booksState = "ready"; render(true); };
-    el.onerror = () => { booksState = "ready"; render(true); };
+    el.src = lazySrc("content/books.js", "books");
+    // redraw only a page that shows books, so a slow file never resets a page someone is typing on
+    el.onload = () => { if (Array.isArray(window.AKHLAQ_BOOKS)) C.books = okBooks(window.AKHLAQ_BOOKS); booksState = "ready"; if (BOOK_ROUTES.includes(route().name)) render(true); };
+    el.onerror = () => {
+      el.remove(); booksState = "failed";
+      booksTimer = setTimeout(() => { if (booksState === "failed") { booksState = "idle"; if (BOOK_ROUTES.includes(route().name)) render(true); } }, retryIn(booksTries++));
+    };
     document.head.appendChild(el);
   }
+  let booksSoonSet = false;
+  function booksSoon() {
+    if (booksState !== "idle" || booksSoonSet) return;
+    booksSoonSet = true;
+    const go = () => { booksSoonSet = false; ensureBooks(); };
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200);
+  }
+  window.addEventListener("online", () => {
+    if (booksState === "failed") { booksState = "idle"; if (BOOK_ROUTES.includes(route().name)) render(true); }
+    if (adultState === "failed") { adultState = "idle"; applyEdition(() => render(true)); }
+  });
   // adult content is a separate file, fetched the first time an adult profile needs it
-  let adultState = ADULT() ? "ready" : "idle", adultWait = [];
+  let adultState = ADULT() ? "ready" : "idle", adultWait = [], adultTries = 0, adultTimer = 0;
   let BOOTED = false;
   function applyEdition(cb) {
     const want = S.edition === "adult" ? "adult" : "kids";
     if (want === "adult" && adultState !== "ready") {
       adultWait.push(cb || null);
-      if (adultState === "idle") {
-        adultState = "loading";
+      if (adultState === "idle" || adultState === "failed") {
+        adultState = "loading"; clearTimeout(adultTimer);
         const el = document.createElement("script");
-        el.src = "content/content-adult.js?v=" + encodeURIComponent((RAW && RAW.version) || "1");
+        el.src = lazySrc("content/content-adult.js", "adult");
         const done = () => { adultState = "ready"; const w = adultWait; adultWait = []; if (S.edition === "adult" && ADULT() && ED !== "adult") { buildC("adult"); QZ = null; DQ = null; BQ = {}; edRemap(); } w.forEach(f => f && f()); };
-        el.onload = done; el.onerror = done;
+        el.onload = done;
+        // failed: the page opens meanwhile (in the children's text) and the adult file is tried again, then the page redrawn
+        el.onerror = () => {
+          el.remove(); adultState = "failed"; const w = adultWait; adultWait = []; w.forEach(f => f && f());
+          adultTimer = setTimeout(() => { if (adultState === "failed" && S.edition === "adult") { adultState = "idle"; applyEdition(() => render(true)); } }, retryIn(adultTries++));
+        };
         document.head.appendChild(el);
       }
       return;
@@ -4212,7 +4274,9 @@
     const r = route();
     { // an unsaved evening answer on the adult home survives the re-render (direction 4)
       const w = document.getElementById("wirdTx"), b = w && view.querySelector('[data-act="wsave"]'); if (b) WDRAFT = w.value !== w.defaultValue || w.dataset.draft ? { id: wirdNoteId(b.dataset.s, b.dataset.d), v: w.value } : null; }
-    if (["library", "book", "chapter", "stage", "me", "record"].includes(r.name) || (r.name === "home" && (!ADU() || Object.keys(S.bookRead || {}).length))) ensureBooks();
+    // a book page needs the books now; the hand and the home only show book progress, so they fetch the file once the page is idle
+    if (["library", "book", "chapter", "stage", "record"].includes(r.name)) ensureBooks();
+    else if (r.name === "me" || (r.name === "home" && (!ADU() || Object.keys(S.bookRead || {}).length))) booksSoon();
     document.documentElement.lang = L(); document.documentElement.dir = L() === "ar" ? "rtl" : "ltr";
     document.title = r.name === "home" ? u("brand") + ": " + u("docTag") : u("brand"); document.body.dataset.route = r.name;
     document.body.dataset.ed = ADU() ? "adult" : "kids"; // feedback.js shows its entry in the adult edition only
@@ -4261,7 +4325,10 @@
       default: h = vMissing();
     }
     const y = window.scrollY;
+    const fk = focusKey(view);
     view.innerHTML = h;
+    a11yAfter(view, fk);
+    { const h1 = view.querySelector("h1"); if (r.name !== "home" && h1 && h1.textContent.trim()) document.title = h1.textContent.trim().replace(/\s+/g, " ") + " · " + u("brand"); }
     hmAfter();
     if (progPending) { progPending = false; setTimeout(toProg, 0); }
     if (!keepScroll) { view.classList.remove("fade"); void view.offsetWidth; view.classList.add("fade"); }
@@ -4368,7 +4435,7 @@
         if (P.active === "p1" || P.list.length < 2) break;
         let ok = true; try { ok = window.confirm(fmt(U.famDelQ, { n: NAME() })); } catch (e) {}
         if (!ok) break;
-        const id = P.active; try { localStorage.removeItem(keyOf(id)); } catch (e) {} delete MEM[id];
+        const id = P.active; try { localStorage.removeItem(keyOf(id)); localStorage.removeItem(keyOf(id) + ":unreadable"); } catch (e) {} delete MEM[id];
         P.list = P.list.filter(x => x !== id); P.active = "p1"; saveProfiles();
         F.seen = F.seen.filter(m => m.to !== id && m.from !== id); saveFamily();
         if (SYNC) { if (!SYNC.gone.includes(id)) SYNC.gone.push(id); delete SYNC.base[id]; syncStore(); syncSoon(0); }
@@ -4632,7 +4699,7 @@
   function langLabel() {
     const b = document.getElementById("langBtn"); if (!b) return;
     const full = L() === "ar" ? "English" : "العربية";
-    b.textContent = L() === "ar" ? "EN" : "عربي"; b.setAttribute("aria-label", full); b.lang = L() === "ar" ? "en" : "ar";
+    b.textContent = L() === "ar" ? "EN" : "عربي"; b.setAttribute("aria-label", b.textContent + (L() === "ar" ? ", " : "، ") + full); b.lang = L() === "ar" ? "en" : "ar";
   }
   if (NARROW && NARROW.addEventListener) NARROW.addEventListener("change", langLabel);
   document.getElementById("langBtn").addEventListener("click", () => {

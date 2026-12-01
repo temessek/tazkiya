@@ -7,10 +7,12 @@
  * show a saved page that came through a redirect ("Response served by service worker has redirections"), so on an
  * iPhone the app failed to open whenever it fell back to its saved page (no network, or a slow one). Every saved page
  * is also served as a fresh copy without its redirect history (clean), which repairs copies saved by older versions.
+ * content-adult.js and books.js are listed without ?v= here; build_public.py writes each one's content hash into the
+ * published copy (and app.js asks for the same address), so a changed file gets a new address and an unchanged one is kept.
  * Release: bump CACHE, and keep the ?v= numbers below equal to those in index.html (the smoke test checks this). */
-const CACHE = "tazkiya-2026-12-01a";
+const CACHE = "tazkiya-2026-12-01b";
 const CORE = [
-  "./", "manifest.json", "boot.js?v=1", "styles.css?v=108", "app.js?v=128", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=39",
+  "./", "manifest.json", "boot.js?v=1", "styles.css?v=109", "app.js?v=129", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=40",
   "content/content-adult.js", "content/books.js", "feedback.js?v=2",
   "assets/hand.webp", "assets/right-hand-virtues.webp", "intro.js?v=1",
   "assets/intro/s1-fitra.webp", "assets/intro/s2-toddler.webp", "assets/intro/s3-child.webp", "assets/intro/s4-guide.webp",
@@ -18,14 +20,40 @@ const CORE = [
   "assets/icon-180.png", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png",
   "assets/fonts/plex-400-ar.woff2", "assets/fonts/plex-600-ar.woff2", "assets/fonts/plex-400-la.woff2",
   "assets/fonts/plex-600-la.woff2", "assets/fonts/amiri-400.woff2", "assets/fonts/amiri-700.woff2", "assets/fonts/cormorant-var.woff2",
-  "assets/vignettes/book-zombie.webp", "assets/vignettes/book-zombie-2.webp", "assets/vignettes/book-pig.webp", "assets/vignettes/book-pig-2.webp",
-  "assets/vignettes/book-monkey.webp", "assets/vignettes/book-monkey-2.webp", "assets/vignettes/book-human.webp", "assets/vignettes/book-human-2.webp",
-  "assets/vignettes/book-sabiq.webp", "assets/vignettes/book-sabiq-2.webp", "assets/vignettes/book-monkey-adult.webp", "assets/vignettes/book-human-adult.webp"
+  // the finger pictures at the exact addresses app.js asks for (ART in app.js), so they show offline
+  "assets/vignettes/book-zombie.webp?v=5", "assets/vignettes/book-zombie-2.webp?v=5", "assets/vignettes/book-pig.webp?v=5", "assets/vignettes/book-pig-2.webp?v=5",
+  "assets/vignettes/book-monkey.webp?v=5", "assets/vignettes/book-monkey-2.webp?v=5", "assets/vignettes/book-human.webp?v=5", "assets/vignettes/book-human-2.webp?v=5",
+  "assets/vignettes/book-sabiq.webp?v=5", "assets/vignettes/book-sabiq-2.webp?v=5", "assets/vignettes/book-monkey-adult.webp?v=1", "assets/vignettes/book-human-adult.webp?v=1",
+  "assets/vignettes/sym-zombie.webp?v=5", "assets/vignettes/sym-pig.webp?v=6", "assets/vignettes/sym-monkey.webp?v=5", "assets/vignettes/sym-human.webp?v=5",
+  "assets/vignettes/sym-sabiq.webp?v=5"
 ];
 const PAGE_WAIT = 5000; // ms before a slow network gives way to the saved page
 
+// fetched again on every install; any other file whose address (with its ?v=) is already saved by the previous version is
+// copied over instead of downloaded again, and files without ?v= are refreshed in the background on first use
+const FRESH = new Set(["./", "manifest.json"]);
+// without these the app cannot open offline, so a failure to save one fails the install and the working version stays
+const CRITICAL = /^(\.\/|boot\.js|styles\.css|app\.js|fx\.js|fallback\.js|feedback\.js|content\/content\.js)(\?|$)/;
+
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: "reload" })).catch(() => null)))));
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    const old = await Promise.all((await caches.keys()).filter(k => k !== CACHE).map(k => caches.open(k)));
+    const fromOld = async u => { for (const oc of old) { const r = await oc.match(u); if (r) return r; } return null; };
+    const save = async u => {
+      const r = FRESH.has(u) ? null : await fromOld(u);
+      return r ? c.put(u, r) : c.add(new Request(u, { cache: "reload" }));
+    };
+    await Promise.all(CORE.filter(u => CRITICAL.test(u)).map(save));
+    await Promise.all(CORE.filter(u => !CRITICAL.test(u)).map(u => save(u).catch(() => null)));
+    // pictures and word timings saved on first use stay saved across versions (offline story pages keep their pictures)
+    for (const oc of old) {
+      for (const req of await oc.keys()) {
+        if (!/\/assets\//.test(new URL(req.url).pathname) || await c.match(req)) continue;
+        const r = await oc.match(req); if (r) await c.put(req, r).catch(() => null);
+      }
+    }
+  })());
 });
 
 self.addEventListener("activate", e => {
@@ -39,12 +67,14 @@ const OFFLINE = () => new Response("offline", { status: 503, headers: { "content
 // a response that came through a redirect cannot answer a page load in Safari: give the same bytes as a new response
 const clean = r => (r && r.redirected ? r.blob().then(b => new Response(b, { status: r.status, statusText: r.statusText, headers: r.headers })) : r);
 
-function pageFromNetwork(req) {
+// the network's answer, or a rejection after PAGE_WAIT; the request itself goes on, and is the last resort when nothing is saved
+function inTime(net) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error("slow")), PAGE_WAIT);
-    fetch(req).then(r => { clearTimeout(timer); resolve(r); }, err => { clearTimeout(timer); reject(err); });
+    net.then(r => { clearTimeout(timer); resolve(r); }, err => { clearTimeout(timer); reject(err); });
   });
 }
+function pageFromNetwork(req) { return inTime(fetch(req)); }
 
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
@@ -64,10 +94,12 @@ self.addEventListener("fetch", e => {
         .catch(() => caches.match(req, { cacheName: CACHE }).then(clean).then(r => r || OFFLINE())));
       return;
     }
-    e.respondWith(pageFromNetwork(req).then(r => {
+    const net = fetch(req).then(r => {
       if (r && r.ok && r.type === "basic" && !r.redirected) { const cp = r.clone(); caches.open(CACHE).then(c => c.put("./", cp)); }
       return r;
-    }).catch(() => caches.match("./", { cacheName: CACHE }).then(clean).then(r => r || OFFLINE())));
+    });
+    // slow network and no saved page: wait for the network after all rather than answer "offline"
+    e.respondWith(inTime(net).catch(() => caches.match("./", { cacheName: CACHE }).then(clean).then(r => r || net.catch(() => OFFLINE()))));
     return;
   }
   e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => {
