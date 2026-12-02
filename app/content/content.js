@@ -1527,13 +1527,13 @@ window.AKHLAQ_CONTENT.stages.human = {
           "يقول الله في سورة التين إنه خلق الإنسان «في أحسن تقويم»: أجمل صورة وأحسن هيئة. شكلك جميل كما خلقه الله.",
           "ثم تقول الآية إن الإنسان قد يُرَدّ «أسفل سافلين». والذي يسقط سلوكه، حين يترك الهداية.",
           "ثم يأتي الاستثناء: «إلا الذين آمنوا وعملوا الصالحات». بالإيمان والعمل الصالح يبقى الإنسان في مكانه الكريم ويصعد.",
-          "وفي سورة فاطر يقسم الله الناس ثلاثة: ظالم لنفسه، ومقتصد، وسابق بالخيرات (فاطر 35:32). المقتصد هو الإنسان المعتدل الذي يؤدي ما عليه. وهذه مرتبة السبابة في التطبيق، وفوقها السابقون."
+          "وفي سورة فاطر يذكر الله الذين أورثهم الكتاب ثلاثة أصناف: ظالم لنفسه، ومقتصد، وسابق بالخيرات (فاطر 35:32). المقتصد هو الإنسان المعتدل الذي يؤدي ما عليه. وهذه مرتبة السبابة في التطبيق، وفوقها السابقون."
         ],
         "en": [
           "In Surat at-Tin, Allah says He created the human being \"in the finest form\": the most beautiful shape and stature. Your shape is beautiful as Allah made it.",
           "Then the verse says a person may be brought down \"to the lowest of the low\". What falls is their behaviour, when they leave guidance behind.",
           "Then comes the exception: \"except those who believe and do good deeds\". With faith and good deeds a person keeps their honoured place and climbs.",
-          "In Surat Fatir (35:32), Allah divides people into three: those who wrong themselves, the moderate, and those who race to good deeds. The moderate one is the balanced human who does what is due. This is the index-finger stage in the app, and above it is Racing to good."
+          "In Surat Fatir (35:32), Allah names three kinds among those He gave the Book: those who wrong themselves, the moderate, and those who race to good deeds. The moderate one is the balanced human who does what is due. This is the index-finger stage in the app, and above it is Racing to good."
         ]
       },
       "quote": {
@@ -3512,7 +3512,7 @@ window.AKHLAQ_CONTENT.virtues = [
           'Anas ibn Malik was walking with the Prophet, peace and blessings be upon him and his family, who wore a cloak with a rough edge. A Bedouin caught up with him and tugged the cloak so hard that its edge left a mark on his shoulder.',
           'Then the Bedouin said roughly: give me some of Allah\'s wealth that you have.',
           'The Prophet turned to him, laughed, and ordered that he be given something. He did not push him, and he did not raise his voice at him.',
-          'The middle-finger trait is letting anger drive the hand and the voice. The summit is a heart that holds the wheel even when the body is hurt, and then goes further and is good to the one who did wrong.']
+          'The long-finger trait is letting anger drive the hand and the voice. The summit is a heart that holds the wheel even when the body is hurt, and then goes further and is good to the one who did wrong.']
       },
       quote: { ar: '«فَالْتَفَتَ إِلَيْهِ، فَضَحِكَ ثُمَّ أَمَرَ لَهُ بِعَطَاءٍ»', en: 'Meaning: he turned to him, laughed, and ordered a gift for him.', ref: 'صحيح البخاري 3149، عن أنس بن مالك', checked: CHK, verify: true },
       source: SRC
@@ -4789,7 +4789,7 @@ window.AKHLAQ_CONTENT.choices = [
   r7.body.ar[2] = 'ثم قال الأعرابي بخشونة: مُر لي من مال الله الذي عندك.';
   r7.body.en[2] = 'Then the Bedouin said roughly: order me something from the wealth of Allah that you hold.';
   r7.body.ar[4] = 'في سمات الوسطى يقود الغضب اليد والصوت. وأثر الجذبة كان ما زال على عاتق النبي صلى الله عليه وآله وسلم حين ضحك، وأمر للأعرابي بعطاء. نبدأ من شيء صغير: حين يشدّنا أحد من كمّنا، نلتفت إليه بابتسامة قبل أي كلمة.';
-  r7.body.en[4] = 'The middle-finger trait is letting anger drive the hand and the voice. The mark of the tug was still on the Prophet’s shoulder (peace and blessings be upon him and his family) when he laughed and had the man given a gift. We start small: when someone pulls at our sleeve, we turn to them with a smile before any word.';
+  r7.body.en[4] = 'The long-finger trait is letting anger drive the hand and the voice. The mark of the tug was still on the Prophet’s shoulder (peace and blessings be upon him and his family) when he laughed and had the man given a gift. We start small: when someone pulls at our sleeve, we turn to them with a smile before any word.';
   if (r7.body.ar_f) { r7.body.ar_f[1] = r7.body.ar[1]; r7.body.ar_f[2] = r7.body.ar[2]; r7.body.ar_f[4] = r7.body.ar[4]; }
   r7.source = { ar: 'حديث في صحيح البخاري (3149)، يرويه أنس بن مالك رضي الله عنه.', en: 'A hadith in Sahih al-Bukhari (3149), narrated by Anas ibn Malik, may Allah be pleased with him.' };
   var q11 = Q('monkey-q11');
@@ -5019,8 +5019,8 @@ window.AKHLAQ_CONTENT.choices = [
 
   /* human-r2: الخاتمة بالإثبات */
   var r2 = R('human-r2');
-  r2.body.ar[1] = 'ثم تقول الآية إن الإنسان قد يُرَدّ «أسفل سافلين». والذي ينزل هو السلوك حين يترك الهداية، والصورة التي خلقها الله تبقى كريمة.';
-  r2.body.en[1] = 'Then the verse says a person may be brought down "to the lowest of the low". What falls is behaviour, when it leaves guidance; the form Allah made stays honoured.';
+  r2.body.ar[1] = 'ثم تقول الآية إن الإنسان قد يُرَدّ «أسفل سافلين». ونأخذ منها في هذا التطبيق معنى نعمل به: الذي ينزل هو السلوك حين يترك الهداية، والصورة التي خلقها الله تبقى كريمة.';
+  r2.body.en[1] = 'Then the verse says a person may be brought down "to the lowest of the low". In this app we take a working lesson from it: what falls is behaviour, when it leaves guidance; the form Allah made stays honoured.';
   var q3 = Q('human-q3');
   q3.options = [{ ar: 'شكله الذي خُلق عليه', en: 'The form they were created in' },
     { ar: 'فقره وقلة ماله', en: 'Being poor and having little' },
@@ -5185,7 +5185,7 @@ window.AKHLAQ_CONTENT.choices = [
     id: 'human-r9', minutes: 4, ages: '15+',
     title: { ar: 'الصف الأول', en: 'The front row' },
     body: {
-      ar: ['يوم الإثنين، وهو يربط حذاء الكرة الجديد، سأل إلياس أخاه حمزة: «مباراتي الأولى مع فريق الحي، السبت الساعة العاشرة. ستأتي؟». قال حمزة وعينه على الهاتف: «أكيد. وعد».',
+      ar: ['يوم الاثنين، وهو يربط حذاء الكرة الجديد، سأل إلياس أخاه حمزة: «مباراتي الأولى مع فريق الحي، السبت الساعة العاشرة. ستأتي؟». قال حمزة وعينه على الهاتف: «أكيد. وعد».',
         'ومساء الجمعة كتب ماجد في مجموعة الأصحاب: «غدًا رحلة الدراجات إلى البحيرة. نتحرك التاسعة، وأبي يوصلنا، والسيارة تتسع لستة». وتوالت الأسماء: «أنا». «أنا». «وأنا». وبقي مكان واحد.',
         'حمزة ينتظر هذه الرحلة منذ الصيف. كتب «وأنا»، وأرسلها، وقام إلى المطبخ يشرب.',
         'وفي الممر رأى حذاء إلياس عند الباب، ممسوحًا حتى يلمع، وفوقه ورقة بخط أخيه المائل: «حمزة في الصف الأول».',
@@ -5202,7 +5202,7 @@ window.AKHLAQ_CONTENT.choices = [
         'Hamza stood there with the glass in his hand and told himself: a kids\' match, all of them chasing one ball, and in a week Ilyas won\'t remember who came. Then he looked at the note again.',
         'He went back to his room and wrote in the group: "Sorry, guys, I promised my brother. Take someone else." Majid replied: "A promise to a kid? He\'ll be sad for five minutes and then forget," and someone sent a sleeping face. A minute later Nizar wrote: "I\'ll take the place."',
         'On Saturday the pitch was cold, and the stand was three steps of concrete. Ilyas\'s team lost four-nil. In Hamza\'s pocket the phone kept buzzing. He took it out once and saw the first photo: bikes on the grass, the water shining behind them. Then he put it back in his pocket.',
-        'In the last minute Ilyas snatched the ball from a player a hand-span taller than him. Hamza stood up and whistled with two fingers in his mouth, alone in the front row.',
+        'In the last minute Ilyas snatched the ball from a player two hand-spans taller than him. Hamza stood up and whistled with two fingers in his mouth, alone in the front row.',
         'On the way home Ilyas said, wiping the mud off his knee: "We lost. But did you see how I took it off him?" Hamza said: "I saw. I was in the front row."',
         'That evening Majid posted a photo of the six of them on a rock by the lake. Hamza wrote underneath: "Great photo. Next trip, my name goes first." Then he carried Ilyas\'s boots to the sink and started washing off the mud.']
     },
@@ -5624,7 +5624,7 @@ window.AKHLAQ_CONTENT.choices = [
         "Kong Rong reached out his hand... and took the smallest one.",
         "“Why the small one?” asked his father.",
         "“I'm small, so I take a small one. The big ones are for my big brothers.”",
-        "“And your little brother?”",
+        "“And your little brother?” asked his father.",
         "“I'm bigger than him,” said Kong Rong, “so I give him a big one.”",
         "His father laughed, hugged him close and said: “You thought of your brothers before yourself.”",
         "Then all the brothers sat down to eat. And Kong Rong's little pear was very sweet."]
@@ -5828,7 +5828,7 @@ window.AKHLAQ_CONTENT.choices = [
         "وبعد أيام وقع الأسد في شبكة الصيادين. شدّ، وزأر، وشدّ، ولم يخرج.",
         "سمع الفأر الزئير من بعيد، فقال: «هذا صاحبي!»، وركض.",
         "قرض الحبل الأول بأسنانه الصغيرة: كرك، كرك. ثم الثاني. ثم الثالث.",
-        "وخرج الأسد من الشبكة، ونظر طويلًا إلى الفأر الصغير الذي ضحك منه بالأمس.",
+        "وخرج الأسد من الشبكة، ونظر طويلًا إلى الفأر الصغير الذي ضحك منه من قبل.",
         "قال الفأر: «قلتُ لك: سأساعدك». ومشيا معًا تحت الشجرة، الكبير والصغير."],
       en: ["The Lion was asleep under the tree.",
         "A little Mouse came running, and ran right over the Lion's nose!",
@@ -6539,7 +6539,7 @@ window.AKHLAQ_CONTENT.choices = [
         "مرّت الأيام. وكان الناس في السوق يقولون: «مسكين دامون، صدّق صديقه». وكان الحراس يبتسمون له ابتسامة شفقة. وكان دامون يجيب كل يوم بالجملة نفسها: «سيرجع».",
         "وجاء اليوم الأخير، ولم يرجع فينتياس. وأُخرج دامون إلى ساحة الإعدام، والناس حوله صامتون.",
         "وفي آخر الساعة ظهر غبار على الطريق، ورجل يجري، ثيابه ممزقة، يلهث ويصيح: «أنا هنا! أنا هنا!». كان فينتياس. أخّرته عاصفة في البحر، ثم مشى وجرى ليلًا ونهارًا حتى وصل.",
-        "وقف الطاغية ينظر إلى الصديقين، ثم قال شيئًا لم يقله أحد قبله: «اذهبا كلاكما حرّين. وأريد منكما شيئًا واحدًا: أن تقبلاني صديقًا ثالثًا»."],
+        "وقف الطاغية ينظر إلى الصديقين، ثم قال شيئًا لم يسمعه أحد منه من قبل: «اذهبا كلاكما حرّين. وأريد منكما شيئًا واحدًا: أن تقبلاني صديقًا ثالثًا»."],
       en: ["In Syracuse, on the island of Sicily, ruled a tyrant called Dionysius, who trusted no one and whom no one trusted. He sentenced a young man called Phintias to death.",
         "Phintias said: “I have family and affairs I haven't settled. Give me some days to go and come back, then do as you wish.”",
         "The tyrant laughed. “And who will guarantee that you come back?”",
@@ -6656,7 +6656,7 @@ window.AKHLAQ_CONTENT.choices = [
         "عرفت ليلى أن أخاها حزين من سكوته، قبل أن يقول كلمة. وحين جلست بجانبه صار حزنه أخفّ، لأن عمر لم يعد وحده فيه."],
       en: ["Omar came home from the match, went into his room and shut the door.",
         "His sister Layla was colouring on the floor. “Omar didn't say hello,” she said.",
-        "Every other day Omar kicked off his shoes and shouted, “I scored a goal!” Today he didn't shout.",
+        "Every day Omar kicked off his shoes and shouted, “I scored a goal!” Today he didn't shout.",
         "Layla put down her crayons and knocked softly. “Can I come in?”",
         "Omar was sitting on his bed, his shirt still wet. “We lost,” he said.",
         "Layla didn't say anything. She sat down next to him and gave him her best drawing: a big sun, and a boy running.",
@@ -6813,7 +6813,7 @@ window.AKHLAQ_CONTENT.choices = [
         "قال زياد: «لأني الولد». قال الأب: «وما علاقة هذا بالغرفة؟». فلم يجد زياد جوابًا ثانيًا.",
         "وقالت سارة: «نبتاتي تحتاج إلى الشمس. ومكتبي كبير، لا يدخل الغرفة الصغيرة».",
         "نام زياد تلك الليلة في الغرفة الكبيرة وهو غاضب. وفي الصباح رأى سارة عند نافذة الدرج الضيقة، تصفّ أصصها على العتبة واحدًا بجانب الآخر، تبحث لها عن شمس.",
-        "وتذكّر حديثًا حفظه في المدرسة: «لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه». وفهم أن كونه الولد لا يعطيه في البيت نصيبًا أكبر من أخته، وأن الأخ الكبير يحمل عن أخته. وأحبّ لها ما كان يحبه لنفسه: غرفة فيها شمس.",
+        "وتذكّر حديثًا حفظه في المدرسة: «لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه». وفهم أن كونه الولد لا يجعل الغرفة أحقّ به من أخته، وأن الأخ الكبير يحمل عن أخته. وأحبّ لها ما كان يحبه لنفسه: غرفة فيها شمس.",
         "حمل زياد حقيبته إلى الغرفة الصغيرة، ثم رجع وحمل مع سارة مكتبها الكبير. وفي العصر كانت الأصص على الشرفة، وزياد يسقيها معها."],
       en: ["The family moved to a new flat with two rooms for the children: a big one with a balcony, and a small one whose window looked onto the stairwell.",
         "Ziyad went into the big room first, threw his bag on the bed and said, “This one's mine. I'm the boy, and I'm the eldest.”",
@@ -6822,7 +6822,7 @@ window.AKHLAQ_CONTENT.choices = [
         "“Because I'm the boy,” said Ziyad. “And what does that have to do with the room?” asked his father. Ziyad couldn't find a second reason.",
         "Sara said, “My plants need sun. And my desk is big; it won't fit in the small room.”",
         "Ziyad slept in the big room that night, still angry. In the morning he saw Sara at the narrow stairwell window, lining her pots up on the sill one beside the other, looking for some sun for them.",
-        "He remembered a hadith he had learnt at school: “None of you truly believes until he loves for his brother what he loves for himself.” And he understood that being the boy gives him no bigger share at home than his sister, and that an older brother carries things for his sister. He wanted for her what he had wanted for himself: a room with sun in it.",
+        "He remembered a hadith he had learnt at school: “None of you truly believes until he loves for his brother what he loves for himself.” And he understood that being the boy does not give him more right to the room than his sister, and that an older brother carries things for his sister. He wanted for her what he had wanted for himself: a room with sun in it.",
         "Ziyad carried his bag to the small room, then came back and carried Sara's big desk with her. By the afternoon the pots were on the balcony, and Ziyad was watering them with her."]
     },
     ask: { ar: "هل أخذتَ شيئًا مرة لأنك الأكبر فقط؟ من كان يحتاجه أكثر منك؟", ar_f: "هل أخذتِ شيئًا مرة لأنك الكبرى فقط؟ من كان يحتاجه أكثر منك؟", en: "Have you ever taken something just because you were the eldest? Who needed it more than you?" },
@@ -6976,7 +6976,7 @@ window.AKHLAQ_CONTENT.choices = [
       en: ["“Rania, how do I send a voice message? I always forget.” It was the fourth time that week, and Rania was in the middle of a video with one earbud in.",
         "“Ugh, Mum! Press the microphone and hold it. I've told you a thousand times.” She took the phone out of her mother's hand, sent the message herself, and handed it back.",
         "“Thank you, love,” said her mother, and went back to the kitchen. She didn't ask her anything else after that.",
-        "That same night Rania was scrolling through her mother's phone for an old birthday photo when she found a video: a four-year-old trying to tie her shoe, the lace slipping through her fingers, and her mother's voice behind the camera: “Again, Rani. You can do it.”",
+        "That same night Rania was scrolling through her mother's phone for an old birthday photo when she found a video: a four-year-old trying to tie her shoe, the lace slipping through her fingers, and her mother's voice behind the camera: “Again, Roni. You can do it.”",
         "The little girl kept trying, again and again, and the voice never changed. Rania counted: nine times. On the ninth the girl tied the shoe, and the voice clapped.",
         "And Rania understood why the Quran mentions a word as small as “uff”, a sigh of impatience, among the rights of parents. It is only a sound, but it tells the person who taught you everything: you are a burden to me. Her mother had not said it to her once in nine tries. A mother asking for the fourth time needs the same patience from her daughter that she once gave her, and she does not ask for it.",
         "In the morning Rania sat down next to her mother, opened the phone and said, “Let's learn it together, and you do the pressing. I won't touch anything.” Her mother got it wrong twice. On the third try Rania, in the next room, received a voice message: “I did it!”"]
