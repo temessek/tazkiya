@@ -1765,3 +1765,93 @@ ol.path::before { content: ""; position: absolute; inset-block: 24px; inset-inli
 .eve-plan { border: 1.5px dashed var(--line); border-radius: 14px; padding: 10px 12px; margin: 4px 0 16px; }
 .eve-plan p { margin: 0; }
 #eveM { margin: 10px 0 12px; }
+/* the voiced guide (2 Dec 2026): the page dimmed, the part being explained lit in a ring, the words in a card at the
+   other end of the screen; a tap anywhere goes on */
+body.coach-open { overflow: hidden; }
+.coach { position: fixed; inset: 0; z-index: 58; cursor: pointer; -webkit-tap-highlight-color: transparent; animation: coachin .3s ease-out; }
+.coach.bye { opacity: 0; transition: opacity .25s; }
+.coach-ring { position: fixed; border-radius: 22px; box-shadow: 0 0 0 200vmax rgba(31, 27, 22, .62); outline: 3px solid #f1c75b; outline-offset: 2px;
+  transition: left .45s cubic-bezier(.3, .7, .2, 1), top .45s cubic-bezier(.3, .7, .2, 1), width .45s cubic-bezier(.3, .7, .2, 1), height .45s cubic-bezier(.3, .7, .2, 1); pointer-events: none; }
+.coach-ring::after { content: ""; position: absolute; inset: -9px; border-radius: 28px; border: 2px solid rgba(241, 199, 91, .7); animation: coachpulse 1.8s ease-in-out infinite; }
+.coach.free .coach-ring { left: 50% !important; top: 40% !important; width: 0 !important; height: 0 !important; outline: 0; }
+.coach.free .coach-ring::after { display: none; }
+.coach-card { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 14px); width: min(calc(100% - 24px), 520px);
+  background: var(--paper, #fcf6ee); color: var(--ink); border-radius: 22px; padding: 14px 18px 8px; box-shadow: 0 14px 40px rgba(0, 0, 0, .32); cursor: default; text-align: center; }
+.coach.up .coach-card { bottom: auto; top: calc(env(safe-area-inset-top) + 12px); }
+.coach-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; }
+.coach-dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.coach-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); opacity: .2; }
+.coach-dots i.done { opacity: .45; }
+.coach-dots i.on { opacity: 1; transform: scale(1.3); background: #c08a12; }
+.coach-snd { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px; border-radius: 99px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.coach-snd .x, .coach-snd.off .w { display: none; }
+.coach-snd.off .x { display: inline; }
+.coach.speaking .coach-snd { border-color: #c08a12; color: #8a5f06; }
+.coach.need .coach-snd { background: #24364b; color: #fff; border-color: #24364b; animation: coachpulse 1.4s ease-in-out infinite; }
+.coach-tx { margin: 10px 0 12px; font-size: calc(19px * var(--k, 1)); line-height: 1.75; font-weight: 600; text-wrap: pretty; }
+[lang="en"] .coach-tx, .coach[lang="en"] .coach-tx { font-family: var(--en-h); font-size: calc(19.5px * var(--k, 1)); line-height: 1.5; }
+.coach-tx.in { animation: coachtx .35s ease-out; }
+.coach-row { display: flex; justify-content: center; }
+.coach-next { min-width: 170px; font-size: 17px; }
+.coach-hint { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.coach.last .coach-hint { visibility: hidden; }
+.coach-skip { background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 8px 10px; min-height: 40px; }
+@keyframes coachin { from { opacity: 0; } }
+@keyframes coachpulse { 50% { opacity: .35; transform: scale(1.03); } }
+@keyframes coachtx { from { opacity: 0; transform: translateY(5px); } }
+@media (max-height: 640px) { .coach-tx { font-size: calc(17px * var(--k, 1)); margin: 6px 0 8px; } .coach-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .coach, .coach-tx.in, .coach-ring::after, .coach.need .coach-snd { animation: none; } .coach-ring { transition: none; } }
+/* the ? that replays a page's guide */
+.hello, .stage-title { position: relative; }
+.helpq { position: absolute; inset-inline-end: 10px; top: 2px; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: rgba(252, 246, 238, .9);
+  color: var(--ink); font: 700 20px/1 var(--ar-h, inherit); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3; }
+.helpq:hover { border-color: var(--ink); }
+.hello .h { padding-inline-end: 46px; }
+.coach [hidden] { display: none !important; }
+/* «مهام اليوم», one thing at a time (2 Dec 2026) */
+.tfocus { margin: 14px 0 12px; padding: 18px 18px 12px; border-radius: 22px; text-align: center; }
+.tfocus.tf-new { animation: tfin .4s ease-out; }
+.tf-h { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.tf-h .dotc { width: 10px; height: 10px; }
+.tf-k { font-weight: 600; color: var(--ink); }
+.tf-n { padding: 1px 10px; border-radius: 99px; background: rgba(36, 54, 75, .08); }
+.tf-dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 2px; }
+.tf-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); opacity: .35; }
+.tf-dots i.done { background: var(--ink); opacity: .45; }
+.tf-dots i.on { background: #c08a12; border-color: #c08a12; opacity: 1; transform: scale(1.25); }
+.tf-t { font-family: var(--ar-h); font-size: calc(24px * var(--k, 1)); line-height: 1.5; margin: 12px 0 6px; text-wrap: balance; }
+[lang="en"] .tf-t { font-family: var(--en-h); }
+.tf-l { margin: 0 0 14px; color: var(--muted); font-size: calc(15px * var(--k, 1)); line-height: 1.6; }
+.tf-go { font-size: 18px; min-height: 52px; }
+.tf-later { display: inline-block; margin-top: 8px; padding: 8px 12px; color: var(--muted); font-size: 14px; }
+.tf-ok { font-size: 34px; margin: 0; color: #2e7d55; }
+.tfocus .wrev { text-align: start; margin-top: 10px; }
+.tfocus .card.next { text-align: start; }
+.tf-all { margin: 4px 0 18px; }
+.tf-all > summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: 14px; font-weight: 600; list-style: none; min-height: 48px; }
+.tf-all > summary::-webkit-details-marker { display: none; }
+.tf-all > summary::after { content: "⌄"; font-size: 18px; line-height: 1; margin-inline-start: auto; }
+.tf-all > summary b { margin-inline-start: auto; }
+.tf-all[open] > summary::after { transform: rotate(180deg); }
+.tf-all > .card { margin-top: 10px; }
+@keyframes tfin { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .tfocus.tf-new { animation: none; } }
+/* the film's narrator (2 Dec 2026): progress dots, the voice button, the hadith's reference, a hint that a tap goes on */
+.film-ctl { align-items: center; }
+.film-dots { display: flex; gap: 5px; margin-inline-end: auto; padding-inline-start: 4px; }
+.film-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); opacity: .18; transition: opacity .3s, transform .3s; }
+.film-dots i.done { opacity: .4; }
+.film-dots i.on { opacity: .9; transform: scale(1.35); background: #c08a12; }
+.film-snd { gap: 6px; padding: 6px 12px; font-size: 14px; }
+.film-snd .x, .film-snd.off .w { display: none; }
+.film-snd.off .x { display: inline; }
+.film-snd span:empty { display: none; }
+.film.speaking .film-snd { border-color: #c08a12; color: #8a5f06; }
+.film.need .film-snd { background: #24364b; color: #fff; border-color: #24364b; animation: coachpulse 1.4s ease-in-out infinite; }
+.film-href { margin: -2px 0 0 !important; }
+.film-hint { margin: 2px 0 0; font-size: 13px; color: var(--muted); transition: opacity .6s; }
+.film.hinted .film-hint { display: none; }
+.film { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.film-btn, .film-go, .film-next { cursor: pointer; }
+@media (max-width: 380px) { .film-snd span { display: none; } .film-dots i { width: 6px; height: 6px; } .film-dots { gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { .film.need .film-snd { animation: none; } }

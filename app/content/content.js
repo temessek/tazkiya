@@ -3366,74 +3366,76 @@ window.AKHLAQ_CONTENT.virtues = [
 
 /* ───────────── الجولة العاشرة، 18 نوفمبر 2026: محاسبة المساء للكبار (15+ والوالدين) ─────────────
  * ثلاثة أسئلة لكل مرحلة، تُعرض مساءً. مستوحاة من باب المحاسبة في كتب الأدب والتزكية، بلا نسبة أقوال إلى أحد.
+ * 2 ديسمبر 2026 (ملاحظة ياسين): أعيدت كتابتها بلغة سهلة، سؤال واحد يبدأ من موقف في اليوم، وصيغة المؤنث لكل سؤال.
  * Evening self-review for ages 15+ and parents: three questions per stage. No quotations or attributions.
  */
 (function () {
   var C = window.AKHLAQ_CONTENT;
   C.muhasaba = [
     { id: 'mh-zombie-1', stage: 'zombie', q: {
-      ar: 'كم ساعة مضت عليك اليوم وقلبك غائب عمّا تفعل؟ وما الذي كان يسرقك؟',
-      ar_f: 'كم ساعة مضت عليكِ اليوم وقلبك غائب عمّا تفعلين؟ وما الذي كان يسرقك؟',
-      en: 'How many hours passed today with your heart absent from what you were doing? And what was taking it?' } },
+      ar: 'في أي لحظة اليوم كنت تفعل شيئًا وذهنك في مكان آخر؟ اكتبها، واكتب ما الذي شغلك.',
+      ar_f: 'في أي لحظة اليوم كنتِ تفعلين شيئًا وذهنك في مكان آخر؟ اكتبيها، واكتبي ما الذي شغلك.',
+      en: 'When today were you doing something while your mind was elsewhere? Write the moment, and what took your mind away.' } },
     { id: 'mh-zombie-2', stage: 'zombie', q: {
-      ar: 'هل مرّت بك اليوم كلمة حق أو نصيحة، فسمعتها بأذنك ولم يصل منها شيء إلى قلبك؟',
-      ar_f: 'هل مرّت بكِ اليوم كلمة حق أو نصيحة، فسمعتِها بأذنك ولم يصل منها شيء إلى قلبك؟',
-      en: 'Did a word of truth or a piece of advice reach you today that your ears heard but your heart did not take in?' } },
+      ar: 'هل سمعت اليوم نصيحة أو كلمة طيبة ثم نسيتها بعد دقائق؟ ما هي؟',
+      ar_f: 'هل سمعتِ اليوم نصيحة أو كلمة طيبة ثم نسيتِها بعد دقائق؟ ما هي؟',
+      en: 'Did you hear a piece of advice or a good word today, and forget it minutes later? What was it?' } },
     { id: 'mh-zombie-3', stage: 'zombie', q: {
-      ar: 'ما النعمة التي تمتعت بها اليوم ولم تذكر الله عندها؟',
-      ar_f: 'ما النعمة التي تمتعتِ بها اليوم ولم تذكري الله عندها؟',
-      en: 'Which blessing did you enjoy today without remembering Allah over it?' } },
+      ar: 'اذكر شيئًا جميلًا استمتعت به اليوم، مثل طعام أو راحة أو لقاء. هل قلت عنده: الحمد لله؟',
+      ar_f: 'اذكري شيئًا جميلًا استمتعتِ به اليوم، مثل طعام أو راحة أو لقاء. هل قلتِ عنده: الحمد لله؟',
+      en: 'Name one good thing you enjoyed today: a meal, some rest, a meeting. Did you say al-hamdu lillah when it came?' } },
 
     { id: 'mh-pig-1', stage: 'pig', q: {
-      ar: 'أين قدّمت اليوم رغبتك على حاجة غيرك، في طعام أو راحة أو مال أو وقت؟',
-      ar_f: 'أين قدّمتِ اليوم رغبتك على حاجة غيرك، في طعام أو راحة أو مال أو وقت؟',
-      en: 'Where today did you put your own desire before someone else\'s need, in food, comfort, money or time?' } },
+      ar: 'متى أخذت اليوم ما تريده أنت، وكان غيرك أحوج إليه؟ في طعام أو راحة أو مال أو وقت.',
+      ar_f: 'متى أخذتِ اليوم ما تريدينه أنتِ، وكان غيرك أحوج إليه؟ في طعام أو راحة أو مال أو وقت.',
+      en: 'When today did you take what you wanted while someone else needed it more? In food, rest, money or time.' } },
     { id: 'mh-pig-2', stage: 'pig', q: {
-      ar: 'هل أخذت اليوم أكثر من حاجتك؟ وهل كان في البيت أو العمل من يحتاج ما زاد عنك؟',
-      ar_f: 'هل أخذتِ اليوم أكثر من حاجتك؟ وهل كان في البيت أو العمل من يحتاج ما زاد عنك؟',
-      en: 'Did you take more than you needed today? Was there anyone at home or at work who needed what you had to spare?' } },
+      ar: 'هل أخذت اليوم أكثر مما تحتاج، في الطعام أو الشراء؟ ومن كان يمكن أن ينتفع بما زاد؟',
+      ar_f: 'هل أخذتِ اليوم أكثر مما تحتاجين، في الطعام أو الشراء؟ ومن كان يمكن أن ينتفع بما زاد؟',
+      en: 'Did you take more than you needed today, in food or shopping? Who could have used what was left over?' } },
     { id: 'mh-pig-3', stage: 'pig', q: {
-      ar: 'من أتعبته اليوم بطلباتك دون أن تنظر في وجهه وترى تعبه؟',
-      ar_f: 'من أتعبتِه اليوم بطلباتك دون أن تنظري في وجهه وتري تعبه؟',
-      en: 'Whom did you wear out today with your demands, without looking at their face and seeing their tiredness?' } },
+      ar: 'من طلبت منه اليوم أشياء كثيرة وهو متعب؟ هل شكرته؟',
+      ar_f: 'من طلبتِ منه اليوم أشياء كثيرة وهو متعب؟ هل شكرتِه؟',
+      en: 'Who did you ask for a lot today while they were tired? Did you thank them?' } },
 
     { id: 'mh-monkey-1', stage: 'monkey', q: {
-      ar: 'متى ارتفع صوتك اليوم أو سبقت يدك عقلك؟ وما الذي أشعل ذلك حقًّا؟',
-      en: 'When did your voice rise today, or your hand move before your mind? What really set it off?' } },
+      ar: 'متى رفعت صوتك اليوم أو تصرفت قبل أن تفكر؟ ماذا حدث قبلها مباشرة؟',
+      ar_f: 'متى رفعتِ صوتك اليوم أو تصرفتِ قبل أن تفكري؟ ماذا حدث قبلها مباشرة؟',
+      en: 'When today did you raise your voice, or act before thinking? What happened just before?' } },
     { id: 'mh-monkey-2', stage: 'monkey', q: {
-      ar: 'هل قاطعت أحدًا اليوم، أو رددت قبل أن تفهم ما أراد؟',
-      ar_f: 'هل قاطعتِ أحدًا اليوم، أو رددتِ قبل أن تفهمي ما أراد؟',
-      en: 'Did you interrupt anyone today, or answer before understanding what they meant?' } },
+      ar: 'هل قاطعت أحدًا اليوم وهو يتكلم، أو رددت عليه قبل أن تفهم قصده؟ مع من كان ذلك؟',
+      ar_f: 'هل قاطعتِ أحدًا اليوم وهو يتكلم، أو رددتِ عليه قبل أن تفهمي قصده؟ مع من كان ذلك؟',
+      en: 'Did you cut anyone off today while they were talking, or answer before you understood what they meant? Who was it?' } },
     { id: 'mh-monkey-3', stage: 'monkey', q: {
-      ar: 'ما العمل الذي بدأته اليوم وتركته قبل تمامه؟ وما الذي صرفك عنه؟',
-      ar_f: 'ما العمل الذي بدأتِه اليوم وتركتِه قبل تمامه؟ وما الذي صرفك عنه؟',
-      en: 'What did you start today and leave unfinished? What drew you away from it?' } },
+      ar: 'ما العمل الذي بدأته اليوم ولم تكمله؟ وما الذي أخذك منه: الهاتف، أو رسالة، أو شيء آخر؟',
+      ar_f: 'ما العمل الذي بدأتِه اليوم ولم تكمليه؟ وما الذي أخذك منه: الهاتف، أو رسالة، أو شيء آخر؟',
+      en: 'What did you start today and not finish? What pulled you away: the phone, a message, something else?' } },
 
     { id: 'mh-human-1', stage: 'human', q: {
-      ar: 'هل سلم الناس اليوم من لسانك ويدك، حتى في غيابهم وفيما كتبت على الشاشة؟',
-      ar_f: 'هل سلم الناس اليوم من لسانك ويدك، حتى في غيابهم وفيما كتبتِ على الشاشة؟',
-      en: 'Were people safe today from your tongue and your hand, even in their absence and in what you wrote on a screen?' } },
+      ar: 'هل قلت اليوم أو كتبت كلمة جرحت أحدًا، في وجهه أو في غيابه أو على الهاتف؟',
+      ar_f: 'هل قلتِ اليوم أو كتبتِ كلمة جرحت أحدًا، في وجهه أو في غيابه أو على الهاتف؟',
+      en: 'Did you say or write anything today that hurt someone, to their face, behind their back, or on your phone?' } },
     { id: 'mh-human-2', stage: 'human', q: {
-      ar: 'ما الوعد الذي قطعته ولم تفِ به بعد؟ وما الخطأ الذي يحتاج منك اعتذارًا لم تقله؟',
-      ar_f: 'ما الوعد الذي قطعتِه ولم تفي به بعد؟ وما الخطأ الذي يحتاج منك اعتذارًا لم تقوليه؟',
-      en: 'Which promise have you made and not yet kept? Which mistake still waits for an apology you have not said?' } },
+      ar: 'هل عليك وعد لم تفِ به بعد، أو اعتذار لم تقله؟ لمن؟',
+      ar_f: 'هل عليكِ وعد لم تفي به بعد، أو اعتذار لم تقوليه؟ لمن؟',
+      en: 'Is there a promise you haven\'t kept yet, or an apology you haven\'t made? To whom?' } },
     { id: 'mh-human-3', stage: 'human', q: {
-      ar: 'هل حافظت اليوم على عملك الصغير الدائم؟ وإن فاتك، فما الحسنة التي تُتبعها السيئة غدًا؟',
-      ar_f: 'هل حافظتِ اليوم على عملك الصغير الدائم؟ وإن فاتك، فما الحسنة التي تُتبعينها السيئة غدًا؟',
-      en: 'Did you keep your small lasting deed today? If you missed it, what good deed will follow the lapse tomorrow?' } },
+      ar: 'هل فعلت اليوم عملك الصغير الذي تداوم عليه، كورد أو صدقة؟ وإن فاتك، فما الخير الذي تفعله غدًا لتعوّضه؟',
+      ar_f: 'هل فعلتِ اليوم عملك الصغير الذي تداومين عليه، كورد أو صدقة؟ وإن فاتك، فما الخير الذي تفعلينه غدًا لتعوّضيه؟',
+      en: 'Did you do your small daily deed today, like a portion of dhikr or a charity? If you missed it, what good will you do tomorrow to make up for it?' } },
 
     { id: 'mh-sabiq-1', stage: 'sabiq', q: {
-      ar: 'ما الخير الذي رأيته يحتاج إلى من يقوم به، فتأخرت عنه حتى سبقك غيرك أو فات؟',
-      ar_f: 'ما الخير الذي رأيتِه يحتاج إلى من يقوم به، فتأخرتِ عنه حتى سبقك غيرك أو فات؟',
-      en: 'What good did you see waiting to be done, yet you held back until someone else did it or the chance passed?' } },
+      ar: 'هل رأيت اليوم خيرًا تستطيع فعله، فتأخرت حتى فعله غيرك أو فات وقته؟ ما هو؟',
+      ar_f: 'هل رأيتِ اليوم خيرًا تستطيعين فعله، فتأخرتِ حتى فعله غيرك أو فات وقته؟ ما هو؟',
+      en: 'Did you see something good you could have done today, but held back until someone else did it or the chance passed? What was it?' } },
     { id: 'mh-sabiq-2', stage: 'sabiq', q: {
-      ar: 'في الخير الذي عملته اليوم: كم كان منه لله وحده، وكم كان لنظر الناس أو لرضاك عن نفسك؟',
-      ar_f: 'في الخير الذي عملتِه اليوم: كم كان منه لله وحده، وكم كان لنظر الناس أو لرضاكِ عن نفسك؟',
-      en: 'Of the good you did today, how much was for Allah alone, and how much for people\'s eyes or your own self-satisfaction?' } },
+      ar: 'فكّر في خير فعلته اليوم: هل فعلته لله، أم كنت تنتظر أن يراك أحد أو يمدحك؟',
+      ar_f: 'فكّري في خير فعلتِه اليوم: هل فعلتِه لله، أم كنتِ تنتظرين أن يراك أحد أو يمدحك؟',
+      en: 'Think of a good thing you did today: did you do it for Allah, or were you waiting for someone to see it or praise you?' } },
     { id: 'mh-sabiq-3', stage: 'sabiq', q: {
-      ar: 'من أخذت بيده اليوم ليصعد؟ ومن تركته وأنت تقدر أن تعينه بكلمة طيبة؟',
-      ar_f: 'من أخذتِ بيده اليوم ليصعد؟ ومن تركتِه وأنتِ تقدرين أن تعينيه بكلمة طيبة؟',
-      en: 'Whose hand did you take today to help them climb? And whom did you pass by when a kind word from you could have helped?' } }
+      ar: 'من ساعدته اليوم ليكون أحسن؟ ومن مررت به وكانت كلمة طيبة منك تكفي لتعينه؟',
+      ar_f: 'من ساعدتِه اليوم ليكون أحسن؟ ومن مررتِ به وكانت كلمة طيبة منكِ تكفي لتعينيه؟',
+      en: 'Who did you help today to be better? And who did you pass by when a kind word from you would have been enough?' } }
   ];
 })();
 

@@ -380,7 +380,7 @@
     s.av = oneOf(o.av, AV_ALL, undefined);
     s.edition = oneOf(o.edition, ["kids", "adult"], ""); s.parentG = oneOf(o.parentG, ["m", "f"], "");
     s.map = oneOf(o.map, ["one", "two", "right"], undefined);
-    if (typeof o.intro === "boolean") s.intro = o.intro; if (typeof o.tour === "boolean") s.tour = o.tour;
+    if (typeof o.intro === "boolean") s.intro = o.intro; if (typeof o.tour === "boolean") s.tour = o.tour; if (typeof o.routeTour === "boolean") s.routeTour = o.routeTour; if (typeof o.guide === "boolean") s.guide = o.guide;
     s.chs = cmap(o.chs, v => (isObj(v) && num(v.c, 0, 3) !== undefined ? Object.assign({ c: Math.round(num(v.c, 0, 3)) }, ts(v.t) ? { t: ts(v.t) } : {}) : undefined), 300);
     s.eve = cmap(o.eve, v => { if (!isObj(v)) return undefined;
       const e = Object.assign({}, STAGE_IDS.includes(v.f) ? { f: v.f } : {}, txt(v.g, 120) ? { g: txt(v.g, 120) } : {}, txt(v.m, 120) ? { m: txt(v.m, 120) } : {}, txt(v.w, 120) ? { w: txt(v.w, 120) } : {},
@@ -554,7 +554,7 @@
   const INSTKEY = "tazkiya-install-later", BKLATER = "tazkiya-backup-later";
   const ANDROID = /Android/i.test(UAS);
   const MAC_SAFARI = !IOS && /Macintosh/.test(UAS) && /Safari\//.test(UAS) && !/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|Firefox/.test(UAS);
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEv = e; instBtn(); if (["home", "me"].includes(route().name) && sheet.hidden && !TOUR) render(true); });
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEv = e; instBtn(); if (["home", "me"].includes(route().name) && sheet.hidden && !COACH) render(true); });
   window.addEventListener("appinstalled", () => { installEv = null; instBtn(); if (["home", "me"].includes(route().name)) render(true); });
   // the install button in the top bar: shown while the app can be installed (Chrome's prompt, or Safari's steps on iPhone and iPad)
   function instBtn() {
@@ -607,9 +607,9 @@
     eveT: ["محاسبة المساء", "Evening reckoning"], eveCardSub: ["دقيقة واحدة قبل النوم: لحظة أحببتها، وشكر، واستغفار، ودعاء.", "One minute before sleep: a moment you liked, a thanks, a plea for forgiveness and a prayer."],
     eveLinkSub: ["دقيقة قبل النوم تحاسب فيها يومك", "A minute before sleep to look back on your day"],
     eveQ1: ["أين كنتَ اليوم أكثر الوقت؟", "Where were you most of today?"], eveQ1s: ["المس الإصبع.", "Touch the finger."],
-    eveQ2: ["شيء تشكر الله عليه اليوم", "Something to thank Allah for today"], eveQ2s: ["سطر واحد، إن شئت.", "One line, if you like."],
+    eveQ2: ["على أي شيء تشكر الله اليوم؟", "What do you thank Allah for today?"], eveQ2s: ["سطر واحد، إن شئت.", "One line, if you like."],
     eveQ2ph: ["مثل: ضحكة أخي في الصباح", "e.g. my little brother's laugh this morning"],
-    eveQ3: ["أستغفر الله", "Astaghfirullah"], eveQ3s: ["قلها مرة بقلبك ولسانك، ثم المس.", "Say it once, with your heart and your tongue, then tap."],
+    eveQ3: ["أستغفر الله", "Astaghfirullah"], eveQ3s: ["قلها مرة واحدة وأنت تعنيها، ثم المس الزر.", "Say it once and mean it, then tap the button."],
     eveQ3b: ["أستغفر الله", "Astaghfirullah"], eveQ3en: ["", "I ask Allah's forgiveness"],
     eveQ4: ["دعاء الختام", "The closing prayer"],
     eveDuaEn: ["", "O Allah, give my soul its taqwa and purify it, for You are the best of those who purify it. You are its Guardian and its Master."],
@@ -626,12 +626,12 @@
     recEve14: ["ما تفعله غدًا بطريقة أخرى، في آخر أسبوعين", "What you'd do differently, over the last two weeks"], recEveNone: ["لم تبدأ محاسبة المساء بعد.", "No evening reckoning yet."]
   });
   Object.assign(U, {
-    eveM: ["لحظة أحببت فيها ما فعلت اليوم", "A moment today when you liked what you did"], eveMs: ["سطر واحد يكفي.", "One line is enough."],
+    eveM: ["ما أجمل شيء فعلته اليوم؟", "What is the best thing you did today?"], eveMs: ["سطر واحد يكفي.", "One line is enough."],
     eveMph: ["مثل: ساعدت أمي في ترتيب المائدة", "e.g. I helped Mum set the table"], eveMtold: ["حكيتها لأمي أو أبي", "I told it to Mum or Dad"],
     eveMyoung: ["احكِها لأمك أو أبيك، أو اكتبها إن شئت.", "Tell it to your mum or dad, or write it if you like."],
-    eveW: ["لحظة تفعلها غدًا بطريقة أخرى", "A moment you would do differently tomorrow"], eveWs: ["إن شئت: اكتبها، والمس إصبعها.", "If you like: write it, and touch its finger."],
+    eveW: ["ما الموقف الذي تريد أن تفعله غدًا بطريقة أحسن؟", "Which moment from today would you do better tomorrow?"], eveWs: ["اكتبه إن شئت، ثم المس الإصبع الذي يشبهه.", "Write it if you like, then touch the finger it belongs to."],
     eveWph: ["مثل: رفعت صوتي على أخي", "e.g. I raised my voice at my brother"],
-    evePlanQ: ["نويت مهمتك {w}. هل فعلتها؟", "You planned your task for {w}. Did you do it?"], evePlanY: ["فعلتها", "I did"], evePlanN: ["ليس بعد", "Not yet"],
+    evePlanQ: ["قلت في الصباح إنك ستفعل مهمتك {w}. هل فعلتها؟", "This morning you planned to do your task {w}. Did you do it?"], evePlanY: ["فعلتها", "I did"], evePlanN: ["ليس بعد", "Not yet"],
     eveYourM: ["أحببت", "You liked"], eveYourW: ["غدًا بطريقة أخرى", "Tomorrow, differently"],
     tkWhen: ["متى تفعلها؟", "When will you do it?"], tkW_school: ["بعد المدرسة", "after school"], tkW_meal: ["عند الطعام", "at a meal"], tkW_bed: ["قبل النوم", "before bed"],
     tkIf: ["إذا... فإني...", "If..., then I..."], tkIfPh: ["إذا... فإني... مثل: إذا رفع أخي صوته، فإني أسكت وأعدّ إلى ثلاثة", "If..., then I... e.g. If my brother raises his voice, then I stay quiet and count to three"],
@@ -644,11 +644,11 @@
     kObs_more: ["أكثر", "More"], kObs_same: ["كما كان", "The same"], kObs_less: ["أقل", "Less"], kObsDone: ["سُجّل هذا الشهر", "Noted for this month"],
     prevW: ["الأسبوع السابق", "Previous week"], nextW: ["الأسبوع التالي", "Next week"]
   });
-  Object.assign(UF, { eveM: "لحظة أحببتِ فيها ما فعلتِ اليوم", eveMyoung: "احكيها لأمك أو أبيك، أو اكتبيها إن شئتِ.", eveW: "لحظة تفعلينها غدًا بطريقة أخرى",
-    eveWs: "إن شئتِ: اكتبيها، والمسي إصبعها.", eveWph: "مثل: رفعت صوتي على أختي", evePlanQ: "نويتِ مهمتك {w}. هل فعلتِها؟", eveYourM: "أحببتِ",
+  Object.assign(UF, { eveM: "ما أجمل شيء فعلتِه اليوم؟", eveMyoung: "احكيها لأمك أو أبيك، أو اكتبيها إن شئتِ.", eveW: "ما الموقف الذي تريدين أن تفعليه غدًا بطريقة أحسن؟",
+    eveWs: "اكتبيه إن شئتِ، ثم المسي الإصبع الذي يشبهه.", eveWph: "مثل: رفعت صوتي على أختي", evePlanQ: "قلتِ في الصباح إنك ستفعلين مهمتك {w}. هل فعلتِها؟", eveYourM: "أحببتِ",
     tkWhen: "متى تفعلينها؟", tkIfPh: "إذا... فإني... مثل: إذا رفعت أختي صوتها، فإني أسكت وأعدّ إلى ثلاثة", rcSub: "من «{s}» التي قرأتِها قبل أيام", bedSub: "طريق قصير مع أمك أو أبيك.", bedRem: "ذكّريني وقت النوم" });
-  Object.assign(UF, { eveQ1: "أين كنتِ اليوم أكثر الوقت؟", eveQ1s: "المسي الإصبع.", eveQ2: "شيء تشكرين الله عليه اليوم", eveQ2s: "سطر واحد، إن شئتِ.", eveQ2ph: "مثل: ضحكة أختي في الصباح",
-    eveQ3s: "قوليها مرة بقلبك ولسانك، ثم المسي.", eveSkip: "تخطَّي", eveDone: "تمّت محاسبة الليلة. تصبحين على خير.", eveDoneT: "حاسبتِ نفسك الليلة", eveThanks: "شكرتِ الله على",
+  Object.assign(UF, { eveQ1: "أين كنتِ اليوم أكثر الوقت؟", eveQ1s: "المسي الإصبع.", eveQ2: "على أي شيء تشكرين الله اليوم؟", eveQ2s: "سطر واحد، إن شئتِ.", eveQ2ph: "مثل: ضحكة أختي في الصباح",
+    eveQ3s: "قوليها مرة واحدة وأنتِ تعنينها، ثم المسي الزر.", eveSkip: "تخطَّي", eveDone: "تمّت محاسبة الليلة. تصبحين على خير.", eveDoneT: "حاسبتِ نفسك الليلة", eveThanks: "شكرتِ الله على",
     eveRemind: "ذكّريني كل مساء", eveRemSub: "يُحفظ على جهازك ملف تقويم صغير فيه تذكير يومي في الساعة التي تختارينها. افتحيه فيُضاف إلى تقويمك، ولا يُرسل شيء إلى أي مكان.", eveIcsOk: "حُفظ ملف التذكير. افتحيه ليُضاف إلى تقويمك.", recEveNone: "لم تبدئي محاسبة المساء بعد." });
   Object.assign(U, {
     khBtn: ["خبيئة: فعلتُ خيرًا في السر", "A hidden deed: I did good in secret"],
@@ -889,17 +889,17 @@
   Object.assign(UA, {
     eveQ1: ["ارجع إلى يومك من أوله: أين ذهب أكثره؟", "Go back over your day from the morning: where did most of it go?"],
     eveQ1s: ["المس الإصبع الذي غلب على يومك.", "Touch the finger that ruled your day."],
-    eveQ2: ["نعمة تشكر الله عليها اليوم", "A blessing to thank Allah for today"], eveQ2ph: ["مثل: عافية في البدن، أو كلمة طيبة سمعتها", "e.g. good health, or a kind word I heard"],
+    eveQ2: ["ما النعمة التي تشكر الله عليها اليوم؟", "Which blessing do you thank Allah for today?"], eveQ2ph: ["مثل: عافية في البدن، أو كلمة طيبة سمعتها", "e.g. good health, or a kind word I heard"],
     eveQ3s: ["قلها بحضور قلب، لما كان اليوم من تقصير، ثم المس.", "Say it with a present heart, for the day's shortcomings, then tap."],
     eveDone: ["تمّت محاسبة الليلة. نومًا هنيئًا.", "Tonight's reckoning is done. Sleep well."]
   });
   Object.assign(UA, {
-    eveM: ["لحظة من يومك أحببت فيها ما فعلت", "A moment in your day when you liked what you did"], eveMph: ["مثل: صبرت على زميل في نقاش صعب", "e.g. I was patient with a colleague in a hard discussion"],
-    eveW: ["لحظة تريد أن تفعلها غدًا بطريقة أخرى", "A moment you want to do differently tomorrow"], eveWs: ["اكتبها إن شئت، والمس الإصبع الذي جاءت منه.", "Write it if you like, and touch the finger it came from."],
+    eveM: ["ما الذي فعلته اليوم وأنت راضٍ عنه؟", "What did you do today that you are glad of?"], eveMph: ["مثل: صبرت على زميل في نقاش صعب", "e.g. I was patient with a colleague in a hard discussion"],
+    eveW: ["ما الموقف من اليوم الذي تريد أن تفعله غدًا بطريقة أحسن؟", "Which moment from today would you handle better tomorrow?"], eveWs: ["اكتبه إن شئت، ثم المس الإصبع الذي جاء منه.", "Write it if you like, then touch the finger it came from."],
     eveWph: ["مثل: قاطعت أخي قبل أن يكمل كلامه", "e.g. I cut my brother off before he finished"]
   });
-  Object.assign(UAF, { eveM: "لحظة من يومكِ أحببتِ فيها ما فعلتِ", eveW: "لحظة تريدين أن تفعليها غدًا بطريقة أخرى", eveWs: "اكتبيها إن شئتِ، والمسي الإصبع الذي جاءت منه." });
-  Object.assign(UAF, { eveQ1: "ارجعي إلى يومكِ من أوله: أين ذهب أكثره؟", eveQ1s: "المسي الإصبع الذي غلب على يومك.", eveQ2: "نعمة تشكرين الله عليها اليوم", eveQ3s: "قوليها بحضور قلب، لما كان اليوم من تقصير، ثم المسي.", eveDone: "تمّت محاسبة الليلة. نومًا هنيئًا." });
+  Object.assign(UAF, { eveM: "ما الذي فعلتِه اليوم وأنتِ راضية عنه؟", eveW: "ما الموقف من اليوم الذي تريدين أن تفعليه غدًا بطريقة أحسن؟", eveWs: "اكتبيه إن شئتِ، ثم المسي الإصبع الذي جاء منه." });
+  Object.assign(UAF, { eveQ1: "ارجعي إلى يومكِ من أوله: أين ذهب أكثره؟", eveQ1s: "المسي الإصبع الذي غلب على يومك.", eveQ2: "ما النعمة التي تشكرين الله عليها اليوم؟", eveQ3s: "قوليها بحضور قلب، لما كان اليوم من تقصير، ثم المسي.", eveDone: "تمّت محاسبة الليلة. نومًا هنيئًا." });
   /* the stage page as cards (owner notes after trying it on a phone, 23 Nov 2026) */
   Object.assign(U, {
     rolesH: ["قدوتنا", "Our role models"],
@@ -1504,24 +1504,24 @@
     if (filmBusy) return; filmBusy = true;
     try { sessionStorage.setItem(FILMV, "1"); } catch (e) {}
     // a story that could not load was not seen: the first open is recorded only after it played or was skipped
-    const end = (skipped, failed) => { filmBusy = false; if (failed) { if (first && !S.tour) tourOrLater(); return; } filmDone(first, skipped); };
+    const end = (skipped, failed) => { filmBusy = false; if (failed) { if (first) { S.intro = true; save(); } coachAuto(); return; } filmDone(first, skipped); };
     const go = () => {
       if (!window.TZINTRO) { end(true, true); return; }
       let reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-      window.TZINTRO.play({ lang: L(), adult: ADU(), fem: S.gender === "f", reduce, speed: +params.get("filmspeed") || 1, fx: FX, onEnd: end });
+      window.TZINTRO.play({ lang: L(), adult: ADU(), fem: S.gender === "f", reduce, speed: +params.get("filmspeed") || 1, fx: FX, voice: gvFilm(), onEnd: end });
     };
     if (window.TZINTRO) { go(); return; }
-    const sc = document.createElement("script"); sc.src = "intro.js?v=1"; sc.onload = go; sc.onerror = () => end(true, true); document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = "intro.js?v=2"; sc.onload = go; sc.onerror = () => end(true, true); document.head.appendChild(sc);
   }
   function filmDone(first, skipped) {
-    if (!first) return;
+    if (!first) { coachAuto(); return; }
     S.intro = true; save();
     if (IOS && STANDALONE() && !hasProgress(S)) { iosMoveSheet(); return; }
-    if (!S.tour) tourOrLater();
+    // the film ends on «this is your hand, we will explain it now»: an adult's hand is on its own tab, so the first open goes there
+    if (ADU() && !S.guide && route().name === "home") { coachPending = "hand"; location.hash = "#/me"; return; }
+    coachAuto();
   }
-  // a first open on another page (a shared reading, today's reading) keeps that page: the tour waits for the home page
-  let tourLater = false;
-  function tourOrLater() { if (route().name === "home" || handRoute()) startTour(); else tourLater = true; }
+  // a first open on another page (a shared reading, today's reading) keeps that page: the hand's guide waits for the hand page (coachAuto)
   function iosMoveSheet() {
     openSheet(`<div class="card ios-move"><p>${esc(u("iosMove"))}</p><button class="btn ghost" data-act="bkimport">${esc(u("bkImport"))}</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <div class="row"><button class="btn" data-act="introok">${esc(u("start"))}</button></div>`, { kind: "iosmove" });
@@ -1705,34 +1705,253 @@
       ${climb ? `<div class="dg step"><h3>${esc(u("hmClimb"))}</h3><p>${esc(t(climb))}</p></div>` : ""}
       <a class="linkbtn hm-all" href="#/stage/${id}" data-act="go">${esc(u("pathAll"))}</a>`, { kind: "joint", s: id, i });
   }
-  let TOUR = null; // {i, hit} while the first tour runs
-  const TOUR_N = FINGERS.length + 2; // five fingers, the light, the closing line
-  function startTour() { TOUR = { i: 0, hit: false }; if (route().name !== "home") location.hash = "#/"; else render(); window.scrollTo(0, 0); }
-  function endTour() { TOUR = null; S.tour = true; save(); ttsStop(); render(); }
-  function vTour() {
-    const i = TOUR.i, hit = TOUR.hit, M = MAPS.one.L;
-    let big = "", sub = "", art = "", hand;
-    if (i < FINGERS.length) {
-      const f = FINGERS[i], tg = M[f], fn = t(FINGER[f]);
-      hand = handX({ side: "L", map: M, light: true, chips: false, interactive: true, degs: false, focusF: hit ? null : f, selF: hit ? f : null, hintF: hit ? null : f });
-      if (hit) { big = fmt(U.tourIs, { f: fn, s: nm(tg) }); sub = ""; art = symImg(tg, "tour-sym"); }
-      else big = fmt(u("tourTouch"), { f: fn });
-    } else if (i === FINGERS.length) {
-      hand = handX({ side: "L", map: M, light: true, chips: false, interactive: true, degs: false });
-      big = u(hit ? "tourLightT" : "tourLight"); sub = hit ? u("tourLightIs") : "";
-    } else {
-      hand = handX({ side: "L", map: M, light: true, chips: false, interactive: false });
-      big = u("tourEnd"); sub = u("tourEndSub");
-    }
-    const done = i >= FINGERS.length + 1, canNext = hit || done;
-    return `<section class="tour ${hit ? "hit" : ""}" aria-live="polite">
-      <div class="tour-dots" aria-hidden="true">${Array.from({ length: TOUR_N }, (_, k) => `<i class="${k < i ? "done" : k === i ? "on" : ""}"></i>`).join("")}</div>
-      <div class="tour-hand">${hand}</div>
-      <div class="tour-card">${art}<p class="tour-big">${esc(big)}</p>${sub ? `<p class="tour-sub">${esc(sub)}</p>` : ""}
-        <div class="tour-row">
-          ${canNext ? `<button class="btn" data-act="${done ? "tourend" : "tournext"}">${esc(u(done ? "tourGo" : "tourNext"))}</button>` : ""}</div>
-        ${done ? "" : `<button class="tour-skip" data-act="tourend">${esc(u("tourSkip"))}</button>`}</div></section>`;
+  /* ---------- the voiced guide (owner's request, 2 Dec 2026: the newcomer must be guided from the first second) ----------
+     One narrator explains the page the visitor is on, one part at a time: the part being explained is lit and the rest dimmed,
+     the words show in a card, a tap anywhere goes on, Skip from the first second, and the «؟» button replays it. Two guides:
+     the hand (first arrival on «يدي»; it replaces the silent tour of 22 Nov) and a stage's route (first visit to a stage).
+     Recordings: assets/audio/<lang>/guide-<set>-<kids|adult>[.f]/<n>.mp3, n = the script line (the strings hand<n>, route<n>),
+     one narrator per edition; a set not listed in GUIDE_AUDIO runs with the same words and no voice. The intro film (intro.js)
+     uses the same player. Quranic verses are never voiced (owner's rule): the film stops its narrator at the verse. */
+  Object.assign(U, {
+    coSkip: ["تخطَّ الشرح", "Skip"], coNext: ["التالي", "Next"], coEnd: ["تم", "Done"], coTap: ["المس أي مكان للمتابعة", "Tap anywhere to go on"],
+    coSnd: ["الصوت", "Voice"], coListen: ["المس هنا لتسمع الشرح", "Tap here to hear it"], coHelp: ["اشرح لي هذه الصفحة", "Explain this page"],
+    coHandGo: ["ابدأ من هنا", "Start here"], coRouteGo: ["ابدأ بالخطوة الأولى", "Start with step one"], coLabel: ["شرح الصفحة", "About this page"],
+    hand1: ["هذه يدك. فيها خمس أصابع، وكل إصبع مرحلة من مراحل الأخلاق. نبدأ من الخنصر في الأسفل، ونصعد إلى الإبهام في الأعلى.", "This is your hand. It has five fingers, and each finger is a stage of character. We start at the little finger at the bottom, and climb to the thumb at the top."],
+    hand2: ["الخنصر لسلوكيات الموتى أحياء: جسد يتحرك وقلب نائم، لا ينتبه لما حوله، ولا يسمع النصيحة.", "The little finger is for living-dead behaviours: the body moves but the heart is asleep. It does not notice what is around it, and does not hear advice."],
+    hand3: ["البنصر لسلوكيات الخنزير: أن يريد الإنسان كل شيء لنفسه، ولا يرى حاجة غيره.", "The ring finger is for pig behaviours: wanting everything for yourself, and not seeing what others need."],
+    hand4: ["الوسطى لسلوكيات القرد: العجلة، والغضب، ورفع الصوت، وترك الاستماع.", "The long finger is for monkey behaviours: rushing, anger, raising your voice, and not listening."],
+    hand5: ["السبابة للآدمية: يسلم الناس من لسانه ويده، ويؤدي ما عليه، ويرجع عن خطئه إذا أخطأ.", "The index finger is for true humanity: people are safe from your tongue and your hand, you do what is due, and you turn back when you make a mistake."],
+    hand6: ["والإبهام للسابق بالخيرات: يسارع إلى الخير قبل أن يُطلب منه، ويعين غيره على الصعود.", "And the thumb is for racing to good: hurrying to do good before anyone asks, and helping others climb."],
+    hand7: ["وفوق الإبهام نور: نور الهداية الذي جاء به الأنبياء عليهم السلام. نحو هذا النور نصعد.", "Above the thumb there is a light: the light of guidance that the prophets brought, peace be upon them. That light is where we are climbing."],
+    hand8: ["الأرقام على الأصابع تقول: كم من سلوكك اليوم في كل إصبع. حين تجيب إجابة صحيحة أو تنجز مهمة، يصعد شيء منه إلى إصبع أعلى.", "The numbers on the fingers tell you how much of your behaviour sits on each finger today. When you answer correctly or finish a task, some of it climbs to a higher finger."],
+    hand9: ["والدوائر الصغيرة على الأصابع سمات تتعرف عليها. كل دائرة تضيء حين تقطع خطوتها.", "The small circles on the fingers are traits to get to know. Each one lights up when you take its step."],
+    hand10: ["ابدأ من الإصبع المكتوب عليه «نعمل عليه الآن». اضغطه، وستجد هناك سماته وقصصه وأسئلته.", "Start with the finger marked “Working on it now”. Tap it, and you will find its traits, its stories and its questions."],
+    hand11: ["وفي أسفل الشاشة: «المهام» فيها ما تفعله اليوم، و«التدوين» دفترك. ولتسمع هذا الشرح مرة أخرى، اضغط علامة السؤال أعلى الصفحة.", "At the bottom of the screen, “Tasks” holds what to do today, and “Journal” is your notebook. To hear this again, tap the question mark at the top of the page."],
+    route1: ["هذه صفحة مرحلة من مراحل يدك. ستبدأ فيها الآن، خطوة بعد خطوة.", "This is the page of one stage of your hand. You are about to start it, one step at a time."],
+    route2: ["الخطوة الأولى: «افهم السمات». تعرّف على سمات هذا الإصبع، واحدة بعد واحدة.", "Step one: “Understand the traits”. Get to know this finger’s traits, one by one."],
+    route3: ["الخطوة الثانية: «اقرأ القصص». في كل قصة موقف يشبه ما يحدث معك.", "Step two: “Read the stories”. Each story has a moment like the ones in your own day."],
+    route4: ["الخطوة الثالثة: «اختبر فهمك». أسئلة قصيرة عن القصص التي قرأتها.", "Step three: “Check your understanding”. Short questions about the stories you have read."],
+    route5: ["وبعدها «إلى العمل»: مهام صغيرة تفعلها في يومك. ابدأ الآن بالخطوة الأولى.", "Then “To work”: small tasks to do in your day. Now start with step one."]
+  });
+  Object.assign(UF, {
+    coSkip: "تخطَّي الشرح", coListen: "المسي هنا لتسمعي الشرح", coTap: "المسي أي مكان للمتابعة", coHelp: "اشرحي لي هذه الصفحة", coHandGo: "ابدئي من هنا", coRouteGo: "ابدئي بالخطوة الأولى",
+    hand1: "هذه يدكِ. فيها خمس أصابع، وكل إصبع مرحلة من مراحل الأخلاق. نبدأ من الخنصر في الأسفل، ونصعد إلى الإبهام في الأعلى.",
+    hand8: "الأرقام على الأصابع تقول: كم من سلوككِ اليوم في كل إصبع. حين تجيبين إجابة صحيحة أو تنجزين مهمة، يصعد شيء منه إلى إصبع أعلى.",
+    hand9: "والدوائر الصغيرة على الأصابع سمات تتعرفين عليها. كل دائرة تضيء حين تقطعين خطوتها.",
+    hand10: "ابدئي من الإصبع المكتوب عليه «نعمل عليه الآن». اضغطيه، وستجدين هناك سماته وقصصه وأسئلته.",
+    hand11: "وفي أسفل الشاشة: «المهام» فيها ما تفعلينه اليوم، و«التدوين» دفتركِ. ولتسمعي هذا الشرح مرة أخرى، اضغطي علامة السؤال أعلى الصفحة.",
+    route1: "هذه صفحة مرحلة من مراحل يدكِ. ستبدئين فيها الآن، خطوة بعد خطوة.",
+    route2: "الخطوة الأولى: «افهم السمات». تعرّفي على سمات هذا الإصبع، واحدة بعد واحدة.",
+    route3: "الخطوة الثانية: «اقرأ القصص». في كل قصة موقف يشبه ما يحدث معكِ.",
+    route4: "الخطوة الثالثة: «اختبر فهمك». أسئلة قصيرة عن القصص التي قرأتِها.",
+    route5: "وبعدها «إلى العمل»: مهام صغيرة تفعلينها في يومكِ. ابدئي الآن بالخطوة الأولى."
+  });
+  Object.assign(UA, {
+    hand1: ["هذه يدك. كل إصبع فيها مرحلة من مراحل الأخلاق، من الخنصر في الأسفل إلى الإبهام في الأعلى.", "This is your hand. Each finger is a stage of character, from the little finger at the bottom to the thumb at the top."],
+    hand2: ["الخنصر للغفلة: يمضي اليوم بالعادة لا بالقصد، والجسد حاضر والقلب في مكان آخر.", "The little finger is heedlessness: the day runs on habit, not intention, the body present and the heart somewhere else."],
+    hand3: ["البنصر للشهوة والأنانية: أن تأخذ النفس أكثر مما تحتاج، وقبل غيرها.", "The ring finger is appetite and selfishness: the self taking more than it needs, and before others."],
+    hand4: ["الوسطى للتشتت والاندفاع: يرد الإنسان قبل أن يفهم، ويغضب قبل أن يفكر.", "The long finger is distraction and impulse: replying before understanding, and getting angry before thinking."],
+    hand5: ["السبابة للآدمية: يسلم الناس من لسانه ويده، ويؤدي ما عليه، ويرجع عن خطئه إذا أخطأ.", "The index finger is true humanity: people are safe from one’s tongue and hand, one does what is owed, and turns back from a mistake."],
+    hand6: ["والإبهام للسبق إلى الخير: يبادر بالخير قبل أن يُطلب منه، ويخفي عمله، ويأخذ بيد غيره.", "The thumb is racing to good: doing good before being asked, hiding one’s deeds, and taking others by the hand."],
+    hand7: ["وفوق الإبهام نور الهداية الذي جاء به الأنبياء عليهم السلام. إليه يكون الصعود.", "Above the thumb is the light of guidance the prophets brought, peace be upon them. That is where the climb leads."],
+    hand8: ["النسب على الأصابع تقدير لسلوكك الآن: كم منه في كل مرحلة. تبدأ بتقدير عام، وتتغير بما تفعله: إجابة صحيحة، أو مهمة أنجزتها.", "The percentages on the fingers estimate your behaviour now: how much of it sits at each stage. They start as a general estimate, and change with what you do: a right answer, or a task finished."],
+    hand9: ["ابدأ من المرحلة المكتوب عليها «نعمل عليه الآن». اضغطها، وستجد سماتها وقصصها وأسئلتها.", "Start with the stage marked “Working on it now”. Tap it, and you will find its traits, its stories and its questions."],
+    hand10: ["وفي أسفل الشاشة: «المهام» فيها قراءة اليوم ومهمته، و«التدوين» دفترك. ولتسمع هذا الشرح مرة أخرى، اضغط علامة السؤال أعلى الصفحة.", "At the bottom of the screen, “Tasks” holds today’s reading and today’s task, and “Journal” is your notebook. To hear this again, tap the question mark at the top of the page."],
+    route1: ["هذه صفحة مرحلة من مراحل يدك. ستبدأ فيها الآن، خطوة بعد خطوة.", "This is the page of one stage of your hand. You are about to start it, one step at a time."],
+    route2: ["الخطوة الأولى: «افهم السمات». تعرّف على سمات هذه المرحلة، وعلاج كل سمة.", "Step one: “Understand the traits”. Get to know this stage’s traits, and the remedy for each."],
+    route3: ["الخطوة الثانية: «اقرأ القصص». قصص قصيرة ومواقف من الحياة اليومية.", "Step two: “Read the stories”. Short stories and moments from everyday life."],
+    route4: ["الخطوة الثالثة: «اختبر فهمك». أسئلة قصيرة تثبّت ما فهمته.", "Step three: “Check your understanding”. Short questions that fix what you have understood."],
+    route5: ["وبعدها «إلى العمل»: مهام عملية لهذه المرحلة تفعلها في يومك. ابدأ الآن بالخطوة الأولى.", "Then “To work”: practical tasks for this stage, to do in your day. Now start with step one."]
+  });
+  Object.assign(UAF, {
+    hand1: "هذه يدكِ. كل إصبع فيها مرحلة من مراحل الأخلاق، من الخنصر في الأسفل إلى الإبهام في الأعلى.",
+    hand8: "النسب على الأصابع تقدير لسلوككِ الآن: كم منه في كل مرحلة. تبدأ بتقدير عام، وتتغير بما تفعلينه: إجابة صحيحة، أو مهمة أنجزتِها.",
+    hand9: "ابدئي من المرحلة المكتوب عليها «نعمل عليه الآن». اضغطيها، وستجدين سماتها وقصصها وأسئلتها.",
+    hand10: "وفي أسفل الشاشة: «المهام» فيها قراءة اليوم ومهمته، و«التدوين» دفتركِ. ولتسمعي هذا الشرح مرة أخرى، اضغطي علامة السؤال أعلى الصفحة.",
+    route1: "هذه صفحة مرحلة من مراحل يدكِ. ستبدئين فيها الآن، خطوة بعد خطوة.",
+    route2: "الخطوة الأولى: «افهم السمات». تعرّفي على سمات هذه المرحلة، وعلاج كل سمة.",
+    route4: "الخطوة الثالثة: «اختبر فهمك». أسئلة قصيرة تثبّت ما فهمتِه.",
+    route5: "وبعدها «إلى العمل»: مهام عملية لهذه المرحلة تفعلينها في يومكِ. ابدئي الآن بالخطوة الأولى."
+  });
+  ["coSkip", "coNext", "coEnd", "coTap", "coSnd", "coListen", "coHelp", "coHandGo", "coRouteGo", "coLabel"].forEach(k => { UA[k] = U[k]; if (UF[k]) UAF[k] = UF[k]; });
+  // the recordings that are ready, "<lang>/guide-<set>-<edition>[.f]"; a test may set window.TZ_GUIDE_AUDIO before load
+  const GUIDE_REC = ["ar/guide-intro-kids", "ar/guide-intro-kids.f", "en/guide-intro-kids", "ar/guide-intro-adult", "ar/guide-intro-adult.f", "en/guide-intro-adult", "ar/guide-hand-kids", "ar/guide-hand-kids.f", "en/guide-hand-kids", "ar/guide-hand-adult", "ar/guide-hand-adult.f", "en/guide-hand-adult", "ar/guide-route-kids", "ar/guide-route-kids.f", "en/guide-route-kids", "ar/guide-route-adult", "ar/guide-route-adult.f", "en/guide-route-adult", "en/guide-intro-kids.f"];
+  const GUIDE_AUDIO = new Set((Array.isArray(window.TZ_GUIDE_AUDIO) ? window.TZ_GUIDE_AUDIO : GUIDE_REC).filter(x => typeof x === "string" && /^(ar|en)\/guide-[a-z]+-(kids|adult)(\.f)?$/.test(x)));
+  const GVKEY = "tazkiya-guide-voice";
+  const gvOn = () => { try { return localStorage.getItem(GVKEY) !== "0"; } catch (e) { return true; } };
+  const gvSet = on => { try { localStorage.setItem(GVKEY, on ? "1" : "0"); } catch (e) {} };
+  function gvKey(set) {
+    const b = L() + "/guide-" + set + "-" + (ADU() ? "adult" : "kids");
+    return GEN() === "f" && GUIDE_AUDIO.has(b + ".f") ? b + ".f" : GUIDE_AUDIO.has(b) ? b : null;
   }
+  let GVA = null, gvDone = null;
+  const gvFlag = on => { try { window.TZ_AUDIO_PLAYING = on; } catch (e) {} // fx.js lowers the background sound by it; iPhone plays through the silent switch
+    try { if (navigator.audioSession) navigator.audioSession.type = on ? "playback" : "ambient"; } catch (e) {} };
+  /* clip n of a guide recording, on one shared element (on an iPhone an element once started by a tap may start later clips
+     by itself); resolves "end", "blocked" (the browser waits for a tap), "fail", "stop" or "none" */
+  function gvPlay(key, n) {
+    gvStop();
+    if (!key) return Promise.resolve("none");
+    if (!GVA) { GVA = new Audio(); GVA.preload = "auto"; }
+    const a = GVA, i = key.indexOf("/");
+    return new Promise(res => {
+      const done = r => { if (gvDone !== done) return; gvDone = null; a.onended = a.onerror = null; gvFlag(false); res(r); };
+      gvDone = done;
+      a.onended = () => done("end"); a.onerror = () => done("fail");
+      a.src = "assets/audio/" + key.slice(0, i) + "/" + key.slice(i + 1) + "/" + n + ".mp3";
+      gvFlag(true);
+      try { const p = a.play(); if (p && p.catch) p.catch(e => done(e && e.name === "NotAllowedError" ? "blocked" : "fail")); } catch (e) { done("fail"); }
+    });
+  }
+  function gvStop() { const d = gvDone; if (GVA) { try { GVA.pause(); } catch (e) {} } if (d) d("stop"); }
+  function gvPause(p) { if (!GVA || !gvDone) return; try { if (p) GVA.pause(); else { const q = GVA.play(); if (q && q.catch) q.catch(() => {}); } } catch (e) {} }
+  // what intro.js gets: the film's narration for this edition, language and wording
+  function gvFilm() {
+    const key = gvKey("intro");
+    return { has: !!key, on: () => !!key && gvOn(), play: n => gvPlay(key, n), stop: gvStop, pause: gvPause,
+      toggle() { gvSet(!gvOn()); if (!gvOn()) gvStop(); return gvOn(); }, label: [u("coSnd"), u("coListen")] };
+  }
+
+  let COACH = null, coachPending = null;
+  // the steps of each guide: k is the script line (string hand<k> or route<k>, clip <k>.mp3), at the parts it lights:
+  // a list of alternatives, the first that finds something wins, and every match of it is lit together
+  const COACH_STEPS = {
+    hand() {
+      const h = "#view .h1-hero ", A = ADU(), fq = id => [`${h}polygon.hit[data-s="${id}"], ${h}polygon.hit[data-f="${fingerOf(id)}"]`];
+      return [{ k: 1, at: [h + ".hm-stage", h + ".handbox", h] }]
+        .concat(ORDER.map((id, j) => ({ k: 2 + j, at: fq(id) })))
+        .concat([{ k: 7, at: [h + "circle.summit"], pad: 18 }, { k: 8, at: [h + "g.chip"] }],
+          A ? [] : [{ k: 9, at: [h + "g.hmj"], need: true }],
+          [{ k: A ? 9 : 10, at: ["#view .hg-row.now", "#view .hguide"] }, { k: A ? 10 : 11, at: ["#tabs"], go: "hand" }]);
+    },
+    route() {
+      return [{ k: 1, at: ["#view .stage-title .st-sym, #view .stage-title .finger, #view .stage-title h1"] },
+        { k: 2, at: ["#view .steps4 a:nth-child(1)"] }, { k: 3, at: ["#view .steps4 a:nth-child(2)"] }, { k: 4, at: ["#view .steps4 a:nth-child(3)"] },
+        { k: 5, at: ["#view .stage-title .door.work", "#view .door.work"], go: "route" }];
+    }
+  };
+  const coEls = st => { for (const s of st.at) { const l = [...document.querySelectorAll(s)].filter(e => { const r = e.getBoundingClientRect(); return r.width || r.height; }); if (l.length) return l; } return []; };
+  function coRect(els) {
+    let t = 1e9, l = 1e9, b = -1e9, r = -1e9;
+    els.forEach(e => { const x = e.getBoundingClientRect(); t = Math.min(t, x.top); l = Math.min(l, x.left); b = Math.max(b, x.bottom); r = Math.max(r, x.right); });
+    return els.length ? { t, l, b, r, w: r - l, h: b - t } : null;
+  }
+  function coachStart(set) {
+    coachEnd(true);
+    const steps = COACH_STEPS[set]().filter(st => !st.need || coEls(st).length);
+    if (!steps.length) return;
+    const ar = L() === "ar", root = document.createElement("div");
+    root.className = "coach"; root.id = "coach";
+    root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", u("coLabel"));
+    root.dir = ar ? "rtl" : "ltr"; root.lang = ar ? "ar" : "en";
+    root.innerHTML = `<div class="coach-ring" aria-hidden="true"></div>
+      <div class="coach-card"><div class="coach-top"><div class="coach-dots" aria-hidden="true">${steps.map(() => "<i></i>").join("")}</div>
+        <button class="coach-snd" type="button" data-co="snd" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="m16 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span></span></button></div>
+        <p class="coach-tx" aria-live="polite"></p>
+        <div class="coach-row"><button class="btn coach-next" type="button" data-co="next"></button></div>
+        <p class="coach-hint">${esc(u("coTap"))}</p>
+        <button class="coach-skip" type="button" data-co="skip">${esc(u("coSkip"))}</button></div>`;
+    COACH = { set, steps, i: -1, key: gvKey(set), vs: "", root, t: 0, prev: document.activeElement };
+    root.addEventListener("click", coachClick);
+    document.addEventListener("keydown", coachKey, true);
+    window.addEventListener("resize", coachPlace); window.addEventListener("scroll", coachPlace, { passive: true });
+    document.body.append(root); document.body.classList.add("coach-open");
+    ["view", "tabs"].forEach(id => { const e = document.getElementById(id); if (e) e.inert = true; });
+    const top = document.querySelector("header.top"); if (top) top.inert = true;
+    coachGo(0);
+  }
+  function coachSay() {
+    const c = COACH; if (!c) return;
+    const i = c.i, snd = c.root.querySelector(".coach-snd");
+    clearTimeout(c.t);
+    if (!c.key || !gvOn()) { c.vs = ""; c.root.classList.remove("need", "speaking"); gvStop(); return; }
+    c.vs = "play"; c.root.classList.add("speaking"); c.root.classList.remove("need");
+    gvPlay(c.key, c.steps[i].k).then(r => {
+      if (COACH !== c || c.i !== i) return;
+      c.root.classList.remove("speaking");
+      if (r === "blocked") { c.vs = "blocked"; c.root.classList.add("need"); snd.querySelector("span").textContent = u("coListen"); return; }
+      c.vs = "";
+      if (r === "end" && i < c.steps.length - 1) c.t = setTimeout(() => { if (COACH === c && c.i === i) coachGo(i + 1); }, 900);
+    });
+  }
+  function coachGo(i) {
+    const c = COACH; if (!c) return;
+    c.i = i; const st = c.steps[i], last = i === c.steps.length - 1;
+    c.root.querySelectorAll(".coach-dots i").forEach((d, k) => { d.className = k < i ? "done" : k === i ? "on" : ""; });
+    const tx = c.root.querySelector(".coach-tx"); tx.textContent = u(c.set + st.k);
+    tx.classList.remove("in"); void tx.offsetWidth; tx.classList.add("in");
+    const nb = c.root.querySelector(".coach-next"); nb.textContent = u(last ? (st.go === "hand" ? "coHandGo" : st.go === "route" ? "coRouteGo" : "coEnd") : "coNext");
+    c.root.classList.toggle("last", last);
+    const snd = c.root.querySelector(".coach-snd"); snd.hidden = !c.key; snd.setAttribute("aria-pressed", String(gvOn())); snd.classList.toggle("off", !gvOn());
+    snd.querySelector("span").textContent = u("coSnd");
+    // bring the lit part into view (the tab bar is always there), then place the ring on it
+    const els = coEls(st), r = coRect(els);
+    if (r && !els.some(e => e.closest("#tabs"))) {
+      const y = window.scrollY + r.t + r.h / 2 - window.innerHeight * (r.h > window.innerHeight * .5 ? .5 : .36);
+      window.scrollTo({ top: Math.max(0, y), behavior: RMO() ? "auto" : "smooth" });
+    }
+    coachPlace(); setTimeout(coachPlace, 380); setTimeout(coachPlace, 800);
+    coachSay(); // the tap that moves it ticks (coachClick); a step reached by itself makes no buzz, and the first comes before any tap
+    setTimeout(() => { if (COACH === c && c.i === i) nb.focus({ preventScroll: true }); }, 40);
+  }
+  function coachPlace() {
+    const c = COACH; if (!c) return;
+    const st = c.steps[c.i], els = coEls(st), r = coRect(els), ring = c.root.querySelector(".coach-ring"), card = c.root.querySelector(".coach-card");
+    if (!r) { c.root.classList.add("free"); return; }
+    c.root.classList.remove("free");
+    const p = st.pad || 10, vw = window.innerWidth, vh = window.innerHeight;
+    const L0 = Math.max(4, r.l - p), T0 = Math.max(4, r.t - p), R0 = Math.min(vw - 4, r.r + p), B0 = Math.min(vh - 4, r.b + p);
+    Object.assign(ring.style, { left: L0 + "px", top: T0 + "px", width: Math.max(24, R0 - L0) + "px", height: Math.max(24, B0 - T0) + "px" });
+    c.root.classList.toggle("up", (T0 + B0) / 2 > vh * .52);
+  }
+  function coachClick(e) {
+    const c = COACH; if (!c) return;
+    const b = e.target.closest("[data-co]"), k = b ? b.dataset.co : "tap";
+    if (k === "skip") { coachEnd(); return; }
+    if (k === "snd") {
+      if (c.vs === "blocked") { coachSay(); return; }
+      gvSet(!gvOn()); coachSay();
+      b.setAttribute("aria-pressed", String(gvOn())); b.classList.toggle("off", !gvOn()); return;
+    }
+    if (k === "tap" && c.vs === "blocked") { coachSay(); return; } // the first tap only starts the voice
+    const last = c.i >= c.steps.length - 1;
+    if (!last) { FX("tick"); coachGo(c.i + 1); return; }
+    if (k !== "next") return;
+    const go = c.steps[c.i].go; coachEnd();
+    if (go === "hand") { const f = curFinger() || ORDER[0]; location.hash = "#/stage/" + f; }
+    else if (go === "route") { const a = document.querySelector("#view .steps4 a"); if (a) location.hash = a.getAttribute("href"); }
+  }
+  function coachKey(e) {
+    if (!COACH) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); coachEnd(); return; }
+    if (e.key === "Tab") { const f = [...COACH.root.querySelectorAll("button")].filter(x => !x.hidden && x.offsetParent !== null); if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+  }
+  // quiet: closed by another guide or a page change, without marking it seen
+  function coachEnd(quiet) {
+    const c = COACH; if (!c) return; COACH = null;
+    clearTimeout(c.t); gvStop();
+    document.removeEventListener("keydown", coachKey, true);
+    window.removeEventListener("resize", coachPlace); window.removeEventListener("scroll", coachPlace);
+    ["view", "tabs"].forEach(id => { const e = document.getElementById(id); if (e) e.inert = false; });
+    const top = document.querySelector("header.top"); if (top) top.inert = false;
+    document.body.classList.remove("coach-open");
+    c.root.classList.add("bye"); setTimeout(() => c.root.remove(), RMO() ? 0 : 260);
+    if (!quiet) { if (c.set === "hand") { S.guide = true; S.tour = true; } else S.routeTour = true; save(); }
+    try { if (c.prev && document.contains(c.prev) && c.prev.focus) c.prev.focus({ preventScroll: true }); } catch (e) {}
+  }
+  // after a render: a guide not yet seen starts on its page, once nothing else is on screen
+  function coachAuto() {
+    if (COACH || !BOOTED || !S.intro || !sheet.hidden || filmBusy || (window.TZINTRO && window.TZINTRO.open)) return;
+    const r = route();
+    if (coachPending && handRoute() && coachPending === "hand") { coachPending = null; coachStart("hand"); return; }
+    if (handRoute() && !S.guide) coachStart("hand");
+    else if (r.name === "stage" && r.door !== "work" && !S.routeTour && C.stages[r.id]) coachStart("route");
+  }
+  // the hand's guide again (Settings, the ? button, ?tour=1): on the hand page
+  function startTour() { if (handRoute()) coachStart("hand"); else { coachPending = "hand"; location.hash = HANDH(); } }
+  const helpBtn = set => `<button class="helpq" type="button" data-act="coach" data-set="${set}" aria-label="${esc(u("coHelp"))}" title="${esc(u("coHelp"))}"><span aria-hidden="true">${L() === "ar" ? "؟" : "?"}</span></button>`;
   function presenceBlock() {
     const act = activeTiers(), here = actDays().has(today());
     return `<section class="sec card pres"><div class="dash-h"><h2 class="h" style="font-size:20px;margin:0">${esc(u("presT"))}</h2>${here ? `<span class="m ok">${esc(u("presOk"))}</span>` : ""}</div>
@@ -2763,7 +2982,7 @@
   }
   function vHomeKids() {
     const k = curFinger();
-    return `<div class="home1"><div class="h1-hero"><section class="hello"><h1 class="h">${esc(u(WELCOME_BACK ? "welcomeBack" : "hello"))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
+    return `<div class="home1"><div class="h1-hero"><section class="hello">${helpBtn("hand")}<h1 class="h">${esc(u(WELCOME_BACK ? "welcomeBack" : "hello"))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
         ${hmOn() ? hmBlock() : homeHands()}</div>
       <div class="h1-side">${handGuide(k)}
         <button class="morelink linkbtn" type="button" data-act="toprog">${esc(u("moreLink"))}</button>
@@ -2826,7 +3045,6 @@
       ${S.tasks[tk.id] === "ok" ? `<a class="btn block" style="margin-top:16px" href="#/">${esc(u("toNext"))}</a>` : ""}</div>`;
   }
   function vHome() {
-    if (TOUR) return vTour();
     if (!ADU()) return vHomeKids();
     return vTasks();
   }
@@ -2835,7 +3053,7 @@
   function vHandA() {
     const anon = ADU() && !(S.name || "").trim();
     // the hand with what it means beside it, as in the children's edition (owner's decision, 30 Nov 2026)
-    return `${adSeg("me")}<div class="home1"><div class="h1-hero"><section class="hello"><h1 class="h">${esc(u(anon ? (WELCOME_BACK ? "welcomeBackA" : "helloA") : (WELCOME_BACK ? "welcomeBack" : "hello")))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
+    return `${adSeg("me")}<div class="home1"><div class="h1-hero"><section class="hello">${helpBtn("hand")}<h1 class="h">${esc(u(anon ? (WELCOME_BACK ? "welcomeBackA" : "helloA") : (WELCOME_BACK ? "welcomeBack" : "hello")))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
         ${homeHands()}</div>
       <div class="h1-side">${handGuide(curFinger())}</div></div>
       <div class="wrap">
@@ -3130,7 +3348,7 @@
     const kp = !ADU() && fingerOf(id);
     let h = `<div class="stage-top${kp ? " kpath" : ""}"><div class="st-back"><a class="back" href="${HANDH()}">${BK()} ${esc(u("meTab"))}</a></div>
       <div class="stage-hero">${hand({ chips: false, focus: id, interactive: false })}</div>
-      <div class="stage-title">${stageHead(id)}${doors(id, "learn")}
+      <div class="stage-title">${helpBtn("route")}${stageHead(id)}${doors(id, "learn")}
         ${kp ? "" : stepStrip(id)}</div></div>
       <div class="wrap">
       ${kp ? stepStrip(id) : ""}
@@ -3379,7 +3597,7 @@
   const minRead = w => Math.max(6, Math.round(w / 4));
   function readSess(key, body) { if (!RS || RS.key !== key) RS = { key, words: wordsOf(body), secs: 0, end: false, done: false }; return RS; }
   const readStat = rs => `<p class="readstat ${rs.done ? "ok" : ""}" id="readStat">${esc(u(rs.done ? "readOk" : "readWait"))}</p>`;
-  function readKey() { const r = route(); if (r.name === "today" && ADU() && !TOUR && WIRD_RID) return "r:" + WIRD_RID; return r.name === "read" ? "r:" + r.rid : r.name === "chapter" ? (() => { const b = bookOf(r.id); return b ? "c:" + chKey(b, Math.max(1, Math.min(+r.n || 1, b.chapters.length))) : null; })() : null; }
+  function readKey() { const r = route(); if (r.name === "today" && ADU() && WIRD_RID) return "r:" + WIRD_RID; return r.name === "read" ? "r:" + r.rid : r.name === "chapter" ? (() => { const b = bookOf(r.id); return b ? "c:" + chKey(b, Math.max(1, Math.min(+r.n || 1, b.chapters.length))) : null; })() : null; }
   function creditRead() {
     RS.done = true; const k = RS.key.slice(0, 1), id = RS.key.slice(2); S.readSecs = S.readSecs || {};
     if (k === "r") { if (!S.read[id]) { S.read[id] = Date.now(); S.readSecs[id] = RS.secs; ev({ k: "read" }); } }
@@ -3880,7 +4098,7 @@
         <div class="fpick mylink"><span class="m">${esc(u("myLink"))}</span><button class="tog ${!myStage ? "on" : ""}" data-act="mystage" data-s="" aria-pressed="${!myStage}">${esc(u("myNone"))}</button>${ORDER.map(k => `<button class="tog ${myStage === k ? "on" : ""}" data-act="mystage" data-s="${k}" aria-pressed="${myStage === k}"><i class="dotc" style="background:${G[k].color}"></i>${esc(sNm(k))}</button>`).join("")}</div>
         ${sugs.length ? `<div class="mysug">${sugs.map(x => `<button class="tog" data-act="mysug" data-i="${SUGS().indexOf(x)}">+ ${esc(t(x))}</button>`).join("")}</div>` : ""}
       </details>
-      ${ADU() ? activeBlock(act, actNext) + (eve ? `<h3 class="h tr-h weve-h">${eOk ? "✓ " : ""}${esc(u("wirdRevH"))}</h3>${wirdRevBox(wf, true)}` : "") + allDone : ""}</section>`;
+      ${ADU() ? activeBlock(act, actNext) + (eve ? `<h3 class="h tr-h weve-h">${eOk ? "✓ " : ""}${esc(u("wirdRevH"))}</h3>${TF_EVE ? `<p class="sub">${esc(t(wirdRevQ(wf).q))}</p>` : wirdRevBox(wf, true)}` : "") + allDone : ""}</section>`;
   }
   const tiersOf = (id, d) => { const b = (C.stages[id].adult ? "a-" : "") + id + "-d" + (C.stages[id].degrees.indexOf(d) + 1); return [["s", d.step, "tierStep"], ["w", d.week, "tierWeek"], ["h", d.habit, "tierHabit"]].filter(x => x[1]).map(x => ({ id: b + x[0], tx: x[1], k: x[2] })); };
   const trDays = id => (S.tr && S.tr[id]) || [];
@@ -3957,9 +4175,65 @@
           <span class="pfbar"><i style="width:${c.all ? c.ok / c.all * 100 : 0}%;background:${MC(k)}"></i></span></div><span class="m pfc" dir="ltr">${c.ok}/${c.all}</span></div>
           ${doors(k)}</div>`; }).join("")}</div></section>`;
   }
+  /* «مهام اليوم», one thing at a time (owner's feedback, 2 Dec 2026: «غير مفهومة نهائيًا»): the first thing not done yet,
+     large, with one button; when it is done the next one takes its place. The same items and the same records as the list
+     (today's reading in the adult edition, the stage's task, one's own items, the running challenges, the evening question),
+     whose full list and tools stay one tap away. «لاحقًا» puts an item at the end for this visit. */
+  Object.assign(U, {
+    tfOf: ["{a} من {b}", "{a} of {b}"], tfLater: ["لاحقًا", "Later"], tfAll: ["كل مهام اليوم", "All of today's tasks"],
+    tfReadGo: ["اقرأها الآن", "Read it now"], tfReadL: ["قصة قصيرة تقرؤها في دقائق، وبعدها سؤال واحد.", "A short piece that takes a few minutes, then one question."],
+    tfMisL: ["افعلها اليوم، ثم ارجع واضغط «فعلتها».", "Do it today, then come back and tap “I did it”."],
+    tfMyK: ["من قائمتك", "From your list"], tfMyL: ["شيء كتبته لنفسك. اضغط حين تفعله.", "Something you wrote for yourself. Tap when it is done."],
+    tfTierL: ["تمرين تكرره كل يوم حتى يصير عادة. اضغط حين تفعله اليوم.", "A practice you repeat each day until it becomes a habit. Tap when you have done it today."],
+    tfDone: ["أتممت مهام اليوم", "Today's tasks are done"], tfDoneL: ["أحسنت. تابع طريقك من هنا:", "Well done. Carry on from here:"],
+    tfNone: ["خطوتك الآن", "Your step now"], tfHand: ["إلى يدي", "To my hand"],
+    tasksSub2: ["شيء واحد في كل مرة. أنجزه، ويظهر لك ما بعده.", "One thing at a time. Do it, and the next one appears."]
+  });
+  Object.assign(UF, { tfReadL: "قصة قصيرة تقرئينها في دقائق، وبعدها سؤال واحد.", tfMisL: "افعليها اليوم، ثم ارجعي واضغطي «فعلتها».", tfMyK: "من قائمتك",
+    tfMyL: "شيء كتبتِه لنفسك. اضغطي حين تفعلينه.", tfTierL: "تمرين تكررينه كل يوم حتى يصير عادة. اضغطي حين تفعلينه اليوم.", tfDone: "أتممتِ مهام اليوم",
+    tfDoneL: "أحسنتِ. تابعي طريقك من هنا:", tasksSub2: "شيء واحد في كل مرة. أنجزيه، ويظهر لك ما بعده." });
+  ["tfOf", "tfLater", "tfAll", "tfReadGo", "tfReadL", "tfMisL", "tfMyK", "tfMyL", "tfTierL", "tfDone", "tfDoneL", "tfNone", "tfHand", "tasksSub2"].forEach(k => { UA[k] = U[k]; if (UF[k]) UAF[k] = UF[k]; });
+  let TF_LATER = [], TF_LAST = "", TF_EVE = false; // TF_EVE: the card shows the evening question, so the list below only names it
+  const TFOK = "tazkiya-tf-open", tfOpen = () => { try { return sessionStorage.getItem(TFOK) === "1"; } catch (e) { return false; } };
+  function focusItems() {
+    const out = [], wf = ADU() ? wirdFinger() : null, wr = wf ? wirdOf(wf) : null, m = todaysMission(), dn = myDoneOn(today());
+    if (wr) out.push({ id: "r:" + wr.id, k: "read", done: isToday(S.read[wr.id]), s: wf, r: wr });
+    if (m && C.stages[m.stage]) out.push({ id: "m:" + m.id, k: "mis", done: !!S.tasks[m.id], s: m.stage, m });
+    myList().forEach(x => out.push({ id: "y:" + x.id, k: "my", done: !!dn[x.id], s: C.stages[x.s] ? x.s : "", x }));
+    activeTiers().forEach(a => out.push({ id: "t:" + a.x.id, k: "tier", done: trHas(a.x.id), s: a.s, a }));
+    if (wf && wirdRevQ(wf)) out.push({ id: "e:" + wf, k: "eve", done: wirdEveDone(), s: wf });
+    return out;
+  }
+  function focusCard() {
+    const it = focusItems(), n = it.length, dn = it.filter(x => x.done).length;
+    TF_LATER = TF_LATER.filter(id => it.some(x => x.id === id && !x.done));
+    const open = it.filter(x => !x.done).sort((a, b) => TF_LATER.indexOf(a.id) - TF_LATER.indexOf(b.id)), x = open[0];
+    const fresh = (x ? x.id : "done") !== TF_LAST; TF_LAST = x ? x.id : "done"; TF_EVE = !!(x && x.k === "eve");
+    const dots = n > 1 ? `<div class="tf-dots" aria-hidden="true">${it.map(y => `<i class="${y.done ? "done" : y === x ? "on" : ""}"></i>`).join("")}</div>` : "";
+    const head = (k, s) => `<div class="tf-h">${s ? `<i class="dotc" style="background:${G[s].color}"></i>` : ""}<span class="tf-k">${esc(k)}</span>${n ? `<span class="tf-n" dir="auto">${esc(fmt(u("tfOf"), { a: numL(Math.min(dn + 1, n)), b: numL(n) }))}</span>` : ""}</div>${dots}`;
+    const later = open.length > 1 ? `<button class="linkbtn tf-later" type="button" data-act="tflater" data-i="${esc(x.id)}">${esc(u("tfLater"))}</button>` : "";
+    const wrap = (cls, inner) => `<section class="card tfocus ${cls}${fresh ? " tf-new" : ""}" aria-live="polite">${inner}</section>`;
+    if (!x) {
+      const k = ADU() ? null : curFinger();
+      return wrap("tf-alldone", `${n ? `<p class="tf-ok" aria-hidden="true">✓</p><h2 class="tf-t">${esc(u("tfDone"))}</h2><p class="tf-l">${esc(u("tfDoneL"))}</p>` : `<div class="tf-h"><span class="tf-k">${esc(u("tfNone"))}</span></div>`}
+        ${ADU() ? `<a class="btn block" href="#/me">${esc(u("tfHand"))}</a>` : nextCard(k)}`);
+    }
+    if (x.k === "read") return wrap("tf-read", `${head(u("wirdK") + " · " + fing(x.s), x.s)}<h2 class="tf-t">${esc(t(x.r.title))}</h2><p class="tf-l">${esc(u("tfReadL"))}</p>
+      <a class="btn block tf-go" href="#/today">${esc(u("tfReadGo"))}</a>${later}`);
+    if (x.k === "mis") return wrap("tf-mis", `${head(u("tMission") + " · " + fing(x.s), x.s)}<h2 class="tf-t">${esc(t(x.m))}</h2><p class="tf-l">${esc(u("tfMisL"))}</p>
+      <button class="btn block tf-go" data-act="dailydid" data-s="${x.s}" data-t="${esc(x.m.id)}">${esc(u("did"))}</button>${later}`);
+    if (x.k === "my") return wrap("tf-my", `${head(u("tfMyK"), x.s)}<h2 class="tf-t">${esc(x.x.tx)}</h2><p class="tf-l">${esc(u("tfMyL"))}</p>
+      <button class="btn block tf-go" data-act="mytog" data-i="${esc(x.x.id)}">${esc(u("did"))}</button>${later}`);
+    if (x.k === "tier") return wrap("tf-tier", `${head(u(x.a.x.k) + " · " + t(x.a.d.name), x.s)}<h2 class="tf-t">${esc(t(x.a.x.tx))}</h2><p class="tf-l">${esc(u("tfTierL"))}</p>
+      <button class="btn block tf-go" data-act="trday" data-s="${x.s}" data-t="${esc(x.a.x.id)}" data-k="${x.a.x.k === "tierWeek" ? "w" : "h"}">${esc(u("did"))}</button>${later}`);
+    return wrap("tf-eve", `${head(u("wirdRevH"), x.s)}${wirdRevBox(x.s, true)}${later}`);
+  }
   function vTasks() {
-    return `<div class="wrap"><h1 class="h" style="font-size:30px;margin:6px 0 2px">${esc(u("tasksTab"))}</h1><p class="sub" style="margin-top:0">${esc(u("tasksSub"))}</p>
-      ${ADU() ? "" : `<div class="tk-next">${nextCard(curFinger())}</div>`}${todayList()}${stageList()}
+    const it = focusItems(), dn = it.filter(x => x.done).length;
+    return `<div class="wrap"><h1 class="h" style="font-size:30px;margin:6px 0 2px">${esc(u("tTodayT"))}</h1><p class="sub" style="margin-top:0">${esc(u("tasksSub2"))}</p>
+      ${focusCard()}
+      <details class="tf-all"${tfOpen() ? " open" : ""}><summary><span>${esc(u("tfAll"))}</span><b class="m" dir="ltr">${dn}/${it.length}</b></summary>${todayList()}</details>
+      ${stageList()}
       ${ADU() ? `${!ACC.me && !SYNC && ACC.google && !signLater() ? accCard("home") : ""}
         ${USING_FALLBACK ? `<p class="center meta" style="margin-top:14px"><span class="ph">${esc(u("fallbackNote"))}</span></p>` : ""}
         ${homeFoot()}
@@ -4410,7 +4684,7 @@
     if (cb) cb();
   }
   // switching editions from the hand (or from either home) lands on the other edition's hand (owner's decision, 30 Nov 2026)
-  function edRemap() { if (BOOTED && !TOUR && ["home", "me"].includes(route().name)) { try { history.replaceState(history.state, "", location.pathname + location.search + HANDH()); } catch (e) {} } }
+  function edRemap() { if (BOOTED && ["home", "me"].includes(route().name)) { try { history.replaceState(history.state, "", location.pathname + location.search + HANDH()); } catch (e) {} } }
   let progPending = false;
   const toProg = () => { const e = document.getElementById("h1-prog"); if (e) e.scrollIntoView({ block: "start" }); };
   function render(keepScroll) {
@@ -4440,10 +4714,10 @@
     switch (r.name) {
       case "home": h = vHome(); break;
       // children's edition: #/me is the progress under the hand, on the hand page itself (owner's decision, 30 Nov 2026)
-      case "me": if (!ADU() && !TOUR) { try { history.replaceState(history.state, "", location.pathname + location.search + "#/"); } catch (e) {} progPending = true; }
-        h = TOUR || !ADU() ? vHome() : vHandA(); break;
-      case "kids": h = ADU() && !TOUR ? vKids() : vHome(); break;
-      case "today": h = ADU() && !TOUR ? vWird() : vHome(); break;
+      case "me": if (!ADU()) { try { history.replaceState(history.state, "", location.pathname + location.search + "#/"); } catch (e) {} progPending = true; }
+        h = !ADU() ? vHome() : vHandA(); break;
+      case "kids": h = ADU() ? vKids() : vHome(); break;
+      case "today": h = ADU() ? vWird() : vHome(); break;
       case "task": h = vTask(r.id, r.tid); break;
       case "stage": h = r.door === "work" ? vWork(r.id) : vStage(r.id); break;
       case "read": h = vReader(r.id, r.rid); break;
@@ -4476,6 +4750,7 @@
     if (progPending) { progPending = false; setTimeout(toProg, 0); }
     if (!keepScroll) { view.classList.remove("fade"); void view.offsetWidth; view.classList.add("fade"); }
     if (keepScroll) window.scrollTo(0, y);
+    if (COACH) setTimeout(coachPlace, 30); else setTimeout(coachAuto, 350);
   }
 
   /* ---------- events ---------- */
@@ -4487,10 +4762,6 @@
         { const wi = document.getElementById("eveW"); if (wi) EVE.w = twClean(wi.value).slice(0, 120); }
         if (!MAPS.one.L[el.dataset.f]) break;
         EVE.f = el.dataset.f; FX("step", ORDER.indexOf(MAPS.one.L[EVE.f])); render(true); break;
-      } else if (TOUR && route().name === "home") {
-        if (TOUR.i < FINGERS.length && el.dataset.f === FINGERS[TOUR.i] && !TOUR.hit) { TOUR.hit = true; FX("step", TOUR.i); render(true); }
-        else if (!TOUR.hit && TOUR.i < FINGERS.length) toast(fmt(u("tourTry"), { f: t(FINGER[FINGERS[TOUR.i]]) }));
-        break;
       } else {
         const side = el.dataset.side || "L", f = el.dataset.f, tg = ((MAPS[MODE()][side]) || MAPS.one.L)[f];
         if (route().name === "me" && !ADU() && G[tg]) { location.hash = workUrl(tg); return; }
@@ -4499,8 +4770,8 @@
         if (G[tg]) stageSheet(tg, -1); else if (tg === "slot") slotSheet(); else if (tg === "prophets") prophetsSheet(); else virtueSheet(String(tg).slice(2), f);
         break;
       }
-      case "tournext": if (TOUR) { FX("tick"); TOUR.i++; TOUR.hit = TOUR.i > FINGERS.length; render(true); } break;
-      case "tourend": endTour(); break;
+      case "tflater": TF_LATER = TF_LATER.filter(x => x !== el.dataset.i).concat([el.dataset.i]); FX("tick"); render(true); break;
+      case "coach": coachStart(el.dataset.set === "route" ? "route" : "hand"); break;
       case "tourstart": closeSheet(); startTour(); break;
       case "filmplay": closeSheet(); playFilm(false); break;
       case "deg": {
@@ -4620,10 +4891,10 @@
         if (ok && mv) climb(mv); break;
       }
       case "setmap": S.map = el.dataset.m; save(); homeSel = null; homeDeg = -1; render(true); settingsSheet(); break;
-      case "summit": if (TOUR && route().name === "home") { if (TOUR.i === FINGERS.length && !TOUR.hit) { TOUR.hit = true; render(true); } break; } summitSheet(); break;
+      case "summit": summitSheet(); break;
       case "signnext": signIx++; render(true); break;
       case "signprev": signIx--; render(true); break;
-      case "introok": S.intro = true; save(); sheetState = null; closeSheet(); if (!S.tour) startTour(); break;
+      case "introok": S.intro = true; save(); sheetState = null; closeSheet(); coachAuto(); break;
       case "sc": { const d = today(); S.sc = S.sc || {}; S.sc[d] = S.sc[d] || {}; S.sc[d][el.dataset.q] = el.dataset.v; save(); render(true); break; }
       case "scstage": scStage = el.dataset.s; render(true); break;
       case "print": window.print(); break;
@@ -4638,7 +4909,7 @@
       case "resetask": openSheet(`<h2 class="h">${esc(u("reset"))}</h2><p class="short">${esc(u("resetAsk"))}</p>
         <div class="row"><button class="btn ghost" data-act="close">${esc(u("resetNo"))}</button><button class="btn" data-act="resetyes">${esc(u("resetYes"))}</button></div>`, { kind: "reset" }); break;
       case "resetyes": {
-        S = Object.assign(fresh(), { lang: S.lang, edition: S.edition || "" }); save(); QZ = null; BQ = {}; DQ = null; TOUR = null; homeSel = null; homeDeg = -1; introIx = 0;
+        S = Object.assign(fresh(), { lang: S.lang, edition: S.edition || "" }); save(); QZ = null; BQ = {}; DQ = null; coachEnd(true); homeSel = null; homeDeg = -1; introIx = 0;
         try { revealPending = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
         sheetState = null; closeSheet();
         if (route().name !== "home") { pendingIntro = true; location.hash = "#/"; } else { render(); window.scrollTo(0, 0); introSheet(); }
@@ -4808,6 +5079,7 @@
       S.name = String(e.target.value || "").replace(/[<>{}\u0000-\u001f]/g, "").trim().slice(0, 20); save(); render(true);
     }
   });
+  document.addEventListener("toggle", e => { if (e.target && e.target.classList && e.target.classList.contains("tf-all")) { try { sessionStorage.setItem(TFOK, e.target.open ? "1" : "0"); } catch (er) {} } }, true);
   document.addEventListener("click", e => {
     if (e.target && e.target.closest && e.target.closest(".tz-hap")) return;
     const el = e.target.closest("[data-act]");
@@ -4897,6 +5169,7 @@
     const ub = document.getElementById("updBar"); if (ub) { ub.remove(); updateBar(); }
   });
   window.addEventListener("hashchange", () => {
+    if (COACH) coachEnd(true);
     if (!sheet.hidden) { sheetState = null; sheet.hidden = true; scrim.hidden = true; setInert(false); document.body.classList.remove("sheet-open", "intro-open"); }
     if (route().name !== "tadwin" && BURN) { clearTimeout(BURN_T); BURN = null; }
     ttsStop(); homeSel = null; homeDeg = -1; signIx = 0; aloudOn = false; aloudAuto = null; render(); window.scrollTo(0, 0); view.focus({ preventScroll: true });
@@ -4904,16 +5177,16 @@
     if (pendingSummit) { pendingSummit = false; summitSheet(); }
     if (pendingDeg) { const pd = pendingDeg; pendingDeg = null; openDegOnHand(pd.id, pd.i); }
     if (pendingIntro) { pendingIntro = false; introSheet(); }
-    else if (tourLater && route().name === "home" && !S.tour && !TOUR) { tourLater = false; startTour(); }
   });
 
   if (params.get("map") && MAPS[params.get("map")]) { S.map = params.get("map"); save(); }
-  if (params.get("tour") === "1") { S.intro = true; TOUR = { i: 0, hit: false }; }
+  const TOUR_Q = params.get("tour") === "1"; // the hand's guide at once (tests and a shared link)
+  if (TOUR_Q) { S.intro = true; S.guide = false; }
   applyEdition(boot);
   function boot() {
     BOOTED = true;
     // both editions open on the hand (owner's decision, 27 Nov 2026): the adult hand lives on #/me, so a plain open goes there
-    if (ADU() && S.intro && !TOUR && !MOVE_IN && !window.TZ_MOVE && (location.hash === "" || location.hash === "#/")) { try { history.replaceState(null, "", location.pathname + location.search + "#/me"); } catch (e) {} }
+    if (ADU() && S.intro && !MOVE_IN && !window.TZ_MOVE && (location.hash === "" || location.hash === "#/")) { try { history.replaceState(null, "", location.pathname + location.search + "#/me"); } catch (e) {} }
     render(); accInit();
     const sel = params.get("sel");
     if (sel && isStage(sel) && ADU() && route().name === "home") { try { history.replaceState(null, "", location.pathname + location.search + "#/me"); } catch (e) {} render(); } // direction 4: the adult hand is on #/me
@@ -4923,12 +5196,12 @@
     else if (sel && isStage(sel) && handRoute() && hmOn() && params.get("deg") != null && C.stages[sel].degrees[+params.get("deg")]) openDegOnHand(sel, +params.get("deg"));
     else if (sel && isStage(sel) && handRoute() && fingerOf(sel)) { homeSel = "L:" + fingerOf(sel); homeDeg = params.get("deg") ? +params.get("deg") : -1; render(); stageSheet(sel, homeDeg); }
     else if (sel === "summit") summitSheet();
-    else if (params.get("intro") === "0") { S.intro = true; if (params.get("tour") !== "1") S.tour = true; save(); try { sessionStorage.setItem(FILMV, "1"); } catch (e) {} }
+    else if (params.get("intro") === "0") { S.intro = true; if (!TOUR_Q) { S.tour = true; S.guide = true; S.routeTour = true; } save(); try { sessionStorage.setItem(FILMV, "1"); } catch (e) {} }
     // every first open gets the introduction, whatever page it lands on (owner's decision, 30 Nov 2026); only the printable poster is left alone
     else if (!S.intro && route().name !== "poster") introSheet();
     // the story of the hand opens every visit, with Skip from the first second, so no one is left on a page they do not
     // understand (owner's decision, 30 Nov 2026); once per visit, not on every reload, and never over another sheet
-    else if (!TOUR && !edLink && sheet.hidden && route().name !== "poster" && !filmVisit()) playFilm(false);
+    else if (!TOUR_Q && !edLink && sheet.hidden && route().name !== "poster" && !filmVisit()) playFilm(false);
     setTimeout(sawCheck, 700);
     if (edLink) edLinkSheet(edLink);
     else if (edLinkNote) toast(fmt(U.linkSwitched, { p: profPhrase(P.active, S) + ((S.name || "").trim() || !ADU() ? " (" + u(ADU() ? "edAdult" : "edKids") + ")" : "") }), 4000);

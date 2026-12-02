@@ -289,7 +289,8 @@ async function main() {
   // owner's feedback (27 Nov 2026): no synthetic browser voice anywhere. Every context gets a stand-in speech engine that offers
   // Arabic and English voices (so any leftover button would show) and records every use; the route checks fail on any record
   { const nc = browser.newContext.bind(browser); browser.newContext = async o => { const c = await nc(o); await c.addInitScript(SPEECH_SPY);
-    await c.addInitScript(() => { window.TZ_STORY_AUDIO = []; }); return c; }; } // recordings off, except where a step turns them on
+    await c.addInitScript(() => { window.TZ_STORY_AUDIO = []; window.TZ_GUIDE_AUDIO = [];
+      try { if (sessionStorage.getItem("tazkiya-tf-open") === null) sessionStorage.setItem("tazkiya-tf-open", "1"); } catch (e) {} }); return c; }; } // recordings off, except where a step turns them on; the list of today's tasks unfolded (the focus step folds it)
   if (ARGS.has("--webkit-only")) { // the iPhone (WebKit) opens alone (development aid)
     await browser.close(); srv.close();
     const r = await webkitFlows();
@@ -604,8 +605,8 @@ async function ideaFlows(browser, base, content, AV) {
     ok(h.cards === 0 && h.rows.join() === ["sabiq", "human", "monkey", "pig", "zombie"].map(k => "#/stage/" + k).join() && /الخنصر/.test(h.now), `1: the hand page explains the five fingers, thumb on top, the little finger marked as now, and holds no next-step card (${h.rows.length})`);
     ok(h.more === 1 && h.under && /الخنصر/.test(h.sub), "1: a line on how to climb the hand; all my progress (presence, pact, stamps, mix, per finger) sits under the hand on the same page, with one link down to it (owner's decision, 30 Nov 2026)");
     ok(h.chips === 5, "1: the hand keeps its five percentages");
-    await go(page, "#/tasks"); const tn = await page.evaluate(() => { const c = document.querySelector("#view .tk-next a.nextstep"); return { go: c && c.getAttribute("href"), btns: c ? c.querySelectorAll(".btn, .nx-loop").length : -1 }; });
-    ok(/^#\/read\/zombie\//.test(tn.go || "") && tn.btns === 0, `1: the tasks page opens with the next step as one quiet link row, a story on the little finger first (${tn.go})`);
+    await go(page, "#/tasks"); const tf = await page.evaluate(() => { const c = document.querySelector("#view .tfocus"); return { n: document.querySelectorAll("#view .tfocus").length, go: c ? c.querySelectorAll(".tf-go").length : -1, act: c && c.querySelector(".tf-go") ? c.querySelector(".tf-go").dataset.act : "", fold: !!document.querySelector("#view details.tf-all .mylist") }; });
+    ok(tf.n === 1 && tf.go === 1 && tf.act === "dailydid" && tf.fold, `2 Dec: the tasks page opens on one task with one action, today's mission first, the whole list folded under it (${JSON.stringify(tf)})`);
     await go(page, "#/");
     await go(page, "#/me"); ok(await has(page, "#view .pres") && await has(page, "#view .pact") && await has(page, "#view .stamps") && await has(page, "#view .pf") && await has(page, "#view .melegend") && await has(page, '#view a[href="#/record"]'), "1: #/me holds all of it");
     await go(page, "#/"); ok(!(await has(page, "#view .fpath")), "1: no path of stops under the hand: the hand is the way in (owner's decision, 27 Nov 2026)");
@@ -708,7 +709,7 @@ async function ideaFlows(browser, base, content, AV) {
     ok(!(await has(page, '#view [data-act="tts"]')), "voice: the reader's 🔊 shows only for a recorded reading");
     // the first tour is silent
     await page.goto(`${base}?intro=0&n=${++nOpen}&tour=1&lang=ar#/`); await page.waitForTimeout(700);
-    for (const f of ["little", "ring"]) { await page.click(`#view [data-act="finger"][data-f="${f}"]`); await page.waitForTimeout(350); if (await has(page, '#view [data-act="tournext"]')) { await page.click('#view [data-act="tournext"]'); await page.waitForTimeout(350); } }
+    for (let k = 0; k < 3 && await has(page, ".coach"); k++) { await page.mouse.click(187, 420); await page.waitForTimeout(350); }
     const calls = await page.evaluate(() => (window.__tts || []).slice());
     ok(!calls.length && !(await has(page, '[data-act="toursay"]')), "voice: the tour and the book never touch the browser's speech engine (" + calls.slice(0, 3).join(",") + ")");
     ok(!/speechSynthesis|SpeechSynthesisUtterance/.test(["app.js", "fx.js", "intro.js", "boot.js", "index.html"].map(f => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n")), "voice: no served file mentions the browser's speech engine");
@@ -984,9 +985,9 @@ async function ideaFlows(browser, base, content, AV) {
     if (await at(page, 18)) { await openMe(page, "&reset=1"); ok(await has(page, '.evecard[href="#/evening"]') && (await page.locator('#view a[href="#/evening"]').count()) === 1, "2: after five in the evening the evening card shows, once (the duplicate link is gone)"); }
     else { await openMe(page, "&reset=1"); notesOut.push("2: Playwright has no page.clock; the 17:00 window was not tested"); }
     await go(page, "#/"); ok((await page.locator('#view a[href="#/evening"]').count()) <= 1 && await has(page, '#view [data-act="toprog"]'), "2: the hand page holds the evening entry once, in the progress under the hand");
-    await go(page, "#/evening"); ok(/لحظة أحببت فيها ما فعلت اليوم/.test(await txt(page, "#view")), "2: step 1 asks for a moment liked today (1 Dec 2026)");
+    await go(page, "#/evening"); ok(/ما أجمل شيء فعلته اليوم/.test(await txt(page, "#view")), "2: step 1 asks for a moment liked today (1 Dec 2026)");
     await page.fill("#eveM", "ساعدت أخي"); await page.click('[data-act="evenext"]'); await page.waitForTimeout(250);
-    ok(/لحظة تفعلها غدًا بطريقة أخرى/.test(await txt(page, "#view")), "2: step 2 asks, if you like, for a moment to do differently tomorrow");
+    ok(/الموقف الذي تريد أن تفعله غدًا بطريقة أحسن/.test(await txt(page, "#view")), "2: step 2 asks, if you like, for a moment to do differently tomorrow");
     await page.fill("#eveW", "رفعت صوتي");
     await page.click('#view [data-act="finger"][data-f="ring"]'); await page.waitForTimeout(250);
     ok(/سلوكيات الخنزير/.test(await txt(page, ".eve-pick")) && await page.inputValue("#eveW") === "رفعت صوتي", "2: touching a finger shows its stage and keeps the line");
@@ -1010,7 +1011,7 @@ async function ideaFlows(browser, base, content, AV) {
     ok(/SUMMARY:محاسبة المساء · تزكية/.test(ics.replace(/\r\n /g, "")) && /URL:https:\/\/tazkiya\.family\/#\/evening/.test(ics), "2: title and link as specified");
     ok(ics.split("\r\n").every(l => Buffer.byteLength(l, "utf8") <= 75), "2: lines are folded at 75 octets");
     await setS(page, "s.gender = 'f'; s.eve = { '2020-01-01': { f: '<b>' }, 'bad': { f: 'pig' }, '2020-01-02': { f: 'monkey', g: '<i>' + 'x'.repeat(300) } };"); await open(page); await go(page, "#/evening");
-    ok(/أحببتِ فيها/.test(await txt(page, "#view")), "2: feminine wording");
+    ok(/فعلتِه اليوم/.test(await txt(page, "#view")), "2: feminine wording");
     const e2 = (await getS(page)).eve; ok(Object.keys(e2).join() === "2020-01-02" && e2["2020-01-02"].g.length <= 120 && !/[<>]/.test(e2["2020-01-02"].g), "2: stored nights are checked (day keys, stage, text)");
     ok(!page.errs.length, "2: no script errors (" + page.errs.slice(0, 1).join("") + ")");
     await ctx.close(); });
@@ -1031,9 +1032,9 @@ async function ideaFlows(browser, base, content, AV) {
     ok(!page.errs.length, "1dec: no script errors (" + page.errs.slice(0, 1).join("") + ")");
     await ctx.close(); });
   await step("evening reckoning (adults)", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1&ed=adult", 900); await go(page, "#/evening");
-    ok(/لحظة من يومك أحببت فيها/.test(await txt(page, "#view")), "2a: the adult question");
+    ok(/ما الذي فعلته اليوم وأنت راضٍ عنه/.test(await txt(page, "#view")), "2a: the adult question");
     await setS(page, "s.lang = 'en';"); await open(page, "", 900); await go(page, "#/evening");
-    ok(/A moment in your day when you liked/.test(await txt(page, "#view")), "2a: English adult question");
+    ok(/What did you do today that you are glad of/.test(await txt(page, "#view")), "2a: English adult question");
     ok(!page.errs.length, "2a: no script errors (" + page.errs.slice(0, 1).join("") + ")");
     await ctx.close(); });
   // 3. the hidden deed: since Tadwin v2 (23 Nov 2026) a written line among «نِعَم الله عليّ», marked 🤲
@@ -1822,7 +1823,7 @@ async function ideaFlows(browser, base, content, AV) {
   const ORIGIN = new URL(base).origin;
   const hostCtx = async (init, arg) => {
     const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, serviceWorkers: "block" });
-    await ctx.route(/^https:\/\/(www\.)?tazkiya\.(family|pages\.dev)\//, async route => { const u = new URL(route.request().url()); try { await route.fulfill({ response: await route.fetch({ url: ORIGIN + u.pathname + u.search }) }); } catch (e) { await route.abort(); } });
+    await ctx.route(/^https:\/\/(www\.)?tazkiya\.(family|pages\.dev)\//, async route => { const u = new URL(route.request().url()); try { await route.fulfill({ response: await route.fetch({ url: ORIGIN + u.pathname + u.search }) }); } catch (e) { await route.abort().catch(() => {}); } });
     if (init) await ctx.addInitScript(init, arg);
     const page = await ctx.newPage(); const errs = []; page.on("pageerror", e => errs.push(e.message)); page.errs = errs; return { ctx, page };
   };
@@ -1936,7 +1937,7 @@ async function introFlows(browser, base) {
     ok(await imgsOk(page), "intro: every picture loaded");
     await page.click(".film-go"); await page.waitForTimeout(800);
     ok(!(await film(page)), "intro: «لنبدأ» closes the story");
-    ok(await page.locator(".tour").count() === 1, "intro: the tour on the fingers follows");
+    ok(await page.locator(".coach").count() === 1, "intro: the hand's guide follows");
     ok((await getS(page)).intro === true, "intro: first open is recorded");
     ok(!page.errs.length && !page.bad.length, "intro: no script or network errors (" + page.errs.concat(page.bad).slice(0, 2).join(" | ") + ")");
     await ctx.close(); });
@@ -1945,11 +1946,11 @@ async function introFlows(browser, base) {
     const f = await film(page);
     ok(f && f.line.includes("No child is born except upon the fitra") && f.dir === "ltr", "intro: adults' first line, in English, left to right");
     await page.click(".film-skip"); await page.waitForTimeout(800);
-    ok(!(await film(page)) && await page.locator(".tour").count() === 1 && (await getS(page)).intro === true, "intro: Skip goes straight to the tour");
+    ok(!(await film(page)) && await page.locator(".coach").count() === 1 && (await getS(page)).intro === true && /#\/me$/.test(page.url()), `intro: Skip goes straight to the hand's guide, on the adults' hand tab (${page.url().replace(/^.*#/, "#")})`);
     await ctx.close(); });
   // 3. Escape skips; reopening the page later never replays it
   await step("intro: Escape", async () => { const { ctx, page } = await fresh(); await first(page, "child");
-    const f0 = await film(page); ok(f0 && f0.line.includes("يولد كل طفل على الفطرة") && f0.scene === 1, "intro: the first line, in Arabic for children");
+    const f0 = await film(page); ok(f0 && f0.line.includes("كل طفل يولد نقيًّا") && f0.scene === 1, "intro: the first line, in Arabic for children");
     await page.keyboard.press("Escape"); await page.waitForTimeout(700);
     ok(!(await film(page)), "intro: Escape skips");
     await page.goto(`${base}?n=2#/`); await page.waitForTimeout(800);
@@ -1962,9 +1963,9 @@ async function introFlows(browser, base) {
     ok(!!(await film(page)), "intro: the story plays on a first open from a reading");
     await page.click(".film-skip"); await page.waitForTimeout(800);
     ok(!(await film(page)) && (await getS(page)).intro === true, "intro: recorded after Skip");
-    ok(/#\/read\/pig\/pig-r1$/.test(page.url()) && await page.locator(".tour").count() === 0, "intro: the reader stays on the reading; the tour waits for the home page");
+    ok(/#\/read\/pig\/pig-r1$/.test(page.url()) && await page.locator(".coach").count() === 0, "intro: the reader stays on the reading; the guide waits for the home page");
     await page.evaluate(() => { location.hash = "#/"; }); await page.waitForTimeout(800);
-    ok(await page.locator(".tour").count() === 1, "intro: the tour starts on reaching the home page");
+    ok(await page.locator(".coach").count() === 1, "intro: the guide starts on reaching the home page");
     await ctx.close(); });
   // 3c. closing the age-group question without an answer asks again on the next open
   await step("intro: age group closed", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?reset=1#/`); await page.waitForTimeout(600);
@@ -1978,7 +1979,7 @@ async function introFlows(browser, base) {
     const p2 = await ctx.newPage(); await page.close(); await p2.goto(`${base}?n=v#/`); await p2.waitForTimeout(900);
     const f = await film(p2); ok(f && f.skip, "intro: a return visit opens with the story of the hand, Skip visible");
     await p2.click(".film-skip"); await p2.waitForTimeout(700);
-    ok(!(await film(p2)) && await p2.locator(".tour").count() === 0, "intro: Skip closes it, and a return visit gets no tour");
+    ok(!(await film(p2)) && await p2.locator(".coach").count() === 0, "intro: Skip closes it, and a return visit gets no guide");
     await p2.reload(); await p2.waitForTimeout(900); ok(!(await film(p2)), "intro: a reload in the same visit does not replay it");
     await ctx.close(); });
   await step("edition switch lands on the hand", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?intro=0&reset=1&ed=adult#/me`); await page.waitForTimeout(1200);
@@ -1996,7 +1997,7 @@ async function introFlows(browser, base) {
     await page.click('#sheet [data-act="filmplay"]'); await page.waitForTimeout(700);
     ok(!!(await film(page)), "intro: replays from Settings");
     await page.click(".film-skip"); await page.waitForTimeout(700);
-    ok(!(await film(page)) && await page.locator(".tour").count() === 0, "intro: a replay ends without the tour");
+    ok(!(await film(page)) && await page.locator(".coach").count() === 0, "intro: a replay ends without the guide");
     ok(JSON.stringify(await getS(page)) === before, "intro: a replay leaves the profile as it was");
     await page.evaluate(() => { location.hash = "#/about"; }); await page.waitForTimeout(400);
     await page.click('#view [data-act="filmplay"]'); await page.waitForTimeout(700);
@@ -2021,10 +2022,95 @@ async function introFlows(browser, base) {
   await step("intro: girls", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?intro=0&reset=1#/`); await page.waitForTimeout(400);
     await page.evaluate(k => { const s = JSON.parse(localStorage.getItem(k)); s.gender = "f"; localStorage.setItem(k, JSON.stringify(s)); }, K);
     await replay(page);
-    ok((await film(page)).line.includes("تولد كل طفلة"), "intro: a girl's profile reads «تولد كل طفلة»");
+    ok((await film(page)).line.includes("كل طفلة تولد"), "intro: a girl's profile reads «كل طفلة تولد»");
     await page.evaluate(() => window.TZINTRO.setSpeed(40));
     await until(page, 9, 6000); ok((await film(page)).line.includes("هذه يدكِ"), "intro: and «هذه يدكِ» at the end");
     await ctx.close(); });
+  // 2 Dec 2026 (owner's notes after trying it on a phone): the narrator, the hand's guide, the route's guide, one task at a time
+  { const txt = (page, sel) => page.evaluate(q => { const e = document.querySelector(q); return e ? e.innerText : ""; }, sel);
+  const has = async (page, sel) => (await page.locator(sel).count()) > 0;
+  const go = async (page, h, ms) => { await page.evaluate(x => { location.hash = x; }, h); await page.waitForTimeout(ms || 350); };
+  const setS = (page, src) => page.evaluate(f => { const k = "akhlaq-app-v1", s = JSON.parse(localStorage.getItem(k) || "{}"); new Function("s", f)(s); localStorage.setItem(k, JSON.stringify(s)); }, src);
+  let nG = 0; const open = async (page, q, ms) => { await page.goto(`${base}?intro=0&n=g${++nG}${q || ""}#/`); await page.waitForTimeout(ms || 500); };
+  await step("guide: the hand", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?intro=0&reset=1#/`); await page.waitForTimeout(500);
+    await page.goto(`${base}?tour=1&n=g1#/`); await page.waitForTimeout(900);
+    const c = () => page.evaluate(() => { const o = document.querySelector(".coach"); if (!o) return null; const r = o.querySelector(".coach-ring").getBoundingClientRect(), d = o.querySelector(".coach-card").getBoundingClientRect();
+      return { n: o.querySelectorAll(".coach-dots i").length, on: [...o.querySelectorAll(".coach-dots i")].findIndex(i => i.classList.contains("on")), tx: o.querySelector(".coach-tx").innerText, ring: [r.width, r.height], card: [d.top, d.bottom], snd: !o.querySelector(".coach-snd") || o.querySelector(".coach-snd").hidden, h: innerHeight, w: innerWidth, view: document.getElementById("view").inert }; });
+    let g = await c();
+    ok(g && g.n >= 9 && g.on === 0 && /خمس أصابع/.test(g.tx) && g.ring[0] > 200, `guide: the first arrival on the hand opens its guide, the whole hand lit first (${g && g.n} steps)`);
+    ok(g && g.card[0] >= 0 && g.card[1] <= g.h && g.snd, "guide: the card is on screen; no sound button without a recording");
+    const seen = [];
+    for (let k = 1; k < g.n; k++) { await page.mouse.click(30, 30); await page.waitForTimeout(300); const x = await c(); seen.push(x ? x.on : -1); }
+    ok(seen.join() === Array.from({ length: g.n - 1 }, (_, i) => i + 1).join(), `guide: a tap anywhere goes to the next part (${seen.join()})`);
+    g = await c(); ok(g && /ابدأ من هنا/.test(await txt(page, ".coach .coach-next")), "guide: the last part offers «ابدأ من هنا»");
+    await page.click(".coach .coach-next"); await page.waitForTimeout(600);
+    ok(!(await has(page, ".coach")) && /#\/stage\/zombie$/.test(page.url()) && (await getS(page)).guide === true, `guide: «ابدأ من هنا» opens the finger to start on and is remembered (${page.url().replace(/^.*#/, "#")})`);
+    await page.goto(`${base}?n=g2#/`); await page.waitForTimeout(900); if (await film(page)) { await page.click(".film-skip"); await page.waitForTimeout(700); }
+    ok(!(await has(page, ".coach")), "guide: once only");
+    await page.click("#view .hello .helpq"); await page.waitForTimeout(400);
+    ok(await has(page, ".coach"), "guide: the ? beside the greeting replays it");
+    await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+    ok(!(await has(page, ".coach")), "guide: Escape closes it");
+    ok(!page.errs.length, "guide: no script errors (" + page.errs.slice(0, 1).join("") + ")");
+    await ctx.close(); });
+  await step("guide: the route", async () => { for (const [q, ed] of [["", "kids"], ["&lang=en&ed=adult", "adult"]]) {
+      const { ctx, page } = await fresh(); await page.goto(`${base}?intro=0&reset=1${q}#/`); await page.waitForTimeout(500);
+      await setS(page, "s.routeTour = false;"); await page.goto(`${base}?tour=1&n=r${ed}${q}#/stage/pig`); await page.waitForTimeout(1000);
+      const n = await page.locator(".coach .coach-dots i").count(), tx = await txt(page, ".coach .coach-tx");
+      ok(n === 5 && await has(page, "#view .stage-title .helpq"), `guide (${ed}): a stage's first open explains its route in five parts (${n})`);
+      const all = [tx]; for (let k = 1; k < n; k++) { await page.mouse.click(30, 30); await page.waitForTimeout(300); all.push(await txt(page, ".coach .coach-tx")); }
+      const words = ed === "kids" ? ["افهم", "اقرأ", "اختبر", "إلى العمل"] : ["Understand the traits", "Read the stories", "Check your understanding", "To work"];
+      ok(words.every(w => all.join(" ").includes(w)), `guide (${ed}): it names the real doors (${all.join(" | ").slice(0, 160)})`);
+      await page.click(".coach .coach-next"); await page.waitForTimeout(600);
+      ok(!(await has(page, ".coach")) && (await getS(page)).routeTour === true, `guide (${ed}): it ends on the first step and is remembered (${page.url().replace(/^.*#/, "#")})`);
+      await go(page, "#/stage/monkey", 700); ok(!(await has(page, ".coach")), `guide (${ed}): once only`);
+      ok(!page.errs.length, `guide (${ed}): no script errors (` + page.errs.slice(0, 1).join("") + ")");
+      await ctx.close(); } });
+  await step("guide: one task at a time", async () => { const { ctx, page } = await fresh();
+    await ctx.addInitScript(() => { try { sessionStorage.setItem("tazkiya-tf-open", "0"); } catch (e) {} });
+    for (const q of ["", "&ed=adult"]) {
+      await open(page, "&reset=1" + q, 700); await go(page, "#/tasks", 500);
+      const st = await page.evaluate(() => ({ card: document.querySelectorAll("#view .tfocus").length, go: document.querySelectorAll("#view .tfocus .tf-go").length, open: !!(document.querySelector("#view details.tf-all") || {}).open }));
+      ok(st.card === 1 && st.go === 1 && !st.open, `tasks (${q || "kids"}): one card, one action; the whole list folded (${JSON.stringify(st)})`);
+      if (await has(page, "#view .tfocus .tf-later")) { const a = await txt(page, "#view .tfocus .tf-t"); await page.click("#view .tfocus .tf-later"); await page.waitForTimeout(300);
+        ok(a !== await txt(page, "#view .tfocus .tf-t"), `tasks (${q || "kids"}): «later» brings the next task`); }
+      for (let k = 0; k < 12 && await has(page, "#view .tfocus .tf-go"); k++) {
+        const a = await page.evaluate(() => document.querySelector("#view .tfocus .tf-go").dataset.act || "link");
+        if (a === "link") break;
+        await page.click("#view .tfocus .tf-go"); await page.waitForTimeout(500);
+        if (!(await page.evaluate(() => document.getElementById("sheet").hidden))) { await page.keyboard.press("Escape"); await page.waitForTimeout(300); } }
+      if (!q) ok(await has(page, "#view .tfocus.tf-alldone") && /^#\/read\/[a-z]+\//.test(await page.evaluate(() => (document.querySelector("#view .tfocus a.nextstep") || { getAttribute: () => "" }).getAttribute("href"))), "tasks (kids): when today's tasks are done, the card says so and offers the next step, a story on the finger worked on");
+      await page.click("#view details.tf-all summary"); await page.waitForTimeout(250);
+      ok(await page.evaluate(() => document.querySelector("#view details.tf-all").open) && await has(page, "#view details.tf-all #myNew"), `tasks (${q || "kids"}): the full list opens under the card`);
+    }
+    ok(!page.errs.length, "tasks: no script errors (" + page.errs.slice(0, 1).join("") + ")");
+    await ctx.close(); });
+  await step("guide: the narrator", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    await ctx.addInitScript(() => { window.TZ_GUIDE_AUDIO = ["ar/guide-intro-kids", "ar/guide-hand-kids"]; });
+    const asked = []; ctx.on("request", r => { const u = r.url(); if (/\/assets\/audio\/.*guide-/.test(u)) asked.push(u.replace(/^.*\/assets\/audio\//, "")); });
+    const page = await ctx.newPage(); const errs = []; page.on("pageerror", e => errs.push(e.message));
+    await first(page, "child"); await page.waitForTimeout(600);
+    const f = await page.evaluate(() => { const o = document.querySelector(".film"); return o && { snd: !o.querySelector(".film-snd").hidden, ref: o.querySelector(".film-href") && o.querySelector(".film-href").innerText }; });
+    ok(f && f.snd && /البخاري 1359/.test(f.ref || "") && asked.includes("ar/guide-intro-kids/1.mp3"), `voice: the film's narrator says the first scene (the hadith with its reference) (${asked.slice(0, 2).join(" ")})`);
+    await page.mouse.click(187, 300); await page.waitForTimeout(600);
+    ok((await film(page)).scene === 2 && asked.includes("ar/guide-intro-kids/2.mp3"), "voice: a tap anywhere goes to the next scene and its line");
+    for (let k = 0; k < 10 && await film(page); k++) { await page.mouse.click(187, 300); await page.waitForTimeout(400); }
+    ok(!asked.some(a => /guide-intro-kids\/8\./.test(a)), "voice: the verse scene is never read by the narrator");
+    await page.waitForTimeout(800);
+    ok(await has(page, ".coach") && asked.includes("ar/guide-hand-kids/1.mp3") && !(await page.evaluate(() => document.querySelector(".coach-snd").hidden)), "voice: the hand's guide speaks its first part, with a sound button");
+    await page.click(".coach .coach-skip"); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => window.TZ_AUDIO_PLAYING !== true), "voice: closing the guide stops its voice");
+    ok(!errs.length, "voice: no script errors in the narrated guide (" + errs.slice(0, 1).join("") + ")");
+    // the real recordings: every guide in the list has its clips and timings
+    const src = fs.readFileSync(path.join(ROOT, "app.js"), "utf8"), keys = JSON.parse((src.match(/const GUIDE_REC = (\[[^\]]*\])/) || [0, "[]"])[1]), bad = [];
+    for (const k of keys) { const d = path.join(ROOT, "assets", "audio", k), ns = fs.existsSync(d) ? fs.readdirSync(d).filter(x => /^\d+\.mp3$/.test(x)).map(x => +x.split(".")[0]) : [];
+      const want = /intro/.test(k) ? [1, 2, 3, 4, 5, 6, 7, 9] : /route/.test(k) ? [1, 2, 3, 4, 5] : null;
+      if (!ns.length || (want && ns.sort((a, b) => a - b).join() !== want.join())) { bad.push(k + ":" + ns.join("/")); continue; }
+      for (const n of ns) { try { const tm = JSON.parse(fs.readFileSync(path.join(d, n + ".json"), "utf8")); if (!Array.isArray(tm) || !tm.length) bad.push(k + "/" + n + ".json"); } catch (e) { bad.push(k + "/" + n + ".json"); } } }
+    ok(keys.length >= 19 && !bad.length, `voice: every guide recording is complete (${keys.length} sets; ${bad.slice(0, 4).join(" ")})`);
+    await ctx.close(); }); }
+
   // 7. layout: 320, 375 and landscape × Arabic/English × children/adults; the picture large, everything on screen
   const sizes = [[320, 640], [375, 812], [844, 390]];
   for (const [w, h] of sizes) for (const lang of ["ar", "en"]) for (const ed of ["kids", "adult"]) {
@@ -2112,7 +2198,7 @@ async function webkitFlows() {
       await page.click('#sheet [data-act="introed"][data-g="child"]'); await page.waitForTimeout(1400);
       ok((await shown(page)).film, "webkit: the story opens after the edition is chosen");
       await page.click(".film-skip"); await page.waitForTimeout(900);
-      ok(await page.locator(".tour").count() === 1, "webkit: the tour follows the story");
+      ok(await page.locator(".coach").count() === 1, "webkit: the hand's guide follows the story");
       ok(await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("akhlaq-app-v1") || "{}"); return s.intro === true && s.edition === "kids"; }), "webkit: the first open is recorded");
     });
     ok(!errs.length, "webkit: no errors on the first visit (" + errs.slice(0, 3).join(" | ") + ")");

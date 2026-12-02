@@ -28,8 +28,8 @@ window.AKHLAQ_CONTENT_ADULT = {
   ],
   daily: [
     { id: "ad01", stage: "zombie", ar: "لا هاتف في أول عشر دقائق بعد الاستيقاظ.", en: "No phone in the first ten minutes after waking." },
-    { id: "ad02", stage: "zombie", ar: "أتأمل في صلاة اليوم معنى آية واحدة.", en: "In today's prayers, reflect on the meaning of one verse." },
-    { id: "ad03", stage: "zombie", ar: "أبدأ عملي اليوم بجملة نية.", en: "Begin today's work with a sentence of intention." },
+    { id: "ad02", stage: "zombie", ar: "أختار في صلاة واحدة اليوم آية أعرف معناها، وأقرؤها وأنا أفكر فيه.", en: "In one prayer today, choose a verse whose meaning you know, and recite it thinking about that meaning." },
+    { id: "ad03", stage: "zombie", ar: "قبل أن أبدأ عملي اليوم، أقول في نفسي لماذا أعمله ولمن.", en: "Before starting today's work, say to yourself why you do it, and for whom." },
     { id: "ad04", stage: "zombie", ar: "قبل النوم أحاسب نفسي دقيقتين: ماذا قرّبني اليوم من الله، وماذا أبعدني؟", en: "Before sleep, spend two minutes reviewing yourself: what brought you closer to Allah today, and what took you further away?" }
   ]
 };
@@ -3519,20 +3519,20 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
 /* مهام يومية للمراحل الأربع / Daily missions for the four stages */
 window.AKHLAQ_CONTENT_ADULT.daily.push(
   { id: "ad05", stage: "pig", ar: "أؤجل كل شراء غير ضروري اليوم إلى الغد.", en: "Put off every non-essential purchase today until tomorrow." },
-  { id: "ad06", stage: "pig", ar: "أقوم عن كل وجبة اليوم وفيّ بقية من شهية.", en: "Get up from every meal today with some appetite left." },
-  { id: "ad07", stage: "pig", ar: "أذكر جهد زميل أو فرد من أهلي باسمه أمام غيره.", en: "Name a colleague's or family member's effort in front of others." },
+  { id: "ad06", stage: "pig", ar: "أترك الطعام في كل وجبة اليوم قبل أن أشبع تمامًا.", en: "At every meal today, stop eating before you are completely full." },
+  { id: "ad07", stage: "pig", ar: "أشكر اليوم زميلًا أو واحدًا من أهلي أمام غيره، وأذكر ما فعله باسمه.", en: "Thank a colleague or a family member today in front of others, naming what they did." },
   { id: "ad08", stage: "pig", ar: "أقوم بعمل في البيت يقوم به غيري عادة.", en: "Do a household job someone else usually does." },
   { id: "ad09", stage: "monkey", ar: "أتم عملًا واحدًا قبل أن أفتح البريد والرسائل.", en: "Finish one task before opening email and messages." },
-  { id: "ad10", stage: "monkey", ar: "أدع كل من يكلمني اليوم ينهي كلامه قبل أن أرد.", en: "Let everyone who speaks to me today finish before I reply." },
-  { id: "ad11", stage: "monkey", ar: "لا أعيد توجيه أي رسالة اليوم قبل أن أتحقق منها.", en: "Forward no message today before checking it." },
+  { id: "ad10", stage: "monkey", ar: "حين يكلمني أحد اليوم، أسمعه حتى ينتهي من كلامه، ثم أرد.", en: "When someone speaks to me today, I listen until they have finished, then I reply." },
+  { id: "ad11", stage: "monkey", ar: "لا أرسل اليوم إلى غيري رسالة وصلتني قبل أن أتأكد أنها صحيحة.", en: "Pass on no message today before making sure it is true." },
   { id: "ad12", stage: "monkey", ar: "إذا غضبت اليوم أسكت، وأقول: أعوذ بالله من الشيطان الرجيم.", en: "If I get angry today, fall silent and say: I seek refuge in Allah from Satan the accursed." },
   { id: "ad13", stage: "human", ar: "أقرأ كل ما أكتبه اليوم مرتين قبل أن أرسله.", en: "Read everything I write today twice before sending it." },
   { id: "ad14", stage: "human", ar: "أؤدي اليوم واجبًا أؤجله منذ أيام.", en: "Do a duty today that I have been putting off for days." },
   { id: "ad15", stage: "human", ar: "أصلي الصلوات الخمس اليوم في أوقاتها.", en: "Pray all five prayers on time today." },
-  { id: "ad16", stage: "human", ar: "أعتذر اليوم عن خطأ أعرفه، دون «لكن».", en: "Apologise today for a mistake I know of, without «but»." },
-  { id: "ad17", stage: "sabiq", ar: "أقضي حاجة أراها اليوم دون أن يطلبها مني أحد.", en: "Meet a need I see today without being asked." },
+  { id: "ad16", stage: "human", ar: "أعتذر اليوم عن خطأ أعرف أني وقعت فيه، دون أن أقول «لكن».", en: "Apologise today for a mistake you know you made, without saying «but»." },
+  { id: "ad17", stage: "sabiq", ar: "أرى حاجة عند أحد اليوم، فأقضيها دون أن يطلبها مني.", en: "Notice someone's need today and meet it before they ask." },
   { id: "ad18", stage: "sabiq", ar: "أسأل عن جار أو قريب لم أسمع عنه منذ مدة.", en: "Ask after a neighbour or relative I haven't heard from in a while." },
-  { id: "ad19", stage: "sabiq", ar: "صدقة خفية اليوم، ولو قليلة.", en: "A hidden charity today, however small." },
+  { id: "ad19", stage: "sabiq", ar: "أتصدق اليوم صدقة لا يعلم بها أحد، ولو قليلة.", en: "Give a charity today that no one knows about, however small." },
   { id: "ad20", stage: "sabiq", ar: "أعلّم أحدًا اليوم شيئًا نافعًا أعرفه.", en: "Teach someone something useful I know today." }
 );
 
