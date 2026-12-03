@@ -1243,12 +1243,12 @@ async function ideaFlows(browser, base, content, AV) {
       await ctx.route("**/api/account/adult", r => { adultReqs.push(1); return r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true,"adult_at":1763900000000}' }); });
       await open(page, "&reset=1&ed=adult", 900); await setS(page, "s.twIntro = true; s.gender = 'm';"); await open(page, "", 900); await go(page, "#/tadwin", 900);
       const card = await txt(page, "#tw-write .ai-bar");
-      ok(/18\+/.test(card) && /ثماني عشرة/.test(card) && /OpenAI/.test(card) && /للكبار وحدهم/.test(card) && await has(page, '#tw-write [data-act="aiopt"]'), "ai: the journal page says plainly the analysis is for adults over 18, with OpenAI named");
-      await page.fill("#twNote", "ساعدتني أمي في الواجب، وغضبت من أخي"); await page.click('#view [data-act="nbsave"]'); await page.waitForTimeout(600);
+      ok(/18\+/.test(card) && /الذكاء الاصطناعي/.test(card) && !/OpenAI/.test(card) && /للكبار وحدهم/.test(card) && await has(page, '#tw-write [data-act="aiopt"]'), "ai: the journal page says plainly the analysis is AI and for adults (18+), without naming the provider");
+      await page.fill("#twNote", "يوم هادئ"); await page.click('#view [data-act="nbsave"]'); await page.waitForTimeout(600);
       ok(!reqs.length && !((await getS(page)).bless || []).length, "ai: before the consent, saving a page sends nothing");
       await page.click('#tw-write [data-act="aiopt"]'); await page.waitForTimeout(400);
       const sh = await txt(page, "#sheet");
-      ok(/ثماني عشرة/.test(sh) && /OpenAI/.test(sh) && /تدرّب/.test(sh) && /30|ثلاثين/.test(sh) && /طبعة الصغار/.test(sh) && await has(page, '#sheet a[href="privacy/"]'), "ai: the consent explains adults only, what goes to OpenAI, no training, the 30-day logs, and links the privacy page");
+      ok(/ثماني عشرة/.test(sh) && /خدمة ذكاء اصطناعي/.test(sh) && /تدرّب/.test(sh) && /30|ثلاثين/.test(sh) && /طبعة الصغار/.test(sh) && await has(page, '#sheet a[href="privacy/"]'), "ai: the consent explains adults only, what goes to the AI service, no training, the 30-day logs, and links the privacy page");
       await page.click('#sheet [data-act="adultyes"]'); await page.waitForTimeout(500);
       ok(!adultReqs.length && (await getS(page)).aiOn > 0 && await has(page, '#tw-write .ai-bar.on [data-act="aioff"]'), "ai: with the 18+ statement already given, the consent is kept on the profile and the line «أوقفه» shows");
       ok(await has(page, "#tw-write label.ai-photo input[data-ai-photo]"), "ai: the photograph-a-page button shows once the analysis is on");
@@ -1278,7 +1278,7 @@ async function ideaFlows(browser, base, content, AV) {
     { const { ctx, page } = await freshNoSw(), reqs = [];
       await mock(ctx, reqs, () => ({ status: 200, contentType: "application/json", body: JSON.stringify({ text: "ساعدت جارتي في حمل أكياسها\nوتأخرت عن صلاة العصر", date: "2026-11-20", good: ["ساعدت جارتي في حمل أكياسها"], challenges: ["أن أصلي العصر في وقتها"], hidden: [], blessings: ["ساعدت جارتي في حمل أكياسها"] }) }));
       await open(page, "&reset=1&ed=adult&lang=en", 900); await setS(page, "s.twIntro = true; s.aiOn = Date.now();"); await open(page, "", 900); await go(page, "#/tadwin", 900);
-      ok(/18\+/.test(await txt(page, "#tw-write .ai-bar")) && /adults only/.test(await txt(page, "#tw-write .ai-bar")), "ai photo: in English the line says adults only");
+      ok(/18\+/.test(await txt(page, "#tw-write .ai-bar")) && /Analysis is on/.test(await txt(page, "#tw-write .ai-bar")), "ai photo: in English the line shows 18+ and says the analysis is on");
       const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=", "base64");
       await page.setInputFiles("#tw-write input[data-ai-photo]", { name: "page.png", mimeType: "image/png", buffer: png }); await page.waitForTimeout(1500);
       const body = JSON.parse((reqs[0] || {}).b || "{}");
@@ -1313,7 +1313,7 @@ async function ideaFlows(browser, base, content, AV) {
       await open(page, "&reset=1&ed=adult", 900); await setS(page, "s.twIntro = true; s.notes = [{ id: 'n1', t: Date.now(), d, tx: 'كان يومًا طويلًا في العمل' }];"); await open(page, "", 900); await go(page, "#/tadwin", 1200);
       ok(await has(page, '#tw-nb [data-act="exgo"]'), "ext: a signed-in adult sees «حلّل» before the 18+ statement");
       await page.click('#tw-nb [data-act="exgo"]'); await page.waitForTimeout(400);
-      ok(/ثماني عشرة/.test(await txt(page, "#sheet")) && /OpenAI/.test(await txt(page, "#sheet")) && !reqs.length, "ext: the first use asks for the 18+ statement and the consent, and sends nothing yet");
+      ok(/ثماني عشرة/.test(await txt(page, "#sheet")) && /خدمة ذكاء اصطناعي/.test(await txt(page, "#sheet")) && !reqs.length, "ext: the first use asks for the 18+ statement and the consent, and sends nothing yet");
       await page.click('#sheet [data-act="adultyes"]'); await page.waitForTimeout(900);
       const ab = JSON.parse((adultReqs[0] || {}).b || "{}");
       ok(adultReqs.length === 1 && ab.confirm === true && Object.keys(ab).length === 1 && (adultReqs[0].h || {})["x-tazkiya"] === "1", "ext: the statement is POSTed as {confirm: true} with the x-tazkiya header");
@@ -1337,6 +1337,18 @@ async function ideaFlows(browser, base, content, AV) {
       await open(page, "", 900); await go(page, "#/tadwin", 1200);
       await page.fill("#twNote", "صفحة جديدة لفرد آخر من الأسرة"); await page.click('#view [data-act="nbsave"]'); await page.waitForTimeout(500);
       ok(!(await has(page, '[data-act="exgo"], .ai-bar, #ai-st')) && !reqs.length, "ext: an adult profile other than the account holder's sees nothing of the analysis and sends nothing");
+      await ctx.close(); }
+    // the owner's request (3 Dec 2026): once the analysis is on, pages written before are analysed on their own, one at a time
+    { const { ctx, page } = await freshNoSw(), reqs = [];
+      await mock(ctx, reqs, () => ({ status: 200, contentType: "application/json", body: '{"good":["صلة رحم"],"challenges":[],"hidden":[]}' }));
+      await open(page, "&reset=1&ed=adult", 900); await setS(page, "s.twIntro = true; s.aiOn = Date.now(); s.notes = [{ id: 'n1', t: Date.now() - 172800000, d, tx: 'صفحة قديمة أولى طويلة' }, { id: 'n2', t: Date.now() - 86400000, d, tx: 'صفحة قديمة ثانية طويلة' }, { id: 'n3', t: Date.now(), d, tx: 'قصير' }];"); await open(page, "", 900); await go(page, "#/tadwin", 1200);
+      await page.waitForTimeout(5000);
+      const s = await getS(page), b1 = JSON.parse((reqs[0] || {}).b || "{}");
+      ok(reqs.length === 2 && b1.text === "صفحة قديمة ثانية طويلة" && (s.aiSeen || []).length === 2 && (s.bless || []).filter(e => e.n === "n1" || e.n === "n2").length === 2, `ext: earlier pages are analysed on their own, newest first, short ones skipped (${reqs.length})`);
+      ok(/رُتّبت صفحاتك السابقة/.test(await txt(page, "#ai-st")), "ext: the status says the earlier pages are done");
+      await go(page, "#/me", 600); await go(page, "#/tadwin", 2500);
+      ok(reqs.length === 2, "ext: a page already analysed is not sent again");
+      ok(!page.errs.length, "ext: earlier pages: no script errors (" + page.errs.slice(0, 1).join("") + ")");
       await ctx.close(); }
     // nothing found: say so, and invite adding by hand
     { const { ctx, page } = await freshNoSw(), reqs = [];

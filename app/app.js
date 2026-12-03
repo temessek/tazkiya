@@ -431,6 +431,7 @@
     { const dr = noteTx(o.twDraft); if (dr) s.twDraft = dr; }
     if (typeof o.twIntro === "boolean") s.twIntro = o.twIntro;
     { const a = ts(o.aiOn); if (a) s.aiOn = a; } // the adult's consent to the journal analysis, with its time
+    { const ids = new Set(s.notes.map(e => e.id)); const sn = (Array.isArray(o.aiSeen) ? o.aiSeen : []).filter(x => typeof x === "string" && ids.has(x)); if (sn.length) s.aiSeen = [...new Set(sn)].slice(-NOTE_MAX); } // pages the analysis has read
     if (num(o.burnY, 1300, 1800) !== undefined) s.burnY = Math.round(num(o.burnY, 1300, 1800));
     Object.keys(s).forEach(k => { if (s[k] === undefined || s[k] === null) delete s[k]; });
     return s;
@@ -713,17 +714,19 @@
     twExtNone: ["لم يجد التحليل سطورًا في هذه الصفحة. أضف ما تراه بيدك.", "The analysis found no lines in this page. Add what you see by hand."],
     // the journal analysis, adults only (27 Nov 2026)
     aiT: ["تحليل التدوين للكبار وحدهم", "Journal analysis, for adults only"],
-    aiB: ["إن شئت، يقرأ نموذج ذكاء اصطناعي من OpenAI كل صفحة تحفظها هنا أو تصوّرها من دفترك الورقي، ثم يضع في قوائمك حسناتك وإنجازاتك، ومجاهداتك، وخبيئتك، بكلمات قريبة من كلماتك وبتاريخ يومها. وهو لصاحب الحساب فوق ثماني عشرة سنة وحده.", "If you wish, an AI model from OpenAI reads each page you save here or photograph from your paper notebook, then puts your good deeds and achievements, your challenges and your hidden deeds into your lists, in words close to your own and dated to their day. It is for the account holder over eighteen only."],
+    aiB: ["إن شئت، يقرأ الذكاء الاصطناعي ما تكتبه هنا أو تصوّره من دفترك الورقي، ويضع كل سطر في قائمته بتاريخ يومه: نعم الله عليك، ومجاهداتك، وخبيئتك. تكتب أنت بحرية، وتجد صفحاتك مرتبة.", "If you wish, AI reads what you write here or photograph from your paper notebook, and puts each line in its list, dated to its day: God's blessings on you, your struggles, and your hidden deeds. You write freely, and find your pages in order."],
     aiGo: ["فعّل التحليل", "Turn on the analysis"], aiOptT: ["قبل تفعيل التحليل", "Before you turn it on"],
     aiOpt1: ["للكبار وحدهم: لصاحب الحساب في ملفه، وقد تجاوز ثماني عشرة سنة. لا يعمل في طبعة الصغار ولا في ملفات الأبناء.", "For adults only: the account holder, over eighteen, in their own profile. It never runs in the children's edition or in a child's profile."],
-    aiOpt2: ["حين تحفظ صفحة أو تصوّرها، يُرسل نصها أو صورتها إلى OpenAI لتحليلها، وتعود السطور إلى تدوينك.", "When you save or photograph a page, its text or photo is sent to OpenAI to be analysed, and the lines come back to your journal."],
-    aiOpt3: ["تطلب تزكية من OpenAI ألّا تحفظ الطلب، ولا تدرّب OpenAI نماذجها على ما يصلها بهذه الطريقة. وتبقي سجلات مراقبة سوء الاستعمال ثلاثين يومًا على الأكثر، ثم تمحوها.", "Tazkiya asks OpenAI not to store the request, and OpenAI does not train its models on what reaches it this way. It keeps abuse-monitoring logs for 30 days at most, then erases them."],
+    aiOpt2: ["حين تحفظ صفحة أو تصوّرها، يُرسل نصها أو صورتها إلى خدمة ذكاء اصطناعي لتحليلها، ثم تعود السطور إلى تدوينك. اسم الخدمة وتفاصيلها في صفحة الخصوصية.", "When you save or photograph a page, its text or photo goes to an AI service to be analysed, and the lines come back to your journal. The service and its details are on the privacy page."],
+    aiOpt3: ["لا تحفظ الخدمة صفحتك ولا تدرّب نماذجها عليها، وتمحو سجلات مراقبة سوء الاستعمال خلال ثلاثين يومًا.", "The service does not keep your page or train its models on it, and erases its abuse-monitoring logs within 30 days."],
     aiOpt4: ["يمكنك إيقافه متى شئت من صفحة التدوين.", "You can turn it off at any time on the journal page."],
     aiYes: ["أقرّ بأنني فوق ثماني عشرة سنة، وأوافق", "I confirm I am over eighteen, and I agree"],
-    aiOnL: ["التحليل مفعّل، للكبار وحدهم: تُستخرج قوائمك من كل صفحة تحفظها.", "Analysis is on, for adults only: your lists are drawn from each page you save."],
+    aiOnL: ["التحليل يعمل: كل صفحة تحفظها تُرتَّب سطورها في نعمك ومجاهداتك وخبيئتك.", "Analysis is on: each page you save is sorted into your blessings, struggles and hidden deeds."],
     aiOff: ["أوقفه", "Turn off"], aiOffDone: ["أُوقف التحليل، فلا يُرسل شيء بعد الآن.", "The analysis is off. Nothing is sent from now on."],
     aiOnDone: ["فُعّل التحليل. احفظ صفحة، فتظهر سطورها في قوائمك.", "The analysis is on. Save a page and its lines appear in your lists."],
     aiWait: ["يقرأ ما كتبت ويرتّب قوائمك…", "Reading what you wrote and filling your lists…"],
+    aiBack: ["يرتّب صفحاتك السابقة في قوائمك، بقي {c}…", "Sorting your earlier pages into your lists, {c} left…"],
+    aiBackDone: ["رُتّبت صفحاتك السابقة كلها في قوائمك.", "All your earlier pages are now in your lists."],
     aiDone: ["أُضيفت سطور هذه الصفحة إلى قوائمك بتاريخها. عدّل أي سطر أو احذفه كما تحب.", "This page's lines are in your lists, with its date. Edit or remove any of them as you like."],
     aiRedo: ["حلّل", "Analyse"], aiPhoto: ["صوّر صفحة من دفترك", "Photograph a notebook page"], aiPhotoWait: ["يقرأ الصفحة المصوّرة…", "Reading the photographed page…"],
     aiPhotoDone: ["حُفظت الصفحة في دفتري بتاريخها، وأُضيفت سطورها إلى قوائمك.", "The page is saved in My notebook with its date, and its lines are in your lists."],
@@ -788,11 +791,11 @@
     twWritePh: "اكتبي ما في قلبكِ اليوم", twWriteSave: "احفظي في دفتري", twEditT: "ما كتبتِه يوم {d}", twEditSave: "احفظي التعديل",
     twNoteSaved: "حُفظت في دفتركِ", twNbNone: "ما تكتبينه يُحفظ هنا بتاريخه.", twOpen: "افتحي", twMoreN: "اعرضي الكل ({c})",
     twExtErr: "لم يصل الجواب هذه المرة. حاولي بعد قليل.", twExtSign: "التحليل يعمل بعد الدخول إلى حسابكِ.", twExtNone: "لم يجد التحليل سطورًا في هذه الصفحة. أضيفي ما ترينه بيدكِ.",
-    aiB: "إن شئتِ، يقرأ نموذج ذكاء اصطناعي من OpenAI كل صفحة تحفظينها هنا أو تصوّرينها من دفتركِ الورقي، ثم يضع في قوائمكِ حسناتكِ وإنجازاتكِ، ومجاهداتكِ، وخبيئتكِ، بكلمات قريبة من كلماتكِ وبتاريخ يومها. وهو لصاحبة الحساب فوق ثماني عشرة سنة وحدها.",
+    aiB: "إن شئتِ، يقرأ الذكاء الاصطناعي ما تكتبينه هنا أو تصوّرينه من دفتركِ الورقي، ويضع كل سطر في قائمته بتاريخ يومه: نعم الله عليكِ، ومجاهداتكِ، وخبيئتكِ. تكتبين بحرية، وتجدين صفحاتكِ مرتبة.",
     aiGo: "فعّلي التحليل", aiOpt1: "للكبار وحدهم: لصاحبة الحساب في ملفها، وقد تجاوزت ثماني عشرة سنة. لا يعمل في طبعة الصغار ولا في ملفات الأبناء.",
-    aiOpt2: "حين تحفظين صفحة أو تصوّرينها، يُرسل نصها أو صورتها إلى OpenAI لتحليلها، وتعود السطور إلى تدوينكِ.", aiOpt4: "يمكنكِ إيقافه متى شئتِ من صفحة التدوين.",
-    aiOnL: "التحليل مفعّل، للكبار وحدهم: تُستخرج قوائمكِ من كل صفحة تحفظينها.", aiOff: "أوقفيه", aiOnDone: "فُعّل التحليل. احفظي صفحة، فتظهر سطورها في قوائمكِ.",
-    aiWait: "يقرأ ما كتبتِ ويرتّب قوائمكِ…", aiDone: "أُضيفت سطور هذه الصفحة إلى قوائمكِ بتاريخها. عدّلي أي سطر أو احذفيه كما تحبين.",
+    aiOpt2: "حين تحفظين صفحة أو تصوّرينها، يُرسل نصها أو صورتها إلى خدمة ذكاء اصطناعي لتحليلها، ثم تعود السطور إلى تدوينكِ. اسم الخدمة وتفاصيلها في صفحة الخصوصية.", aiOpt4: "يمكنكِ إيقافه متى شئتِ من صفحة التدوين.",
+    aiOnL: "التحليل يعمل: كل صفحة تحفظينها تُرتَّب سطورها في نعمكِ ومجاهداتكِ وخبيئتكِ.", aiOff: "أوقفيه", aiOnDone: "فُعّل التحليل. احفظي صفحة، فتظهر سطورها في قوائمكِ.",
+    aiWait: "يقرأ ما كتبتِ ويرتّب قوائمكِ…", aiBack: "يرتّب صفحاتكِ السابقة في قوائمكِ، بقي {c}…", aiBackDone: "رُتّبت صفحاتكِ السابقة كلها في قوائمكِ.", aiDone: "أُضيفت سطور هذه الصفحة إلى قوائمكِ بتاريخها. عدّلي أي سطر أو احذفيه كما تحبين.",
     aiRedo: "حلّلي", aiPhoto: "صوّري صفحة من دفتركِ", aiPhotoDone: "حُفظت الصفحة في دفتري بتاريخها، وأُضيفت سطورها إلى قوائمكِ.",
     aiPhotoNone: "لم تُقرأ في هذه الصورة كتابة. جرّبي صورة أوضح في ضوء جيد.", aiPhotoBad: "تعذّر فتح هذه الصورة. جرّبي صورة أخرى.",
     twBlSub: "كل خير في يومكِ نعمة من الله: ما وجدتِه في كتابتكِ، والخير الذي وفّقكِ إليه، وما رآه أهلكِ فيكِ.",
@@ -2119,10 +2122,10 @@
      never draws any of this, and never calls the server. */
   const aiLive = () => extOn() && !!ACC.me.adult_at && !!S.aiOn;
   let AIQ = null; // {tok, n: the page's id ("" for a photo still being read), ph: "wait" | "pwait" | "done" | "pdone" | "none" | "pnone" | "bad" | "err" | "sign", care}
-  const AI_ST = { wait: "aiWait", pwait: "aiPhotoWait", done: "aiDone", pdone: "aiPhotoDone", none: "twExtNone", pnone: "aiPhotoNone", bad: "aiPhotoBad", err: "twExtErr", sign: "twExtSign" };
+  const AI_ST = { back: "aiBack", bdone: "aiBackDone", wait: "aiWait", pwait: "aiPhotoWait", done: "aiDone", pdone: "aiPhotoDone", none: "twExtNone", pnone: "aiPhotoNone", bad: "aiPhotoBad", err: "twExtErr", sign: "twExtSign" };
   function aiStatus() {
-    const q = AIQ, busy = q && (q.ph === "wait" || q.ph === "pwait");
-    return `<div id="ai-st" class="ai-st" role="status" aria-live="polite">${q ? `<p class="${busy ? "ex-wait" : q.ph === "done" || q.ph === "pdone" ? "tw-ok" : ""}">${busy ? `<span class="ex-dot" aria-hidden="true"></span> ` : q.ph === "done" || q.ph === "pdone" ? `<span aria-hidden="true">✓</span> ` : ""}${esc(u(AI_ST[q.ph] || "twExtErr"))}</p>${q.care ? `<p class="ex-care" role="note">${esc(q.care)}</p>` : ""}` : ""}</div>`;
+    const q = AIQ, busy = q && (q.ph === "wait" || q.ph === "pwait" || q.ph === "back");
+    return `<div id="ai-st" class="ai-st" role="status" aria-live="polite">${q ? `<p class="${busy ? "ex-wait" : q.ph === "done" || q.ph === "pdone" || q.ph === "bdone" ? "tw-ok" : ""}">${busy ? `<span class="ex-dot" aria-hidden="true"></span> ` : q.ph === "done" || q.ph === "pdone" || q.ph === "bdone" ? `<span aria-hidden="true">✓</span> ` : ""}${esc(fmt(u(AI_ST[q.ph] || "twExtErr"), { c: q.left || 0 }))}</p>${q.care ? `<p class="ex-care" role="note">${esc(q.care)}</p>` : ""}` : ""}</div>`;
   }
   // the 18+ line on the journal page: a calm card before the consent, a short line with «أوقفه» after it
   function aiBar() {
@@ -2137,7 +2140,7 @@
   function aiPaint() {
     [["ai-st", aiStatus], ["tw-bless", twBless], ["tw-chal", twChal]].forEach(([id, f]) => { const el = document.getElementById(id); if (el) el.outerHTML = f(); });
   }
-  function aiPost(body, ms, tok, id, ok) {
+  function aiPost(body, ms, tok, id, ok, fail) {
     const pid = body.pid;
     apiJson("/api/extract", { method: "POST", headers: API_H, body: JSON.stringify(body) }, ms).then(r => {
       if (P.active !== pid) return; // another profile is open now: nothing of this answer reaches it
@@ -2146,7 +2149,8 @@
       if (r.status === 403 && isObj(r.body) && r.body.error === "adult_attestation_required") { ACC.me.adult_at = 0; if (mine) AIQ = null; aiPaint(); aiOptSheet(id); return; }
       if (r.status === 401) { ACC.me = null; SYNC = null; }
       if (mine) { AIQ.ph = r.status === 401 ? "sign" : "err"; aiPaint(); }
-    }).catch(() => { if (AIQ && AIQ.tok === tok && P.active === pid) { AIQ.ph = "err"; aiPaint(); } });
+      if (fail) fail();
+    }).catch(() => { if (AIQ && AIQ.tok === tok && P.active === pid) { AIQ.ph = "err"; aiPaint(); } if (fail) fail(); });
   }
   // one page: its earlier lines from the analysis go, the new ones come with the page's time
   function aiApply(n, b) {
@@ -2162,17 +2166,32 @@
     save();
     return c;
   }
-  function aiRun(id) {
+  function aiRun(id, left, next) {
     const n = twList("notes").find(e => e.id === id); if (!n || !extOn() || n.tx.length < 10) return;
     if (!ACC.me.adult_at || !S.aiOn) { aiOptSheet(id); return; }
-    const tok = Date.now() + Math.random(); AIQ = { tok, n: id, ph: "wait", care: "" }; aiPaint();
+    const tok = Date.now() + Math.random(); AIQ = { tok, n: id, ph: next ? "back" : "wait", left: left || 0, care: "" }; aiPaint();
     const body = { pid: P.active, text: n.tx, edition: "adult", lang: L() }; if (S.gender) body.gender = S.gender; // only the adult's own writing
     aiPost(body, 90000, tok, id, (b, mine) => {
       const cur = twList("notes").find(e => e.id === id); if (!cur) return; // the page was deleted meanwhile
+      S.aiSeen = (Array.isArray(S.aiSeen) ? S.aiSeen.filter(x => x !== id) : []).concat([id]).slice(-NOTE_MAX);
       const c = aiApply(cur, b), care = txt(b.care, 300);
+      if (next) { if (mine && left <= 1) AIQ.ph = "bdone"; aiPaint(); next(); return; }
       if (mine) { AIQ.ph = c ? "done" : "none"; AIQ.care = care; aiPaint(); if (!document.getElementById("ai-st")) toast(u(c ? "aiDone" : "twExtNone"), 4500); }
       else aiPaint();
-    });
+    }, next ? () => { AIB = false; } : null);
+  }
+  /* The owner's request (3 Dec 2026): once the analysis is on, the pages written before are analysed too, without a button:
+     one at a time, newest first, while the journal page is open. A page counts as done once its answer came back (S.aiSeen),
+     or if lines from it are already in the lists. Any error stops the round; the next visit to the journal page goes on. */
+  let AIB = false;
+  function aiBackfill() {
+    if (AIB || !aiLive() || !document.getElementById("ai-st")) return;
+    const seen = new Set(Array.isArray(S.aiSeen) ? S.aiSeen : []);
+    const had = new Set([...twList("bless"), ...twList("chal"), ...twList("khabia")].map(e => e.n).filter(Boolean));
+    const todo = twList("notes").filter(e => e.tx.length >= 10 && !seen.has(e.id) && !had.has(e.id)).sort((a, b) => b.t - a.t);
+    if (!todo.length || (AIQ && (AIQ.ph === "wait" || AIQ.ph === "pwait"))) return;
+    AIB = true;
+    aiRun(todo[0].id, todo.length, () => { AIB = false; setTimeout(aiBackfill, 1200); });
   }
   // a photographed page: made smaller on the device (1600 px at most, JPEG), read on the server, kept as a page of the notebook
   function aiShrink(file) {
@@ -2470,7 +2489,7 @@
       <p style="margin:10px 0 0"><a class="linkbtn" href="privacy/" target="_blank" rel="noopener">${esc(u("accPriv"))}</a></p>`, { kind: "adult" });
   }
   function adultYes(id) {
-    const go = () => { S.aiOn = Date.now(); save(); sheetState = null; closeSheet(); FX("ok"); render(true); toast(u("aiOnDone"), 4000); if (id) aiRun(id); };
+    const go = () => { S.aiOn = Date.now(); save(); sheetState = null; closeSheet(); FX("ok"); render(true); toast(u("aiOnDone"), 4000); if (id) aiRun(id); else setTimeout(aiBackfill, 600); };
     if (ACC.me.adult_at) { go(); return; }
     apiJson("/api/account/adult", { method: "POST", headers: API_H, body: JSON.stringify({ confirm: true }) }, 10000).catch(() => null).then(r => {
       if (r && r.status === 200 && isObj(r.body) && r.body.adult_at) { ACC.me.adult_at = num(r.body.adult_at, 0, 4102444800000) || Date.now(); go(); }
@@ -2590,7 +2609,7 @@
     if (BURN) return vBurn();
     if (r.sc === "nb") return vNotebook();
     if (r.sc === "why" || (!S.twIntro && !r.sec)) return vTwWhy(r.sc === "why" && S.twIntro);
-    extCheck();
+    extCheck(); setTimeout(aiBackfill, 800);
     return `<div class="wrap tw"><header class="tw-head"><h1 class="h tw-h">${esc(u("twT"))}</h1>
       <p class="tw-verse" lang="ar">﴿${esc(V_QALAM)}﴾</p>${L() === "en" ? `<p class="tw-ven">${esc(u("twEn"))}</p>` : ""}
       <p class="tw-ref"><bdi>${esc(refFmt(u("twRef")))}</bdi><a class="linkbtn tw-whyl" href="#/tadwin/why">${esc(u("twWhyLink"))}</a></p></header>
