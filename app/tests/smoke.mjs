@@ -406,6 +406,11 @@ async function main() {
   process.exit(ok ? 0 : 1);
 }
 /* ---------------- edition flows ---------------- */
+// first-visit audit (3 Dec 2026): after the edition comes one short sheet (age band, form of address); «تابع» goes on to the story
+const wHas = async (page, sel) => (await page.locator(sel).count()) > 0;
+const wTxt = (page, sel) => page.evaluate(q => { const e = document.querySelector(q); return e ? e.innerText : ""; }, sel);
+const wS = page => page.evaluate(() => JSON.parse(localStorage.getItem("akhlaq-app-v1") || "{}"));
+async function whoGo(page) { if (await wHas(page, '#sheet [data-act="whogo"]')) { await page.click('#sheet [data-act="whogo"]'); await page.waitForTimeout(1100); } }
 async function editionFlows(browser, base, content, AV) {
   const fails = []; let total = 0;
   const ok = (cond, label) => { total++; if (!cond) fails.push(label); };
@@ -459,6 +464,10 @@ async function editionFlows(browser, base, content, AV) {
   await step("first-open choice", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?reset=1#/`); await page.waitForTimeout(500);
     ok(await page.locator('#sheet .grpseg [data-act="introed"]').count() === 3 && !(await page.locator("#sheet .mapopt").count()), "first open asks for the age group in one segmented control");
     await page.click('#sheet [data-act="introed"][data-g="adult"]'); await page.waitForTimeout(1300);
+    ok(await wHas(page, '#sheet [data-act="setgender"][data-g="f"]') && !(await wHas(page, '#sheet [data-act="setage"]')), "first visit: after the edition, an adult is asked only how to be addressed");
+    await page.click('#sheet [data-act="setgender"][data-g="f"]'); await page.waitForTimeout(250);
+    ok(/تابعي/.test(await wTxt(page, '#sheet [data-act="whogo"]')) && (await wS(page)).gender === "f", "first visit: choosing «امرأة» saves it and the sheet speaks to her at once");
+    await page.click('#sheet [data-act="setgender"][data-g="f"]'); await page.waitForTimeout(250); await whoGo(page);
     const sh = await filmText(page);
     ok(sh.includes(adultOnb) && (await state(page)).states[0].edition === "adult", "choice saved and the adults' story of the hand plays");
     await ctx.close(); });
@@ -606,7 +615,7 @@ async function ideaFlows(browser, base, content, AV) {
     ok(h.more === 1 && h.under && /الخنصر/.test(h.sub), "1: a line on how to climb the hand; all my progress (presence, pact, stamps, mix, per finger) sits under the hand on the same page, with one link down to it (owner's decision, 30 Nov 2026)");
     ok(h.chips === 5, "1: the hand keeps its five percentages");
     await go(page, "#/tasks"); const tf = await page.evaluate(() => { const c = document.querySelector("#view .tfocus"); return { n: document.querySelectorAll("#view .tfocus").length, go: c ? c.querySelectorAll(".tf-go").length : -1, act: c && c.querySelector(".tf-go") ? c.querySelector(".tf-go").dataset.act : "", fold: !!document.querySelector("#view details.tf-all .mylist") }; });
-    ok(tf.n === 1 && tf.go === 1 && tf.act === "dailydid" && tf.fold, `2 Dec: the tasks page opens on one task with one action, today's mission first, the whole list folded under it (${JSON.stringify(tf)})`);
+    ok(tf.n === 1 && tf.go === 1 && ["dailydid", "", undefined].includes(tf.act) && tf.fold, `2 Dec: the tasks page opens on one task with one action (since 3 Dec the child's story of the day, else the mission), the whole list folded under it (${JSON.stringify(tf)})`);
     await go(page, "#/");
     await go(page, "#/me"); ok(await has(page, "#view .pres") && await has(page, "#view .pact") && await has(page, "#view .stamps") && await has(page, "#view .pf") && await has(page, "#view .melegend") && await has(page, '#view a[href="#/record"]'), "1: #/me holds all of it");
     await go(page, "#/"); ok(!(await has(page, "#view .fpath")), "1: no path of stops under the hand: the hand is the way in (owner's decision, 27 Nov 2026)");
@@ -1411,7 +1420,7 @@ async function ideaFlows(browser, base, content, AV) {
     s = await getS(page); ok(s.notes.length === 1 && s.notes[0].id === "n2", "ye: only the chosen entry is burnt");
     ok(await has(page, "#tw-write") && !(await has(page, ".ye-card")), "ye: back to the journal; the card does not return this year");
     await open(page, "&burntest=1"); await go(page, "#/tadwin");
-    ok(/حين يصعب عليك شيء/.test(await txt(page, "#tw-chal")) && !(await has(page, ".ye-card")), "ye: after a reload the challenges page stays empty");
+    ok(/لا شيء هنا بعد/.test(await txt(page, "#tw-chal")) && !(await has(page, ".ye-card")), "ye: after a reload the challenges page stays empty");
     ok(!page.errs.length, "ye: no script errors (" + page.errs.slice(0, 1).join("") + ")");
     await ctx.close();
     // reduced motion: no burning animation and no automatic steps
@@ -1542,7 +1551,7 @@ async function ideaFlows(browser, base, content, AV) {
       if (!q && vw === 375) { await page.click('#sheet [data-act="introed"][data-g="teen"]'); await page.waitForTimeout(120);
         const t = await page.evaluate(() => ({ on: [...document.querySelectorAll("#sheet .grpseg button.on")].map(b => b.dataset.g).join(), help: document.querySelector("#sheet .grp-help")?.innerText || "" }));
         ok(t.on === "teen" && t.help && t.help !== g.help, "acc: one tap lights the option and changes the helper line");
-        await page.waitForTimeout(1200); ok((await getS(page)).age === "15+" && await page.evaluate(() => document.body.classList.contains("film-open")), "acc: the same tap saves the teen group and moves on to the story"); }
+        await page.waitForTimeout(1200); await whoGo(page); ok((await getS(page)).age === "15+" && await page.evaluate(() => document.body.classList.contains("film-open")), "acc: the same tap saves the teen group and moves on to the story"); }
     }
     await page.setViewportSize({ width: 375, height: 812 });
     ok(!errs.length, "acc: no script errors (" + errs.slice(0, 1).join("") + ")");
@@ -1659,7 +1668,7 @@ async function ideaFlows(browser, base, content, AV) {
       const cards = await page.locator("#view .stcard").count(), td = await doorsAt("#view .stcard .doors");
       const pigT = td.filter(d => /pig/.test(d[1]));
       ok(cards === 5 && td.length === 10 && pigT.length === 2 && pigT[0][1] === sh[0][1] && pigT[1][1] === sh[1][1] && pigT[0][2] === sh[0][2] && pigT[1][2] === sh[1][2] && pigT[0][3] === sh[0][3] && pigT[1][3] === sh[1][3], `doors (${tag}): the Tasks tab lists the five stages, each with the same two doors, words and colours as the sheet`);
-      ok(!(await has(page, "#view .tseg")) && (await page.locator("#view .h.wn").count()) === 2 && await has(page, "#view .stcard.sug"), `doors (${tag}): Tasks is in order (1 today, 2 your stages, one stage suggested), without the former chips`);
+      ok(!(await has(page, "#view .tseg")) && (await page.locator("#view .h.wn").count()) === 1 && await has(page, "#view .stcard.sug"), `doors (${tag}): Tasks is in order (today's card first, then «مراحلك» without a lone «٢», one stage suggested), without the former chips`);
       ok((await page.locator("#view .mylist li.next").count()) === 1 && /ابدأ هنا|Start here/.test(await txt(page, "#view .mylist li.next")), `doors (${tag}): one «start here» mark in today's list`);
       await page.click('#view .stcard .door.learn[href="#/stage/pig"]'); await page.waitForTimeout(450);
       const ln = await doorsAt("#view .stage-title .doors");
@@ -1797,7 +1806,7 @@ async function ideaFlows(browser, base, content, AV) {
   await step("review: iPhone", async () => {
     let { ctx, page } = await freshUA(IPHONE, () => { Object.defineProperty(Navigator.prototype, "standalone", { get: () => true, configurable: true }); });
     await page.goto(`${base}?reset=1&n=${++nOpen}#/`); await page.waitForTimeout(700);
-    if (await has(page, '#sheet .grpseg [data-act="introed"]')) { const b = page.locator('#sheet .grpseg [data-act="introed"]').first(); await b.click(); await page.waitForTimeout(1100); }
+    if (await has(page, '#sheet .grpseg [data-act="introed"]')) { const b = page.locator('#sheet .grpseg [data-act="introed"]').first(); await b.click(); await page.waitForTimeout(1100); await whoGo(page); }
     if (await has(page, ".film-skip")) { await page.click(".film-skip"); await page.waitForTimeout(600); } // the story of the hand first (22 Nov 2026), then the backup offer
     ok(await has(page, '#sheet .ios-move [data-act="bkimport"]') && await has(page, "#sheet #bkFile"), "review B4: the installed iPhone app's first screen offers to restore Safari's backup");
     await ctx.close();
@@ -1932,7 +1941,7 @@ async function introFlows(browser, base) {
     return { scene: window.TZINTRO ? window.TZINTRO.scene : 0, dir: f.getAttribute("dir"), still: f.classList.contains("still"), line: f.querySelector(".film-line").innerText, text: f.innerText,
       skip: vis(".film-skip"), next: vis(".film-next"), go: vis(".film-go"), focus: document.activeElement && document.activeElement.className }; });
   const until = async (page, sc, ms) => { const t0 = Date.now(); while (Date.now() - t0 < (ms || 15000)) { const n = await page.evaluate(() => window.TZINTRO && window.TZINTRO.open ? window.TZINTRO.scene : -1); if (n >= sc) return n; await page.waitForTimeout(60); } return -1; };
-  const first = async (page, g, q) => { await page.goto(`${base}?reset=1${q || ""}#/`); await page.waitForTimeout(500); await page.click(`#sheet [data-act="introed"][data-g="${g}"]`); await page.waitForTimeout(1100); };
+  const first = async (page, g, q) => { await page.goto(`${base}?reset=1${q || ""}#/`); await page.waitForTimeout(500); await page.click(`#sheet [data-act="introed"][data-g="${g}"]`); await page.waitForTimeout(1100); await whoGo(page); };
   const imgsOk = page => page.evaluate(() => [...document.querySelectorAll(".film img")].every(i => i.complete && i.naturalWidth > 0));
   const replay = async (page, q, ms) => { await page.goto(`${base}?n=${Math.random().toString(36).slice(2)}${q || ""}#/about`); await page.waitForTimeout(ms || 500); await page.click('#view [data-act="filmplay"]'); await page.waitForTimeout(400); };
 
@@ -1972,6 +1981,9 @@ async function introFlows(browser, base) {
   await step("intro: first open on another page", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?reset=1#/read/pig/pig-r1`); await page.waitForTimeout(600);
     ok(await page.locator('#sheet [data-act="introed"]').count() === 3, "intro: a first open on a reading asks for the age group");
     await page.click('#sheet [data-act="introed"][data-g="child"]'); await page.waitForTimeout(1100);
+    ok(await wHas(page, '#sheet [data-act="setage"][data-a="4-8"]') && await wHas(page, '#sheet [data-act="setgender"]'), "first visit: a child's profile is asked the age band and boy or girl");
+    await page.click('#sheet [data-act="setage"][data-a="4-8"]'); await page.waitForTimeout(250);
+    ok((await wS(page)).age === "4-8" && await wHas(page, '#sheet [data-act="setage"][data-a="4-8"][aria-pressed="true"]'), "first visit: the age band is saved from that sheet"); await whoGo(page);
     ok(!!(await film(page)), "intro: the story plays on a first open from a reading");
     await page.click(".film-skip"); await page.waitForTimeout(800);
     ok(!(await film(page)) && (await getS(page)).intro === true, "intro: recorded after Skip");
@@ -2088,14 +2100,46 @@ async function introFlows(browser, base) {
         ok(a !== await txt(page, "#view .tfocus .tf-t"), `tasks (${q || "kids"}): «later» brings the next task`); }
       for (let k = 0; k < 12 && await has(page, "#view .tfocus .tf-go"); k++) {
         const a = await page.evaluate(() => document.querySelector("#view .tfocus .tf-go").dataset.act || "link");
+        // a child's story of the day is a link to the reader: count it read, as the reader would, and come back
+        const rid = a === "link" ? await page.evaluate(() => { const m = (document.querySelector("#view .tfocus .tf-go").getAttribute("href") || "").match(/^#\/read\/[a-z]+\/(.+)$/); return m ? decodeURIComponent(m[1]) : ""; }) : "";
+        if (rid) { await setS(page, `s.read = s.read || {}; s.read[${JSON.stringify(rid)}] = Date.now();`); await open(page, "", 600); await go(page, "#/tasks", 500); continue; }
         if (a === "link") break;
         await page.click("#view .tfocus .tf-go"); await page.waitForTimeout(500);
         if (!(await page.evaluate(() => document.getElementById("sheet").hidden))) { await page.keyboard.press("Escape"); await page.waitForTimeout(300); } }
-      if (!q) ok(await has(page, "#view .tfocus.tf-alldone") && /^#\/read\/[a-z]+\//.test(await page.evaluate(() => (document.querySelector("#view .tfocus a.nextstep") || { getAttribute: () => "" }).getAttribute("href"))), "tasks (kids): when today's tasks are done, the card says so and offers the next step, a story on the finger worked on");
+      if (!q) ok(await has(page, "#view .tfocus.tf-alldone") && /^#\/(read|quiz|task)\/zombie\//.test(await page.evaluate(() => (document.querySelector("#view .tfocus a.nextstep") || { getAttribute: () => "" }).getAttribute("href"))), "tasks (kids): when today's tasks are done, the card says so and offers the next step on the finger worked on (after the story of the day, its question)");
       await page.click("#view details.tf-all summary"); await page.waitForTimeout(250);
       ok(await page.evaluate(() => document.querySelector("#view details.tf-all").open) && await has(page, "#view details.tf-all #myNew"), `tasks (${q || "kids"}): the full list opens under the card`);
     }
     ok(!page.errs.length, "tasks: no script errors (" + page.errs.slice(0, 1).join("") + ")");
+    await ctx.close(); });
+  // first-visit audit (3 Dec 2026): one finger everywhere, the child's story of the day, the promised home task kept, a way back
+  await step("first visit: tasks follow the hand", async () => { const { ctx, page } = await fresh();
+    await ctx.addInitScript(() => { try { sessionStorage.setItem("tazkiya-tf-open", "0"); } catch (e) {} });
+    await open(page, "&reset=1", 700); await setS(page, "s.age = '4-8';"); await open(page, "", 700);
+    ok(!/نور/.test(await txt(page, "#view .hello h1")), "first visit: a new child's hand greets without a made-up name");
+    const now = await page.evaluate(() => { const r = document.querySelector("#view .hg-row.now"); return r ? r.getAttribute("href") : ""; });
+    await go(page, "#/tasks", 600);
+    const c = await page.evaluate(() => ({ href: (document.querySelector("#view .tfocus .tf-go") || { getAttribute: () => "" }).getAttribute("href") || "", sug: (document.querySelector("#view .stcard.sug .stc-h b") || {}).textContent || "" }));
+    ok(now === "#/stage/zombie" && /^#\/read\/zombie\//.test(c.href), `first visit: «مهام اليوم» opens on a story of the finger the hand marks «نعمل عليه الآن» (${now} · ${c.href})`);
+    ok(/الزومبي/.test(c.sug), "first visit: «مراحلك» suggests the same finger as the hand (" + c.sug + ")");
+    const rid = decodeURIComponent(c.href.replace(/^#\/read\/zombie\//, "")), ages = await page.evaluate(id => { const C = window.AKHLAQ_CONTENT; const r = C && C.stages && C.stages.zombie.readings.find(x => x.id === id); return r ? r.ages || "all" : "?"; }, rid);
+    ok(["4-8", "all"].includes(ages), `first visit: a 4-8 child's story of the day is for that age (${rid}: ${ages})`);
+    await page.click("#view .tfocus .tf-later"); await page.waitForTimeout(300);
+    ok(/الخنصر/.test(await txt(page, "#view .tfocus .tf-h")) && /٢ من/.test(await txt(page, "#view .tfocus .tf-h")), "first visit: «مهمة مرحلتك» comes from the same finger, and the count shows the card's place (" + (await txt(page, "#view .tfocus .tf-h")) + ")");
+    const tk = await page.evaluate(() => { const C = window.AKHLAQ_CONTENT; return C.stages.zombie.tasks[0].id; });
+    await go(page, "#/task/zombie/" + encodeURIComponent(tk), 600); await page.click('#view [data-act="tklater"]'); await page.waitForTimeout(800);
+    const pl = (await getS(page)).plan || {};
+    ok(/#\/tasks$/.test(page.url()) && pl.t === tk && pl.w === "" && await page.evaluate(id => [...document.querySelectorAll("#view .tfocus [data-act=tdid], #view details.tf-all [data-act=tdid]")].some(b => b.dataset.t === id), tk), "first visit: «سأفعلها اليوم» keeps the story's home task on «مهام اليوم»");
+    await open(page, "&reset=1&ed=adult", 700); await go(page, "#/", 600);
+    await page.click("#view .tfocus .tf-later"); await page.waitForTimeout(300);
+    ok(/الخنصر/.test(await txt(page, "#view .tfocus .tf-h")), "first visit (adult): «مهمة مرحلتك» is on the finger of today's reading");
+    await go(page, "#/today", 700); const wq = await page.evaluate(() => [...document.querySelectorAll("#view [data-act]")].filter(b => /wq|pick|ans/.test(b.dataset.act)).map(b => b.dataset.act)[0] || "");
+    if (wq) { await page.locator(`#view [data-act="${wq}"]`).first().click(); await page.waitForTimeout(500);
+      ok(await page.evaluate(() => { const a = document.querySelector("#view a.wback"); return !!a && a.getAttribute("href") === "#/"; }), "first visit (adult): after today's question, one button leads back to today's tasks"); }
+    else ok(false, "first visit (adult): today's reading has a question to answer");
+    await setS(page, "s.twIntro = false;"); await open(page, "", 600); await go(page, "#/tadwin", 700);
+    ok(await page.evaluate(() => { const b = document.querySelector("#view .tw-go"); return !!b && getComputedStyle(b).position === "sticky" && b.getBoundingClientRect().bottom <= innerHeight; }), "first visit: the journal's first page keeps «لنبدأ الكتابة» on screen");
+    ok(!page.errs.length, "first visit: no script errors (" + page.errs.slice(0, 1).join("") + ")");
     await ctx.close(); });
   await step("guide: the narrator", async () => {
     const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
@@ -2207,7 +2251,7 @@ async function webkitFlows() {
     });
     await step("webkit: edition, then the story", async () => {
       await go(page, root + "?filmspeed=10#/", 800);
-      await page.click('#sheet [data-act="introed"][data-g="child"]'); await page.waitForTimeout(1400);
+      await page.click('#sheet [data-act="introed"][data-g="child"]'); await page.waitForTimeout(1400); await whoGo(page);
       ok((await shown(page)).film, "webkit: the story opens after the edition is chosen");
       await page.click(".film-skip"); await page.waitForTimeout(900);
       ok(await page.locator(".coach").count() === 1, "webkit: the hand's guide follows the story");
@@ -2243,7 +2287,7 @@ async function webkitFlows() {
         for (const k of ["localStorage", "sessionStorage", "indexedDB"]) try { Object.defineProperty(window, k, { get: no, configurable: true }); } catch (e) {} });
       page = ctx.pages()[0] || await ctx.newPage(); errs = watch(page);
       const x = await go(page, root + "#/", 1500); ok(x.ed || x.text > 50, "webkit: the app starts with storage blocked (" + JSON.stringify(x) + ")");
-      if (x.ed) { await page.click('#sheet [data-act="introed"][data-g="adult"]'); await page.waitForTimeout(1400); ok((await shown(page)).film, "webkit: with storage blocked the story still follows the edition"); }
+      if (x.ed) { await page.click('#sheet [data-act="introed"][data-g="adult"]'); await page.waitForTimeout(1400); await whoGo(page); ok((await shown(page)).film, "webkit: with storage blocked the story still follows the edition"); }
       ok(!errs.length, "webkit: no errors with storage blocked (" + errs.slice(0, 3).join(" | ") + ")");
       await ctx.close(); ctx = null; });
   } finally {

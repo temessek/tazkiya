@@ -1660,8 +1660,8 @@ ol.path::before { content: ""; position: absolute; inset-block: 24px; inset-inli
 .wnext { margin-top: 18px; }
 .wird > .linkbtn.more { display: inline-flex; margin-top: 10px; }
 .wird > .back { display: inline-flex; margin: 0 0 12px; }
-.mylist li.wread .mychk { text-decoration: none; }
-.mylist li.wread .grow { font-weight: 600; }
+.mylist li.wread .mychk, .mylist li.kread .mychk { text-decoration: none; }
+.mylist li.wread .grow, .mylist li.kread .grow { font-weight: 600; }
 .weve-h { margin-top: 18px; }
 .wrev.inlist { margin-top: 8px; }
 
@@ -1855,3 +1855,10 @@ body.coach-open { overflow: hidden; }
 .film-btn, .film-go, .film-next { cursor: pointer; }
 @media (max-width: 380px) { .film-snd span { display: none; } .film-dots i { width: 6px; height: 6px; } .film-dots { gap: 4px; } }
 @media (prefers-reduced-motion: reduce) { .film.need .film-snd { animation: none; } }
+
+/* first-visit audit (3 Dec 2026): the journal's first page keeps its start button in reach while the reasons are read;
+   the short «who» sheet after the edition */
+.tw-why .tw-go { position: sticky; z-index: 4; bottom: calc(var(--tabs) + env(safe-area-inset-bottom)); padding: 14px 0 10px; background: linear-gradient(to bottom, rgba(251,233,214,0), var(--paper) 18px); }
+.who { display: grid; gap: 6px; margin: 10px 0 4px; }
+.who-k { margin: 8px 2px 0; font-size: 14px; font-weight: 600; }
+.who-note { text-align: center; margin: 10px 0 12px; }

@@ -386,8 +386,8 @@
       const e = Object.assign({}, STAGE_IDS.includes(v.f) ? { f: v.f } : {}, txt(v.g, 120) ? { g: txt(v.g, 120) } : {}, txt(v.m, 120) ? { m: txt(v.m, 120) } : {}, txt(v.w, 120) ? { w: txt(v.w, 120) } : {},
         v.told === true ? { told: true } : {}, ["y", "n"].includes(v.p) ? { p: v.p } : {});
       return Object.keys(e).length || ts(v.t) ? Object.assign(e, ts(v.t) ? { t: ts(v.t) } : {}) : undefined; }, 800, DAY_RE);
-    s.plan = isObj(o.plan) && typeof o.plan.d === "string" && DAY_RE.test(o.plan.d) && typeof o.plan.t === "string" && ID_RE.test(o.plan.t) && ["school", "meal", "bed"].includes(o.plan.w)
-      ? Object.assign({ d: o.plan.d, t: o.plan.t, w: o.plan.w }, txt(o.plan.i, 120) ? { i: txt(o.plan.i, 120) } : {}) : undefined;
+    s.plan = isObj(o.plan) && typeof o.plan.d === "string" && DAY_RE.test(o.plan.d) && typeof o.plan.t === "string" && ID_RE.test(o.plan.t) && ["school", "meal", "bed", ""].includes(o.plan.w || "")
+      ? Object.assign({ d: o.plan.d, t: o.plan.t, w: o.plan.w || "" }, txt(o.plan.i, 120) ? { i: txt(o.plan.i, 120) } : {}) : undefined;
     s.recall = isObj(o.recall) && typeof o.recall.d === "string" && DAY_RE.test(o.recall.d) && typeof o.recall.q === "string" && ID_RE.test(o.recall.q) && Number.isInteger(o.recall.p) && o.recall.p >= 0 && o.recall.p < 9
       ? { d: o.recall.d, q: o.recall.q, p: o.recall.p } : undefined;
     s.obs = cmap(o.obs, m => cmap(m, r => { if (!isObj(r) || !STAGE_IDS.includes(r.f)) return undefined; const x = { f: r.f };
@@ -756,7 +756,7 @@
     twOverLine: ["تجاوزتُ بفضل الله: {v}", "By Allah's grace I overcame: {v}"],
     twChT: ["تحدّياتي", "My challenges"],
     twChSub: ["ما صعب عليك تكتبه هنا، وتعمل عليه خطوة خطوة. اربطه بإصبع، فيقترح عليك التطبيق مهمة.", "What was hard goes here, to work on step by step. Link it to a finger and the app suggests a task."],
-    twAddCh: ["أضف تحديًا", "Add a challenge"], twChNone: ["حين يصعب عليك شيء، اكتبه هنا واعمل عليه.", "When something is hard, write it here and work on it."],
+    twAddCh: ["أضف تحديًا", "Add a challenge"], twChNone: ["لا شيء هنا بعد. اضغط «أضف» واكتب شيئًا يصعب عليك، مثل: «أغضب حين أخسر».", "Nothing here yet. Tap “Add” and write one thing you find hard, like “I get angry when I lose”."],
     twNewCh: ["تحدٍّ تعمل عليه", "A challenge to work on"], twPhCh: ["مثل: أن أهدأ حين يغضبني أخي", "e.g. Staying calm when my brother annoys me"],
     twFingerCh: ["اربطه بإصبع، فنقترح عليك مهمة (إن شئت)", "Link it to a finger for a suggested task (if you like)"],
     twOver: ["تجاوزته بفضل الله", "I overcame it, by Allah's grace"], twOverDone: ["✓ تجاوزته بفضل الله", "✓ Overcome, by Allah's grace"],
@@ -801,7 +801,7 @@
     twBlSub: "كل خير في يومكِ نعمة من الله: ما وجدتِه في كتابتكِ، والخير الذي وفّقكِ إليه، وما رآه أهلكِ فيكِ.",
     twAddBl: "أضيفي نعمة", twAddDeed: "اكتبي حسنة", twBlNone: "أول نعمة تكتبينها تظهر هنا.", twNewBl: "نعمة من نعم الله عليكِ", twNewDeed: "حسنة وفّقكِ الله إليها",
     twChSub: "ما صعب عليكِ تكتبينه هنا، وتعملين عليه خطوة خطوة. اربطيه بإصبع، فيقترح عليكِ التطبيق مهمة.",
-    twAddCh: "أضيفي تحديًا", twChNone: "حين يصعب عليكِ شيء، اكتبيه هنا واعملي عليه.", twNewCh: "تحدٍّ تعملين عليه", twPhCh: "مثل: أن أهدأ حين تغضبني أختي",
+    twAddCh: "أضيفي تحديًا", twChNone: "لا شيء هنا بعد. اضغطي «أضف» واكتبي شيئًا يصعب عليكِ، مثل: «أغضب حين أخسر».", twNewCh: "تحدٍّ تعملين عليه", twPhCh: "مثل: أن أهدأ حين تغضبني أختي",
     twFingerCh: "اربطيه بإصبع، فنقترح عليكِ مهمة (إن شئتِ)", twFinger: "الإصبع (إن شئتِ)", twOverToast: "الحمد لله. كُتب الشكر في نعمكِ",
     twSave: "احفظي", twEdit: "عدّلي", twEditLine: "عدّلي السطر", twDel: "احذفي", twDelYes: "احذفيه", twDelNoteQ: "تُمحى هذه الكتابة من دفتركِ.",
     khPh: "ما الخير الذي فعلتِه في السر؟",
@@ -819,7 +819,7 @@
     twPhBl: ["مثل: عافية في البدن، وأهل يحبونني", "e.g. Good health, and a family that loves me"], twPhDeed: ["مثل: صبرتُ على زميل أخطأ في حقي", "e.g. I was patient with a colleague who wronged me"],
     twChT: ["مجاهداتي", "My challenges"],
     twChSub: ["ما تجاهد فيه نفسك تكتبه هنا، وتعمل عليه بالمحاسبة والعمل. اربطه بإصبع، فيقترح عليك التطبيق مهمة من مهامه.", "What you strive against in yourself goes here, to work on through reckoning and practice. Link it to a finger and the app suggests one of its tasks."],
-    twAddCh: ["أضف مجاهدة", "Add a challenge"], twChNone: ["ما تجاهد فيه نفسك تكتبه هنا، وتعمل عليه يومًا بعد يوم.", "What you strive against in yourself goes here, to work on day by day."],
+    twAddCh: ["أضف مجاهدة", "Add a challenge"], twChNone: ["لا شيء هنا بعد. اضغط «أضف» واكتب أمرًا واحدًا، مثل: «أرفع صوتي حين أتعب».", "Nothing here yet. Tap “Add” and write one thing, like “I raise my voice when I am tired”."],
     twNewCh: ["مجاهدة تعمل عليها", "A challenge to work on"], twPhCh: ["مثل: أن أصلي الفجر في وقته", "e.g. Praying Fajr on time"],
     twFingerCh: ["اربطها بإصبع، فنقترح عليك مهمة (إن شئت)", "Link it to a finger for a suggested task (if you like)"],
     twOver: ["تجاوزتها بفضل الله", "I overcame it, by Allah's grace"], twOverDone: ["✓ تجاوزتها بفضل الله", "✓ Overcome, by Allah's grace"],
@@ -834,7 +834,7 @@
     twWhy5: "وبعد أيام تقرئين ما كتبتِ، فتجدين نعمًا من الله فاتكِ أن تشكريه عليها، ومواضع تجاهدين فيها نفسكِ. المجاهدات تُكتب في صفحتها، وهذه الصفحة تحترق في ختام السنة الهجرية فتبدأ السنة التالية خالية منها. أما الدفتر والنعم فتبقى لكِ.",
     twWhy6: "وكل ذلك لكِ وحدكِ.",
     twChSub: "ما تجاهدين فيه نفسكِ تكتبينه هنا، وتعملين عليه بالمحاسبة والعمل. اربطيه بإصبع، فيقترح عليكِ التطبيق مهمة من مهامه.",
-    twAddCh: "أضيفي مجاهدة", twChNone: "ما تجاهدين فيه نفسكِ تكتبينه هنا، وتعملين عليه يومًا بعد يوم.", twNewCh: "مجاهدة تعملين عليها",
+    twAddCh: "أضيفي مجاهدة", twChNone: "لا شيء هنا بعد. اضغطي «أضف» واكتبي أمرًا واحدًا، مثل: «أرفع صوتي حين أتعب».", twNewCh: "مجاهدة تعملين عليها",
     twFingerCh: "اربطيها بإصبع، فنقترح عليكِ مهمة (إن شئتِ)", yeBurn: "احرقي صفحة المجاهدات",
     yeAsk: "تُمحى صفحة المجاهدات كلها من هذا الجهاز، ولا رجوع فيها. ويبقى دفتركِ ونعمكِ.", khNote: "سطر لكِ وحدكِ، يبقى سرًّا بينكِ وبين الله." });
   /* the Tadwin page, reordered (owner notes, 25 Nov 2026): write, my notebook, the blessings with small round actions
@@ -1205,6 +1205,7 @@
     const was = sheetState; sheetState = null;
     // closing the age-group question without an answer is not having seen the introduction: the next open asks again (owner's decision, 30 Nov 2026)
     if (was && ["stage", "virtue", "slot", "prophets"].includes(was.kind) && handRoute()) { homeSel = null; homeDeg = -1; render(true); }
+    if (was && was.kind === "who" && !S.intro) setTimeout(introSheet, 330); // closing the «who» sheet still leads to the story
     if (was && was.kind === "joint") { HM.d = -1; HM.story = false; if (handRoute()) render(true); }
     if (back) { let lf = lf0 && document.contains(lf0) ? lf0 : (sel0 ? view.querySelector(sel0) : null); (lf || view).focus({ preventScroll: true }); }
   }
@@ -1495,6 +1496,20 @@
   // first open (owner decision, 22 Nov 2026): the age group, then the animated story of the hand (intro.js), then the
   // tour. The story replaces the three welcome cards; on an installed iPhone app with no progress, the card that
   // offers to bring a Safari backup follows the story.
+  /* first-visit audit (3 Dec 2026): right after the edition, one short sheet asks what the app needs to speak rightly from the
+     first screen: the child's age band (else a child of five gets the 9-14 path) and how to address the reader (else a mother
+     reads «ابدأ» everywhere). Both stay optional and change later in the settings; «تابع» goes on to the story of the hand. */
+  function whoSheet() {
+    if (GRP(S) !== "child" && L() === "en") { introSheet(); return; } // English addresses a man and a woman alike
+    const g = GRP(S), sg = (act, key, items, cur) => `<div class="segc wide" role="group">${items.map(([v, l, raw]) => { const on = cur === v;
+      return `<button class="${on ? "on" : ""}" data-act="${act}" data-${key}="${v}" aria-pressed="${on}"${raw ? ' dir="ltr"' : ""}>${raw ? esc(l) : esc(u(l))}</button>`; }).join("")}</div>`;
+    openSheet(`<div class="onb-art edart"><img src="assets/hand.webp" alt=""></div><h2 class="h">${esc(u(g === "adult" ? "whoTA" : "whoT"))}</h2>
+      <div class="who">${g === "child" ? `<p class="who-k">${esc(u("agBand"))}</p>${sg("setage", "a", [["4-8", "4-8", 1], ["9-14", "9-14", 1]], S.age)}` : ""}
+      ${g === "adult" ? "" : `<p class="who-k">${esc(u("sGender"))}</p>`}${sg("setgender", "g", [["m", "boy"], ["f", "girl"]], S.gender)}</div>
+      <p class="sub who-note">${esc(u(g === "child" ? "whoNote" : "whoNoteA"))}</p><button class="btn block" data-act="whogo">${esc(u("whoGo"))}</button>`, { kind: "who" });
+    document.body.classList.add("intro-open");
+    sheet.classList.add("tall");
+  }
   function introSheet() {
     if (!S.edition) { edSheet(); return; }
     if (!sheet.hidden) { sheetState = null; closeSheet(); }
@@ -1548,7 +1563,11 @@
   function todaysMission() {
     if (!C.daily.length) return null;
     const n = Math.floor(Date.parse(today()) / 864e5);
-    return C.daily[n % C.daily.length];
+    // first-visit audit (3 Dec 2026): «مهمة مرحلتك» comes from the finger being worked on, so it agrees with the hand; once
+    // one is done today it stays the day's mission
+    const doneToday = C.daily.find(d => isToday((S.taskT || {})[d.id]) && S.tasks[d.id]); if (doneToday) return doneToday;
+    const f = ADU() ? wirdFinger() : curFinger(), own = C.daily.filter(d => d.stage === f), l = own.length ? own : C.daily;
+    return l[n % l.length];
   }
   function missionCard(m) {
     if (!m || !C.stages[m.stage]) return "";
@@ -2621,7 +2640,7 @@
       <p>${esc(u("twWhy1"))}</p><p>${esc(u("twWhy2"))}</p>${verse(V_QALAM, "twEn", "twRef")}
       <p>${esc(u("twWhy3"))}</p>${verse(V_KIRAM, "twV11En", "twV11Ref")}
       <p>${esc(u("twWhy4"))}</p><p>${esc(u("twWhy5"))}</p><p class="tw-own">${esc(u("twWhy6"))}</p>
-      ${again ? `<a class="btn block" href="#/tadwin">${esc(u("twWhyBack"))}</a>` : `<button class="btn block" data-act="twstart">${esc(u("twWhyGo"))}</button>`}</div>`;
+      ${again ? `<a class="btn block" href="#/tadwin">${esc(u("twWhyBack"))}</a>` : `<div class="tw-go"><button class="btn block" data-act="twstart">${esc(u("twWhyGo"))}</button></div>`}</div>`;
   }
   // writing or editing a line. TWD.k: "bless" | "deed" (a good deed, kept among the blessings) | "chal" | "kh" (a hidden deed); TWD.id when editing
   let TWD = null;
@@ -2733,7 +2752,7 @@
     const top = `<div class="st-back"><a class="back" href="#/">${BK()} ${esc(u("back"))}</a></div><p class="eve-k">${esc(u("eveT"))}</p>${i < 5 ? dots : ""}`;
     let b = "";
     if (i === 0) {
-      b = `${plan ? `<div class="eve-plan"><p>${esc(fmt(u("evePlanQ"), { w: u("tkW_" + plan.w) }))}</p><div class="seg3" role="group">${["y", "n"].map(v =>
+      b = `${plan ? `<div class="eve-plan"><p>${esc((plan.w ? fmt(u("evePlanQ"), { w: u("tkW_" + plan.w) }) : u("evePlanQ0")))}</p><div class="seg3" role="group">${["y", "n"].map(v =>
           `<button class="tog ${EVE.p === v ? "on" : ""}" data-act="eveplan" data-v="${v}" aria-pressed="${EVE.p === v}">${esc(u(v === "y" ? "evePlanY" : "evePlanN"))}</button>`).join("")}</div></div>` : ""}
         <h1 class="h eve-q">${esc(u("eveM"))}</h1><p class="sub eve-s">${esc(u(young ? "eveMyoung" : "eveMs"))}</p>
         ${young ? `<button class="btn block ghost${EVE.told ? " on" : ""}" data-act="evetold" aria-pressed="${!!EVE.told}">${EVE.told ? "✓ " : ""}${esc(u("eveMtold"))}</button>` : ""}
@@ -3001,7 +3020,7 @@
   }
   function vHomeKids() {
     const k = curFinger();
-    return `<div class="home1"><div class="h1-hero"><section class="hello">${helpBtn("hand")}<h1 class="h">${esc(u(WELCOME_BACK ? "welcomeBack" : "hello"))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
+    return `<div class="home1"><div class="h1-hero"><section class="hello">${helpBtn("hand")}<h1 class="h">${esc(u((S.name || "").trim() ? (WELCOME_BACK ? "welcomeBack" : "hello") : (WELCOME_BACK ? "welcomeBackA" : "helloA")))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
         ${hmOn() ? hmBlock() : homeHands()}</div>
       <div class="h1-side">${handGuide(k)}
         <button class="morelink linkbtn" type="button" data-act="toprog">${esc(u("moreLink"))}</button>
@@ -3056,7 +3075,7 @@
     const ok = S.tasks[tk.id] === "ok";
     return `<section class="card taskcard" style="--c:${G[id].color}"><h2 class="h">${esc(u("tkT"))}</h2><p class="tk-tx">${esc(t(tk))}</p>
       ${ok ? `<p class="status ok">✓ ${esc(u("confirmed"))}</p>` : `<p class="tk-note">${esc(u("tkNote"))}</p>${planRow(tk.id)}
-        <div class="row tk-act"><button class="btn" data-act="tdid" data-s="${id}" data-t="${esc(tk.id)}">${esc(u("did"))}</button><a class="btn ghost" href="#/">${esc(u("tkLater"))}</a></div>`}</section>`;
+        <div class="row tk-act"><button class="btn" data-act="tdid" data-s="${id}" data-t="${esc(tk.id)}">${esc(u("did"))}</button><button class="btn ghost" data-act="tklater" data-t="${esc(tk.id)}">${esc(u("tkLater"))}</button></div>`}</section>`;
   }
   function vTask(id, tid) {
     const st = C.stages[id], tk = st && st.tasks.find(x => String(x.id) === tid); if (!tk) return vMissing();
@@ -3116,7 +3135,7 @@
     wirdSaved: ["حُفظت في دفتري", "Saved in my notebook"], wirdEdit: ["حدّثها في دفتري", "Update it in my notebook"],
     wirdNote: ["تُحفظ في «دفتري» في التدوين، على هذا الجهاز.", "It is kept in “My notebook” in the Journal, on this device."],
     wirdNb: ["افتح دفتري", "Open my notebook"], wirdEve: ["محاسبة المساء كاملة", "The full evening reckoning"],
-    wirdNext: ["بعده", "Next"], wirdStage: ["كل ما في هذه المرحلة", "Everything on this stage"],
+    wirdNext: ["بعده", "Next"], wirdOr: ["أو اقرأ قصة أخرى", "Or read another story"], wirdBackT: ["إلى مهام اليوم: الخطوة التالية", "To today's tasks: your next step"], wirdStage: ["كل ما في هذه المرحلة", "Everything on this stage"],
     kidsT: ["مع أولادي", "With my children"],
     kidsSub: ["من ملفات أبنائك على هذا الجهاز: ما قرأه كل واحد منهم هذا الأسبوع، وما تشهد عليه، وحديث لمائدة العشاء.", "From your children's profiles on this device: what each read this week, what you can witness, and a talk for dinner."],
     kFinM: ["إصبعه هذا الأسبوع:", "Finger this week:"], kFinF: ["إصبعها هذا الأسبوع:", "Finger this week:"],
@@ -3225,7 +3244,8 @@
         ${r.source ? `<p class="source">${esc(t(r.source))}</p>` : ""}
         <div class="read-end"></div>${readStat(rs)}
         ${wq ? wirdQBox(f, wq) : ""}
-        ${nr ? `<a class="card next wnext" href="#/read/${f}/${encodeURIComponent(nr.id)}"><span class="tx"><span class="m">${esc(u("wirdNext"))}</span><b>${esc(t(nr.title))}</b></span><span class="arrow">→</span></a>` : ""}
+        ${wq && S.answered[wq.id] !== undefined ? `<a class="btn block wback" href="#/">${esc(u("wirdBackT"))}</a>` : ""}
+        ${nr ? `<a class="card next wnext" href="#/read/${f}/${encodeURIComponent(nr.id)}"><span class="tx"><span class="m">${esc(u(wq && S.answered[wq.id] !== undefined ? "wirdOr" : "wirdNext"))}</span><b>${esc(t(nr.title))}</b></span><span class="arrow">→</span></a>` : ""}
         <a class="linkbtn more" href="#/stage/${f}">${esc(u("wirdStage"))} ${BK() === "→" ? "←" : "→"}</a>`;
     }
     return `<div class="adhome wirdpage"><div class="adcols"><article class="wird article" style="--fs:${S.fs}px;--c:${G[f].color}">
@@ -4102,11 +4122,15 @@
     if (wr) { const n1 = nx(!wrOk);
       rows.push(`<li class="${wrOk ? "on" : ""} wread${n1 ? " next" : ""}"><a class="mychk" href="#/today"><span class="box">${wrOk ? "✓" : ""}</span><span class="grow"><span class="ttag">${esc((n1 ? here + " · " : "") + u("wirdK") + " · " + fing(wf))}</span>${esc(t(wr.title))}</span><span class="bullet" style="background:${G[wf].color};margin:0" title="${esc(sNm(wf))}"></span></a></li>`); }
     else if (wf) rows.push(`<li class="wread"><a class="mychk" href="#/today"><span class="box"></span><span class="grow"><span class="ttag">${esc(u("wirdK"))}</span>${esc(u("wirdAll"))}</span></a></li>`);
+    // children and teens: the story of the day and the story's home task, as on the card above (first-visit audit, 3 Dec 2026)
+    const kf = ADU() ? null : curFinger(), kr = kf ? kidStory(kf) : null, krOk = !!(kr && isToday(S.read[kr.id])), pt = planTask(), ptOk = !!(pt && S.tasks[pt.tk.id] === "ok");
+    if (kr) { const n1 = nx(!krOk); rows.push(`<li class="${krOk ? "on" : ""} kread${n1 ? " next" : ""}"><a class="mychk" href="#/read/${kf}/${encodeURIComponent(kr.id)}"><span class="box">${krOk ? "✓" : ""}</span><span class="grow"><span class="ttag">${esc((n1 ? here + " · " : "") + u("kidStoryK") + " · " + fing(kf))}</span>${esc(t(kr.title))}</span><span class="bullet" style="background:${G[kf].color};margin:0" title="${esc(sNm(kf))}"></span></a></li>`); }
+    if (pt) { const n1 = nx(!ptOk); rows.push(chkRow({ act: "tdid", data: `data-s="${pt.s}" data-t="${esc(pt.tk.id)}"`, on: ptOk, lock: ptOk, tx: t(pt.tk), tag: (n1 ? here + " · " : "") + u("tkT"), s: pt.s, cls: n1 ? "next" : "" })); }
     if (m && C.stages[m.stage]) { const nm1 = nx(!S.tasks[m.id]); rows.push(chkRow({ act: "dailydid", data: `data-s="${m.stage}" data-t="${esc(m.id)}"`, on: S.tasks[m.id] === "ok", lock: S.tasks[m.id] === "ok", tx: t(m), tag: (nm1 ? here + " · " : "") + u("tMission"), s: m.stage, cls: "mis" + (nm1 ? " next" : "") })); }
     l.forEach(x => { const n1 = nx(!dn[x.id]); rows.push(chkRow({ act: "mytog", data: `data-i="${esc(x.id)}"`, on: dn[x.id], tx: x.tx, s: x.s || "", del: x.id, tag: n1 ? here : "", cls: n1 ? "next" : "" })); });
     const eve = wf && wirdRevQ(wf) ? 1 : 0, eOk = eve && wirdEveDone() ? 1 : 0;
     const act = activeTiers(), c = myCounts(today()), mOk = m && S.tasks[m.id] === "ok" ? 1 : 0;
-    const tot = c.b + (m ? 1 : 0) + act.length + (wr ? 1 : 0) + eve, done = c.a + mOk + act.filter(a => trHas(a.x.id)).length + (wrOk ? 1 : 0) + eOk;
+    const tot = c.b + (m ? 1 : 0) + act.length + (wr ? 1 : 0) + eve + (kr ? 1 : 0) + (pt ? 1 : 0), done = c.a + mOk + act.filter(a => trHas(a.x.id)).length + (wrOk ? 1 : 0) + eOk + (krOk ? 1 : 0) + (ptOk ? 1 : 0);
     const actNext = nextSet ? null : (act.find(a => !trHas(a.x.id)) || null);
     const allDone = tot && done >= tot ? `<p class="alldone">${esc(u("todayAll"))}</p>` : "";
     return `<section class="sec card my"><div class="dash-h">${wnH(1, "tTodayT")}<b class="m" dir="ltr">${done}/${tot}</b></div>
@@ -4187,8 +4211,8 @@
       <nav class="snav">${pv ? `<a href="${workUrl(pv)}"><span class="m">${esc(u("lower"))}</span><b>${esc(nm(pv))}</b></a>` : "<span></span>"}${nx ? `<a href="${workUrl(nx)}" class="up"><span class="m">${esc(u("higher"))}</span><b>${esc(nm(nx))}</b></a>` : "<span></span>"}</nav>`;
   }
   function stageList() {
-    const sg = suggest().id;
-    return `<section class="sec">${wnH(2, "tStagesT")}<p class="sub">${esc(u("tStagesSub"))}</p>
+    const sg = (ADU() ? wirdFinger() : curFinger()) || suggest().id; // the same finger as the hand's «نعمل عليه الآن»
+    return `<section class="sec"><h2 class="h">${esc(u("tStagesT"))}</h2><p class="sub">${esc(u("tStagesSub"))}</p>
       <div class="stcards">${ORDER.map(k => { const c = stageCount(k);
         return `<div class="stcard${k === sg ? " sug" : ""}" style="--c:${G[k].color}"><div class="stc-h">${symImg(k, "stc-sym")}<div class="grow"><b style="color:${darker(k)}">${esc(nm(k))}</b>${k === sg ? `<span class="ttag">${esc(u("tSuggest"))}</span>` : ""}
           <span class="pfbar"><i style="width:${c.all ? c.ok / c.all * 100 : 0}%;background:${MC(k)}"></i></span></div><span class="m pfc" dir="ltr">${c.ok}/${c.all}</span></div>
@@ -4206,22 +4230,38 @@
     tfTierL: ["تمرين تكرره كل يوم حتى يصير عادة. اضغط حين تفعله اليوم.", "A practice you repeat each day until it becomes a habit. Tap when you have done it today."],
     tfDone: ["أتممت مهام اليوم", "Today's tasks are done"], tfDoneL: ["أحسنت. تابع طريقك من هنا:", "Well done. Carry on from here:"],
     tfNone: ["خطوتك الآن", "Your step now"], tfHand: ["إلى يدي", "To my hand"],
-    tasksSub2: ["شيء واحد في كل مرة. أنجزه، ويظهر لك ما بعده.", "One thing at a time. Do it, and the next one appears."]
+    tasksSub2: ["شيء واحد في كل مرة. أنجزه، ويظهر لك ما بعده.", "One thing at a time. Do it, and the next one appears."],
+    evePlanQ0: ["قلت إنك ستفعل مهمتك اليوم. هل فعلتها؟", "You said you would do your task today. Did you do it?"],
+    whoT: ["عرّفنا بصاحب الملف", "Tell us who is using it"], whoTA: ["كيف نخاطبك؟", "How should we address you?"],
+    whoNote: ["حتى تناسب القصص عمره، ويخاطبه التطبيق كما يليق. يمكن تغييره من الإعدادات.", "So the stories fit the age and the app speaks rightly. You can change it in the settings."],
+    whoNoteA: ["حتى يخاطبك التطبيق بصيغتك. يمكن تغييره من الإعدادات.", "So the app speaks to you rightly. You can change it in the settings."],
+    whoGo: ["تابع", "Continue"],
+    kidStoryK: ["قصة اليوم", "Today's story"], tfReadLK: ["قصة قصيرة، وبعدها أسئلة عنها، ثم مهمة صغيرة في البيت.", "A short story, then a few questions on it, then a small task at home."]
   });
   Object.assign(UF, { tfReadL: "قصة قصيرة تقرئينها في دقائق، وبعدها سؤال واحد.", tfMisL: "افعليها اليوم، ثم ارجعي واضغطي «فعلتها».", tfMyK: "من قائمتك",
     tfMyL: "شيء كتبتِه لنفسك. اضغطي حين تفعلينه.", tfTierL: "تمرين تكررينه كل يوم حتى يصير عادة. اضغطي حين تفعلينه اليوم.", tfDone: "أتممتِ مهام اليوم",
-    tfDoneL: "أحسنتِ. تابعي طريقك من هنا:", tasksSub2: "شيء واحد في كل مرة. أنجزيه، ويظهر لك ما بعده." });
-  ["tfOf", "tfLater", "tfAll", "tfReadGo", "tfReadL", "tfMisL", "tfMyK", "tfMyL", "tfTierL", "tfDone", "tfDoneL", "tfNone", "tfHand", "tasksSub2"].forEach(k => { UA[k] = U[k]; if (UF[k]) UAF[k] = UF[k]; });
+    tfDoneL: "أحسنتِ. تابعي طريقك من هنا:", tasksSub2: "شيء واحد في كل مرة. أنجزيه، ويظهر لك ما بعده.", evePlanQ0: "قلتِ إنك ستفعلين مهمتك اليوم. هل فعلتِها؟", tfReadGo: "اقرئيها الآن", whoGo: "تابعي", whoTA: "كيف نخاطبكِ؟", whoNoteA: "حتى يخاطبكِ التطبيق بصيغتكِ. يمكن تغييره من الإعدادات.", wirdOr: "أو اقرئي قصة أخرى" });
+  ["tfOf", "tfLater", "tfAll", "tfReadGo", "tfReadL", "tfMisL", "tfMyK", "tfMyL", "tfTierL", "tfDone", "tfDoneL", "tfNone", "tfHand", "tasksSub2", "evePlanQ0"].forEach(k => { UA[k] = U[k]; if (UF[k]) UAF[k] = UF[k]; });
   let TF_LATER = [], TF_LAST = "", TF_EVE = false; // TF_EVE: the card shows the evening question, so the list below only names it
   const TFOK = "tazkiya-tf-open", tfOpen = () => { try { return sessionStorage.getItem(TFOK) === "1"; } catch (e) { return false; } };
   function focusItems() {
     const out = [], wf = ADU() ? wirdFinger() : null, wr = wf ? wirdOf(wf) : null, m = todaysMission(), dn = myDoneOn(today());
     if (wr) out.push({ id: "r:" + wr.id, k: "read", done: isToday(S.read[wr.id]), s: wf, r: wr });
+    // children and teens (first-visit audit, 3 Dec 2026): the story of the day on their finger's path, then its home task
+    const kf = ADU() ? null : curFinger(), kr = kf ? kidStory(kf) : null;
+    if (kr) out.push({ id: "r:" + kr.id, k: "read", done: isToday(S.read[kr.id]), s: kf, r: kr, href: `#/read/${kf}/${encodeURIComponent(kr.id)}` });
+    const pt = planTask(); if (pt) out.push({ id: "p:" + pt.tk.id, k: "plan", done: S.tasks[pt.tk.id] === "ok", s: pt.s, tk: pt.tk });
     if (m && C.stages[m.stage]) out.push({ id: "m:" + m.id, k: "mis", done: !!S.tasks[m.id], s: m.stage, m });
     myList().forEach(x => out.push({ id: "y:" + x.id, k: "my", done: !!dn[x.id], s: C.stages[x.s] ? x.s : "", x }));
     activeTiers().forEach(a => out.push({ id: "t:" + a.x.id, k: "tier", done: trHas(a.x.id), s: a.s, a }));
     if (wf && wirdRevQ(wf)) out.push({ id: "e:" + wf, k: "eve", done: wirdEveDone(), s: wf });
     return out;
+  }
+  const kidStory = f => { const rs = pathReadings(f); return rs.find(r => isToday(S.read[r.id])) || rs.find(r => !S.read[r.id]) || null; };
+  function planTask() {
+    const p = planToday(); if (!p) return null;
+    for (const s of ORDER) { const tk = C.stages[s].tasks.find(x => x.id === p.t); if (tk) return { s, tk }; }
+    return null;
   }
   function focusCard() {
     const it = focusItems(), n = it.length, dn = it.filter(x => x.done).length;
@@ -4229,7 +4269,7 @@
     const open = it.filter(x => !x.done).sort((a, b) => TF_LATER.indexOf(a.id) - TF_LATER.indexOf(b.id)), x = open[0];
     const fresh = (x ? x.id : "done") !== TF_LAST; TF_LAST = x ? x.id : "done"; TF_EVE = !!(x && x.k === "eve");
     const dots = n > 1 ? `<div class="tf-dots" aria-hidden="true">${it.map(y => `<i class="${y.done ? "done" : y === x ? "on" : ""}"></i>`).join("")}</div>` : "";
-    const head = (k, s) => `<div class="tf-h">${s ? `<i class="dotc" style="background:${G[s].color}"></i>` : ""}<span class="tf-k">${esc(k)}</span>${n ? `<span class="tf-n" dir="auto">${esc(fmt(u("tfOf"), { a: numL(Math.min(dn + 1, n)), b: numL(n) }))}</span>` : ""}</div>${dots}`;
+    const head = (k, s) => `<div class="tf-h">${s ? `<i class="dotc" style="background:${G[s].color}"></i>` : ""}<span class="tf-k">${esc(k)}</span>${n ? `<span class="tf-n" dir="auto">${esc(fmt(u("tfOf"), { a: numL(Math.max(1, it.indexOf(x) + 1)), b: numL(n) }))}</span>` : ""}</div>${dots}`;
     const later = open.length > 1 ? `<button class="linkbtn tf-later" type="button" data-act="tflater" data-i="${esc(x.id)}">${esc(u("tfLater"))}</button>` : "";
     const wrap = (cls, inner) => `<section class="card tfocus ${cls}${fresh ? " tf-new" : ""}" aria-live="polite">${inner}</section>`;
     if (!x) {
@@ -4237,8 +4277,10 @@
       return wrap("tf-alldone", `${n ? `<p class="tf-ok" aria-hidden="true">✓</p><h2 class="tf-t">${esc(u("tfDone"))}</h2><p class="tf-l">${esc(u("tfDoneL"))}</p>` : `<div class="tf-h"><span class="tf-k">${esc(u("tfNone"))}</span></div>`}
         ${ADU() ? `<a class="btn block" href="#/me">${esc(u("tfHand"))}</a>` : nextCard(k)}`);
     }
-    if (x.k === "read") return wrap("tf-read", `${head(u("wirdK") + " · " + fing(x.s), x.s)}<h2 class="tf-t">${esc(t(x.r.title))}</h2><p class="tf-l">${esc(u("tfReadL"))}</p>
-      <a class="btn block tf-go" href="#/today">${esc(u("tfReadGo"))}</a>${later}`);
+    if (x.k === "read") return wrap("tf-read", `${head(u(x.href ? "kidStoryK" : "wirdK") + " · " + fing(x.s), x.s)}<h2 class="tf-t">${esc(t(x.r.title))}</h2><p class="tf-l">${esc(u(x.href ? "tfReadLK" : "tfReadL"))}</p>
+      <a class="btn block tf-go" href="${x.href || "#/today"}">${esc(u("tfReadGo"))}</a>${later}`);
+    if (x.k === "plan") return wrap("tf-plan", `${head(u("tkT") + " · " + fing(x.s), x.s)}<h2 class="tf-t">${esc(t(x.tk))}</h2><p class="tf-l">${esc(u("tfMisL"))}</p>
+      <button class="btn block tf-go" data-act="tdid" data-s="${x.s}" data-t="${esc(x.tk.id)}">${esc(u("did"))}</button>${later}`);
     if (x.k === "mis") return wrap("tf-mis", `${head(u("tMission") + " · " + fing(x.s), x.s)}<h2 class="tf-t">${esc(t(x.m))}</h2><p class="tf-l">${esc(u("tfMisL"))}</p>
       <button class="btn block tf-go" data-act="dailydid" data-s="${x.s}" data-t="${esc(x.m.id)}">${esc(u("did"))}</button>${later}`);
     if (x.k === "my") return wrap("tf-my", `${head(u("tfMyK"), x.s)}<h2 class="tf-t">${esc(x.x.tx)}</h2><p class="tf-l">${esc(u("tfMyL"))}</p>
@@ -4835,16 +4877,22 @@
         if (grpBusy > Date.now()) break;
         S.edition = g === "adult" ? "adult" : "kids"; S.age = g === "teen" ? "15+" : (S.age === "15+" ? "" : S.age); save(); introIx = 0; FX("tick");
         grpMark(el); grpBusy = Date.now() + 600;
-        setTimeout(() => applyEdition(() => { render(true); introSheet(); }), 450);
+        setTimeout(() => applyEdition(() => { render(true); whoSheet(); }), 450);
         break;
       }
-      case "setage": S.age = S.age === el.dataset.a ? "" : el.dataset.a; save(); FX("tick"); render(true); settingsAgain(); break;
+      case "setage": S.age = S.age === el.dataset.a ? "" : el.dataset.a; save(); FX("tick"); render(true); if (sheetState && sheetState.kind === "who") whoSheet(); else settingsAgain(); break;
       case "setparentg": S.parentG = S.parentG === el.dataset.g ? "" : el.dataset.g; save(); render(true); settingsSheet(); break;
-      case "setgender": S.gender = S.gender === el.dataset.g ? "" : el.dataset.g; save(); FX("tick"); render(true); settingsAgain(); break;
+      case "setgender": S.gender = S.gender === el.dataset.g ? "" : el.dataset.g; save(); FX("tick"); render(true); if (sheetState && sheetState.kind === "who") whoSheet(); else settingsAgain(); break;
       case "recall": {
         const q = ORDER.map(id => (C.stages[id].quiz || []).find(y => y.id === el.dataset.q)).find(Boolean), k = +el.dataset.i;
         if (!q || (S.recall && S.recall.d === today()) || !Number.isInteger(k) || k < 0 || k >= q.options.length) break;
         S.recall = { d: today(), q: q.id, p: k }; save(); FX(k === q.correct ? "ok" : "tick"); render(true); break; // no points: the mix stays as it is
+      }
+      case "whogo": FX("tick"); sheetState = null; introSheet(); break;
+      case "tklater": { // the story's home task stays on «مهام اليوم» for today (first-visit audit, 3 Dec 2026)
+        const tid = el.dataset.t; if (!ID_RE.test(tid || "")) break;
+        const p = planToday(); if (!p || p.t !== tid) { S.plan = { d: today(), t: tid, w: "" }; save(); }
+        FX("tick"); location.hash = ADU() ? "#/" : "#/tasks"; break;
       }
       case "tkwhen": {
         const tid = el.dataset.t, w = el.dataset.w; if (!ID_RE.test(tid || "") || !PLAN_W.includes(w)) break;
