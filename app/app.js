@@ -2388,11 +2388,19 @@
           done.push(key); return;
         }
         const k = KJ[r.kind], list = Array.isArray(st[k]) ? st[k] : [], was = (Array.isArray(cur[k]) ? cur[k] : []).find(e => e.id === r.id);
-        if (snap && sk in snap && (was ? entHash(was) : null) !== snap[sk]) return;
-        if (r.del) st[k] = list.filter(e => e.id !== r.id);
-        else if (isObj(r.data)) {
-          const e = Object.assign({}, r.data, { id: r.id, t: r.t }); if (r.u > r.t) e.u = r.u;
-          st[k] = list.filter(x => x.id !== r.id).concat([e]).sort((a, c) => a.t - c.t);
+        if (!r.del && !isObj(r.data)) return;
+        const row = r.del ? null : Object.assign({}, r.data, { id: r.id, t: r.t });
+        if (snap && sk in snap && (was ? entHash(was) : null) !== snap[sk]) {
+          // The device changed the entry during sync. Record what the server received so the next sync can send that change,
+          // especially when a just-created page was deleted before its first save was acknowledged.
+          if (row) b[key] = entHash(row); else delete b[key];
+          return;
+        }
+        st[k] = list.filter(e => e.id !== r.id);
+        if (row) {
+          if (r.u > r.t) row.u = r.u;
+          st[k].push(row);
+          st[k].sort((a, c) => a.t - c.t);
         }
         done.push(key);
       });
@@ -2452,14 +2460,19 @@
       else ACC.err = true;
     } finally {
       ACC.run = false; syncStore();
-      if (touched || (sheetState && sheetState.kind === "settings")) accRefresh();
+      if (touched || (sheetState && sheetState.kind === "settings")) accRefresh(touched);
       if (ACC.again && SYNC) syncSoon(1500);
     }
   }
   // after sync or a sign-in change: the settings sheet and the current page show the new state (never under someone typing)
-  function accRefresh() {
+  function accRefresh(syncChanged) {
     setBtnFace();
-    if (sheetState && sheetState.kind === "settings") { const y = sheet.scrollTop; settingsSheet(); sheet.scrollTop = y; return; }
+    if (sheetState && sheetState.kind === "settings") {
+      const y = sheet.scrollTop;
+      if (syncChanged) render(true);
+      settingsSheet(); sheet.scrollTop = y;
+      return;
+    }
     if (sheetState && sheetState.kind === "intro" && !S.edition) {
       const account = sheet.querySelector(".ed-account");
       const showGoogle = !ACC.me && !!ACC.google;

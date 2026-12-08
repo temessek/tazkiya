@@ -1505,7 +1505,7 @@ async function ideaFlows(browser, base, content, AV) {
     page.on("pageerror", e => errs.push(e.message));
     const T = Date.now() - 3600000, prof = [{ pid: "p1", name: "Remote", edition: "adult", burn_at: 0, updated: T }];
     await ctx.route("**/api/health", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, env: "test", sign_in: { email: false, google: true }, ai: true }) }));
-    const PIC = "https://lh3.googleusercontent.com/a/test-picture=s96-c"; let picOk = true;
+    const PIC = "https://lh3.googleusercontent.com/a/test-picture=s96-c"; let picOk = true, pulledNote = null;
     await ctx.route("**/api/me", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ account: { email: "family@example.com", google: true, adult_at: null, picture: PIC }, profiles: prof, profile_max: 4 }) }));
     const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
     await ctx.route("https://lh3.googleusercontent.com/**", r => picOk ? r.fulfill({ status: 200, contentType: "image/png", body: PNG }) : r.fulfill({ status: 404, body: "" }));
@@ -1515,7 +1515,8 @@ async function ideaFlows(browser, base, content, AV) {
       const changes = first ? [{ pid: "p1", kind: "blessing", id: "rb1", t: T, u: T, data: { tx: "نعمة من جهاز آخر", src: "hand" } },
         { pid: "p1", kind: "note", id: "rn1", t: T, u: T, data: { d: new Date(T).toISOString().slice(0, 10), tx: "بسم الله الرحمن الرحيم" } },
         { pid: "p1", kind: "state", id: "main", t: T, u: T, data: { s: { v: 1, mix: { zombie: 5, pig: 20, monkey: 30, human: 35, sabiq: 10 }, name: "Remote", edition: "adult", twIntro: true, read: { "x": true } } } }]
-        : (b.changes || []).map(c => Object.assign({}, c));
+        : [...(b.changes || []), ...(pulledNote ? [pulledNote] : [])];
+      pulledNote = null;
       return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ cursor: first ? "1.999" : "2.999", more: false, profiles: prof, changes, rejected: [] }) }); });
     await open(page, "&reset=1&ed=adult", 900);
     await setS(page, "s.twIntro = true; s.name = 'Local'; s.notes = [{ id: 'n1', t: Date.now() - 1000, d, tx: 'صفحة كتبتها هنا' }];");
@@ -1551,14 +1552,59 @@ async function ideaFlows(browser, base, content, AV) {
     ok(!(await has(page, "#setBtn img.gpic")) && await has(page, "#setBtn .av svg"), "acc: when the Google picture cannot load, the drawn face stays");
     const base0 = await page.evaluate(() => JSON.parse(localStorage.getItem("tazkiya-sync") || "{}"));
     ok(base0.email === "family@example.com" && base0.linked === true && base0.cursor === "2.999", "acc: the sync state is kept on the device");
-    // a deleted line goes up as a deletion
+    // Delete through the notebook exactly as a user would, then check the outgoing change.
     const before = syncs.length;
-    await setS(page, "s.notes = [];"); await page.evaluate(() => location.reload()); await page.waitForTimeout(1500);
-    await page.evaluate(() => { location.hash = "#/tadwin"; }); await page.waitForTimeout(300);
-    await page.click("#setBtn"); await page.waitForTimeout(600);
+    await page.click('#tw-nb [data-act="twdel"][data-id="n1"]');
+    await page.click('#sheet [data-act="twdelyes"]');
+    await page.click("#setBtn");
     ok(/حساب الأسرة/.test(await txt(page, "#sheet")) && /family@example\.com/.test(await txt(page, "#sheet")), "acc: settings show the account");
-    await page.click('#sheet [data-act="accsync"]'); await page.waitForTimeout(1200);
+    await page.click('#sheet [data-act="accsync"]');
+    await page.waitForTimeout(1200);
     ok(syncs.slice(before).flatMap(x => x.b.changes || []).some(c => c.kind === "note" && c.id === "n1" && c.del === true), "acc: a line deleted on this device goes up as a deletion");
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(400);
+
+    await page.click("#setBtn");
+    pulledNote = { pid: "p1", kind: "note", id: "rn1", t: T, u: T + 1, data: { d: new Date(T).toISOString().slice(0, 10), tx: "تعديل من جهاز آخر" } };
+    await page.click('#sheet [data-act="accsync"]');
+    await page.waitForFunction(() => (document.getElementById("tw-nb")?.textContent || "").includes("تعديل من جهاز آخر"));
+    await page.keyboard.press("Escape");
+    ok(await page.getByText("تعديل من جهاز آخر", { exact: true }).isVisible(), "acc: closing settings after a manual pull shows the remote edit without reloading");
+
+    const pendingText = "صفحة حُذفت قبل اكتمال حفظها";
+    let unblock;
+    const held = new Promise(resolve => { unblock = resolve; });
+    const delayFirstSave = async r => {
+      const changes = r.request().postDataJSON().changes || [];
+      if (changes.some(c => c.kind === "note" && c.data?.tx === pendingText)) await held;
+      await r.fallback();
+    };
+    await ctx.route("**/api/sync", delayFirstSave);
+    try {
+      await page.fill("#twNote", pendingText);
+      await page.click('[data-act="nbsave"]');
+      await page.click("#setBtn");
+      const pending = page.waitForRequest(r => r.url().endsWith("/api/sync") && (r.postDataJSON().changes || []).some(c => c.kind === "note" && c.data?.tx === pendingText));
+      await page.click('#sheet [data-act="accsync"]');
+      const sentNote = (await pending).postDataJSON().changes.find(c => c.kind === "note" && c.data?.tx === pendingText);
+      await page.keyboard.press("Escape");
+      await page.locator(`#tw-nb [data-act="twdel"][data-id="${sentNote.id}"]`).click();
+      await page.click('#sheet [data-act="twdelyes"]');
+      const received = page.waitForResponse(r => r.url().endsWith("/api/sync") && r.request().postDataJSON().changes?.some(c => c.id === sentNote.id && !c.del));
+      unblock();
+      await received;
+      await page.click("#setBtn");
+      const tombstone = page.waitForRequest(r => r.url().endsWith("/api/sync") && r.postDataJSON().changes?.some(c => c.id === sentNote.id && c.del), { timeout: 10000 });
+      await page.click('#sheet [data-act="accsync"]');
+      await tombstone;
+      await page.keyboard.press("Escape");
+      ok(!(await getS(page)).notes.some(n => n.id === sentNote.id), "acc: deleting an in-flight save stays deleted and sends a tombstone");
+    } finally {
+      unblock();
+      await ctx.unroute("**/api/sync", delayFirstSave);
+    }
+
+    await page.click("#setBtn");
     await page.click('#sheet [data-act="accout"]'); await page.waitForTimeout(800);
     ok(!(await page.evaluate(() => localStorage.getItem("tazkiya-sync"))) && (await getS(page)).bless.length >= 1, "acc: signing out forgets the sync state and keeps everything on the device");
     await page.goto(`${base}?reset=1&n=first#/`); await page.waitForTimeout(1600);
