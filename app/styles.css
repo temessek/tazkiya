@@ -1380,14 +1380,13 @@ section.summit-sec > p.sub { margin: 0 0 12px; color: #6d5214; }
 .acc .acc-priv { display: inline-flex; min-height: 40px; align-items: center; font-size: 12.5px; color: var(--muted); }
 .acc.out .acc-priv { display: flex; justify-content: center; }
 .acc.home { margin-top: 18px; }
-.acc.first { margin: 6px 0 0; }
 .acc-id { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
 .acc-id .acc-g { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); }
 .acc-id b { display: block; } .acc-id bdi { display: block; font-size: 14px; overflow-wrap: anywhere; } .acc-id .m { display: block; font-size: 12.5px; color: var(--muted); }
 .acc-links { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 0; }
 .acc-links .linkbtn { font-size: 12.5px; color: var(--muted); }
-.acc-or { display: flex; align-items: center; gap: 10px; margin: 16px 0 2px; color: var(--muted); font-size: 13.5px; }
-.acc-or::before, .acc-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.ed-account { display: grid; place-items: center; min-height: 44px; margin-top: 6px; }
+.ed-account .gsi { width: auto; min-height: 44px; padding-inline: 18px; font-size: 13.5px; }
 .btn.sm { min-height: 44px; padding: 6px 14px; font-size: 14px; }
 /* the settings sheet */
 .setsheet .sg-h { font-family: var(--ar); font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 4px 6px; }
@@ -1430,14 +1429,14 @@ section.summit-sec > p.sub { margin: 0 0 12px; color: #6d5214; }
 .grpseg { margin-top: 12px; border-radius: 18px; }
 .grpseg button { min-height: 52px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding-block: 5px; line-height: 1.2; }
 .grpseg .gn { font-size: 15px; }
-.grpseg .ga { font-size: 12px; opacity: .8; font-variant-numeric: tabular-nums; }
-.grpseg button.on .ga { opacity: 1; }
+.grpseg .ga { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .grp-help { margin: 8px 2px 0; min-height: 2.6em; font-size: 13.5px; line-height: 1.35; color: var(--muted); text-align: center; }
 .srow .grpseg { margin-top: 6px; }
 .srow .grp-help { min-height: 0; text-align: start; margin-top: 6px; }
 /* first open on short screens: the picture gives way so the age choice stays in view without scrolling */
 @media (max-height: 760px) { .edart img { height: 112px; } }
-@media (max-height: 640px) { .edart { display: none; } .edart + .acc { margin-top: 26px; } .edart ~ .h { margin-block: 4px 2px; font-size: 24px; } .edart ~ .acc-or { margin-block: 6px; } .edart ~ .grpseg { margin-top: 8px; } }
+@media (max-height: 640px) { .edart { display: none; } .edart ~ .h { margin-block: 4px 2px; font-size: 24px; } .edart ~ .grpseg { margin-top: 8px; } }
+.edition-picker .edart img { height: 106px; }
 
 /* profile pictures (24 Nov 2026): the Google picture lies over the drawn face, which shows if it cannot load; the one-tap picker */
 .av { position: relative; }

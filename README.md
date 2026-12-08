@@ -14,7 +14,7 @@
 
 ### الخصوصية
 
-لا خادم للتطبيق ولا حسابات ولا تحليلات. كل التقدم يُحفظ على جهاز المستخدم وحده، ولا يُرسل شيء إلى أي جهة. الصفحات لا تحمّل شيئًا من خارج موقعها، وسياسة أمان المحتوى تمنع ذلك.
+يمكن استخدام التطبيق دون حساب، ويبقى التقدّم والتدوين على الجهاز. يتيح حساب Google الاختياري مزامنتهما على أجهزة الأسرة. تحليل التدوين ميزة اختيارية لصاحب الحساب البالغ، وتتطلب موافقته على إرسال الصفحات إلى OpenAI. يستخدم الموقع أيضًا إحصاءات الزيارات من Cloudflare. [سياسة الخصوصية](https://tazkiya.family/privacy/)
 
 ### البنية
 
@@ -23,7 +23,7 @@
 - `app/assets/`: الرسوم والخطوط والأيقونات المستعملة فعلًا. `app/assets-src/` فيها الخطوط المصدرية وتعليمات توليد الرسوم ونصوصها؛ صور المصدر الكبيرة لم تُرفع إلى المستودع.
 - `app/tests/`: اختبار شامل يمر على كل المسارات باللغتين وبثلاثة أعراض للشاشة، ويتحقق من سلامة المحتوى.
 - `publish/`: أداة بناء النسخة العامة ونشرها.
-- `server/`: الحسابات الاختيارية ومزامنة التدوين (Cloudflare Pages Functions وD1 وWorkers AI). قيد التجربة على نسخة معاينة، ولم يُربط بالتطبيق المنشور بعد. اختباراته: `npm test` من داخل `server/`.
+- `server/`: الحسابات الاختيارية ومزامنة التدوين وتحليل دفاتر الكبار عبر Cloudflare Pages Functions وD1 وOpenAI. شغّل `npm test` من داخل `server/` للاختبار المحلي.
 
 ### التشغيل محليًا
 
@@ -47,7 +47,8 @@ node tests/smoke.mjs --no-shots
 
 ```
 python publish/build_public.py
-npx wrangler@4 pages deploy public-dist --project-name tazkiya --branch main --commit-dirty=true
+cd server
+npm run deploy:production
 ```
 
 أداة البناء تنسخ ما يحمّله التطبيق فقط، وتصغّر الملفات، وتكتب ترويسات الأمان، وتوقف البناء إن وجدت مسارًا محليًا أو بريدًا أو بيانات وصفية في الصور. ارفع اسم الذاكرة المؤقتة `CACHE` في `app/sw.js` مع كل نشر.
@@ -81,7 +82,7 @@ Tazkiya is a bilingual Arabic and English web app that walks a child, and an adu
 
 ### Privacy
 
-There is no server, no account and no analytics. All progress stays on the user's own device and nothing is sent anywhere. Pages load nothing from outside their own origin, and the content security policy enforces that.
+You can use the app without an account and keep your progress and journal on your device. An optional Google account syncs them across family devices. Journal analysis is optional for adult account holders and requires consent to send pages to OpenAI. The site also uses Cloudflare Web Analytics. [Privacy policy](https://tazkiya.family/privacy/#en)
 
 ### Structure
 
@@ -90,7 +91,7 @@ There is no server, no account and no analytics. All progress stays on the user'
 - `app/assets/`: the illustrations, fonts and icons the app actually loads. `app/assets-src/` holds source fonts and the briefs and scripts used to make the illustrations; the large source images are not in the repository.
 - `app/tests/`: an end-to-end smoke test over every route in both languages at three screen widths, plus a content contract check.
 - `publish/`: the public build and deploy tooling.
-- `server/`: optional accounts and journal sync (Cloudflare Pages Functions, D1, Workers AI). Being tested on a preview deployment; the published app does not use it yet. Tests: `npm test` from inside `server/`.
+- `server/`: optional accounts, journal sync, and adult journal analysis via Cloudflare Pages Functions, D1, and OpenAI. Run `npm test` from `server/` for local tests.
 
 ### Run locally
 
@@ -114,7 +115,8 @@ It needs Playwright and an installed Chromium (`npx playwright install chromium`
 
 ```
 python publish/build_public.py
-npx wrangler@4 pages deploy public-dist --project-name tazkiya --branch main --commit-dirty=true
+cd server
+npm run deploy:production
 ```
 
 The build copies only what the app loads, minifies it, writes the security headers, and stops if it finds a local path, an email address or image metadata. Bump the `CACHE` name in `app/sw.js` with every deploy.

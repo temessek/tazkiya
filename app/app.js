@@ -150,7 +150,7 @@
     dashToday: ["يومي", "My day"], dashWeek: ["آخر سبعة أيام", "The last seven days"], dashStreak: ["أيامك على الطريق هذا الشهر: {n}", "Your days on the path this month: {n}"],
     dashMission: ["مهمة مرحلتك", "Your stage's task"], dashReads: ["قراءات اليوم", "Readings today"], dashAns: ["إجابات اليوم", "Answers today"], dashGo: ["إلى المهام", "To tasks"],
     statMy: ["مهمة يومية تمّت", "daily tasks done"], statDays: ["يوم نشاط", "active days"],
-    meT: ["يدي", "My hand"], meSub: ["سلوكياتك الآن. ترتقي بالفهم والعمل والتطبيق.", "Your behaviours right now. You rise through understanding, work and practice."], toWork: ["إلى العمل: أنجز مهام هذه المرحلة", "To work: do this stage's tasks"], learnStage: ["افهم وتعلّم: كيف تزكّي نفسك في هذه المرحلة", "Understand and learn: purifying yourself at this stage"], tLearn: ["تعلّم", "Learn"], readStage: ["اقرأ عن المرحلة", "Read about this stage"], tToday: ["اليوم", "Today"], tTodayT: ["مهام اليوم", "Today's tasks"], tMission: ["مهمة مرحلتك", "Your stage's task"], tStages: ["مهام المراحل", "Tasks by stage"], tMore: ["اقتراحات وربط بإصبع", "Suggestions and linking to a finger"], tSteps: ["مهام لكل سمة", "Tasks for each trait"], readOk: ["✓ سُجّلت قراءتك", "✓ Your reading is recorded"], readWait: ["تُسجَّل القراءة حين تصل إلى آخرها وتقرؤها على مهل.", "The reading is recorded once you reach the end, reading at a steady pace."], readSaved: ["سُجّلت القراءة", "Reading recorded"], recT: ["سجلّ التقدم", "Progress record"], recSub: ["ما قرأته وما أجبت عنه وما أنجزته، بتاريخه، محفوظًا على هذا الجهاز.", "What you read, answered and did, with dates, saved on this device."], recSubShort: ["ما قُرئ وما أُجيب وما أُنجز، بتاريخه", "What was read, answered and done, with dates"], recDays: ["أيام الحضور", "Days present"], recStreak: ["أيامك على الطريق هذا الشهر", "Your days on the path this month"], recSince: ["البداية", "Started"], recReads: ["قصص قُرئت", "Stories read"], recChaps: ["فصول كتب قُرئت", "Book chapters read"], recAns: ["أسئلة أُجيب عنها", "Questions answered"], recRight: ["صحيحة من أول مرة", "Right first time"], recTasks: ["مهام منجزة", "Tasks done"], recNotRead: ["لم تُقرأ بعد", "Not read yet"], recMin: ["{n} د", "{n} min"], recSec: ["أقل من دقيقة", "under a minute"], recQuiz: ["الاختبار: أُجيب عن {a} من {b}، منها {c} صحيحة من أول مرة.", "Quiz: {a} of {b} answered, {c} right first time."], recLast14: ["آخر أسبوعين", "Last two weeks"], recOpen: ["سجلّ التقدم المفصّل", "Detailed progress record"], recNone: ["لا شيء بعد", "Nothing yet"], bkT: ["حفظ البيانات", "Keeping your data"], bkPersistOk: ["محفوظة على هذا الجهاز، والمتصفح لن يحذفها من تلقاء نفسه.", "Saved on this device; the browser will not clear it on its own."], bkPersistNo: ["محفوظة على هذا الجهاز، لكن المتصفح قد يحذفها إن امتلأت ذاكرته أو مُسحت بيانات المواقع. ثبّت التطبيق، واحفظ نسخة احتياطية من حين لآخر.", "Saved on this device, but the browser may clear it if storage fills up or site data is cleared. Install the app and save a backup now and then."], bkExport: ["احفظ نسخة احتياطية", "Save a backup"], bkImport: ["استعد من نسخة", "Restore a backup"], bkLast: ["آخر نسخة احتياطية: {d}", "Last backup: {d}"], bkNever: ["لم تُحفظ نسخة احتياطية بعد.", "No backup saved yet."], bkAsk: ["ستحلّ النسخة المختارة محل كل البيانات الحالية على هذا الجهاز. أنكمل؟", "The chosen backup will replace all current data on this device. Continue?"], bkYes: ["نعم، استعد النسخة", "Yes, restore it"], bkBad: ["هذا الملف ليس نسخة احتياطية من تزكية", "This file is not a Tazkiya backup"], bkSaved: ["حُفظ ملف النسخة الاحتياطية", "Backup file saved"], presT: ["حضورك اليوم", "Your presence today"], presOk: ["✓ حضرت اليوم", "✓ You showed up today"], presNo: ["ما زال اليوم أمامك: قصة قصيرة، أو مهمة صغيرة.", "Today is still ahead of you: a short story, or a small task."], presStart: ["ابدأ تحديًا من مهام المراحل", "Start a challenge from the stage tasks"], trToday: ["أنجزتها اليوم", "Done today"], trDoneToday: ["✓ اليوم", "✓ Today"], trOf: ["{n} من 7 أيام", "{n} of 7 days"], trDayN: ["اليوم {n} من 7. أحسنت", "Day {n} of 7. Well done"], trWeekDone: ["أتممت سبعة أيام، وفُتحت العادة الثابتة", "Seven days done: the lasting habit is open"], trHabitMeta: ["متتالية: {s} · كل الأيام: {a}", "In a row: {s} · All days: {a}"], trHabitDay: ["فعلتها اليوم. متتالية: {s}", "Done today. In a row: {s}"], trActive: ["تحدياتي الجارية", "My running challenges"], trActiveSub: ["تحدي الأيام السبعة والعادات الثابتة. علّم ما فعلته اليوم.", "Seven-day challenges and lasting habits. Mark what you did today."], trNone: ["حين تنجز «الخطوة الأولى» لسمة في مهام المراحل، يظهر تحديها هنا كل يوم.", "When you finish a trait's first step in the stage tasks, its challenge shows up here every day."], stepLearn: ["افهم السمات", "Understand the traits"], stepRead: ["اقرأ القصص", "Read the stories"], stepQuiz: ["اختبر فهمك", "Check your understanding"], stepWork: ["إلى العمل", "To work"], secLearn: ["افهم: سمات هذه المرحلة", "Understand: this stage's traits"], secRead: ["اقرأ: قصص هذه المرحلة", "Read: this stage's stories"], readSub: ["كتب بفصول تُقرأ على أيام، وقصص قصيرة تُقرأ في دقائق. في آخر كل قصة أسئلة عنها.", "Chapter books to read over several days, and short stories that take a few minutes. Each story ends with questions about it."], booksH: ["كتب بفصول", "Chapter books"], storiesH: ["قصص قصيرة", "Short stories"], allBooks: ["كل كتب المكتبة ({n})", "The whole library ({n})"], quizSub: ["أسئلة من قصص هذه المرحلة وسماتها، تراجع بها ما فهمت.", "Questions from this stage's stories and traits, to review what you understood."], nTraits: ["{n} سمات", "{n} traits"], nTraits2: ["سمتان", "2 traits"], oneBook: ["كتاب واحد", "1 book"], nBooks: ["{n} كتب", "{n} books"], toTrait: ["إلى مهام هذه السمة", "To this trait's tasks"], obsT: ["علامات لاحظتها اليوم", "Signs I noticed today"], tiersSub: ["لكل سمة ثلاث درجات: خطوة أولى، ثم سبعة أيام، ثم عادة ثابتة. تُفتح كل درجة بعد إنجاز التي قبلها.", "Each trait has three levels: a first step, then seven days, then a lasting habit. Each level opens once the one before it is done."], tierStep: ["خطوة أولى", "First step"], tierWeek: ["سبعة أيام", "Seven days"], tierHabit: ["عادة ثابتة", "Lasting habit"], signsOfNm: ["سمات {s}", "Signs of {s}"], tQuiz: ["اختبر فهمك", "Check your understanding"], tStageTasks: ["مهام عامة", "General tasks"], tDone: ["{a} من {b}", "{a} of {b}"], pwaInstall: ["ثبّت التطبيق على جهازك", "Install the app on this device"], pwaHow: ["للتثبيت: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", "To install: open the browser menu and choose \"Install app\" or \"Add to Home Screen\"."], pwaT: ["التطبيق على جهازك", "The app on your device"],
+    meT: ["يدي", "My hand"], meSub: ["هذه نسب للتقدّم داخل التطبيق. تبدأ بالقيم نفسها للجميع، وتتغيّر مع الإجابات والمهام.", "These percentages track progress in the app. Everyone starts with the same values. Answers and tasks change them."], toWork: ["إلى العمل: أنجز مهام هذه المرحلة", "To work: do this stage's tasks"], learnStage: ["افهم وتعلّم: كيف تزكّي نفسك في هذه المرحلة", "Understand and learn: purifying yourself at this stage"], tLearn: ["تعلّم", "Learn"], readStage: ["اقرأ عن المرحلة", "Read about this stage"], tToday: ["اليوم", "Today"], tTodayT: ["مهام اليوم", "Today's tasks"], tMission: ["مهمة مرحلتك", "Your stage's task"], tStages: ["مهام المراحل", "Tasks by stage"], tMore: ["اقتراحات وربط بإصبع", "Suggestions and linking to a finger"], tSteps: ["مهام لكل سمة", "Tasks for each trait"], readOk: ["✓ سُجّلت قراءتك", "✓ Your reading is recorded"], readWait: ["تُسجَّل القراءة حين تصل إلى آخرها وتقرؤها على مهل.", "The reading is recorded once you reach the end, reading at a steady pace."], readSaved: ["سُجّلت القراءة", "Reading recorded"], recT: ["سجلّ التقدم", "Progress record"], recSub: ["ما قرأته وما أجبت عنه وما أنجزته، بتاريخه، محفوظًا على هذا الجهاز.", "What you read, answered and did, with dates, saved on this device."], recSubShort: ["ما قُرئ وما أُجيب وما أُنجز، بتاريخه", "What was read, answered and done, with dates"], recDays: ["أيام الحضور", "Days present"], recStreak: ["أيامك على الطريق هذا الشهر", "Your days on the path this month"], recSince: ["البداية", "Started"], recReads: ["قصص قُرئت", "Stories read"], recChaps: ["فصول كتب قُرئت", "Book chapters read"], recAns: ["أسئلة أُجيب عنها", "Questions answered"], recRight: ["صحيحة من أول مرة", "Right first time"], recTasks: ["مهام منجزة", "Tasks done"], recNotRead: ["لم تُقرأ بعد", "Not read yet"], recMin: ["{n} د", "{n} min"], recSec: ["أقل من دقيقة", "under a minute"], recQuiz: ["الاختبار: أُجيب عن {a} من {b}، منها {c} صحيحة من أول مرة.", "Quiz: {a} of {b} answered, {c} right first time."], recLast14: ["آخر أسبوعين", "Last two weeks"], recOpen: ["سجلّ التقدم المفصّل", "Detailed progress record"], recNone: ["لا شيء بعد", "Nothing yet"], bkT: ["حفظ البيانات", "Keeping your data"], bkPersistOk: ["محفوظة على هذا الجهاز، والمتصفح لن يحذفها من تلقاء نفسه.", "Saved on this device; the browser will not clear it on its own."], bkPersistNo: ["محفوظة على هذا الجهاز، لكن المتصفح قد يحذفها إن امتلأت ذاكرته أو مُسحت بيانات المواقع. ثبّت التطبيق، واحفظ نسخة احتياطية من حين لآخر.", "Saved on this device, but the browser may clear it if storage fills up or site data is cleared. Install the app and save a backup now and then."], bkExport: ["احفظ نسخة احتياطية", "Save a backup"], bkImport: ["استعد من نسخة", "Restore a backup"], bkLast: ["آخر نسخة احتياطية: {d}", "Last backup: {d}"], bkNever: ["لم تُحفظ نسخة احتياطية بعد.", "No backup saved yet."], bkAsk: ["ستحلّ النسخة المختارة محل كل البيانات الحالية على هذا الجهاز. أنكمل؟", "The chosen backup will replace all current data on this device. Continue?"], bkYes: ["نعم، استعد النسخة", "Yes, restore it"], bkBad: ["هذا الملف ليس نسخة احتياطية من تزكية", "This file is not a Tazkiya backup"], bkSaved: ["حُفظ ملف النسخة الاحتياطية", "Backup file saved"], presT: ["حضورك اليوم", "Your presence today"], presOk: ["✓ حضرت اليوم", "✓ You showed up today"], presNo: ["ما زال اليوم أمامك: قصة قصيرة، أو مهمة صغيرة.", "Today is still ahead of you: a short story, or a small task."], presStart: ["ابدأ تحديًا من مهام المراحل", "Start a challenge from the stage tasks"], trToday: ["أنجزتها اليوم", "Done today"], trDoneToday: ["✓ اليوم", "✓ Today"], trOf: ["{n} من 7 أيام", "{n} of 7 days"], trDayN: ["اليوم {n} من 7. أحسنت", "Day {n} of 7. Well done"], trWeekDone: ["أتممت سبعة أيام، وفُتحت العادة الثابتة", "Seven days done: the lasting habit is open"], trHabitMeta: ["متتالية: {s} · كل الأيام: {a}", "In a row: {s} · All days: {a}"], trHabitDay: ["فعلتها اليوم. متتالية: {s}", "Done today. In a row: {s}"], trActive: ["تحدياتي الجارية", "My running challenges"], trActiveSub: ["تحدي الأيام السبعة والعادات الثابتة. علّم ما فعلته اليوم.", "Seven-day challenges and lasting habits. Mark what you did today."], trNone: ["حين تنجز «الخطوة الأولى» لسمة في مهام المراحل، يظهر تحديها هنا كل يوم.", "When you finish a trait's first step in the stage tasks, its challenge shows up here every day."], stepLearn: ["افهم السمات", "Understand the traits"], stepRead: ["اقرأ القصص", "Read the stories"], stepQuiz: ["اختبر فهمك", "Check your understanding"], stepWork: ["إلى العمل", "To work"], secLearn: ["افهم: سمات هذه المرحلة", "Understand: this stage's traits"], secRead: ["اقرأ: قصص هذه المرحلة", "Read: this stage's stories"], readSub: ["كتب بفصول تُقرأ على أيام، وقصص قصيرة تُقرأ في دقائق. في آخر كل قصة أسئلة عنها.", "Chapter books to read over several days, and short stories that take a few minutes. Each story ends with questions about it."], booksH: ["كتب بفصول", "Chapter books"], storiesH: ["قصص قصيرة", "Short stories"], allBooks: ["كل كتب المكتبة ({n})", "The whole library ({n})"], quizSub: ["أسئلة من قصص هذه المرحلة وسماتها، تراجع بها ما فهمت.", "Questions from this stage's stories and traits, to review what you understood."], nTraits: ["{n} سمات", "{n} traits"], nTraits2: ["سمتان", "2 traits"], oneBook: ["كتاب واحد", "1 book"], nBooks: ["{n} كتب", "{n} books"], toTrait: ["إلى مهام هذه السمة", "To this trait's tasks"], obsT: ["علامات لاحظتها اليوم", "Signs I noticed today"], tiersSub: ["لكل سمة ثلاث درجات: خطوة أولى، ثم سبعة أيام، ثم عادة ثابتة. تُفتح كل درجة بعد إنجاز التي قبلها.", "Each trait has three levels: a first step, then seven days, then a lasting habit. Each level opens once the one before it is done."], tierStep: ["خطوة أولى", "First step"], tierWeek: ["سبعة أيام", "Seven days"], tierHabit: ["عادة ثابتة", "Lasting habit"], signsOfNm: ["سمات {s}", "Signs of {s}"], tQuiz: ["اختبر فهمك", "Check your understanding"], tStageTasks: ["مهام عامة", "General tasks"], tDone: ["{a} من {b}", "{a} of {b}"], pwaInstall: ["ثبّت التطبيق على جهازك", "Install the app on this device"], pwaHow: ["للتثبيت: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", "To install: open the browser menu and choose \"Install app\" or \"Add to Home Screen\"."], pwaT: ["التطبيق على جهازك", "The app on your device"],
     statRead: ["قراءة", "readings"], statRight: ["إجابة صحيحة", "right answers"], statTasks: ["مهمة مؤكدة", "tasks confirmed"],
     hist: ["آخر التغييرات", "Recent changes"], histEmpty: ["لا تغييرات بعد.", "No changes yet."],
     rulesT: ["كيف يتغير المزيج", "How the mix changes"],
@@ -430,7 +430,7 @@
     s.notes = uniqIds(notes); s.bless = uniqIds(bless.slice(-TW_MAX)); s.chal = uniqIds(chal.slice(-TW_MAX)); s.khabia = uniqIds(khabia.slice(-TW_MAX)); s.twV = 2;
     { const dr = noteTx(o.twDraft); if (dr) s.twDraft = dr; }
     if (typeof o.twIntro === "boolean") s.twIntro = o.twIntro;
-    { const a = ts(o.aiOn); if (a) s.aiOn = a; } // the adult's consent to the journal analysis, with its time
+    { const a = ts(o.aiOn); if (a && o.aiConsent === 1) { s.aiOn = a; s.aiConsent = 1; } } // consent expressly covers earlier pages
     { const ids = new Set(s.notes.map(e => e.id)); const sn = (Array.isArray(o.aiSeen) ? o.aiSeen : []).filter(x => typeof x === "string" && ids.has(x)); if (sn.length) s.aiSeen = [...new Set(sn)].slice(-NOTE_MAX); } // pages the analysis has read
     if (num(o.burnY, 1300, 1800) !== undefined) s.burnY = Math.round(num(o.burnY, 1300, 1800));
     Object.keys(s).forEach(k => { if (s[k] === undefined || s[k] === null) delete s[k]; });
@@ -491,7 +491,7 @@
   function switchProfile(id, after) {
     if (!P.list.includes(id) || id === P.active) return;
     save(); const par = S.parent, lang = S.lang; P.active = id; saveProfiles();
-    S = loadOf(id); S.parent = par; S.lang = lang; RS = null; WDRAFT = null; QZ = null; homeSel = null; homeDeg = -1; TWD = null; TWE = null; TWX = null; TW_LAST = ""; AIQ = null; clearTimeout(BURN_T); BURN = null; save();
+    S = loadOf(id); S.parent = par; S.lang = lang; RS = null; WDRAFT = null; QZ = null; homeSel = null; homeDeg = -1; TWD = null; TWE = null; TWX = null; TW_LAST = ""; aiStopRequests(); clearTimeout(BURN_T); BURN = null; save();
     applyEdition(() => { render(true); if (after) after(); else if (sheetState && sheetState.kind === "settings") settingsSheet(); setTimeout(sawCheck, 450); });
   }
   let S = load();
@@ -576,13 +576,13 @@
 
   /* ---------- helpers ---------- */
   const L = () => S.lang;
-  const UF = { "signLeadTeen": "انظري إلى إصبعك، واقرئي:", "agNote": "اختاري الفئة، فيتغير المحتوى لهذا الملف ويبقى سجلّه محفوظًا.", "chGate": "هذا الفصل يُفتح بعد أن تقرئي الفصل {n}. القصة تُقرأ من أولها بالترتيب.", "pgGate": "هذه الصفحة تُفتح بعد أن تقرئي الصفحة {n}. القصة تُقرأ من أولها بالترتيب.", "readWait": "تُسجَّل القراءة حين تصلين إلى آخرها وتقرئينها على مهل.", "recSub": "ما قرأتِه وما أجبتِ عنه وما أنجزتِه، بتاريخه، محفوظًا على هذا الجهاز.", "bkPersistNo": "محفوظة على هذا الجهاز، لكن المتصفح قد يحذفها إن امتلأت ذاكرته أو مُسحت بيانات المواقع. ثبّتي التطبيق، واحفظي نسخة احتياطية من حين لآخر.", "bkExport": "احفظي نسخة احتياطية", "bkImport": "استعيدي من نسخة", "bkYes": "نعم، استعيدي النسخة", "presOk": "✓ حضرتِ اليوم", "presNo": "ما زال اليوم أمامكِ: قصة قصيرة، أو مهمة صغيرة.", "presStart": "ابدئي تحديًا من مهام المراحل", "trWeekDone": "أتممتِ سبعة أيام، وفُتحت العادة الثابتة", "trActiveSub": "تحدي الأيام السبعة والعادات الثابتة. علّمي ما فعلتِه اليوم.", "trNone": "حين تنجزين «الخطوة الأولى» لسمة في مهام المراحل، يظهر تحديها هنا كل يوم.", "quizSub": "أسئلة من قصص هذه المرحلة وسماتها، تراجعين بها ما فهمتِ.", "signsSub": "علامات تظهر في اليوم. اضغطي «لاحظتها اليوم» على ما رأيتِه في نفسك.", "badgesSub": "يُطبع ختم كلما فعلتِ شيئًا بنفسكِ، مثل أول مهمة، أو أول مرة رآكِ أحد أهلكِ تفعلين خيرًا. وتحت كل ختم ما فعلتِه ومتى.", "helloSub": "تبدئين من الخنصر وتصعدين إلى الإبهام، وفي كل عُقلة سمة تتعرّفين عليها.", "tourEndSub": "ابدئي من الإصبع الذي تجدين نفسكِ عنده اليوم، واصعدي منه خطوة.", "abPlat1": "تزكية منصة عون شخصي في الأخلاق والقيم. تقرئين فيها قصة عن الصبر مثلًا، أو آية أو حديثًا فيه، ثم تجرّبينه في يومكِ بمهمة صغيرة، فيتحرك المزيج على يدكِ إصبعًا بعد إصبع.", "stageTasksSub": "مهام لكل إصبع، وكل مهمة تنجزينها ترفع المزيج.", "wkBook": "أنهت كتاب «{b}»", "storyQ": "إلى الخطوة والسؤال على يدكِ", "readFirst": "اقرئي", "tourTouch": "المسي {f}", "tourTry": "جرّبي: {f}", "tourLight": "وفوق الإبهام نور. المسيه", "tourSkip": "تخطَّي الجولة", "tourAgain": "أعيدي الجولة الأولى", "bookProgP": "قرأتِ {a} من {b} صفحات", "bookProg": "قرأتِ {a} من {b} فصول", "bookStart": "ابدئي القراءة", "bookCont": "تابعي القراءة", "bookAgain": "اقرئي من جديد", "climbDeg": "صعدتِ في {f}", "climbStep": "خطوة إلى أعلى، نحو {s}", "hint": "اضغطي على كل إصبع لتعرفي رمزيته وأين أنتِ منه", "yourShare": "نصيبكِ منها الآن", "startQuiz": "ابدئي الاختبار", "continue": "تابعي من هنا", "toQuiz": "اختبري فهمكِ", "sit": "ماذا تفعلين؟", "right": "أحسنتِ", "again": "أعيدي الاختبار", "already": "أجبتِ عنه من قبل، فلا يتغير المزيج.", "selfQ": "أي إصبع ظهر فيكِ أكثر اليوم؟", "selfSaved": "سُجّل تقييمكِ لليوم", "meSub": "سلوكياتكِ الآن. ترتقين بالفهم والعمل والتطبيق.", "toWork": "إلى العمل: أنجزي مهام هذه المرحلة", "learnStage": "افهمي وتعلّمي: كيف تزكّين نفسك في هذه المرحلة", "tQuiz": "اختبري فهمكِ", "pwaHow": "للتثبيت: افتحي قائمة المتصفح واختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", "confirmed": "أنجزتِها", "welcomeBack": "أهلًا بعودتكِ يا {n}", "scSub": "أجيبي بصدق، فهذا لكِ وحدكِ ولا يغيّر المزيج.", "pickFinger": "اختاري إصبعًا", "aloud": "اقرئيها بصوت عالٍ", "rightSub": "اضغطي على إصبع لتقرئي عن درجته.", "readVirtue": "اقرئي عنها", "sabiqShare": "نصيبكِ من السبق بالخيرات", "introT": "يدكِ سلّم", "intro3": "تصعدين بالقراءة والاختبار والمهام.", "ttsPlay": "استمعي", "ttsGo": "تابعي الاستماع", "ttsVerse": "اقرئي الآية بنفسكِ، ثم تابعي الاستماع", "instT": "ثبّتي تزكية على شاشتك", "ios1": "اضغطي زر المشاركة {i} في سفاري: أسفل الشاشة على آيفون، وأعلاها على آيباد.", "ios2": "مرّري القائمة واختاري «إضافة إلى الشاشة الرئيسية». إن لم تجديه فاضغطي «عرض المزيد».", "ios3": "اضغطي «إضافة»، ثم افتحي تزكية من أيقونتها.", "iosNote": "على آيفون للتطبيق المثبّت تخزين منفصل عن سفاري. إن كان لكِ تقدّم في سفاري فاحفظي نسخة احتياطية هنا، ثم استعيديها داخل التطبيق المثبّت.", "iosOther": "إن لم يظهر الخيار في متصفح آخر، فافتحي الرابط في سفاري.", "storeFull": "ذاكرة المتصفح ممتلئة، فلم يُحفظ آخر تغيير. احفظي نسخة احتياطية الآن، ثم أفرغي مساحة على الجهاز.", "linkFull": "على هذا الجهاز أربعة ملفات، وهي الحد. احذفي ملفًا من الإعدادات، ثم افتحي الرابط من جديد.", "helloA": "أهلًا بكِ", "welcomeBackA": "أهلًا بعودتكِ", "doorLearn": "افهمي وتعلّمي", "doorLearnSub": "كيف تزكّين نفسك في هذه المرحلة", "doorWorkSub": "أنجزي مهام هذه المرحلة", "startHere": "ابدئي هنا", "wReview": "راجعي نفسك اليوم", "tasksSub": "ابدئي بمهام اليوم، ثم ادخلي مرحلة من بابيها.", "todayAll": "✓ أتممتِ مهام اليوم. تابعي في المرحلة المقترحة لكِ.", "nxGoRead": "اقرئي القصة", "nxGoAsk": "أجيبي عن السؤال", "nxGoTask": "اعرفي مهمتكِ", "nxAllDone": "قطعتِ طرق يدكِ كلها", "pathH": "طريقكِ في {f}", "pathSub": "قصة، ثم سؤالها، ثم مهمة في البيت. ما قطعتِه عليه علامة، والمضيئة خطوتكِ الآن.", "stDone": "قطعتِها", "stNow": "أنتِ هنا", "tkT": "مهمتكِ في البيت", "tkNote": "افعليها في يومكِ، ثم ارجعي إليها واضغطي «فعلتها».", "nxT": "خطوتكِ التالية", "fWeek": "إصبعكِ هذا الأسبوع:", "toNext": "إلى خطوتكِ التالية", "bkListen": "استمعي إلى القصة", "bkListenQ": "استمعي إلى السؤال", "bkPause": "أوقفي", "bkRetry": "ارجعي إلى القصة، ثم جرّبي مرة أخرى.", "bkFromStart": "اقرئيها من أولها" };
+  const UF = { "signLeadTeen": "انظري إلى إصبعك، واقرئي:", "agNote": "اختاري الفئة، فيتغير المحتوى لهذا الملف ويبقى سجلّه محفوظًا.", "chGate": "هذا الفصل يُفتح بعد أن تقرئي الفصل {n}. القصة تُقرأ من أولها بالترتيب.", "pgGate": "هذه الصفحة تُفتح بعد أن تقرئي الصفحة {n}. القصة تُقرأ من أولها بالترتيب.", "readWait": "تُسجَّل القراءة حين تصلين إلى آخرها وتقرئينها على مهل.", "recSub": "ما قرأتِه وما أجبتِ عنه وما أنجزتِه، بتاريخه، محفوظًا على هذا الجهاز.", "bkPersistNo": "محفوظة على هذا الجهاز، لكن المتصفح قد يحذفها إن امتلأت ذاكرته أو مُسحت بيانات المواقع. ثبّتي التطبيق، واحفظي نسخة احتياطية من حين لآخر.", "bkExport": "احفظي نسخة احتياطية", "bkImport": "استعيدي من نسخة", "bkYes": "نعم، استعيدي النسخة", "presOk": "✓ حضرتِ اليوم", "presNo": "ما زال اليوم أمامكِ: قصة قصيرة، أو مهمة صغيرة.", "presStart": "ابدئي تحديًا من مهام المراحل", "trWeekDone": "أتممتِ سبعة أيام، وفُتحت العادة الثابتة", "trActiveSub": "تحدي الأيام السبعة والعادات الثابتة. علّمي ما فعلتِه اليوم.", "trNone": "حين تنجزين «الخطوة الأولى» لسمة في مهام المراحل، يظهر تحديها هنا كل يوم.", "quizSub": "أسئلة من قصص هذه المرحلة وسماتها، تراجعين بها ما فهمتِ.", "signsSub": "علامات تظهر في اليوم. اضغطي «لاحظتها اليوم» على ما رأيتِه في نفسك.", "badgesSub": "يُطبع ختم كلما فعلتِ شيئًا بنفسكِ، مثل أول مهمة، أو أول مرة رآكِ أحد أهلكِ تفعلين خيرًا. وتحت كل ختم ما فعلتِه ومتى.", "helloSub": "تبدئين من الخنصر وتصعدين إلى الإبهام، وفي كل عُقلة سمة تتعرّفين عليها.", "tourEndSub": "ابدئي من الإصبع الذي تجدين نفسكِ عنده اليوم، واصعدي منه خطوة.", "abPlat1": "تزكية منصة عون شخصي في الأخلاق والقيم. تقرئين فيها قصة عن الصبر مثلًا، أو آية أو حديثًا فيه، ثم تجرّبينه في يومكِ بمهمة صغيرة، فيتحرك المزيج على يدكِ إصبعًا بعد إصبع.", "stageTasksSub": "مهام لكل إصبع، وكل مهمة تنجزينها ترفع المزيج.", "wkBook": "أنهت كتاب «{b}»", "storyQ": "إلى الخطوة والسؤال على يدكِ", "readFirst": "اقرئي", "tourTouch": "المسي {f}", "tourTry": "جرّبي: {f}", "tourLight": "وفوق الإبهام نور. المسيه", "tourSkip": "تخطَّي الجولة", "tourAgain": "أعيدي الجولة الأولى", "bookProgP": "قرأتِ {a} من {b} صفحات", "bookProg": "قرأتِ {a} من {b} فصول", "bookStart": "ابدئي القراءة", "bookCont": "تابعي القراءة", "bookAgain": "اقرئي من جديد", "climbDeg": "صعدتِ في {f}", "climbStep": "خطوة إلى أعلى، نحو {s}", "hint": "اضغطي على كل إصبع لتعرفي رمزيته وأين أنتِ منه", "yourShare": "نصيبكِ منها الآن", "startQuiz": "ابدئي الاختبار", "continue": "تابعي من هنا", "toQuiz": "اختبري فهمكِ", "sit": "ماذا تفعلين؟", "right": "أحسنتِ", "again": "أعيدي الاختبار", "already": "أجبتِ عنه من قبل، فلا يتغير المزيج.", "selfQ": "أي إصبع ظهر فيكِ أكثر اليوم؟", "selfSaved": "سُجّل تقييمكِ لليوم", "toWork": "إلى العمل: أنجزي مهام هذه المرحلة", "learnStage": "افهمي وتعلّمي: كيف تزكّين نفسك في هذه المرحلة", "tQuiz": "اختبري فهمكِ", "pwaHow": "للتثبيت: افتحي قائمة المتصفح واختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", "confirmed": "أنجزتِها", "welcomeBack": "أهلًا بعودتكِ يا {n}", "scSub": "أجيبي بصدق، فهذا لكِ وحدكِ ولا يغيّر المزيج.", "pickFinger": "اختاري إصبعًا", "aloud": "اقرئيها بصوت عالٍ", "rightSub": "اضغطي على إصبع لتقرئي عن درجته.", "readVirtue": "اقرئي عنها", "sabiqShare": "نصيبكِ من السبق بالخيرات", "introT": "يدكِ سلّم", "intro3": "تصعدين بالقراءة والاختبار والمهام.", "ttsPlay": "استمعي", "ttsGo": "تابعي الاستماع", "ttsVerse": "اقرئي الآية بنفسكِ، ثم تابعي الاستماع", "instT": "ثبّتي تزكية على شاشتك", "ios1": "اضغطي زر المشاركة {i} في سفاري: أسفل الشاشة على آيفون، وأعلاها على آيباد.", "ios2": "مرّري القائمة واختاري «إضافة إلى الشاشة الرئيسية». إن لم تجديه فاضغطي «عرض المزيد».", "ios3": "اضغطي «إضافة»، ثم افتحي تزكية من أيقونتها.", "iosNote": "على آيفون للتطبيق المثبّت تخزين منفصل عن سفاري. إن كان لكِ تقدّم في سفاري فاحفظي نسخة احتياطية هنا، ثم استعيديها داخل التطبيق المثبّت.", "iosOther": "إن لم يظهر الخيار في متصفح آخر، فافتحي الرابط في سفاري.", "storeFull": "ذاكرة المتصفح ممتلئة، فلم يُحفظ آخر تغيير. احفظي نسخة احتياطية الآن، ثم أفرغي مساحة على الجهاز.", "linkFull": "على هذا الجهاز أربعة ملفات، وهي الحد. احذفي ملفًا من الإعدادات، ثم افتحي الرابط من جديد.", "helloA": "أهلًا بكِ", "welcomeBackA": "أهلًا بعودتكِ", "doorLearn": "افهمي وتعلّمي", "doorLearnSub": "كيف تزكّين نفسك في هذه المرحلة", "doorWorkSub": "أنجزي مهام هذه المرحلة", "startHere": "ابدئي هنا", "wReview": "راجعي نفسك اليوم", "tasksSub": "ابدئي بمهام اليوم، ثم ادخلي مرحلة من بابيها.", "todayAll": "✓ أتممتِ مهام اليوم. تابعي في المرحلة المقترحة لكِ.", "nxGoRead": "اقرئي القصة", "nxGoAsk": "أجيبي عن السؤال", "nxGoTask": "اعرفي مهمتكِ", "nxAllDone": "قطعتِ طرق يدكِ كلها", "pathH": "طريقكِ في {f}", "pathSub": "قصة، ثم سؤالها، ثم مهمة في البيت. ما قطعتِه عليه علامة، والمضيئة خطوتكِ الآن.", "stDone": "قطعتِها", "stNow": "أنتِ هنا", "tkT": "مهمتكِ في البيت", "tkNote": "افعليها في يومكِ، ثم ارجعي إليها واضغطي «فعلتها».", "nxT": "خطوتكِ التالية", "fWeek": "إصبعكِ هذا الأسبوع:", "toNext": "إلى خطوتكِ التالية", "bkListen": "استمعي إلى القصة", "bkListenQ": "استمعي إلى السؤال", "bkPause": "أوقفي", "bkRetry": "ارجعي إلى القصة، ثم جرّبي مرة أخرى.", "bkFromStart": "اقرئيها من أولها" };
   const GEN = () => (S.parent && route().name === "review" ? (S.parentG === "f" ? "f" : "") : S.gender);
   // adult edition: the same interface in an adult register (UA), with feminine Arabic where it differs (UAF)
   const UA = {
     edT: ["الطبعة", "Edition"], edKids: ["للصغار", "For children"], edAdult: ["للكبار", "For adults"],
     edNote: ["لكل ملف طبعته: ملف بطبعة الكبار وآخر بطبعة الصغار على الجهاز نفسه، ولكلٍّ سجلّه.", "Each profile has its own edition, so an adult profile and a child's profile can share this device, each with its own record."],
-    edAskT: ["لمن هذا الملف؟", "Who is this profile for?"], edAskB: ["اختر الطبعة، ويمكن تغييرها لاحقًا من الإعدادات.", "Choose the edition. You can change it later in Settings."],
+    edAskT: ["لمن هذا الملف؟", "Who is this profile for?"], edAskB: ["اختر الفئة لتبدأ على هذا الجهاز.", "Choose an age group to start on this device."],
     edKidsD: ["قصص وأمثلة من يوم الطفل والبيت والمدرسة", "Stories and examples from a child's day at home and school"],
     edAdultD: ["18 سنة فما فوق: أمثلة من العمل والبيت والعبادة", "18 and over: examples from work, home and worship"],
     edSwitched: ["تحوّل هذا الملف إلى طبعة {e}", "This profile now uses the {e} edition"],
@@ -599,7 +599,7 @@
     abRule2: ["قد تجمع نقاطًا كثيرة، وتبقى حين تغضب كما كنت. ما يفرحك حقًّا أن تجد نفسك تسكت قبل أن ترد، أو تعطي قبل أن يُطلب منك. والنقاط والأختام تذكّرك بما فعلت.", "You can pile up points and still flare up just as before. What truly gladdens you is catching yourself going quiet before you answer, or giving before anyone asks. The points and stamps are there to remind you of what you did."],
     signLead: ["انظر إلى الإصبع، واقرأ:", "Look at the finger, and read:"], posterPhrase: ["تذكير للبيت: كل إصبع سلوك نرتقي منه.", "A reminder for home: each finger is a behaviour we rise from."]
   };
-  const UAF = { edAskB: "اختاري الطبعة، ويمكن تغييرها لاحقًا من الإعدادات.", readSub: "كتب بفصول تُقرأ على أيام، وقصص ومقالات قصيرة تُقرأ في دقائق. في آخر كل واحدة أسئلة عنها.", abFrame2: "على كل عُقلة من الإصبع سمة. ولكل سمة سيئة علاجها، ثم ما تصير إليه حين تتحول إلى خير. والصعود خطوة بعد خطوة، بسلوك ترينه في يومك وتستطيعين فعله اليوم.", abMix: "إن انشغلتِ أسبوعًا أو سافرتِ، وجدتِ يدكِ كما تركتِها. المزيج يتحرك بما تفعلينه أنتِ: إجابة صحيحة، أو مهمة أنجزتِها.", wkSub: "الأيام السبعة الأخيرة، لكِ وحدكِ.", wkQuiet: "لم يُسجَّل شيء هذا الأسبوع بعد. قراءة واحدة الليلة تكفي لتبدئي.", abRule2: "قد تجمعين نقاطًا كثيرة، وتبقين حين تغضبين كما كنتِ. ما يفرحكِ حقًّا أن تجدي نفسكِ تسكتين قبل أن تردي، أو تعطين قبل أن يُطلب منكِ. والنقاط والأختام تذكّركِ بما فعلتِ.", signLead: "انظري إلى الإصبع، واقرئي:" };
+  const UAF = { edAskB: "اختاري الفئة لتبدئي على هذا الجهاز.", readSub: "كتب بفصول تُقرأ على أيام، وقصص ومقالات قصيرة تُقرأ في دقائق. في آخر كل واحدة أسئلة عنها.", abFrame2: "على كل عُقلة من الإصبع سمة. ولكل سمة سيئة علاجها، ثم ما تصير إليه حين تتحول إلى خير. والصعود خطوة بعد خطوة، بسلوك ترينه في يومك وتستطيعين فعله اليوم.", abMix: "إن انشغلتِ أسبوعًا أو سافرتِ، وجدتِ يدكِ كما تركتِها. المزيج يتحرك بما تفعلينه أنتِ: إجابة صحيحة، أو مهمة أنجزتِها.", wkSub: "الأيام السبعة الأخيرة، لكِ وحدكِ.", wkQuiet: "لم يُسجَّل شيء هذا الأسبوع بعد. قراءة واحدة الليلة تكفي لتبدئي.", abRule2: "قد تجمعين نقاطًا كثيرة، وتبقين حين تغضبين كما كنتِ. ما يفرحكِ حقًّا أن تجدي نفسكِ تسكتين قبل أن تردي، أو تعطين قبل أن يُطلب منكِ. والنقاط والأختام تذكّركِ بما فعلتِ.", signLead: "انظري إلى الإصبع، واقرئي:" };
   const ADU = () => S.edition === "adult";
   /* strings for the five improvements of 22 Nov 2026 (docs/FIVE-IDEAS.md): U children, UF children feminine, UA adults, UAF adult feminine */
   Object.assign(U, {
@@ -717,7 +717,7 @@
     aiB: ["إن شئت، يقرأ الذكاء الاصطناعي ما تكتبه هنا أو تصوّره من دفترك الورقي، ويضع كل سطر في قائمته بتاريخ يومه: نعم الله عليك، ومجاهداتك، وخبيئتك. تكتب أنت بحرية، وتجد صفحاتك مرتبة.", "If you wish, AI reads what you write here or photograph from your paper notebook, and puts each line in its list, dated to its day: God's blessings on you, your struggles, and your hidden deeds. You write freely, and find your pages in order."],
     aiGo: ["فعّل التحليل", "Turn on the analysis"], aiOptT: ["قبل تفعيل التحليل", "Before you turn it on"],
     aiOpt1: ["للكبار وحدهم: لصاحب الحساب في ملفه، وقد تجاوز ثماني عشرة سنة. لا يعمل في طبعة الصغار ولا في ملفات الأبناء.", "For adults only: the account holder, over eighteen, in their own profile. It never runs in the children's edition or in a child's profile."],
-    aiOpt2: ["حين تحفظ صفحة أو تصوّرها، يُرسل نصها أو صورتها إلى خدمة ذكاء اصطناعي لتحليلها، ثم تعود السطور إلى تدوينك. اسم الخدمة وتفاصيلها في صفحة الخصوصية.", "When you save or photograph a page, its text or photo goes to an AI service to be analysed, and the lines come back to your journal. The service and its details are on the privacy page."],
+    aiOpt2: ["حين تحفظ صفحة أو تصوّرها، يُرسل نصها أو صورتها إلى خدمة ذكاء اصطناعي لتحليلها، ثم تعود السطور إلى تدوينك. بعد التفعيل، تُرسل أيضًا صفحاتك السابقة التي لم تُحلَّل بعد. اسم الخدمة وتفاصيلها في صفحة الخصوصية.", "When you save or photograph a page, its text or photo goes to an AI service to be analysed, and the lines come back to your journal. Turning on analysis also sends earlier pages that have not yet been analysed. The service and its details are on the privacy page."],
     aiOpt3: ["لا تحفظ الخدمة صفحتك ولا تدرّب نماذجها عليها، وتمحو سجلات مراقبة سوء الاستعمال خلال ثلاثين يومًا.", "The service does not keep your page or train its models on it, and erases its abuse-monitoring logs within 30 days."],
     aiOpt4: ["يمكنك إيقافه متى شئت من صفحة التدوين.", "You can turn it off at any time on the journal page."],
     aiYes: ["أقرّ بأنني فوق ثماني عشرة سنة، وأوافق", "I confirm I am over eighteen, and I agree"],
@@ -793,7 +793,7 @@
     twExtErr: "لم يصل الجواب هذه المرة. حاولي بعد قليل.", twExtSign: "التحليل يعمل بعد الدخول إلى حسابكِ.", twExtNone: "لم يجد التحليل سطورًا في هذه الصفحة. أضيفي ما ترينه بيدكِ.",
     aiB: "إن شئتِ، يقرأ الذكاء الاصطناعي ما تكتبينه هنا أو تصوّرينه من دفتركِ الورقي، ويضع كل سطر في قائمته بتاريخ يومه: نعم الله عليكِ، ومجاهداتكِ، وخبيئتكِ. تكتبين بحرية، وتجدين صفحاتكِ مرتبة.",
     aiGo: "فعّلي التحليل", aiOpt1: "للكبار وحدهم: لصاحبة الحساب في ملفها، وقد تجاوزت ثماني عشرة سنة. لا يعمل في طبعة الصغار ولا في ملفات الأبناء.",
-    aiOpt2: "حين تحفظين صفحة أو تصوّرينها، يُرسل نصها أو صورتها إلى خدمة ذكاء اصطناعي لتحليلها، ثم تعود السطور إلى تدوينكِ. اسم الخدمة وتفاصيلها في صفحة الخصوصية.", aiOpt4: "يمكنكِ إيقافه متى شئتِ من صفحة التدوين.",
+    aiOpt2: "حين تحفظين صفحة أو تصوّرينها، يُرسل نصها أو صورتها إلى خدمة ذكاء اصطناعي لتحليلها، ثم تعود السطور إلى تدوينكِ. بعد التفعيل، تُرسل أيضًا صفحاتك السابقة التي لم تُحلَّل بعد. اسم الخدمة وتفاصيلها في صفحة الخصوصية.", aiOpt4: "يمكنكِ إيقافه متى شئتِ من صفحة التدوين.",
     aiOnL: "التحليل يعمل: كل صفحة تحفظينها تُرتَّب سطورها في نعمكِ ومجاهداتكِ وخبيئتكِ.", aiOff: "أوقفيه", aiOnDone: "فُعّل التحليل. احفظي صفحة، فتظهر سطورها في قوائمكِ.",
     aiWait: "يقرأ ما كتبتِ ويرتّب قوائمكِ…", aiBack: "يرتّب صفحاتكِ السابقة في قوائمكِ، بقي {c}…", aiBackDone: "رُتّبت صفحاتكِ السابقة كلها في قوائمكِ.", aiDone: "أُضيفت سطور هذه الصفحة إلى قوائمكِ بتاريخها. عدّلي أي سطر أو احذفيه كما تحبين.",
     aiRedo: "حلّلي", aiPhoto: "صوّري صفحة من دفتركِ", aiPhotoDone: "حُفظت الصفحة في دفتري بتاريخها، وأُضيفت سطورها إلى قوائمكِ.",
@@ -931,12 +931,10 @@
     accWhy1: ["يبقى محفوظًا إن ضاع الجهاز أو تغيّر", "It stays safe if a device is lost or replaced"], accWhy2: ["يصل إلى أجهزة الأسرة كلها", "It reaches every device in the family"],
     accWhy3: ["حساب واحد للوالد، والأبناء ملفات داخله", "One account for the parent, with the children as profiles inside it"],
     gSign: ["تسجيل الدخول باستخدام Google", "Sign in with Google"], accLater: ["المتابعة على هذا الجهاز فقط", "Continue on this device only"],
-    accOr: ["أو ابدأ على هذا الجهاز فقط", "Or start on this device only"],
     peopleT: ["أفراد الأسرة", "Family members"], avT: ["الصورة", "Picture"], avG: ["صورتي في جوجل", "My Google picture"],
     avcat: ["قطة", "Cat"], avlion: ["شبل", "Lion cub"], avowl: ["بومة", "Owl"], avrabbit: ["أرنب", "Rabbit"], avfalcon: ["صقر", "Falcon"], avturtle: ["سلحفاة", "Turtle"], avman: ["رجل", "Man"], avwoman: ["امرأة", "Woman"], owner: ["صاحب الحساب", "Account holder"], famAddS: ["إضافة", "Add"], profOfP: ["ملف {p}", "{p}'s profile"],
     sGender: ["ولد أم بنت", "Boy or girl"], fxSndS: ["أصوات اللمس", "Touch sounds"], fxHapS: ["اهتزاز خفيف", "Light vibration"], moreT: ["المزيد", "More"]
   });
-  Object.assign(UF, { accOr: "أو ابدئي على هذا الجهاز فقط" });
   Object.assign(UA, { sGender: ["رجل أم امرأة", "Man or woman"] });
   // the age group as one segmented control (owner decision, 24 Nov 2026): short labels, one helper line that follows the choice
   Object.assign(U, {
@@ -945,6 +943,7 @@
     agAdultH: ["من 18 سنة: أمثلة من العمل والبيت والعبادة.", "18 and over: examples from work, home and worship."]
   });
   const GRPA = { child: "4-12", teen: "13-17", adult: "" };
+  const CHILD_AGE_OPTIONS = [["4-8", "4-8", 1], ["9-14", "9-12", 1]];
   // one tap: the segment lights up and the helper line changes at once; cur "" = nothing chosen yet (helper shows `idle`)
   const grpSeg = (act, cur, idle) => `<div class="segc wide grpseg" role="group" aria-label="${esc(u("agT"))}">${GRPS.map(g => { const on = cur === g;
       return `<button class="${on ? "on" : ""}" data-act="${act}" data-g="${g}" aria-pressed="${on}"><span class="gn">${esc(u(GRPK[g]))}</span>${GRPA[g] ? `<span class="ga" dir="ltr">${GRPA[g]}</span>` : ""}</button>`; }).join("")}</div>
@@ -1142,7 +1141,7 @@
     clearTimeout(closeT);
     document.body.classList.remove("intro-open");
     const sfk = !sheet.hidden && sheetState && st && sheetState.kind === st.kind ? focusKey(sheet) : null;
-    sheet.classList.remove("tall", "movefull"); sheet.classList.toggle("expanded", !!(st && st.expanded)); sheetState = st; sheet.innerHTML = `<button class="grab" data-act="sheetmore" aria-label="${esc(u("more"))}" tabindex="-1"></button><button class="x" data-act="close" aria-label="${esc(u("close"))}">×</button>` + html;
+    sheet.classList.remove("tall", "movefull"); sheet.classList.toggle("edition-picker", st?.kind === "intro"); sheet.classList.toggle("expanded", !!(st && st.expanded)); sheetState = st; sheet.innerHTML = `<button class="grab" data-act="sheetmore" aria-label="${esc(u("more"))}" tabindex="-1"></button><button class="x" data-act="close" aria-label="${esc(u("close"))}">×</button>` + html;
     sheet.hidden = false; scrim.hidden = !(st && st.kind === "pin"); sheet.classList.remove("closing"); document.body.classList.add("sheet-open"); sheetPush();
     setInert(!(st && HAND_SHEETS.includes(st.kind)));
     if (st && ["stage", "virtue", "slot", "prophets"].includes(st.kind) && !st.expanded) keepHandInView();
@@ -1349,7 +1348,7 @@
         <label class="srow"><span class="sl">${esc(u("profName"))}</span><input id="profName" type="text" maxlength="20" autocomplete="off" value="${esc(S.name || "")}" placeholder="${esc(ADU() ? u("namePhA") : L() === "ar" ? "نور" : "Nour")}"></label>
         <div class="srow"><span class="sl">${esc(u("sGender"))}</span>${seg("setgender", "g", [["m", "boy"], ["f", "girl"]], S.gender)}</div>
         <div class="srow col"><span class="sl">${esc(u("agT"))}</span>${grpSeg("setgrp", GRP(S))}</div>
-        ${GRP(S) !== "child" ? "" : `<div class="srow"><span class="sl">${esc(u("agBand"))}</span>${seg("setage", "a", [["4-8", "4-8", 1], ["9-14", "9-14", 1]], S.age)}</div>`}
+        ${GRP(S) !== "child" ? "" : `<div class="srow"><span class="sl">${esc(u("agBand"))}</span>${seg("setage", "a", CHILD_AGE_OPTIONS, S.age)}</div>`}
       </div>
       ${fx ? `<h3 class="sg-h">${esc(u("fxT"))}</h3><div class="sgroup">
         ${X.hasAudio() ? sw("snd", "fxSndS") : ""}${X.canHaptic() ? sw("hap", "fxHapS") : ""}
@@ -1390,7 +1389,7 @@
   const G_LOGO = `<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
   const gBtn = () => `<a class="gsi" href="api/auth/google/start"><span class="gsi-logo">${G_LOGO}</span><span class="gsi-t">${esc(u("gSign"))}</span></a>`;
   const signLater = () => { try { return !!localStorage.getItem("tazkiya-signin-later"); } catch (e) { return false; } };
-  // where: "settings", "home" (with the quieter "this device only"), or "first" (the first open)
+  // On the hand page, the account card also offers to continue on this device.
   function accCard(where) {
     if (!ACC.me && !SYNC && !ACC.google) { if (Date.now() - ACC.chk > 60000) accCheck(false); return ""; }
     const priv = `<a class="acc-priv" href="privacy/" target="_blank" rel="noopener">${esc(u("accPriv"))}</a>`;
@@ -1398,7 +1397,7 @@
       if (!ACC.google) return "";
       return `<div class="acc out ${where}"><b class="acc-t">${esc(u("accHomeT"))}</b>
         <ul class="acc-why"><li>${esc(u("accWhy1"))}</li><li>${esc(u("accWhy2"))}</li><li>${esc(u("accWhy3"))}</li></ul>
-        ${gBtn()}${where === "home" ? `<button class="linkbtn acc-later" data-act="signlater">${esc(u("accLater"))}</button>` : ""}${where === "first" ? "" : priv}</div>`;
+        ${gBtn()}${where === "home" ? `<button class="linkbtn acc-later" data-act="signlater">${esc(u("accLater"))}</button>` : ""}${priv}</div>`;
     }
     const st = ACC.run || (SYNC && !SYNC.at) ? u("accNow") : ACC.err ? u("accFail") : SYNC && SYNC.at ? fmt(U.accLast, { d: fmtDate(SYNC.at) + " " + new Date(SYNC.at).toLocaleTimeString(L() === "ar" ? "ar-u-nu-latn" : "en-GB", { hour: "2-digit", minute: "2-digit" }) }) : "";
     return `<div class="acc in"><div class="acc-id"><span class="acc-g" aria-hidden="true">${G_LOGO}</span><div><b>${esc(u("accT"))}</b><bdi>${esc(ACC.me.email)}</bdi><span class="m" role="status">${esc(st)}</span></div></div>
@@ -1486,10 +1485,9 @@
   };
   let introIx = 0;
   function edSheet() {
-    const acc = !ACC.me && ACC.google ? accCard("first") : "";
     openSheet(`<div class="onb-art edart"><img src="assets/hand.webp" alt=""></div>
-      ${acc ? `${acc}<p class="acc-or"><span>${esc(u("accOr"))}</span></p>` : ""}
-      <h2 class="h">${esc(u("edAskT"))}</h2>${grpSeg("introed", "", u("edAskB"))}`, { kind: "intro" });
+      <h2 class="h">${esc(u("edAskT"))}</h2>${grpSeg("introed", "", u("edAskB"))}
+      <div class="ed-account">${!ACC.me && ACC.google ? gBtn() : ""}</div>`, { kind: "intro" });
     document.body.classList.add("intro-open");
     sheet.classList.add("tall");
   }
@@ -1504,7 +1502,7 @@
     const g = GRP(S), sg = (act, key, items, cur) => `<div class="segc wide" role="group">${items.map(([v, l, raw]) => { const on = cur === v;
       return `<button class="${on ? "on" : ""}" data-act="${act}" data-${key}="${v}" aria-pressed="${on}"${raw ? ' dir="ltr"' : ""}>${raw ? esc(l) : esc(u(l))}</button>`; }).join("")}</div>`;
     openSheet(`<div class="onb-art edart"><img src="assets/hand.webp" alt=""></div><h2 class="h">${esc(u(g === "adult" ? "whoTA" : "whoT"))}</h2>
-      <div class="who">${g === "child" ? `<p class="who-k">${esc(u("agBand"))}</p>${sg("setage", "a", [["4-8", "4-8", 1], ["9-14", "9-14", 1]], S.age)}` : ""}
+      <div class="who">${g === "child" ? `<p class="who-k">${esc(u("agBand"))}</p>${sg("setage", "a", CHILD_AGE_OPTIONS, S.age)}` : ""}
       ${g === "adult" ? "" : `<p class="who-k">${esc(u("sGender"))}</p>`}${sg("setgender", "g", [["m", "boy"], ["f", "girl"]], S.gender)}</div>
       <p class="sub who-note">${esc(u(g === "child" ? "whoNote" : "whoNoteA"))}</p><button class="btn block" data-act="whogo">${esc(u("whoGo"))}</button>`, { kind: "who" });
     document.body.classList.add("intro-open");
@@ -2120,8 +2118,8 @@
      has attested being 18 or older. It shows only when GET /api/health answers {ok: true, ai: true} and GET /api/me answers 200 with
      account.adult_at set (POST /api/account/adult), each within 2.5 s, checked at most once a minute. On the static site both answer
      with a page, so it stays hidden. Kids' profiles and family members' profiles never check. */
-  function apiJson(path, opt, ms) {
-    const ac = typeof AbortController === "function" ? new AbortController() : null, tm = setTimeout(() => { if (ac) ac.abort(); }, ms || 2500);
+  function apiJson(path, opt, ms, ac = typeof AbortController === "function" ? new AbortController() : null) {
+    const tm = setTimeout(() => { if (ac) ac.abort(); }, ms || 2500);
     return fetch(path, Object.assign({ credentials: "same-origin", cache: "no-store", headers: { accept: "application/json" } }, opt || {}, ac ? { signal: ac.signal } : {}))
       .then(r => { const ct = (r.headers.get("content-type") || "").toLowerCase();
         return ct.includes("application/json") ? r.json().then(b => ({ status: r.status, body: b }), () => ({ status: r.status, body: null })) : { status: r.status, body: null }; })
@@ -2139,7 +2137,8 @@
      Each line takes the page's time, so it sits on the page's day. Saving a page again replaces its earlier lines from the
      analysis, unless the writer has edited one, or marked a challenge overcome. Adults only, as above; the children's edition
      never draws any of this, and never calls the server. */
-  const aiLive = () => extOn() && !!ACC.me.adult_at && !!S.aiOn;
+  const aiLive = () => extOn() && !!ACC.me.adult_at && !!S.aiOn && S.aiConsent === 1;
+  const aiRequests = new Set();
   let AIQ = null; // {tok, n: the page's id ("" for a photo still being read), ph: "wait" | "pwait" | "done" | "pdone" | "none" | "pnone" | "bad" | "err" | "sign", care}
   const AI_ST = { back: "aiBack", bdone: "aiBackDone", wait: "aiWait", pwait: "aiPhotoWait", done: "aiDone", pdone: "aiPhotoDone", none: "twExtNone", pnone: "aiPhotoNone", bad: "aiPhotoBad", err: "twExtErr", sign: "twExtSign" };
   function aiStatus() {
@@ -2160,16 +2159,21 @@
     [["ai-st", aiStatus], ["tw-bless", twBless], ["tw-chal", twChal]].forEach(([id, f]) => { const el = document.getElementById(id); if (el) el.outerHTML = f(); });
   }
   function aiPost(body, ms, tok, id, ok, fail) {
-    const pid = body.pid;
-    apiJson("/api/extract", { method: "POST", headers: API_H, body: JSON.stringify(body) }, ms).then(r => {
-      if (P.active !== pid) return; // another profile is open now: nothing of this answer reaches it
+    const request = new AbortController(), consent = S.aiOn, email = ACC.me.email;
+    aiRequests.add(request);
+    const current = () => aiRequests.has(request) && P.active === body.pid && aiLive() && S.aiOn === consent && ACC.me.email === email;
+    apiJson("/api/extract", { method: "POST", headers: API_H, body: JSON.stringify(body) }, ms, request).then(r => {
+      if (!current()) { if (aiRequests.has(request) && fail) fail(); return; }
       const mine = AIQ && AIQ.tok === tok;
       if (r.status === 200 && isObj(r.body)) { ok(r.body, mine); return; }
-      if (r.status === 403 && isObj(r.body) && r.body.error === "adult_attestation_required") { ACC.me.adult_at = 0; if (mine) AIQ = null; aiPaint(); aiOptSheet(id); return; }
+      if (r.status === 403 && isObj(r.body) && r.body.error === "adult_attestation_required") { ACC.me.adult_at = 0; if (mine) AIQ = null; if (fail) fail(); aiPaint(); aiOptSheet(id); return; }
       if (r.status === 401) { ACC.me = null; SYNC = null; }
       if (mine) { AIQ.ph = r.status === 401 ? "sign" : "err"; aiPaint(); }
       if (fail) fail();
-    }).catch(() => { if (AIQ && AIQ.tok === tok && P.active === pid) { AIQ.ph = "err"; aiPaint(); } if (fail) fail(); });
+    }).catch(() => {
+      if (current() && AIQ && AIQ.tok === tok) { AIQ.ph = "err"; aiPaint(); }
+      if (aiRequests.has(request) && fail) fail();
+    }).finally(() => aiRequests.delete(request));
   }
   // one page: its earlier lines from the analysis go, the new ones come with the page's time
   function aiApply(n, b) {
@@ -2187,11 +2191,12 @@
   }
   function aiRun(id, left, next) {
     const n = twList("notes").find(e => e.id === id); if (!n || !extOn() || n.tx.length < 10) return;
-    if (!ACC.me.adult_at || !S.aiOn) { aiOptSheet(id); return; }
+    if (!aiLive()) { aiOptSheet(id); return; }
     const tok = Date.now() + Math.random(); AIQ = { tok, n: id, ph: next ? "back" : "wait", left: left || 0, care: "" }; aiPaint();
     const body = { pid: P.active, text: n.tx, edition: "adult", lang: L() }; if (S.gender) body.gender = S.gender; // only the adult's own writing
     aiPost(body, 90000, tok, id, (b, mine) => {
-      const cur = twList("notes").find(e => e.id === id); if (!cur) return; // the page was deleted meanwhile
+      const cur = twList("notes").find(e => e.id === id);
+      if (!cur || cur.tx !== body.text) { if (next) next(); return; }
       S.aiSeen = (Array.isArray(S.aiSeen) ? S.aiSeen.filter(x => x !== id) : []).concat([id]).slice(-NOTE_MAX);
       const c = aiApply(cur, b), care = txt(b.care, 300);
       if (next) { if (mine && left <= 1) AIQ.ph = "bdone"; aiPaint(); next(); return; }
@@ -2203,6 +2208,12 @@
      one at a time, newest first, while the journal page is open. A page counts as done once its answer came back (S.aiSeen),
      or if lines from it are already in the lists. Any error stops the round; the next visit to the journal page goes on. */
   let AIB = false;
+  function aiStopRequests() {
+    for (const request of aiRequests) request.abort();
+    aiRequests.clear();
+    AIB = false;
+    AIQ = null;
+  }
   function aiBackfill() {
     if (AIB || !aiLive() || !document.getElementById("ai-st")) return;
     const seen = new Set(Array.isArray(S.aiSeen) ? S.aiSeen : []);
@@ -2235,11 +2246,11 @@
   function aiPhoto(input) {
     const f = input.files && input.files[0]; input.value = "";
     if (!f || !aiLive() || !ACC.aiImg) return;
-    const tok = Date.now() + Math.random(), pid = P.active; AIQ = { tok, n: "", ph: "pwait", care: "" }; aiPaint();
+    const tok = Date.now() + Math.random(), pid = P.active, consent = S.aiOn; AIQ = { tok, n: "", ph: "pwait", care: "" }; aiPaint();
     const bad = () => { if (AIQ && AIQ.tok === tok) { AIQ.ph = "bad"; aiPaint(); } };
     if (f.type && !/^image\//.test(f.type)) { bad(); return; }
     aiShrink(f).then(image => {
-      if (P.active !== pid || !aiLive()) return;
+      if (P.active !== pid || !aiLive() || S.aiOn !== consent || AIQ?.tok !== tok) return;
       const body = { pid, image, edition: "adult", lang: L() }; if (S.gender) body.gender = S.gender;
       aiPost(body, 130000, tok, "", (b, mine) => {
         const tx = noteTx(b.text);
@@ -2449,7 +2460,12 @@
   function accRefresh() {
     setBtnFace();
     if (sheetState && sheetState.kind === "settings") { const y = sheet.scrollTop; settingsSheet(); sheet.scrollTop = y; return; }
-    if (sheetState && sheetState.kind === "intro" && !S.edition && !sheet.querySelector(".acc")) { edSheet(); return; }
+    if (sheetState && sheetState.kind === "intro" && !S.edition) {
+      const account = sheet.querySelector(".ed-account");
+      const showGoogle = !ACC.me && !!ACC.google;
+      if (account && !!account.firstElementChild !== showGoogle) account.innerHTML = showGoogle ? gBtn() : "";
+      return;
+    }
     const ae = document.activeElement;
     if (!sheet.hidden || (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName))) return;
     render(true);
@@ -2491,13 +2507,13 @@
   function accOut() {
     apiJson("/api/auth/logout", { method: "POST", headers: API_H, body: "{}" }, 8000).catch(() => null).then(r => {
       if (r && r.status !== 200 && r.status !== 401) { toast(u("accFail"), 4000); return; }
-      ACC.me = null; syncForget(); toast(u("accOutDone"), 4000); accRefresh();
+      aiStopRequests(); ACC.me = null; syncForget(); toast(u("accOutDone"), 4000); accRefresh();
     });
   }
   function accDelete() {
     apiJson("/api/account", { method: "DELETE", headers: API_H, body: JSON.stringify({ confirm: "delete" }) }, 10000).catch(() => null).then(r => {
       if (!r || (r.status !== 200 && r.status !== 401)) { toast(u("accFail"), 4000); return; }
-      ACC.me = null; syncForget(); sheetState = null; closeSheet(); toast(u("accDeleted"), 5000); render(true);
+      aiStopRequests(); ACC.me = null; syncForget(); sheetState = null; closeSheet(); toast(u("accDeleted"), 5000); render(true);
     });
   }
   // before the first analysis, once: the account holder states they are over eighteen (kept with its time on the server)
@@ -2508,9 +2524,12 @@
       <p style="margin:10px 0 0"><a class="linkbtn" href="privacy/" target="_blank" rel="noopener">${esc(u("accPriv"))}</a></p>`, { kind: "adult" });
   }
   function adultYes(id) {
-    const go = () => { S.aiOn = Date.now(); save(); sheetState = null; closeSheet(); FX("ok"); render(true); toast(u("aiOnDone"), 4000); if (id) aiRun(id); else setTimeout(aiBackfill, 600); };
+    if (!extOn() || sheetState?.kind !== "adult") return;
+    const consentSheet = sheetState, email = ACC.me.email;
+    const go = () => { S.aiOn = Date.now(); S.aiConsent = 1; save(); sheetState = null; closeSheet(); FX("ok"); render(true); toast(u("aiOnDone"), 4000); if (id) aiRun(id); else setTimeout(aiBackfill, 600); };
     if (ACC.me.adult_at) { go(); return; }
     apiJson("/api/account/adult", { method: "POST", headers: API_H, body: JSON.stringify({ confirm: true }) }, 10000).catch(() => null).then(r => {
+      if (sheetState !== consentSheet || !extOn() || ACC.me.email !== email) return;
       if (r && r.status === 200 && isObj(r.body) && r.body.adult_at) { ACC.me.adult_at = num(r.body.adult_at, 0, 4102444800000) || Date.now(); go(); }
       else if (r && r.status === 401) { ACC.me = null; SYNC = null; sheetState = null; closeSheet(); extSignSheet(); }
       else toast(u("adFail"), 4000);
@@ -3013,7 +3032,7 @@
   // what the hand means, finger by finger, thumb on top as in the picture (owner's decision, 30 Nov 2026): the hand page explains
   // the whole hand, each row opens its finger's page; the next step moved to the tasks page
   function handGuide(k) {
-    return `<section class="card hguide"><h2 class="h">${esc(u("hgT"))}</h2><p class="hg-p">${esc(u("principle"))}</p>
+    return `<section class="card hguide"><h2 class="h">${esc(u("hgT"))}</h2><p class="hg-p">${esc(u("principle"))}</p><p class="sub">${esc(u("meSub"))}</p>
       <ol class="hg-list">${ORDER.slice().reverse().map(id => `<li><a class="hg-row${id === k ? " now" : ""}" href="#/stage/${id}" style="--c:${G[id].color}">${symImg(id, "hg-sym")}
         <span class="hg-tx"><span class="hg-f">${esc(fing(id))}${id === k ? ` <em class="hg-now"${id === "zombie" ? ' style="background:#c1c1bf"' : ""}>${esc(u("hgNow"))}</em>` : ""}</span><b style="color:${darker(id)}">${esc(nm(id))}</b><span class="hg-s">${esc(t(C.stages[id].short))}</span></span>
         <b class="hg-pc" dir="ltr">${S.mix[id]}%</b></a></li>`).join("")}</ol></section>`;
@@ -3863,7 +3882,7 @@
     const done = ask && QZ && QZ.i >= QZ.list.length;
     const ctrl = done ? "" : `<div class="bk-ctrl"><button class="bk-round" data-act="aloudprev" ${aloudIx ? "" : "disabled"} aria-label="${esc(u("prev2"))}"><span aria-hidden="true">${pvA}</span></button>
         ${voice ? `<button class="bk-listen${speaking ? " on" : ""}" data-act="bksay" aria-pressed="${speaking}">${bkListenFace(ask)}</button>` : `<span class="bk-pg" dir="ltr">${ask ? "" : aloudIx + 1 + " / " + n}</span>`}
-        ${ask ? `<span class="bk-round bk-sp" aria-hidden="true"></span>` : `<button class="bk-round${last && inBook ? " go" : ""}" data-act="aloudnext" ${last && !inBook ? "disabled" : ""} aria-label="${esc(u(last && inBook ? "toAsk" : "next2"))}"><span aria-hidden="true">${nxA}</span></button>`}</div>
+        ${ask || (last && inBook) ? `<span class="bk-round bk-sp" aria-hidden="true"></span>` : `<button class="bk-round" data-act="aloudnext" ${last ? "disabled" : ""} aria-label="${esc(u("next2"))}"><span aria-hidden="true">${nxA}</span></button>`}</div>
       ${last && inBook ? `<button class="btn block bk-toask" data-act="aloudnext">${esc(u("toAsk"))} ${nxA}</button>` : ""}`;
     return `<div class="wrap article aloud sbook${last ? " last" : ""}${ask ? " ask" : ""}" style="--fs:${Math.max(S.fs, 24)}px;--c:${G[id].color}">
       <div class="reader-bar"><a class="back" href="#/stage/${id}">${BK()} ${esc(nm(id))}</a><span class="fsz"><button class="small-btn" data-act="aloud" style="width:auto;border-radius:99px;padding:6px 12px">${esc(u("aloudExit"))}</button></span></div>
@@ -4754,7 +4773,7 @@
       const w = document.getElementById("wirdTx"), b = w && view.querySelector('[data-act="wsave"]'); if (b) WDRAFT = w.value !== w.defaultValue || w.dataset.draft ? { id: wirdNoteId(b.dataset.s, b.dataset.d), v: w.value } : null; }
     // a book page needs the books now; the hand and the home only show book progress, so they fetch the file once the page is idle
     if (["library", "book", "chapter", "stage", "record"].includes(r.name)) ensureBooks();
-    else if (r.name === "me" || (r.name === "home" && (!ADU() || Object.keys(S.bookRead || {}).length))) booksSoon();
+    else if (S.intro && (r.name === "me" || (r.name === "home" && (!ADU() || Object.keys(S.bookRead || {}).length)))) booksSoon();
     document.documentElement.lang = L(); document.documentElement.dir = L() === "ar" ? "rtl" : "ltr";
     document.title = r.name === "home" ? u("brand") + ": " + u("docTag") : u("brand"); document.body.dataset.route = r.name;
     document.body.dataset.ed = ADU() ? "adult" : "kids"; // feedback.js shows its entry in the adult edition only
@@ -5066,7 +5085,7 @@
         { const w = document.getElementById("tw-write"), ta = document.getElementById("twNote"); if (w) w.scrollIntoView({ block: "start", behavior: "smooth" }); if (ta) ta.focus({ preventScroll: true }); } break; }
       case "exgo": FX("tick"); aiRun(el.dataset.id); break;
       case "aiopt": FX("tick"); if (ACC.me) aiOptSheet(""); else extSignSheet(); break;
-      case "aioff": delete S.aiOn; AIQ = null; save(); FX("tick"); render(true); toast(u("aiOffDone"), 4000); break;
+      case "aioff": delete S.aiOn; delete S.aiConsent; aiStopRequests(); save(); FX("tick"); render(true); toast(u("aiOffDone"), 4000); break;
       case "burnask": FX("tick"); burnAskSheet(); break;
       case "burnyes": burnStart(true); break;
       case "burnreview": burnStart(false); break;
