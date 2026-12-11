@@ -435,6 +435,8 @@
     const s = { v: 1, mix: sum > 0 && sum <= 500 ? mix : null };
     if(typeof o.reviewDay==="string" && /^\d{4}-\d{2}-\d{2}$/.test(o.reviewDay))s.reviewDay=o.reviewDay;
     s.lang = oneOf(o.lang, ["ar", "en"], "ar"); s.fs = Math.round(num(o.fs, 15, 32) || 19);
+    if (ts(o.resetAt)) s.resetAt = ts(o.resetAt);
+    for (const k of ["questionStage", "taskStage"]) if (isObj(o[k])) s[k] = cmap(o[k], v => oneOf(v, STAGE_IDS), 3000);
     s.answered = cmap(o.answered, bool, 3000); s.ansT = cmap(o.ansT, ts, 3000);
     s.read = cmap(o.read, v => (v === true ? true : ts(v)), 3000); s.readSecs = cmap(o.readSecs, v => num(v, 0, 864000), 3000);
     s.tasks = cmap(o.tasks, v => (typeof v === "string" && /^[a-z]{1,12}$/.test(v) ? v : undefined), 3000); s.taskT = cmap(o.taskT, ts, 3000);
@@ -780,6 +782,7 @@
     aiOpt4: ["يمكنك إيقافه متى شئت من صفحة التدوين.", "You can turn it off at any time on the journal page."],
     aiYes: ["أقرّ بأنني فوق ثماني عشرة سنة، وأوافق", "I confirm I am over eighteen, and I agree"],
     aiOnL: ["التحليل يعمل: كل صفحة تحفظها تُرتَّب سطورها في نعمك ومجاهداتك وخبيئتك.", "Analysis is on: each page you save is sorted into your blessings, struggles and hidden deeds."],
+    aiPaused: ["التحليل غير متاح الآن. يمكنك مواصلة الكتابة وحفظ الصفحات دون تحليل.", "Analysis is unavailable. You can still write and save pages without analysis."],
     aiOff: ["أوقفه", "Turn off"], aiOffDone: ["أُوقف التحليل، فلا يُرسل شيء بعد الآن.", "The analysis is off. Nothing is sent from now on."],
     aiOnDone: ["فُعّل التحليل. احفظ صفحة، فتظهر سطورها في قوائمك.", "The analysis is on. Save a page and its lines appear in your lists."],
     aiWait: ["يقرأ ما كتبت ويرتّب قوائمك…", "Reading what you wrote and filling your lists…"],
@@ -1041,13 +1044,14 @@
   const isStage = id => typeof id === "string" && ORDER.includes(id) && Object.prototype.hasOwnProperty.call(C.stages, id);
   const fing = id => { const f = fingerOf(id); return f ? t(FINGER[f]) : u("rightHandWord"); };
   const BK = () => (L() === "ar" ? "→" : "←");
-  function move(a, b, n) { const k = Math.max(0, Math.min(n, S.mix[a])); S.mix[a] -= k; S.mix[b] += k; return k; }
+  function move(a, b, n, mix = S.mix) { const k = Math.max(0, Math.min(n, mix[a])); mix[a] -= k; mix[b] += k; return k; }
   function ev(e) { S.ev = (S.ev || []).concat([Object.assign({ t: Date.now() }, e)]).slice(-500); }
   function log(e) { S.hist.unshift(Object.assign({ t: Date.now() }, e)); S.hist = S.hist.slice(0, 30); if (e && e.a && e.b) ev({ k: "mv", a: e.a, b: e.b, n: e.n || 1 }); }
 
-  function scoreQuiz(stage, ok) {
+  function scoreQuiz(stage, ok, id, state = S) {
+    (state.questionStage ||= {})[id] = stage;
     const moves = [];
-    const mv = (a, b, n) => { const k = move(a, b, n); if (k) moves.push({ a, b, n: k }); return k; };
+    const mv = (a, b, n) => { const k = move(a, b, n, state.mix); if (k) moves.push({ a, b, n: k }); return k; };
     if (ok) {
       let need = 1; // a right answer lifts one point, a done task two (owner's decision, 1 Dec 2026: the deed weighs more than knowing)
       if (LOWER.includes(stage)) need -= mv(stage, "human", need);
@@ -1060,9 +1064,10 @@
     }
     return moves;
   }
-  function scoreTask(stage) {
+  function scoreTask(stage, id, state = S) {
+    (state.taskStage ||= {})[id] = stage;
     // a confirmed task lifts two points: out of its own lower stage, else out of the lowest filled ones, else human toward sabiq
-    const moves = [], mv = (a, b, n) => { const k = move(a, b, n); if (k) moves.push({ a, b, n: k }); return k; };
+    const moves = [], mv = (a, b, n) => { const k = move(a, b, n, state.mix); if (k) moves.push({ a, b, n: k }); return k; };
     let need = 2;
     for (const s of LOWER.includes(stage) ? [stage].concat(LOWER) : LOWER) { if (need <= 0) break; need -= mv(s, "human", need); }
     if (need > 0) mv("human", "sabiq", need);
@@ -2204,7 +2209,7 @@
   const aiLive = () => false;
   const aiRequests = new Set();
   let AIQ = null; // {tok, n: the page's id ("" for a photo still being read), ph: "wait" | "pwait" | "done" | "pdone" | "none" | "pnone" | "bad" | "err" | "sign", care}
-  const AI_ST = { back: "aiBack", bdone: "aiBackDone", wait: "aiWait", pwait: "aiPhotoWait", done: "aiDone", pdone: "aiPhotoDone", none: "twExtNone", pnone: "aiPhotoNone", bad: "aiPhotoBad", err: "twExtErr", sign: "twExtSign" };
+  const AI_ST = { paused: "aiPaused", back: "aiBack", bdone: "aiBackDone", wait: "aiWait", pwait: "aiPhotoWait", done: "aiDone", pdone: "aiPhotoDone", none: "twExtNone", pnone: "aiPhotoNone", bad: "aiPhotoBad", err: "twExtErr", sign: "twExtSign" };
   function aiStatus() {
     const q = AIQ, busy = q && (q.ph === "wait" || q.ph === "pwait" || q.ph === "back");
     return `<div id="ai-st" class="ai-st" role="status" aria-live="polite">${q ? `<p class="${busy ? "ex-wait" : q.ph === "done" || q.ph === "pdone" || q.ph === "bdone" ? "tw-ok" : ""}">${busy ? `<span class="ex-dot" aria-hidden="true"></span> ` : q.ph === "done" || q.ph === "pdone" || q.ph === "bdone" ? `<span aria-hidden="true">✓</span> ` : ""}${esc(fmt(u(AI_ST[q.ph] || "twExtErr"), { c: q.left || 0 }))}</p>${q.care ? `<p class="ex-care" role="note">${esc(q.care)}</p>` : ""}` : ""}</div>`;
@@ -2232,7 +2237,7 @@
       if (r.status === 200 && isObj(r.body)) { ok(r.body, mine); return; }
       if (r.status === 403 && isObj(r.body) && r.body.error === "adult_attestation_required") { ACC.me.adult_at = 0; if (mine) AIQ = null; if (fail) fail(); aiPaint(); aiOptSheet(id); return; }
       if (r.status === 401) { ACC.me = null; SYNC = null; }
-      if (mine) { AIQ.ph = r.status === 401 ? "sign" : "err"; aiPaint(); }
+      if (mine) { AIQ.ph = r.status === 401 ? "sign" : r.body?.error === "ai_unavailable" ? "paused" : "err"; aiPaint(); }
       if (fail) fail();
     }).catch(() => {
       if (current() && AIQ && AIQ.tok === tok) { AIQ.ph = "err"; aiPaint(); }
@@ -2430,10 +2435,49 @@
         if (!KJ[kind] || !TWID_RE.test(id)) { delete b[key]; return; }
         snap[pid + "|" + key] = null; out.push({ pid, kind, id, t: now, u: now, del: true });
       });
+      // Send every state before paging journal uploads advances the cursor.
       const so = stOf(st), sj = JSON.stringify(so), sh = hsh(canon(so)); snap[pid + "|state:main"] = sh;
-      if (b["state:main"] !== sh && sj.length <= SYNC_MAX) out.push({ pid, kind: "state", id: "main", t: now, u: now, data: { s: so } });
+      if (b["state:main"] !== sh && sj.length <= SYNC_MAX) out.unshift({ pid, kind: "state", id: "main", t: now, u: now, data: { s: so } });
     });
     return { out, snap };
+  }
+  // The server serializes snapshots. Replay only achievements absent from
+  // the winning snapshot, using the same scoring rules as an interactive tap.
+  function mergeProgress(local, remote) {
+    if ((local.resetAt || 0) !== (remote.resetAt || 0))
+      return (local.resetAt || 0) > (remote.resetAt || 0) ? local : remote;
+    // A concurrent withdrawal of consent on either device wins.
+    if (!local.aiOn || !local.aiConsent) { delete remote.aiOn; delete remote.aiConsent; }
+    for (const k of ["read", "bookRead", "readSecs", "rev", "circles", "chs"])
+      if (local[k]) remote[k] = { ...local[k], ...remote[k] };
+    for (const [id, v] of Object.entries(local.chs || {})) if (v.t && !remote.chs[id].t) remote.chs[id] = v;
+    for (const [id, days] of Object.entries(local.tr))
+      remote.tr[id] = [...new Set([...(remote.tr[id] || []), ...days])].sort().slice(-400);
+    // Older clients kept stage and time in their recent activity only.
+    const oldStage = (k, t) => local.ev?.find(e => e.k === k && e.t === t)?.s;
+    const replay = [];
+    for (const [id, ok] of Object.entries(local.answered)) {
+      if (Object.hasOwn(remote.answered, id)) continue;
+      remote.answered[id] = ok;
+      const t = local.ansT[id], stage = local.questionStage?.[id] || oldStage("q", t);
+      if (t) remote.ansT[id] = t;
+      if (stage) replay.push({ t, run: () => scoreQuiz(stage, ok, id, remote) });
+    }
+    for (const [id, status] of Object.entries(local.tasks)) {
+      if (status !== "ok" || remote.tasks[id] === "ok") continue;
+      remote.tasks[id] = status;
+      const t = local.taskT[id], stage = local.taskStage?.[id] || oldStage("task", t);
+      if (t) remote.taskT[id] = t;
+      if (stage) replay.push({ t, run: () => scoreTask(stage, id, remote) });
+    }
+    for (const [id, n] of Object.entries(local.trPts)) {
+      const prev = remote.trPts[id] || 0, stage = local.taskStage?.[id];
+      if (n <= prev) continue;
+      remote.trPts[id] = n;
+      if (stage) for (let i = prev; i < n; i++) scoreTask(stage, id, remote);
+    }
+    replay.sort((a,b) => a.t - b.t).forEach(e => e.run());
+    return remote;
   }
   // the server's rows, applied unless this device changed the same line while the request was out (it goes up next time)
   function applyRows(rows, snap) {
@@ -2442,19 +2486,29 @@
     rows.forEach(r => { if (isObj(r) && typeof r.pid === "string" && P.list.includes(r.pid) && (KJ[r.kind] || r.kind === "state") && typeof r.id === "string") (by[r.pid] = by[r.pid] || []).push(r); });
     Object.keys(by).forEach(pid => {
       const cur = stateOf(pid), st = JSON.parse(JSON.stringify(cur)), b = SYNC.base[pid] = SYNC.base[pid] || {}, done = [];
+      let serverHash;
       by[pid].forEach(r => {
         const key = r.kind + ":" + r.id, sk = pid + "|" + key;
         if (r.kind === "state") {
           if (r.id !== "main" || !isObj(r.data) || !isObj(r.data.s)) return;
-          if (snap && sk in snap && snap[sk] !== stHash(cur)) return;
+          const clean = cleanState({ ...r.data.s, notes: st.notes });
+          if (!clean?.mix) return;
+          const remote = Object.assign(fresh(), clean);
+          serverHash = stHash(remote);
+          // An acknowledgement may arrive after another tap or an opt-out.
+          // Keep that entire newer local edit and queue it against this base.
+          const echo = snap && snap[sk] === stHash(r.data.s) && snap[sk] !== stHash(cur);
+          const dirty = snap && sk in snap && b[key] !== stHash(cur);
+          const incoming = echo ? cur : dirty && serverHash !== stHash(cur)
+            ? mergeProgress(cur, remote) : remote;
           const keep = {}; Object.keys(st).forEach(k => { if (ST_SKIP.has(k)) keep[k] = st[k]; });
-          Object.keys(st).forEach(k => delete st[k]); Object.assign(st, r.data.s, keep);
+          Object.keys(st).forEach(k => delete st[k]); Object.assign(st, stOf(incoming), keep);
           done.push(key); return;
         }
         const k = KJ[r.kind], list = Array.isArray(st[k]) ? st[k] : [], was = (Array.isArray(cur[k]) ? cur[k] : []).find(e => e.id === r.id);
         if (!r.del && !isObj(r.data)) return;
         const row = r.del ? null : Object.assign({}, r.data, { id: r.id, t: r.t });
-        if (snap && sk in snap && (was ? entHash(was) : null) !== snap[sk]) {
+        if (!r.del && snap && sk in snap && (was ? entHash(was) : null) !== snap[sk]) {
           // The device changed the entry during sync. Record what the server received so the next sync can send that change,
           // especially when a just-created page was deleted before its first save was acknowledged.
           if (row) b[key] = entHash(row); else delete b[key];
@@ -2471,7 +2525,11 @@
       if (!done.length) return;
       const s = putState(pid, st); touched = true;
       done.forEach(key => {
-        if (key === "state:main") { b[key] = stHash(s); return; }
+        if (key === "state:main") {
+          b[key] = serverHash;
+          if (serverHash !== stHash(s)) ACC.again = true;
+          return;
+        }
         const i = key.indexOf(":"), e = (Array.isArray(s[KJ[key.slice(0, i)]]) ? s[KJ[key.slice(0, i)]] : []).find(x => x.id === key.slice(i + 1));
         if (e) b[key] = entHash(e); else delete b[key];
       });
@@ -2502,7 +2560,7 @@
       const profiles = pids.map(pid => { const st = stateOf(pid); return Object.assign({ pid, name: txt(st.name, 20), edition: st.edition === "adult" ? "adult" : "kids" }, SYNC.fresh.includes(pid) ? { fresh: true } : {}); });
       let i = 0, r, sendProf = true;
       do {
-        const chunk = out.slice(i, i + 200), body = { since: SYNC.cursor }; i += 200;
+        const chunk = out.slice(i, i + 200), body = { since: SYNC.cursor, reconcile: true }; i += 200;
         if (sendProf) body.profiles = profiles; if (chunk.length) body.changes = chunk;
         r = await post(body);
         if (r.status === 409 && isObj(r.body) && PID_RE.test(r.body.pid || "")) { dropProfile(r.body.pid); touched = true; ACC.again = true; break; }
@@ -3548,8 +3606,13 @@
     wirdNote: ["تُحفظ في «دفتري» في التدوين، على هذا الجهاز.", "It is kept in “My notebook” in the Journal, on this device."],
     wirdNb: ["افتح دفتري", "Open my notebook"], wirdEve: ["محاسبة المساء كاملة", "The full evening reckoning"],
     wirdNext: ["بعده", "Next"], wirdOr: ["أو اقرأ قصة أخرى", "Or read another story"], wirdBackT: ["إلى مهام اليوم: الخطوة التالية", "To today's tasks: your next step"], wirdStage: ["كل ما في هذه المرحلة", "Everything on this stage"],
+    kidProgress: ["النسب تبيّن التقدّم في التطبيق ولا تحكم على الطفل. تكفي كلمة طيّبة عن فعل رأيته.", "These numbers track activity in the app. They don’t rate your child. Try naming one kind thing you noticed."],
     kidsT: ["مع أولادي", "With my children"],
     kidsSub: ["من ملفات أبنائك على هذا الجهاز: ما قرأه كل واحد منهم هذا الأسبوع، وما تشهد عليه، وحديث لمائدة العشاء.", "From your children's profiles on this device: what each read this week, what you can witness, and a talk for dinner."],
+    kFinN: ["إصبع الأسبوع", "Finger this week"], kReadN: ["قراءات الأسبوع", "This week’s reading"],
+    kReadNoneN: ["لا قراءات مسجّلة هذا الأسبوع بعد.", "No readings recorded this week yet."],
+    kNowN: ["المهمة التالية في البيت", "Next task at home"], kSawN: ["شهدتُ هذا الفعل", "I saw this happen"],
+    kOpenN: ["فتح الملف", "Open profile"], kAskN: ["سؤال للحوار", "Try asking"],
     kFinM: ["إصبعه هذا الأسبوع:", "Finger this week:"], kFinF: ["إصبعها هذا الأسبوع:", "Finger this week:"],
     kAllM: ["قطع طرق يده كلها", "Has walked every path on the hand"], kAllF: ["قطعت طرق يدها كلها", "Has walked every path on the hand"],
     kReadM: ["ما قرأه هذا الأسبوع", "What he read this week"], kReadF: ["ما قرأته هذا الأسبوع", "What she read this week"],
@@ -3671,7 +3734,7 @@
     try { S = st; buildC("kids"); return fn(); } finally { S = keepS; buildC(keepED); }
   }
   const kidList = () => P.list.filter(id => id !== P.active).map(id => ({ id, st: loadOf(id) })).filter(x => x.st.edition !== "adult");
-  const kidG = (st, k) => u(k + (st.gender === "f" ? "F" : "M"));
+  const kidG = (st, k) => u(k + (!st.gender && U[k + "N"] ? "N" : st.gender === "f" ? "F" : "M"));
   const kidT = (st, o) => (o && L() === "ar" && st.gender === "f" && o.ar_f != null ? o.ar_f : t(o)); // a child's own words, in the child's gender
   const witnessed = (pid, tid) => F.seen.some(m => m.to === pid && m.tk === tid && P.list.includes(m.from));
   const wday = v => { try { return new Date(v).toLocaleDateString(L() === "ar" ? "ar-u-nu-latn" : "en-GB", { weekday: "long" }); } catch (e) { return fmtShort(v); } };
@@ -3707,11 +3770,11 @@
         ${d.ask ? `<p class="ask"><b>${esc(kidG(st, "kAsk"))}</b> ${esc(kidT(st, d.ask.q))}</p>` : ""}</div>` : "";
     return `<section class="kid" style="--c:${G[f].color}">
       <div class="kid-h"><div class="kid-tx"><h3 class="h">${esc(nameOf(id, st))}</h3>
-          <p>${d.all ? esc(kidG(st, "kAll")) : `${esc(kidG(st, "kFin"))} <b>${esc(fing(f))}</b><br>${esc(nm(f))}`}</p>
+          <p>${d.all ? esc(kidG(st, "kAll")) : `${esc(kidG(st, "kFin"))} <b>${esc(fing(f))}</b>`}</p>
           <button class="linkbtn" type="button" data-act="prof" data-p="${id}">${esc(kidG(st, "kOpen"))}</button></div>
         <div class="kid-hand" aria-hidden="true"><div class="famhand">${mini}</div></div></div>
       <div class="mix kmix" aria-hidden="true">${ORDER.map(k => `<i style="flex-basis:${st.mix[k]}%;background:${G[k].color}"></i>`).join("")}</div>
-      <p class="kpct">${ORDER.map(k => `<span><i style="background:${G[k].color}"></i>${esc(fing(k))} <b dir="ltr">${st.mix[k]}%</b></span>`).join("")}</p>
+      <p class="kempty">${esc(u("kidProgress"))}</p><p class="kpct">${ORDER.map(k => `<span><i style="background:${G[k].color}"></i>${esc(fing(k))} <b dir="ltr">${st.mix[k]}%</b></span>`).join("")}</p>
       <h4 class="ksec">${esc(kidG(st, "kRead"))}</h4>
       ${d.read.length ? d.read.slice(0, 4).map(x => item(x.art, t(x.r.title), wday(x.t) + (x.ans === null ? "" : " · " + kidG(st, x.ans ? "kAns" : "kNoAns")))).join("") : `<p class="kempty">${esc(kidG(st, "kReadNone"))}</p>`}
       <h4 class="ksec">${esc(u("kWait"))}</h4>
@@ -3765,7 +3828,7 @@
       ok = true; line = txt(t(tk), 120);
       if (S.tasks[tk.id] !== "ok") {
         S.tasks[tk.id] = "ok"; (S.taskT = S.taskT || {})[tk.id] = Date.now(); ev({ k: "task", s: sid });
-        scoreTask(sid).forEach(m => log(Object.assign({ why: u("taskWord") }, m)));
+        scoreTask(sid, tk.id).forEach(m => log(Object.assign({ why: u("taskWord") }, m)));
       }
     });
     if (!ok) return;
@@ -3786,7 +3849,7 @@
     const q = isStage(f) && C.stages[f].quiz.find(x => String(x.id) === qid); if (!q || S.answered[q.id] !== undefined) return;
     const ok = i === q.correct; WQ[q.id] = i; FX(ok ? "ok" : "no");
     S.answered[q.id] = ok; (S.ansT = S.ansT || {})[q.id] = Date.now(); ev({ k: "q", s: f, ok });
-    const mv = scoreQuiz(f, ok); mv.forEach(m => log(Object.assign({ why: u("quizWord") }, m))); save(); render(true); if (ok) climb(mv);
+    const mv = scoreQuiz(f, ok, q.id); mv.forEach(m => log(Object.assign({ why: u("quizWord") }, m))); save(); render(true); if (ok) climb(mv);
   }
   function agesHtml(a) { const l = agesLabel(a); return /\d/.test(l) ? `<bdi dir="ltr">${esc(l)}</bdi>` : `<bdi>${esc(l)}</bdi>`; }
   function agesLabel(a) { return a === "all" || !a ? u("agesAll") : a; }
@@ -4851,7 +4914,7 @@
     tasksSub2: ["شيء واحد في كل مرة. أنجزه، ويظهر لك ما بعده.", "One thing at a time. Do it, and the next one appears."],
     evePlanQ0: ["قلت إنك ستفعل مهمتك اليوم. هل فعلتها؟", "You said you would do your task today. Did you do it?"],
     whoT: ["عرّفنا بصاحب الملف", "Tell us who is using it"], whoTA: ["كيف نخاطبك؟", "How should we address you?"],
-    whoNote: ["حتى تناسب القصص عمره، ويخاطبه التطبيق كما يليق. يمكن تغييره من الإعدادات.", "So the stories fit the age and the app speaks rightly. You can change it in the settings."],
+    whoNote: ["يساعدنا العمر على اختيار قصص تناسبك. يمكنك المتابعة دون إجابة وتغييرها لاحقًا.", "Your age helps us choose stories for you. You can skip these questions and answer later."],
     whoNoteA: ["حتى يخاطبك التطبيق بصيغتك. يمكن تغييره من الإعدادات.", "So the app speaks to you rightly. You can change it in the settings."],
     whoGo: ["تابع", "Continue"],
     kidStoryK: ["قصة اليوم", "Today's story"], tfReadLK: ["قصة قصيرة، وبعدها أسئلة عنها، ثم مهمة صغيرة في البيت.", "A short story, then a few questions on it, then a small task at home."]
@@ -5684,7 +5747,7 @@
       case "bpick": {
         const id = el.dataset.q, st = BQ[id]; if (!st || st.picked != null) return;
         const k = +el.dataset.i, ok = k === st.sq.correct; st.picked = k; let mv = null;
-        if (S.answered[id] === undefined) { S.answered[id] = ok; (S.ansT = S.ansT || {})[id] = Date.now(); ev({ k: "q", s: el.dataset.s, ok }); mv = scoreQuiz(el.dataset.s, ok); mv.forEach(m => log(Object.assign({ why: u("quizWord") }, m))); save(); } else st.again = true;
+        if (S.answered[id] === undefined) { S.answered[id] = ok; (S.ansT = S.ansT || {})[id] = Date.now(); ev({ k: "q", s: el.dataset.s, ok }); mv = scoreQuiz(el.dataset.s, ok, id); mv.forEach(m => log(Object.assign({ why: u("quizWord") }, m))); save(); } else st.again = true;
         render(true); if (ok && mv) climb(mv); break;
       }
       case "sheetmore": if (sheet.querySelector(".sheet-more")) setExpanded(!sheet.classList.contains("expanded")); break;
@@ -5695,7 +5758,7 @@
         if (!current || current.id !== DQ.id || !Number.isInteger(+el.dataset.i) || !DQ.sq.options[+el.dataset.i]) return;
         const id = el.dataset.s, di = +el.dataset.d, k = +el.dataset.i, q = DQ.sq, ok = k === q.correct;
         DQ.picked = k; let mv = null;
-        if (S.answered[q.id] === undefined) { S.answered[q.id] = ok; (S.ansT = S.ansT || {})[q.id] = Date.now(); ev({ k: "q", s: id, ok }); mv = scoreQuiz(id, ok); mv.forEach(m => log(Object.assign({ why: u("quizWord") }, m))); save(); }
+        if (S.answered[q.id] === undefined) { S.answered[q.id] = ok; (S.ansT = S.ansT || {})[q.id] = Date.now(); ev({ k: "q", s: id, ok }); mv = scoreQuiz(id, ok, q.id); mv.forEach(m => log(Object.assign({ why: u("quizWord") }, m))); save(); }
         const top = sheet.scrollTop; sheetExpandNext = true; render(true); stageSheet(id, di); sheet.scrollTop = top;
         { const fb = sheet.querySelector(".fb"); if (fb) setTimeout(() => fb.scrollIntoView({ block: "nearest", behavior: RMO() ? "auto" : "smooth" }), 80); }
         if (ok && mv) climb(mv); break;
@@ -5719,7 +5782,7 @@
       case "resetask": openSheet(`<h2 class="h">${esc(u("reset"))}</h2><p class="short">${esc(u("resetAsk"))}</p>
         <div class="row"><button class="btn ghost" data-act="close">${esc(u("resetNo"))}</button><button class="btn" data-act="resetyes">${esc(u("resetYes"))}</button></div>`, { kind: "reset" }); break;
       case "resetyes": {
-        S = Object.assign(fresh(), { lang: S.lang, edition: S.edition || "" }); save(); QZ = null; BQ = {}; DQ = null; coachEnd(true); homeSel = null; homeDeg = -1; introIx = 0;
+        S = Object.assign(fresh(), { resetAt: Date.now(), lang: S.lang, edition: S.edition || "" }); save(); QZ = null; BQ = {}; DQ = null; coachEnd(true); homeSel = null; homeDeg = -1; introIx = 0;
         try { revealPending = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
         sheetState = null; closeSheet();
         if (route().name !== "home") { pendingIntro = true; location.hash = "#/"; } else { render(); window.scrollTo(0, 0); introSheet(); }
@@ -5832,7 +5895,7 @@
         QZ.picked = i; if (ok) QZ.right++; FX(ok ? "ok" : "no");
         const r = route();
         if (S.answered[q.id] === undefined) {
-          S.answered[q.id] = ok; (S.ansT = S.ansT || {})[q.id] = Date.now(); ev({ k: "q", s: r.id, ok }); QZ.moves = scoreQuiz(r.id, ok); QZ.again = false;
+          S.answered[q.id] = ok; (S.ansT = S.ansT || {})[q.id] = Date.now(); ev({ k: "q", s: r.id, ok }); QZ.moves = scoreQuiz(r.id, ok, q.id); QZ.again = false;
           QZ.moves.forEach(m => log(Object.assign({ why: u("quizWord") }, m))); save();
         } else { QZ.moves = null; QZ.again = true; }
         render(true); if (ok && QZ.moves) climb(QZ.moves); break;
@@ -5848,7 +5911,7 @@
       case "treject": delete S.tasks[el.dataset.t]; save(); render(true); break;
       case "tdid": case "dailydid": case "tconfirm": {
         if (S.tasks[el.dataset.t] === "ok") break;
-        S.tasks[el.dataset.t] = "ok"; (S.taskT = S.taskT || {})[el.dataset.t] = Date.now(); ev({ k: "task", s: el.dataset.s }); const mv = scoreTask(el.dataset.s); FX("done");
+        S.tasks[el.dataset.t] = "ok"; (S.taskT = S.taskT || {})[el.dataset.t] = Date.now(); ev({ k: "task", s: el.dataset.s }); const mv = scoreTask(el.dataset.s, el.dataset.t); FX("done");
         mv.forEach(m => log(Object.assign({ why: u("taskWord") }, m))); save(); render(true);
         if (mv[0] && !climb(mv)) toast(moveText(mv[0])); break;
       }
@@ -5858,8 +5921,8 @@
         if (ix >= 0) { arr.splice(ix, 1); save(); FX("tick"); render(true); break; }
         arr.push(d); if (arr.length > 400) arr.splice(0, arr.length - 400); ev({ k: "tier", s: sg }); FX("done");
         let mv = [], msg = "";
-        if (k === "w") { if (arr.length >= 7 && S.tasks[tid] !== "ok") { S.tasks[tid] = "ok"; (S.taskT = S.taskT || {})[tid] = Date.now(); mv = scoreTask(sg); msg = u("trWeekDone"); } else msg = fmt(U.trDayN, { n: Math.min(7, arr.length) }); }
-        else { const due = Math.floor(arr.length / 7); if (due > (S.trPts[tid] || 0)) { S.trPts[tid] = due; mv = scoreTask(sg); } msg = fmt(U.trHabitDay, { s: trStreak(tid) }); }
+        if (k === "w") { if (arr.length >= 7 && S.tasks[tid] !== "ok") { S.tasks[tid] = "ok"; (S.taskT = S.taskT || {})[tid] = Date.now(); mv = scoreTask(sg, tid); msg = u("trWeekDone"); } else msg = fmt(U.trDayN, { n: Math.min(7, arr.length) }); }
+        else { const due = Math.floor(arr.length / 7); if (due > (S.trPts[tid] || 0)) { S.trPts[tid] = due; mv = scoreTask(sg, tid); } msg = fmt(U.trHabitDay, { s: trStreak(tid) }); }
         mv.forEach(m => log(Object.assign({ why: u("taskWord") }, m))); save(); render(true);
         if (!(mv[0] && climb(mv))) toast(msg); break;
       }
@@ -5884,7 +5947,7 @@
       }
       case "parentoff": S.parent = false; render(true); break;
       case "self": { FX("tick"); const d = today(); const id = el.dataset.s; S.self[d] = id; log({ self: id }); save(); render(true); toast(u("selfSaved")); break; }
-      case "reset": S = Object.assign(fresh(), { lang: S.lang }); save(); QZ = null; render(); toast(u("resetDone")); break;
+      case "reset": S = Object.assign(fresh(), { resetAt: Date.now(), lang: S.lang }); save(); QZ = null; render(); toast(u("resetDone")); break;
     }
   }
   document.addEventListener("change", e => {
@@ -5999,6 +6062,8 @@
   applyEdition(boot);
   function boot() {
     BOOTED = true;
+    const header = document.querySelector(".top");
+    if (header) { header.inert = false; header.style.removeProperty("visibility"); }
     // both editions open on the hand (owner's decision, 27 Nov 2026): the adult hand lives on #/me, so a plain open goes there
     if (ADU() && S.intro && !MOVE_IN && !window.TZ_MOVE && (location.hash === "" || location.hash === "#/")) { try { history.replaceState(null, "", location.pathname + location.search + "#/me"); } catch (e) {} }
     render(); accInit();
@@ -6012,7 +6077,12 @@
     else if (sel === "summit") summitSheet();
     else if (params.get("intro") === "0") { S.intro = true; if (!TOUR_Q) { S.tour = true; S.guide = true; S.routeTour = true; } save(); try { sessionStorage.setItem(FILMV, "1"); } catch (e) {} }
     // every first open gets the introduction, whatever page it lands on (owner's decision, 30 Nov 2026); only the printable poster is left alone
-    else if (!S.intro && route().name !== "poster") introSheet();
+    else if (!S.intro && route().name !== "poster") {
+      introSheet();
+      const g = window.tzFirstGroup;
+      delete window.tzFirstGroup;
+      if (!S.edition && GRPS.includes(g)) sheet.querySelector(`[data-act="introed"][data-g="${g}"]`)?.click();
+    }
     // the story of the hand opens every visit, with Skip from the first second, so no one is left on a page they do not
     // understand (owner's decision, 30 Nov 2026); once per visit, not on every reload, and never over another sheet
     else if (!TOUR_Q && !edLink && sheet.hidden && route().name !== "poster" && !filmVisit()) playFilm(false);

@@ -48,7 +48,7 @@ import adult_page  # the adult page is generated from index.html (D3)
 adult_page.write()
 
 CANON = "https://tazkiya.family/"
-FILES = ["index.html", "404.html", "boot.js", "styles.css", "app.js", "fx.js", "intro.js", "fallback.js", "feedback.js", "sw.js", "manifest.json",
+FILES = ["index.html", "404.html", "age.js", "boot.js", "styles.css", "app.js", "fx.js", "intro.js", "fallback.js", "feedback.js", "sw.js", "manifest.json",
          "content/content.js", "content/content-adult.js", "content/books.js", "adult/index.html", "parents/index.html", "training/index.html", "privacy/index.html"]
 MINIFY = ["app.js", "fx.js", "intro.js", "feedback.js", "styles.css"]  # minified on publish only; the source stays readable with no build step
 

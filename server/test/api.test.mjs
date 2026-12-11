@@ -549,3 +549,34 @@ test("a session ends a year after sign-in, however often it is used", { skip: RE
     { cwd: ROOT, env: { ...process.env, CI: "1" } });
   assert.equal((await c("GET", "/api/me")).status, 401);
 });
+
+test("two devices: offline progress must see the unseen state before replacing it", async () => {
+  const a = client(), b = client();
+  for (const c of [a,b]) await signIn(c, mail("resume"));
+  const t = now() - 5000;
+  const state = (id,u) => ({ pid:"p1", kind:"state", id:"main", t, u, data:{ s:{ read:{ [id]:t } } } });
+  const sync = async (c,since,...changes) => {
+    const r = await c("POST","/api/sync",{ since, changes, profiles:[{pid:"p1"}] });
+    assert.equal(r.status,200); return r.body;
+  };
+  const base = await sync(b,"0");
+  await sync(a,base.cursor,state("a",t));
+  const reply = await sync(b,base.cursor,state("b",t+1));
+  assert.equal(reply.changes[0].data.s.read.a,t);
+  const merged = state("b",t+2); merged.data.s.read.a=t;
+  await sync(b,reply.cursor,merged);
+  assert.deepEqual((await sync(a,"0")).changes[0].data,merged.data);
+  const both = await sync(a,"0");
+  const race = await Promise.all([sync(a,both.cursor,state("x",t+3)),sync(b,both.cursor,state("y",t+4))]);
+  assert.deepEqual(race[0].changes[0].data,race[1].changes[0].data);
+});
+
+test("offline edits stamped at reconnect cannot restore a deleted page", async () => {
+  const a=client(), b=client();
+  for (const c of [a,b]) await signIn(c, mail("offline-del"));
+  const t=now()-5000, note={pid:"p1",kind:"note",id:"x1",t,u:t,data:{tx:"sample"}};
+  const r=await a("POST","/api/sync",{since:"0",profiles:[{pid:"p1"}],changes:[note]});
+  assert.equal((await a("DELETE","/api/entries/p1/note/x1")).status,200);
+  const back=await b("POST","/api/sync",{since:r.body.cursor,changes:[{...note,u:now()+100}]});
+  assert.equal(back.body.changes[0].del,true);
+});

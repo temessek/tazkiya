@@ -73,7 +73,7 @@ export async function sync(req, env, url, s) {
   await hit(env.DB, "sync:" + aid, limits(env).syncAccount, 3600);
   const body = await readJson(req, MAX_BODY);
   if (!isObj(body)) throw bad("bad_json");
-  for (const k of Object.keys(body)) if (!["since", "profiles", "changes"].includes(k)) throw bad("unknown_field", { field: k });
+  for (const k of Object.keys(body)) if (!["since", "profiles", "changes", "reconcile"].includes(k)) throw bad("unknown_field", { field: k });
   const [cs, cr] = parseCursor(body.since);
   const profs = body.profiles === undefined ? [] : (Array.isArray(body.profiles) && body.profiles.length <= 9 ? body.profiles.map(vProfile) : (() => { throw bad("bad_profiles"); })());
   const changes = body.changes === undefined ? [] : (Array.isArray(body.changes) ? body.changes : (() => { throw bad("bad_changes"); })());
@@ -108,13 +108,17 @@ export async function sync(req, env, url, s) {
     const add = accepted.reduce((b, c) => b + (c.data ? enc.encode(JSON.stringify(c.data)).byteLength : 0), 0);
     if (tot.b + add > L.accountBytes || tot.n + accepted.length > L.accountRows)
       throw new HttpError(413, "account_full", { max_bytes: L.accountBytes, max_rows: L.accountRows });
-    // one transaction: take the next seq, then write each change only if it is newer than what the server has
+    // Compare inside the write transaction. An unseen state must be pulled and
+    // reconciled first, including rows on the next page of the same sequence.
+    // A deleted journal id is final, even if a stale device reconnects later.
     const stmts = [env.DB.prepare("UPDATE accounts SET seq = seq + 1 WHERE id = ?").bind(aid)];
     for (const c of accepted) stmts.push(env.DB.prepare(
       `INSERT INTO entries (account_id, pid, kind, id, t, u, del, data, seq)
        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, (SELECT seq FROM accounts WHERE id = ?1))
        ON CONFLICT(account_id, pid, kind, id) DO UPDATE SET t = excluded.t, u = excluded.u, del = excluded.del, data = excluded.data, seq = excluded.seq
-       WHERE excluded.u > entries.u`).bind(aid, c.pid, c.kind, c.id, c.t, c.u, c.del ? 1 : 0, c.data ? JSON.stringify(c.data) : null));
+       WHERE (entries.kind = 'state' AND (entries.seq < ?9 OR (entries.seq = ?9 AND entries.rowid <= ?10))
+                AND (?11 = 1 OR excluded.u > entries.u))
+          OR (entries.kind <> 'state' AND entries.del = 0 AND (excluded.del = 1 OR excluded.u > entries.u))`).bind(aid, c.pid, c.kind, c.id, c.t, c.u, c.del ? 1 : 0, c.data ? JSON.stringify(c.data) : null, cs, cr, body.reconcile === true ? 1 : 0));
     await env.DB.batch(stmts);
   }
 

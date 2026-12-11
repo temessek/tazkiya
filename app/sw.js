@@ -12,7 +12,7 @@
  * Release: bump CACHE, and keep the ?v= numbers below equal to those in index.html (the smoke test checks this). */
 const CACHE = "tazkiya-2026-12-25a";
 const CORE = [
-  "./", "manifest.json", "boot.js?v=1", "styles.css?v=121", "app.js?v=153", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=46",
+  "./", "manifest.json", "age.js?v=1", "boot.js?v=1", "styles.css?v=121", "app.js?v=153", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=46",
   "content/content-adult.js", "content/books.js", "feedback.js?v=2",
   "assets/hand.webp", "assets/right-hand-virtues.webp", "intro.js?v=2",
   "assets/intro/s1-fitra.webp", "assets/intro/s2-toddler.webp", "assets/intro/s3-child.webp", "assets/intro/s4-guide.webp",
@@ -33,7 +33,7 @@ const PAGE_WAIT = 5000; // ms before a slow network gives way to the saved page
 
 // fetched again on every install; any other file whose address (with its ?v=) is already saved by the previous version is
 // copied over instead of downloaded again, and files without ?v= are refreshed in the background on first use
-const FRESH = new Set(["./", "manifest.json"]);
+const FRESH = new Set(["./", "manifest.json", "privacy/", "parents/"]);
 // without these the app cannot open offline, so a failure to save one fails the install and the working version stays
 const CRITICAL = /^(\.\/|boot\.js|styles\.css|app\.js|fx\.js|fallback\.js|feedback\.js|content\/content\.js)(\?|$)/;
 

@@ -160,6 +160,7 @@ test("OpenAI: an entry goes to /v1/responses with the key in the header only, an
 test("OpenAI: errors answer 502 or 503 and log neither the entry nor OpenAI's message", async () => {
   for (const [reply, status, code] of [
     [{ error: { message: "echo: " + SECRET_LINE, code: "server_error" } }, 500, "ai_failed"],
+    [{ error: { message: SECRET_LINE, code: "insufficient_quota" } }, 429, "ai_unavailable"],
     [{ error: { message: SECRET_LINE, code: "rate_limit_exceeded" } }, 429, "ai_busy"],
     [answer({ good: [SECRET_LINE] }, { status: "incomplete", incomplete_details: { reason: "max_output_tokens" } }), 200, "ai_failed"],
     [new TypeError("network " + SECRET_LINE), 200, "ai_failed"],

@@ -226,6 +226,7 @@ export async function runOpenAI(env, input, lang, gender, source) {
   if (!r.ok) {
     // the status and OpenAI's error code only: its message may quote the request
     console.error("openai error", r.status, body && isObj(body.error) ? String(body.error.code || body.error.type || "").slice(0, 60) : "");
+    if (r.status === 429 && body?.error?.code === "insufficient_quota") throw new HttpError(503, "ai_unavailable");
     throw new HttpError(r.status === 429 ? 503 : 502, r.status === 429 ? "ai_busy" : "ai_failed");
   }
   const out = parseOpenAI(body, !!input.image);
