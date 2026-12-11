@@ -1221,6 +1221,7 @@ html[lang=en] .ye-hamd { font-family: var(--en-h); }
   border: 1.5px solid rgba(214,160,60,.55); background: repeating-linear-gradient(180deg, #fffdf7 0, #fffdf7 calc(1.85em - 1px), rgba(214,160,60,.16) calc(1.85em - 1px), rgba(214,160,60,.16) 1.85em);
   background-attachment: local; background-position: 0 16px; box-shadow: 0 8px 24px rgba(230,175,63,.14); }
 .tw-note:focus { outline: none; border-color: #c48a14; box-shadow: 0 0 0 3px rgba(217,162,27,.25), 0 8px 24px rgba(230,175,63,.16); }
+.tw-note:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .tw-write.editing .tw-note { border-color: #3f6e5a; }
 .tw-wacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .tw-wacts .btn { flex: 1 1 160px; }

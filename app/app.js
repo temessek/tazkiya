@@ -1245,13 +1245,13 @@
       const box = ring ? ring.getBoundingClientRect() : null; if (!box || !box.height) return;
       const top = 56, bottom = window.innerHeight - sheet.getBoundingClientRect().height;
       const want = top + (bottom - top) * 0.5, now = box.top + box.height / 2;
-      window.scrollTo({ top: Math.max(0, window.scrollY + now - want), behavior: "smooth" });
+      window.scrollTo({ top: Math.max(0, window.scrollY + now - want), behavior: RMO() ? "auto" : "smooth" });
     });
   }
   function setExpanded(on) {
     sheet.classList.toggle("expanded", on); if (sheetState) sheetState.expanded = on;
     const b = sheet.querySelector(".more-btn"); if (b) { b.setAttribute("aria-expanded", on); b.innerHTML = `${esc(u(on ? "less" : "moreS"))} <span aria-hidden="true">${on ? "▴" : "▾"}</span>`; }
-    if (on) { const m = sheet.querySelector(".sheet-more"); if (m) setTimeout(() => m.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60); }
+    if (on) { const m = sheet.querySelector(".sheet-more"); if (m) setTimeout(() => m.scrollIntoView({ block: "nearest", behavior: RMO() ? "auto" : "smooth" }), 60); }
     else { sheet.scrollTop = 0; keepHandInView(); }
   }
   function degDetail(id, i) {
@@ -2602,7 +2602,7 @@
     const e = { id: twId(now), t: now, d: today(), tx }; S.notes = twList("notes").concat([e]).slice(-NOTE_MAX); delete S.twDraft; TW_LAST = e.id;
     AIQ = null; save(); FX("ok"); render(true); toast(u("twNoteSaved"));
     if (aiLive() && tx.length >= 10) aiRun(e.id);
-    { const a = view.querySelector(".tw-after"); if (a) a.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    { const a = view.querySelector(".tw-after"); if (a) a.scrollIntoView({ block: "nearest", behavior: RMO() ? "auto" : "smooth" }); }
   }
 
   // «نِعَم الله عليّ» and «تحدّياتي»: short lines (200 characters), by hand or accepted from the extraction
@@ -3630,7 +3630,7 @@
         if (p.say) return clip(id, n, p.say, ws, ok => (ok ? step(k + 1) : done && done(false)), seq);
         VSTOP = { id, n, a: p.verse[0], b: p.verse[1], go: () => { VSTOP = null; step(k + 1); } };
         setPlaying(true); render(true); // still "playing": the listen button stays the stop button
-        const m = view.querySelector("mark.vstop"); if (m && m.scrollIntoView) m.scrollIntoView({ block: "center", behavior: "smooth" });
+        const m = view.querySelector("mark.vstop"); if (m && m.scrollIntoView) m.scrollIntoView({ block: "center", behavior: RMO() ? "auto" : "smooth" });
       };
       step(0);
     }).catch(fail);
@@ -4986,7 +4986,7 @@
         DQ.picked = k; let mv = null;
         if (S.answered[q.id] === undefined) { S.answered[q.id] = ok; (S.ansT = S.ansT || {})[q.id] = Date.now(); ev({ k: "q", s: id, ok }); mv = scoreQuiz(id, ok); mv.forEach(m => log(Object.assign({ why: u("quizWord") }, m))); save(); }
         const top = sheet.scrollTop; sheetExpandNext = true; render(true); stageSheet(id, di); sheet.scrollTop = top;
-        { const fb = sheet.querySelector(".fb"); if (fb) setTimeout(() => fb.scrollIntoView({ block: "nearest", behavior: "smooth" }), 80); }
+        { const fb = sheet.querySelector(".fb"); if (fb) setTimeout(() => fb.scrollIntoView({ block: "nearest", behavior: RMO() ? "auto" : "smooth" }), 80); }
         if (ok && mv) climb(mv); break;
       }
       case "setmap": S.map = el.dataset.m; save(); homeSel = null; homeDeg = -1; render(true); settingsSheet(); break;
@@ -5044,10 +5044,10 @@
         CHQ.pick = i; S.chs = S.chs || {};
         if (!S.chs[x.id]) { S.chs[x.id] = { c: i }; save(); }
         FX(x.opts[i].weak ? "no" : "ok"); render(true);
-        { const fb = view.querySelector(".ch-fb"); if (fb) setTimeout(() => fb.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60); }
+        { const fb = view.querySelector(".ch-fb"); if (fb) setTimeout(() => fb.scrollIntoView({ block: "nearest", behavior: RMO() ? "auto" : "smooth" }), 60); }
         break;
       }
-      case "chagain": if (CHQ) { CHQ.pick = null; FX("tick"); render(true); { const q = view.querySelector(".ch-q"); if (q) q.scrollIntoView({ block: "start", behavior: "smooth" }); } } break;
+      case "chagain": if (CHQ) { CHQ.pick = null; FX("tick"); render(true); { const q = view.querySelector(".ch-q"); if (q) q.scrollIntoView({ block: "start", behavior: RMO() ? "auto" : "smooth" }); } } break;
       case "chend": {
         const x = CHQ && chOf(CHQ.id); if (!x || CHQ.pick == null) break;
         CHQ.end = true; S.chs = S.chs || {}; const rec = S.chs[x.id] || { c: CHQ.pick };
@@ -5095,7 +5095,7 @@
       case "nbcancel": TWE = null; TWX = null; FX("tick"); render(true); break;
       case "nbopen": { const e = twList("notes").find(x => x.id === el.dataset.id); if (!e) break;
         TWE = e.id; TWX = null; TW_LAST = ""; FX("tick"); if (route().sc === "nb") { location.hash = "#/tadwin"; render(); } else render(true);
-        { const w = document.getElementById("tw-write"), ta = document.getElementById("twNote"); if (w) w.scrollIntoView({ block: "start", behavior: "smooth" }); if (ta) ta.focus({ preventScroll: true }); } break; }
+        { const w = document.getElementById("tw-write"), ta = document.getElementById("twNote"); if (w) w.scrollIntoView({ block: "start", behavior: RMO() ? "auto" : "smooth" }); if (ta) ta.focus({ preventScroll: true }); } break; }
       case "exgo": FX("tick"); aiRun(el.dataset.id); break;
       case "aiopt": FX("tick"); if (ACC.me) aiOptSheet(""); else extSignSheet(); break;
       case "aioff": delete S.aiOn; delete S.aiConsent; aiStopRequests(); save(); FX("tick"); render(true); toast(u("aiOffDone"), 4000); break;

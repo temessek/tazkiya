@@ -1,6 +1,6 @@
 /* تزكية: عامل الخدمة للعمل دون اتصال والتثبيت (PWA).
  * Pages: network first (with a time limit), falling back to the saved copy offline.
- * Files: served from the cache, refreshed in the background; offline, a file asked for with a newer ?v= falls back
+ * Files: versioned shell entries are reused, other files are refreshed in the background; offline, a file asked for with a newer ?v= falls back
  * to the saved copy of the same file. A new version installs quietly and waits: the app shows "a new version is
  * ready" and the user chooses when to switch (SKIP_WAITING), so a page never changes under a reader.
  * The app's page is saved under "./" only: the live server answers /index.html with a redirect to /, and Safari will not
@@ -10,9 +10,9 @@
  * content-adult.js and books.js are listed without ?v= here; build_public.py writes each one's content hash into the
  * published copy (and app.js asks for the same address), so a changed file gets a new address and an unchanged one is kept.
  * Release: bump CACHE, and keep the ?v= numbers below equal to those in index.html (the smoke test checks this). */
-const CACHE = "tazkiya-2026-12-08b";
+const CACHE = "tazkiya-2026-12-11a";
 const CORE = [
-  "./", "manifest.json", "boot.js?v=1", "styles.css?v=115", "app.js?v=141", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=44",
+  "./", "manifest.json", "boot.js?v=1", "styles.css?v=116", "app.js?v=143", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=44",
   "content/content-adult.js", "content/books.js", "feedback.js?v=2",
   "assets/hand.webp", "assets/right-hand-virtues.webp", "intro.js?v=2",
   "assets/intro/s1-fitra.webp", "assets/intro/s2-toddler.webp", "assets/intro/s3-child.webp", "assets/intro/s4-guide.webp",
@@ -27,6 +27,8 @@ const CORE = [
   "assets/vignettes/sym-zombie.webp?v=5", "assets/vignettes/sym-pig.webp?v=6", "assets/vignettes/sym-monkey.webp?v=5", "assets/vignettes/sym-human.webp?v=5",
   "assets/vignettes/sym-sabiq.webp?v=5"
 ];
+// An exact versioned shell URL names immutable bytes for this release.
+const VERSIONED = new Set(CORE.filter(p => p.includes("?v=")).map(p => new URL(p, self.registration.scope).href));
 const PAGE_WAIT = 5000; // ms before a slow network gives way to the saved page
 
 // fetched again on every install; any other file whose address (with its ?v=) is already saved by the previous version is
@@ -38,7 +40,7 @@ const CRITICAL = /^(\.\/|boot\.js|styles\.css|app\.js|fx\.js|fallback\.js|feedba
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    const old = await Promise.all((await caches.keys()).filter(k => k !== CACHE).map(k => caches.open(k)));
+    const old = await Promise.all((await caches.keys()).filter(k => k.startsWith("tazkiya-") && k !== CACHE).map(k => caches.open(k)));
     const fromOld = async u => { for (const oc of old) { const r = await oc.match(u); if (r) return r; } return null; };
     const save = async u => {
       const r = FRESH.has(u) ? null : await fromOld(u);
@@ -57,7 +59,7 @@ self.addEventListener("install", e => {
 });
 
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("tazkiya-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener("message", e => { if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting(); });
@@ -84,7 +86,8 @@ self.addEventListener("fetch", e => {
   if (req.mode === "navigate") {
     // the adult page is the app with the adult edition's preview tags; offline, open the app in that edition
     if (/\/adult\/(index\.html)?$/.test(url.pathname)) {
-      e.respondWith(pageFromNetwork(req).catch(() => Response.redirect(scopeUrl("./?ed=adult"), 302)));
+      const adultOffline = () => Response.redirect(scopeUrl("./?ed=adult"), 302);
+      e.respondWith(pageFromNetwork(req).then(r => r.status >= 500 ? adultOffline() : r).catch(adultOffline));
       return;
     }
     // other pages beside the app (the parents page, a missing address): from the network, never saved as the app's page
@@ -94,7 +97,8 @@ self.addEventListener("fetch", e => {
         .catch(() => caches.match(req, { cacheName: CACHE }).then(clean).then(r => r || OFFLINE())));
       return;
     }
-    const net = fetch(req).then(r => {
+    const net = fetch(req).then(async r => {
+      if (r.status >= 500) return await caches.match("./", { cacheName: CACHE }).then(clean) || r;
       if (r && r.ok && r.type === "basic" && !r.redirected) { const cp = r.clone(); caches.open(CACHE).then(c => c.put("./", cp)); }
       return r;
     });
@@ -103,7 +107,8 @@ self.addEventListener("fetch", e => {
     return;
   }
   e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => {
-    const net = fetch(req).then(r => { if (r && r.ok && r.type === "basic") c.put(req, r.clone()); return r; });
+    if (hit && VERSIONED.has(req.url)) return hit;
+    const net = fetch(req).then(r => { if (r && r.ok && r.type === "basic") e.waitUntil(c.put(req, r.clone()).catch(() => {})); return r; });
     if (hit) { e.waitUntil(net.catch(() => null)); return hit; }
     return net.catch(() => c.match(req, { ignoreSearch: true }).then(r => r || new Response("", { status: 504 })));
   })));
