@@ -367,11 +367,11 @@ async function main() {
   ideas.fails.forEach(f => fails.push({ w: 375, lang: "ar", route: "five ideas flow", problems: [f] }));
   const intro = await introFlows(browser, base);
   intro.fails.forEach(f => fails.push({ w: 375, lang: "ar", route: "intro flow", problems: [f] }));
+  await browser.close();
   const wk = await webkitFlows();
   wk.fails.forEach(f => fails.push({ w: 390, lang: "ar", route: "WebKit (iPhone) flow", problems: [f] }));
   const stat = staticChecks();
   stat.forEach(f => fails.push({ w: 0, lang: "-", route: "static check", problems: [f] }));
-  await browser.close();
   srv.close();
   const secs = ((Date.now() - t0) / 1000).toFixed(1);
   const ok = !fails.length && !content.errs.length;
@@ -438,6 +438,13 @@ async function editionFlows(browser, base, content, AV) {
     await page.keyboard.press("Escape"); await go(page, "#/stage/zombie");
     const tx2 = await viewText(page); ok(tx2.includes(adultR1) && !tx2.includes(kidsR1), "settings switch loads adult content");
     await go(page, "#/library"); await page.waitForTimeout(300); const lib = await viewText(page); ok(lib.includes(adultBook) && !lib.includes(kidBook), "adult library shows the adult shelf only");
+    await page.fill("#libQuery", adultBook);
+    ok(await has(page, '#libMatches a[href^="#/book/"]'), "library search finds the adult book");
+    await page.fill("#libQuery", kidBook);
+    ok(!(await has(page, '#libMatches a[href^="#/book/"]')), "adult search excludes the children's book");
+    await page.fill("#libQuery", "");
+    await page.click("#libStories");
+    ok(await has(page, '#libMatches a[href^="#/read/"]') && !(await has(page, '#libMatches a[href^="#/book/"]')), "short reads filter excludes books");
     await page.click("#setBtn"); await page.waitForTimeout(250); await page.click('#sheet [data-act="setgrp"][data-g="child"]'); await page.waitForTimeout(400); await page.keyboard.press("Escape");
     await go(page, "#/stage/zombie"); const tx3 = await viewText(page); ok(tx3.includes(kidsR1) && !tx3.includes(adultR1), "switch back to children's content");
     // the top-bar age button: teens keep the children's content with the 15+ shelf first; adults switch content

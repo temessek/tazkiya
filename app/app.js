@@ -221,6 +221,9 @@
     abRule2: ["قد يجمع الطفل نقاطًا كثيرة، ويبقى حين يغضب كما كان. ما نفرح به حقًّا أن نراه يسكت قبل أن يرد، أو يعطي أخاه من غير أن يُطلب منه. والنقاط والأختام تذكّره بما فعل.", "A child can pile up points and still flare up just as before. What truly gladdens us is seeing them go quiet before answering back, or share with a brother or sister unasked. The points and stamps are there to remind them of what they did."],
     abMixT: ["أيام الغياب", "Days away"],
     abMix: ["إن مرض الطفل أسبوعًا أو سافرتم، وجد يده كما تركها. المزيج يتحرك بما يفعله هو: إجابة صحيحة، أو مهمة أنجزها.", "If your child is ill for a week, or you travel, the hand is waiting just as they left it. The mix moves only with what they do: a right answer, or a task finished."],
+    libContinue: ["متابعة القراءة", "Continue reading"], libQuery: ["بحث في القصص والكتب", "Search stories and books"],
+    libResults: ["النتائج", "Results"], libNone: ["لم نجد نتيجة. جرّب كلمة أخرى.", "No matches. Try another word."],
+    libBook: ["كتاب", "Book"], libStory: ["قراءة قصيرة", "Short read"], libStories: ["القراءات القصيرة فقط", "Short reads only"],
     openShort: ["المرحلة", "Stage"], libT: ["المكتبة", "Library"], libSub: ["لكل إصبع كتب قصيرة، مرتبة حسب العمر. بعد كل فصل سؤال أو سؤالان.", "Short books for each finger, arranged by age. One or two questions after each chapter."],
     libEmpty: ["الكتب في الطريق.", "The books are on their way."], bookCh: ["{c} فصول", "{c} chapters"], bookProg: ["قرأت {a} من {b} فصول", "{a} of {b} chapters read"],
     bookStart: ["ابدأ القراءة", "Start reading"], bookCont: ["تابع القراءة", "Continue reading"], bookAgain: ["اقرأ من جديد", "Read again"], bookQ: ["{a}/{b} صحيحة", "{a}/{b} right"],
@@ -1365,7 +1368,7 @@
         <input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <h3 class="sg-h">${esc(u("moreT"))}</h3>
       <div class="sgroup list">
-        ${link("#/record", SI.rec, "recT")}${row("sharesheet", SI.share, "shareT")}${inst}
+        ${link("#/library", IC.book, "libT")}${link("#/record", SI.rec, "recT")}${row("sharesheet", SI.share, "shareT")}${inst}
         ${row("mapsheet", SI.map, "mapT")}${row("filmplay", SI.film, "filmAgain")}${row("tourstart", SI.tour, "tourAgain")}${link("#/about", SI.info, "abT")}
       </div>
       <p class="sdanger"><button class="linkbtn" data-act="resetask">${esc(u("reset"))}</button>${P.list.length > 1 && P.active !== "p1" ? `<button class="linkbtn" data-act="profdel">${esc(u("famDel"))}</button>` : ""}</p>`, { kind: "settings" });
@@ -2989,7 +2992,7 @@
   }
   function homeFoot() {
     const en = L() === "en" ? "#en" : "", ext = h => `href="${h}${en}" target="_blank" rel="noopener"`;
-    return `<footer class="homefoot"><p>${esc(u("platLine"))}</p><nav><a href="#/about">${esc(u("abT"))}</a>
+    return `<footer class="homefoot"><p>${esc(u("platLine"))}</p><nav><a href="#/library">${esc(u("libT"))}</a><a href="#/about">${esc(u("abT"))}</a>
       ${ADU() ? `<a ${ext("training/")}>${esc(u("trainingL"))}</a>` : `<a ${ext("parents/")}>${esc(u("parentsL"))}</a><a ${ext("training/")}>${esc(u("trainingK"))}</a>`}</nav></footer>`; // the privacy link is the static #sitefoot under it
   }
   /* ---------- one clear step (redesign direction 1, approved 26 Nov 2026; children's and teens' edition) ----------
@@ -4022,10 +4025,79 @@
       <section class="sec">${ORDER.map(stageRec).join("")}</section>
       <section class="sec card">${dataBlock(true)}</section></div>`;
   }
+  // Only published text in this edition. Keep the query out of storage, URLs and sync.
+  const foldLibrary = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670]/g, "").trim();
+  function resumeBook() {
+    let latest = 0, pick = "";
+    for (const b of BOOKS()) {
+      const next = b.chapters.findIndex((_, i) => !chRead(b, i + 1)) + 1;
+      if (!next || !S.bookRead) continue;
+      const last = Math.max(...b.chapters.map((_, i) => Number(S.bookRead[chKey(b, i + 1)]) || 0));
+      if (last <= latest) continue;
+      latest = last;
+      const number = fmt(b.picture ? U.pgOf : U.chOf, { a: next, b: b.chapters.length });
+      pick = `<a class="card next lib-resume" href="#/book/${encodeURIComponent(b.id)}/${next}">${IC.book}<span class="tx"><span class="m">${esc(u("libContinue"))} · ${esc(number)}</span><b>${esc(t(b.title))}</b></span><span class="arrow">→</span></a>`;
+    }
+    return pick;
+  }
+  let libraryDraft;
+  function librarySearch() {
+    const field = view.querySelector("#libQuery");
+    if (!field) return;
+    const results = view.querySelector("#libMatches"), status = view.querySelector("#libCount");
+    const shelves = view.querySelector("#libShelves"), toggle = view.querySelector("#libStories");
+    const age = view.querySelector("#libAge");
+    let index;
+    function entries() {
+      const items = [];
+      function add(item, href, book) {
+        const title = t(item.title);
+        const text = book ? item.chapters.flatMap(c => [t(c.title), t(c.body)]) : t(item.body);
+        items.push({ title, href, book, ages: item.ages, heading: foldLibrary(title), text: foldLibrary([title].concat(text).flat().join(" ")) });
+      }
+      for (const id of ORDER) for (const r of C.stages[id].readings)
+        add(r, "#/read/" + id + "/" + encodeURIComponent(r.id), false);
+      for (const b of BOOKS()) add(b, "#/book/" + encodeURIComponent(b.id), true);
+      return items;
+    }
+    function update() {
+      const words = foldLibrary(field.value).split(/\s+/).filter(Boolean);
+      const stories = toggle.getAttribute("aria-pressed") === "true";
+      const band = age && age.value;
+      libraryDraft = { profile: P.active, lang: L(), edition: ED, query: field.value, stories, band };
+      shelves.hidden = stories || !!words.length || !!band;
+      if (!shelves.hidden) { results.textContent = status.textContent = ""; return; }
+      if (!index) index = entries();
+      const matches = index.filter(x => (!stories || !x.book) &&
+        (!band || !x.ages || x.ages === "all" || x.ages === band) && words.every(w => x.text.includes(w)));
+      const rank = x => (words.every(w => x.heading.includes(w)) ? 0 : 3) + ageRank(x);
+      matches.sort((a, b) => rank(a) - rank(b));
+      status.textContent = matches.length ? u("libResults") + " (" + matches.length + ")" : u("libNone");
+      results.innerHTML = matches.map(x => `<a class="next" href="${x.href}">${x.book ? IC.book : IC.story}<span class="tx"><b>${esc(x.title)}</b><span class="m">${esc(u(x.book ? "libBook" : "libStory"))}${ADU() ? "" : " · " + agesHtml(x.ages)}</span></span><span class="arrow">→</span></a>`).join("");
+    }
+    if (libraryDraft) {
+      field.value = libraryDraft.query;
+      toggle.setAttribute("aria-pressed", String(libraryDraft.stories));
+      if (age) age.value = libraryDraft.band || "";
+      update();
+    }
+    if (age) age.onchange = update;
+    field.addEventListener("input", update);
+    toggle.onclick = () => {
+      toggle.setAttribute("aria-pressed", String(toggle.getAttribute("aria-pressed") !== "true"));
+      update();
+    };
+  }
+
   function vLibrary() {
     if (!C.books.length && booksState !== "ready") return booksWait();
-    return `<div class="wrap"><div class="st-back"><a class="back" href="#/" data-act="histback">${BK()} ${esc(u("back"))}</a></div><h1 class="h" style="font-size:30px;margin:6px 0 2px">${esc(u("libT"))}</h1><p class="sub">${esc(u("libSub"))}</p>
-      ${BOOKS().length ? bandOrder().map(band => { const bs = sortBooks(BOOKS().filter(b => (b.ages || "all") === band)); return bs.length ? `<section class="sec shelf-band"><h2 class="h">${ADU() ? esc(u("edAdult")) : band === "all" ? esc(u("agesAll")) : `${esc(u("ages"))} ${agesHtml(band)}`}${!ADU() && S.age && S.age === band ? ` <span class="ph mine">${esc(u("yourAge"))}</span>` : ""}</h2><div class="shelf">${bs.map(b => bookCover(b)).join("")}</div></section>` : ""; }).join("") : `<p class="sub">${esc(u("libEmpty"))}</p>`}</div>`;
+    return `<div class="wrap"><div class="st-back"><a class="back" href="#/" data-act="histback">${BK()} ${esc(u("back"))}</a></div><h1 class="h" style="font-size:30px;margin:6px 0 2px">${esc(u("libT"))}</h1><div class="lib-tools">
+        <label>${svgI('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>')}<input id="libQuery" type="search" autocomplete="off" maxlength="96" spellcheck="false" aria-label="${esc(u("libQuery"))}" placeholder="${esc(u("libQuery"))}"></label>
+        ${ADU() ? "" : `<select id="libAge" aria-label="${esc(u("ages"))}"><option value="">${esc(u("agesAll"))}</option>${BANDS.filter(a => a !== "all").map(a => `<option dir="ltr" value="${a}">${a}</option>`).join("")}</select>`}
+        <button id="libStories" type="button" aria-pressed="false">${esc(u("libStories"))}</button></div>
+      <p id="libCount" role="status"></p><div id="libMatches"></div>
+      <div id="libShelves">${resumeBook()}<p class="sub">${esc(u("libSub"))}</p>
+      ${BOOKS().length ? bandOrder().map(band => { const bs = sortBooks(BOOKS().filter(b => (b.ages || "all") === band)); return bs.length ? `<section class="sec shelf-band"><h2 class="h">${ADU() ? esc(u("edAdult")) : band === "all" ? esc(u("agesAll")) : `${esc(u("ages"))} ${agesHtml(band)}`}${!ADU() && S.age && S.age === band ? ` <span class="ph mine">${esc(u("yourAge"))}</span>` : ""}</h2><div class="shelf">${bs.map(b => bookCover(b)).join("")}</div></section>` : ""; }).join("") : `<p class="sub">${esc(u("libEmpty"))}</p>`}</div></div>`;
   }
   const booksWait = () => `<div class="wrap"><p class="sub center" style="margin-top:40px">${esc(u("loading"))}</p></div>`;
   function vBook(bid) {
@@ -4857,6 +4929,9 @@
     const y = window.scrollY;
     const fk = focusKey(view);
     view.innerHTML = h;
+    if (libraryDraft && (libraryDraft.profile !== P.active || libraryDraft.lang !== L() || libraryDraft.edition !== ED ||
+      !["library", "book", "chapter", "read"].includes(r.name))) libraryDraft = null;
+    if (r.name === "library") librarySearch();
     a11yAfter(view, fk);
     { const h1 = view.querySelector("h1"); if (r.name !== "home" && h1 && h1.textContent.trim()) document.title = h1.textContent.trim().replace(/\s+/g, " ") + " · " + u("brand"); }
     hmAfter();
