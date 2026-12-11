@@ -3734,7 +3734,7 @@
     try { S = st; buildC("kids"); return fn(); } finally { S = keepS; buildC(keepED); }
   }
   const kidList = () => P.list.filter(id => id !== P.active).map(id => ({ id, st: loadOf(id) })).filter(x => x.st.edition !== "adult");
-  const kidG = (st, k) => u(k + (!st.gender && U[k + "N"] ? "N" : st.gender === "f" ? "F" : "M"));
+  const kidG = (st, k) => u(k + (!st.gender && UA[k + "N"] ? "N" : st.gender === "f" ? "F" : "M"));
   const kidT = (st, o) => (o && L() === "ar" && st.gender === "f" && o.ar_f != null ? o.ar_f : t(o)); // a child's own words, in the child's gender
   const witnessed = (pid, tid) => F.seen.some(m => m.to === pid && m.tk === tid && P.list.includes(m.from));
   const wday = v => { try { return new Date(v).toLocaleDateString(L() === "ar" ? "ar-u-nu-latn" : "en-GB", { weekday: "long" }); } catch (e) { return fmtShort(v); } };
