@@ -476,7 +476,7 @@
     if (MEM[id]) return Object.assign(fresh(), MEM[id]);
     return fresh();
   }
-  function save() { MEM[P.active] = JSON.parse(JSON.stringify(S)); try { localStorage.setItem(keyOf(P.active), JSON.stringify(S)); } catch (e) { storeFail(e); } askPersist(); syncSoon(); }
+  function save() { const raw = JSON.stringify(S); MEM[P.active] = JSON.parse(raw); try { localStorage.setItem(keyOf(P.active), raw); } catch (e) { storeFail(e); } askPersist(); syncSoon(); }
   // ask the browser to keep this site's storage (installed apps usually get it silently)
   let PERSIST = false, persistAsked = false;
   try { if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(v => { PERSIST = !!v; }); } catch (e) {}
@@ -3961,11 +3961,8 @@
   /* direction 2 (the storybook): each picture-book story (ages 4-8) has its own gouache picture in assets/stories/<readingId>.webp.
      They are not in the service worker's install list; the worker keeps each one the first time it is shown. Other readings
      show their finger's picture (the adult edition its own variant where there is one), alternating between the two of each finger. */
-  const STORY_ART = new Set(["zombie-r1", "zombie-r6", "zombie-r10", "zombie-r13", "pig-r1", "pig-r3", "pig-r6", "pig-r10", "pig-r13",
-    "monkey-r1", "monkey-r6", "monkey-r10", "monkey-r13", "human-r1", "human-r6", "human-r10", "human-r13", "sabiq-r1", "sabiq-r6", "sabiq-r10", "sabiq-r13",
-    "zombie-r16", "human-r16", "sabiq-r16"]);
   function storyArt(id, r) {
-    if (r && STORY_ART.has(String(r.id))) return "assets/stories/" + r.id + ".webp?v=1";
+    if (r && r.ages === "4-8") return "assets/stories/" + r.id + ".webp?v=1";
     if (ADU() && ART.book["book-" + id + "-adult"]) return ART.book["book-" + id + "-adult"];
     const rs = C.stages[id] ? C.stages[id].readings : [], k = r ? rs.indexOf(r) : 0;
     return (k % 2 && ART.book["book-" + id + "-2"]) || ART.book["book-" + id] || ART.sym[id] || "";

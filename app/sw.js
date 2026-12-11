@@ -10,9 +10,9 @@
  * content-adult.js and books.js are listed without ?v= here; build_public.py writes each one's content hash into the
  * published copy (and app.js asks for the same address), so a changed file gets a new address and an unchanged one is kept.
  * Release: bump CACHE, and keep the ?v= numbers below equal to those in index.html (the smoke test checks this). */
-const CACHE = "tazkiya-2026-12-11g";
+const CACHE = "tazkiya-2026-12-11h";
 const CORE = [
-  "./", "manifest.json", "boot.js?v=1", "styles.css?v=119", "app.js?v=148", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=45",
+  "./", "manifest.json", "boot.js?v=1", "styles.css?v=119", "app.js?v=149", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=45",
   "content/content-adult.js", "content/books.js", "feedback.js?v=2",
   "assets/hand.webp", "assets/right-hand-virtues.webp", "intro.js?v=2",
   "assets/intro/s1-fitra.webp", "assets/intro/s2-toddler.webp", "assets/intro/s3-child.webp", "assets/intro/s4-guide.webp",
@@ -44,10 +44,22 @@ self.addEventListener("install", e => {
     const fromOld = async u => { for (const oc of old) { const r = await oc.match(u); if (r) return r; } return null; };
     const save = async u => {
       const r = FRESH.has(u) ? null : await fromOld(u);
-      return r ? c.put(u, r) : c.add(new Request(u, { cache: "reload" }));
+      // The first page already fetched these exact versioned URLs. Reuse the HTTP cache
+      // even on first install. Never reuse an unversioned entry point this way.
+      if (r) return c.put(u, r);
+      const mode = VERSIONED.has(scopeUrl(u)) ? "force-cache" : "reload";
+      const response = await fetch(new Request(scopeUrl(u), { cache: mode }));
+      if (!response.ok || response.redirected ||
+          (/\.js(\?|$)/.test(u) && !/javascript/i.test(response.headers.get("content-type") || "")) ||
+          (/\.css(\?|$)/.test(u) && !/text\/css/i.test(response.headers.get("content-type") || "")))
+        throw new Error("Incomplete app install");
+      return c.put(u, response);
     };
     await Promise.all(CORE.filter(u => CRITICAL.test(u)).map(save));
-    await Promise.all(CORE.filter(u => !CRITICAL.test(u)).map(u => save(u).catch(() => null)));
+    // Bound the number of optional responses being copied at once on small phones.
+    const queue = CORE.filter(u => !CRITICAL.test(u));
+    async function drain() { while (queue.length) await save(queue.shift()).catch(() => null); }
+    await Promise.all(Array.from({ length: 4 }, drain));
     // pictures and word timings saved on first use stay saved across versions (offline story pages keep their pictures)
     for (const oc of old) {
       for (const req of await oc.keys()) {
@@ -78,6 +90,15 @@ function inTime(net) {
 }
 function pageFromNetwork(req) { return inTime(fetch(req)); }
 
+// A storage failure must not turn a working network into an offline error.
+function savePage(e, key, r) {
+  if (r.ok && r.type === "basic" && !r.redirected) {
+    const copy = r.clone();
+    e.waitUntil(caches.open(CACHE).then(c => c.put(key, copy)).catch(() => null));
+  }
+}
+const savedPage = key => caches.match(key, { cacheName: CACHE }).then(clean).catch(() => null);
+
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
@@ -93,23 +114,33 @@ self.addEventListener("fetch", e => {
     // other pages beside the app (the parents page, a missing address): from the network, never saved as the app's page
     const root = new URL(self.registration.scope).pathname;
     if (url.pathname !== root && url.pathname !== root + "index.html") {
-      e.respondWith(fetch(req).then(r => { if (r && r.ok && r.type === "basic") { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); } return r; })
-        .catch(() => caches.match(req, { cacheName: CACHE }).then(clean).then(r => r || OFFLINE())));
+      // Only static public pages belong in the offline library. Do not retain arbitrary
+      // navigation URLs or their query strings on a shared device.
+      if (!/^(parents|training|privacy)\/(index\.html)?$/.test(url.pathname.slice(root.length))) return;
+      const key = url.origin + url.pathname.replace(/index\.html$/, "");
+      e.respondWith(fetch(req).then(async r => {
+        if (r.status >= 500) return await savedPage(key) || r;
+        savePage(e, key, r);
+        return r;
+      }).catch(async () => await savedPage(key) || OFFLINE()));
       return;
     }
     const net = fetch(req).then(async r => {
-      if (r.status >= 500) return await caches.match("./", { cacheName: CACHE }).then(clean) || r;
-      if (r && r.ok && r.type === "basic" && !r.redirected) { const cp = r.clone(); caches.open(CACHE).then(c => c.put("./", cp)); }
+      if (r.status >= 500) return await savedPage("./") || r;
+      savePage(e, "./", r);
       return r;
     });
     // slow network and no saved page: wait for the network after all rather than answer "offline"
-    e.respondWith(inTime(net).catch(() => caches.match("./", { cacheName: CACHE }).then(clean).then(r => r || net.catch(() => OFFLINE()))));
+    e.respondWith(inTime(net).catch(() => savedPage("./").then(r => r || net.catch(() => OFFLINE()))));
     return;
   }
-  e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => {
+  e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => ({ c, hit })))
+    .catch(() => null).then(pair => {
+    if (!pair) return fetch(req);
+    const { c, hit } = pair;
     if (hit && VERSIONED.has(req.url)) return hit;
     const net = fetch(req).then(r => { if (r && r.ok && r.type === "basic") e.waitUntil(c.put(req, r.clone()).catch(() => {})); return r; });
     if (hit) { e.waitUntil(net.catch(() => null)); return hit; }
     return net.catch(() => c.match(req, { ignoreSearch: true }).then(r => r || new Response("", { status: 504 })));
-  })));
+  }));
 });

@@ -1,4 +1,19 @@
-# Akhlaq Path app (working build)
+# Tazkiya web app
+
+## Current architecture
+
+The static client runs directly from this folder. For the full server and release steps use the [repository guide](../README.md). Run local checks in a fresh browser profile with synthetic data.
+
+- `boot.js` handles host migration. `app.js` selects a profile and edition, renders hash routes, manages storage, and calls the same-origin API. The base catalogue loads at startup. Adult content and books load on demand and are also saved for offline use during service worker installation when available.
+- `#/library` searches the active edition on the device. Use the [story intake guide](tools/story.md) for new short stories. Stable IDs connect readings, quiz answers, art and recordings. Narration uses MP3 clips and word timing JSON. Audio requests go directly to the network.
+- The profile registry and profile state use localStorage with an in-memory fallback. A memory-only change can disappear when the page closes. Account sync is optional. Journal entries have individual IDs, while progress syncs as a single state record per profile. See `server/src/validate.js` and `server/src/sync.js` for the boundaries. Profiles on a shared browser share its storage.
+- `sw.js` keeps a versioned shell. Change the file version in the HTML and worker whenever its bytes change. Bump the cache name for every deployment. The production build adds content hashes for lazy files. Check both the source and the built app, including an offline reopen.
+- Run `node --test tests/offline.test.mjs tests/story.test.mjs`, then `node tests/smoke.mjs --no-shots`. The server suite uses a temporary local database when `BASE` is unset. Run `npm test` from `server/` with no remote test configuration.
+
+## Historical prototype notes
+
+The following notes describe earlier iterations. Current storage, scoring, audio, release and navigation behaviour takes precedence over these notes.
+
 
 Static HTML/CSS/JS, no build step, relative paths only. Run with launch config `akhlaq-app` (port 8770) or:
 
@@ -6,7 +21,7 @@ Static HTML/CSS/JS, no build step, relative paths only. Run with launch config `
 
 ## Files
 
-- `manifest.json` and `assets/icon-*.png`: installable web app (local only, no service worker).
+- `manifest.json` and `assets/icon-*.png`: installable web app (installed with sw.js).
 - `index.html`: shell. Loads `fallback.js`, then `content/content.js`, then `app.js`.
 - `app.js`: hash router, state, all views. The hand geometry (`G`) is measured on `assets/hand.webp` (1448x1086): finger hit polygons, pen-ring capsules (`cap`) that hug each finger, % chip spots, degree dots (degree 1 by the palm, last at the fingertip).
 - `styles.css`: approved ink-and-wash palette. The page paper `#fbe9d6` matches the image paper.
@@ -24,9 +39,9 @@ URL params for demos: `?lang=en|ar`, `?reset=1` (fresh demo user, then removed f
 
 ## Mix rules (placeholder, shown in "My hand")
 
-- Right answer (first attempt only): +2 toward the higher side.
+- Right answer: +1 toward the higher side.
 - Wrong answer: −1.
-- Parent-confirmed task (PIN 1234): +1.
+- Confirmed task: +2.
 - Being away changes nothing (owner decision, 17 Nov). A later-day return only shows «أهلًا بعودتك».
 
 State lives in localStorage key `akhlaq-app-v1`, with every access wrapped in try/catch. Parent mode never persists. The demo user is «نور» / Nour.
@@ -41,7 +56,7 @@ State lives in localStorage key `akhlaq-app-v1`, with every access wrapped in tr
 
 ## Reading and printing
 
-Read aloud (🔊) uses the Web Speech API and is hidden when no ar/en voice exists. Readings for ages 4-8 open as a picture book, one paragraph per screen, ending with «اسأل طفلك» from `ask`. `#/sign/<id>` and `#/card/<id>` print on A5 (all signs listed, controls hidden) and share through `navigator.share` or the clipboard.
+Read aloud uses recorded clips when available. Readings for ages 4-8 open as a picture book, one paragraph per screen, ending with «اسأل طفلك» from `ask`. `#/sign/<id>` and `#/card/<id>` print on A5 (all signs listed, controls hidden) and share through `navigator.share` or the clipboard.
 
 ## Profile, family circle, evening review
 

@@ -38,6 +38,7 @@ python -m http.server 8770 --bind 127.0.0.1 --directory app
 من داخل `app/`:
 
 ```
+node --test tests/offline.test.mjs tests/story.test.mjs
 node tests/smoke.mjs --no-shots
 ```
 
@@ -52,6 +53,8 @@ npm run deploy:production
 ```
 
 أداة البناء تنسخ ما يحمّله التطبيق فقط، وتصغّر الملفات، وتكتب ترويسات الأمان، وتوقف البناء إن وجدت مسارًا محليًا أو بريدًا أو بيانات وصفية في الصور. ارفع اسم الذاكرة المؤقتة `CACHE` في `app/sw.js` مع كل نشر.
+
+يتحقق أمر نشر الإنتاج من بصمة ملفات البناء ودوال الخادم ومن وجود قائمة الخصوصية المحلية عند البناء. يرفض أيضًا الوسائط التي لم تُدرج في Git. إذا تغيّرت الملفات فأعد البناء والفحوص قبل النشر. راجع [دليل إدخال قصة](app/tools/story.md) قبل إضافة مواد جديدة.
 
 ### المساهمة
 
@@ -106,6 +109,7 @@ Then open http://127.0.0.1:8770.
 From `app/`:
 
 ```
+node --test tests/offline.test.mjs tests/story.test.mjs
 node tests/smoke.mjs --no-shots
 ```
 
@@ -120,6 +124,8 @@ npm run deploy:production
 ```
 
 The build copies only what the app loads, minifies it, writes the security headers, and stops if it finds a local path, an email address or image metadata. Bump the `CACHE` name in `app/sw.js` with every deploy.
+
+Production deployment checks the digest of the built files and server functions, requires the local privacy list used at build time, and rejects untracked assets. Rebuild and repeat the checks after changes. See the [story intake guide](app/tools/story.md) for new readings.
 
 ### Contributing
 

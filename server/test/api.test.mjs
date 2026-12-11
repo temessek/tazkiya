@@ -4,7 +4,8 @@
 // the AI test then calls the real model once).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { spawn, execSync } from "node:child_process";
+import { promisify } from "node:util";
+import { spawn, exec, execSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
@@ -543,7 +544,8 @@ test("a session ends a year after sign-in, however often it is used", { skip: RE
   const c = client(); await signIn(c, mail("old"));
   assert.equal((await c("GET", "/api/me")).status, 200);
   const old = Date.now() - 366 * 86400000, hash = createHash("sha256").update(c.jar["__Host-tz"]).digest("hex");
-  execSync(`${npx} -y wrangler@4.167.0 d1 execute tazkiya --local --persist-to "${STATE}" --command "UPDATE sessions SET created = ${old}, seen = ${Date.now()} WHERE hash = '${hash}'"`,
-    { cwd: ROOT, stdio: "pipe", shell: true, env: { ...process.env, CI: "1" } });
+  // Keep the event loop free to retire idle HTTP connections during the local D1 edit.
+  await promisify(exec)(`${npx} -y wrangler@4.167.0 d1 execute tazkiya --local --persist-to "${STATE}" --command "UPDATE sessions SET created = ${old}, seen = ${Date.now()} WHERE hash = '${hash}'"`,
+    { cwd: ROOT, env: { ...process.env, CI: "1" } });
   assert.equal((await c("GET", "/api/me")).status, 401);
 });

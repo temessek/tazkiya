@@ -9,6 +9,41 @@ except Exception: pass
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP, OUT, PUB = os.path.join(ROOT, "app"), os.path.join(ROOT, "public-dist"), os.path.join(ROOT, "publish")
 sys.path.insert(0, PUB)
+# Keep the production check outside the web root. A public checkout can build
+# without the owner's private list but cannot use that build for production.
+from pathlib import Path
+import hashlib
+terms_path = Path(PUB, "private-terms.txt")
+stamp = Path(PUB, ".release.sha256")
+def private_terms():
+    if not terms_path.is_file(): return []
+    return [x.strip() for x in terms_path.read_text("utf-8-sig").splitlines()
+            if x.strip() and not x.lstrip().startswith("#")]
+
+def release_digest():
+    h = hashlib.sha256()
+    for name in ("public-dist", "server/functions", "server/src", "server/package.json",
+                 "server/wrangler.toml", "publish/build_public.py", "publish/private-terms.txt"):
+        base = Path(ROOT, name)
+        for f in sorted(base.rglob("*")) if base.is_dir() else [base]:
+            if f.is_symlink(): sys.exit("Release contains a symbolic link")
+            if not f.is_file(): continue
+            h.update(f.relative_to(ROOT).as_posix().encode() + b"\0")
+            with f.open("rb") as data:
+                h.update(hashlib.file_digest(data, "sha256").digest())
+    return h.hexdigest()
+
+if "--verify-release" in sys.argv:
+    if not private_terms() or not stamp.is_file() or stamp.read_text("ascii") != release_digest():
+        sys.exit("Production check failed: rebuild with private terms and verify again")
+    # An untracked draft (including a binary recording) must never ride along.
+    tracked = set(subprocess.check_output(["git", "-C", ROOT, "ls-files", "-z"], text=True).split("\0"))
+    for f in Path(OUT, "assets").rglob("*"):
+        if f.is_file() and "app/" + f.relative_to(OUT).as_posix() not in tracked:
+            sys.exit("Production check failed: untracked asset")
+    print("Production files match the checked build")
+    sys.exit(0)
+stamp.unlink(missing_ok=True)
 import adult_page  # the adult page is generated from index.html (D3)
 adult_page.write()
 
@@ -39,6 +74,7 @@ def clear(d):
     except OSError:
         shutil.rmtree(d, ignore_errors=True)
 clear(OUT)
+if os.path.isdir(OUT) and os.listdir(OUT): sys.exit("Build directory is not empty")
 os.makedirs(OUT, exist_ok=True)
 for f in FILES:
     os.makedirs(os.path.dirname(os.path.join(OUT, f)) or OUT, exist_ok=True)
@@ -191,8 +227,7 @@ open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(ROBOTS)
 
 # privacy gate: no private names, paths or contacts in the public build. Extra private terms (names that must never
 # appear) come from publish/private-terms.txt, a local file that is never published (A4)
-TERMS = os.path.join(PUB, "private-terms.txt")
-extra = [l.strip() for l in open(TERMS, encoding="utf-8") if l.strip() and not l.lstrip().startswith("#")] if os.path.exists(TERMS) else []
+extra = private_terms()
 # generic patterns here; owner and family terms live only in the private terms file
 bad = re.compile(r"[A-Z]:\\Users|/Users/|@gmail\.com" +"".join("|" + re.escape(x) for x in extra), re.I)
 # the foundation's public name, shown on the training page (owner decision, 23 Nov 2026): only this exact phrase passes
@@ -204,7 +239,7 @@ for d, _, fs in os.walk(OUT):
         if f.endswith((".js", ".html", ".json", ".css", ".txt", ".svg")) or f == "_headers":
             t = open(p, encoding="utf-8").read()
             for ok_phrase in PUBLIC_OK: t = t.replace(ok_phrase, "")
-            hits += [f"{f}: {m.group(0)}" for m in bad.finditer(t)]
+            if bad.search(t): hits.append("private text match in " + os.path.relpath(p, OUT))
         elif f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
             # images: no EXIF or XMP (camera, place, author, software paths)
             from PIL import Image
@@ -212,5 +247,6 @@ for d, _, fs in os.walk(OUT):
                 if len(im.getexif()) or "xmp" in im.info or "XML:com.adobe.xmp" in im.info or "exif" in im.info:
                     hits.append(f"{f}: image metadata (EXIF/XMP)")
 if hits: sys.exit("privacy gate failed: " + "; ".join(hits[:10]))
+if extra: stamp.write_text(release_digest(), "ascii")
 n = sum(len(fs) for _, _, fs in os.walk(OUT))
 print(f"public-dist ready: {n} files ({len(extra)} private terms checked)")
