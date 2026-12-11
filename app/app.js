@@ -186,6 +186,8 @@
     readVirtue: ["اقرأ عنها", "Read about it"], practice: ["تمرين", "Practice"],
     sabiqShare: ["نصيبك من السبق بالخيرات", "Your share of racing to good"],
     faqT: ["أسئلة الوالدين", "Parents' questions"],
+    audioOffline: ["يحتاج الاستماع إلى اتصال بالإنترنت. يمكنك متابعة القراءة هنا.", "Listening needs an internet connection. You can keep reading here."],
+    audioRetry: ["تعذّر تشغيل التسجيل. اضغط على زر الاستماع للمحاولة مرة أخرى.", "The recording could not play. Use the listen button to try again."],
     ttsPlay: ["استمع", "Listen"], ttsStop: ["أوقف القراءة", "Stop reading"], ttsGo: ["تابع الاستماع", "Continue listening"], ttsVerse: ["اقرأ الآية بنفسك، ثم تابع الاستماع", "Read the verse yourself, then continue listening"], askChild: ["اسأل طفلك:", "Ask your child:"],
     faqLink: ["أسئلة الوالدين", "Parents' questions"],
     profT: ["الملف", "Profile"], profPh: ["يُحفظ على هذا الجهاز فقط", "Kept on this device only"],
@@ -3613,8 +3615,12 @@
     }).join("");
   }
   // plays page n of a narration; ws (the page's word spans) light up from its timings; done(true) when it ends
-  function narrate(id, n, ws, done) {
+  function narrate(id, n, ws, onEnd) {
     bookStop(); const seq = bkSeq;
+    const done = ok => {
+      if (!ok) toast(u(navigator.onLine === false ? "audioOffline" : "audioRetry"), 5200);
+      onEnd(ok);
+    };
     if (!verseAt(id, n)) return clip(id, n, String(n), ws, done, seq);
     setPlaying(true);
     const fail = () => { if (seq !== bkSeq) return; setPlaying(false); if (done) done(false); };
@@ -3640,7 +3646,7 @@
     const a = new Audio(audioSrc(id, name) + ".mp3"); NAR = a; let tm = [];
     fetch(audioSrc(id, name) + ".json").then(r => (r.ok ? r.json() : [])).then(j => { if (seq === bkSeq && Array.isArray(j)) tm = j.filter(x => x && typeof x.t === "number" && Number.isInteger(x.w)).sort((p, q) => p.t - q.t); }).catch(() => {});
     const mark = i => (ws || []).forEach((w, j) => w.classList.toggle("hl", j === i));
-    const end = ok => { if (seq !== bkSeq) return; mark(-1); NAR = null; setPlaying(false); if (done) done(ok); };
+    const end = ok => { if (seq !== bkSeq || NAR !== a) return; mark(-1); NAR = null; setPlaying(false); if (done) done(ok); };
     a.addEventListener("timeupdate", () => { if (seq !== bkSeq) return; let k = -1; for (const x of tm) { if (x.t <= a.currentTime) k = x.w; else break; } mark(k); });
     a.addEventListener("ended", () => end(true));
     a.addEventListener("error", () => end(false));

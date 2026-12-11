@@ -696,8 +696,10 @@ async function ideaFlows(browser, base, content, AV) {
       b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write("data", 36); b.writeUInt32LE(n * 2, 40);
       for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(300 * Math.sin(i / 9)), 44 + i * 2); return b; })(1.6);
     const asked = [];
+    let audioUnavailable = true;
     await ctx.route("**/assets/audio/**", r => { const u = r.request().url(); asked.push(u.replace(/^.*\/assets\/audio\//, ""));
       if (/\.json$/.test(u)) return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify([{ t: 0, w: 0 }, { t: 0.4, w: 1 }, { t: 0.8, w: 2 }, { t: 1.2, w: 3 }]) });
+      if (audioUnavailable) return r.abort("failed");
       return r.fulfill({ status: 200, contentType: "audio/wav", body: wav }); });
     const page = await ctx.newPage(); const errs = []; page.on("pageerror", e => errs.push(e.message));
     await page.goto(`${base}?intro=0&reset=1&lang=en#/read/pig/pig-r1`); await page.waitForTimeout(900);
@@ -706,6 +708,10 @@ async function ideaFlows(browser, base, content, AV) {
     ok(!(await has(page, "#view .bk-listen")) && await has(page, "#view .bk-ctrl .bk-pg"), "voice: no button for a language without its recording; the page number stands in its place");
     await page.goto(`${base}?intro=0&n=${++nOpen}&lang=en#/read/pig/pig-r1`); await page.waitForTimeout(800);
     const pg = () => page.evaluate(() => [...document.querySelectorAll("#view .bk-dots i")].indexOf(document.querySelector("#view .bk-dots i.on")));
+    await page.click("#view .bk-listen");
+    await page.waitForFunction(() => document.querySelector(".toast")?.textContent.includes("recording could not play"));
+    ok((await pg()) === 0 && await page.evaluate(() => window.TZ_AUDIO_PLAYING === false), "voice: a failed recording leaves the reader on the same page, ready to retry");
+    audioUnavailable = false;
     await page.click("#view .bk-listen"); let lit = false, duck = false;
     for (let i = 0; i < 25 && !lit; i++) { await page.waitForTimeout(100); lit = await has(page, "#view .sbook .w.hl"); duck = duck || await page.evaluate(() => window.TZ_AUDIO_PLAYING === true); }
     ok(lit && duck, "voice: the words light up from the recording's timings while it plays (and the background sound is told)");
