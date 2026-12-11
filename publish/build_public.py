@@ -79,6 +79,31 @@ def lazy_versions():
     print(f"lazy files: books {hv['books']}, adult {hv['adult']}")
 
 minify()
+
+# The base content file is needed on first open. Its authoring source applies several revisions
+# at load time. Ship the resulting data once, and verify that executing the result is equivalent.
+def compact_base_content():
+    target = os.path.join(OUT, "content", "content.js")
+    script = r'''
+const fs = require("node:fs");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+const file = process.argv[1];
+function evaluate(source) {
+    const window = {};
+    vm.runInNewContext(source, {window}, {timeout: 10000});
+    return structuredClone(window);
+}
+const before = evaluate(fs.readFileSync(file, "utf8"));
+assert.deepEqual(Object.keys(before), ["AKHLAQ_CONTENT"]);
+const source = "window.AKHLAQ_CONTENT=" + JSON.stringify(before.AKHLAQ_CONTENT) + ";\n";
+assert.deepEqual(evaluate(source), before);
+fs.writeFileSync(file, source, "utf8");
+'''
+    subprocess.run(["node", "-e", script, target], check=True, timeout=30)
+
+
+compact_base_content()
 lazy_versions()
 
 # security headers for a static site (Cloudflare Pages). Cloudflare Web Analytics (anonymous visit counts, approved by
