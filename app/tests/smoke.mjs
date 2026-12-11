@@ -811,9 +811,16 @@ async function ideaFlows(browser, base, content, AV) {
           try { if (!sessionStorage.getItem("tzSeed")) { localStorage.setItem("akhlaq-app-v1", JSON.stringify(s)); sessionStorage.setItem("tzSeed", "1"); } } catch (e) {} }, [{ ...man, lang }]);
         const p = await c.newPage(), e = [], got = []; p.on("pageerror", x => e.push(x.message)); p.on("request", q => { if (q.url().includes("/audio/")) got.push(q.url()); });
         await p.goto(`${base}?intro=0&lang=${lang}#/read/${stOf(vr.id)}/${vr.id}`); await p.waitForTimeout(900);
+        await p.evaluate(() => {
+          window.heardWord = false;
+          new MutationObserver(() => {
+            if (document.querySelector("#view [data-nar-page] .w.hl")) window.heardWord = true;
+          }).observe(document.getElementById("view"), { attributes: true, subtree: true, attributeFilter: ["class"] });
+        });
         await p.click('#view [data-act="tts"]');
         const mk = await p.waitForSelector("#view mark.vstop", { timeout: 60000 }).then(() => p.locator("#view mark.vstop").first().innerText(), () => "");
         const n0 = got.length; if (await has(p, '#view [data-act="ttsgo"]')) await p.click('#view [data-act="ttsgo"]'); await p.waitForTimeout(800);
+        ok(await p.evaluate(() => window.heardWord), `voice: the adult reader highlights the prose as the recording plays (${lang})`);
         const on = got.slice(n0).some(x => /\.mp3$/.test(x)), gone = !(await has(p, "#view mark.vstop"));
         ok((lang === "ar" ? /^﴿/.test(mk) : /\d+:\d+\)/.test(mk)) && on && gone && !e.length, `voice: the narration of ${vr.id} (${lang}) stops at its verse, marked on the page, and goes on after it (${mk.slice(0, 30)}; ${on}, ${gone}) ${e.slice(0, 1).join("")}`);
         await c.close(); } } });
