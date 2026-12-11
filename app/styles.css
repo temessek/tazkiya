@@ -1659,7 +1659,12 @@ ol.path::before { content: ""; position: absolute; inset-block: 24px; inset-inli
 .wrev .linkbtn.more { margin-top: 4px; }
 .wnext { margin-top: 18px; }
 .wird > .linkbtn.more { display: inline-flex; margin-top: 10px; }
-.wird > .back { display: inline-flex; margin: 0 0 12px; }
+.wbar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.wbar .back { flex: none; margin: 0; }
+.wpicker { min-width: 0; text-align: end; }
+.wpicker summary { display: list-item; list-style-position: inside; padding: 9px 4px; min-height: 44px; box-sizing: border-box; color: var(--muted); cursor: pointer; font-size: 14px; }
+.wpicker .wfing { justify-content: flex-end; margin: 4px 0 0; }
+.wpicker .wfing button { min-height: 44px; }
 .mylist li.wread .mychk, .mylist li.kread .mychk { text-decoration: none; }
 .mylist li.wread .grow, .mylist li.kread .grow { font-weight: 600; }
 .weve-h { margin-top: 18px; }

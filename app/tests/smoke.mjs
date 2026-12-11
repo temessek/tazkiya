@@ -822,7 +822,7 @@ async function ideaFlows(browser, base, content, AV) {
   // items, the running challenges and the evening question. «مع أولادي» is the second half of «يدي» and holds the family pact
   await step("adult tasks home and with my children", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1&ed=adult", 1000);
     const { C: KC, A: KA } = loadContent(), az = KA.stages.zombie.readings, ap = KA.stages.pig.readings;
-    const wt = () => page.evaluate(() => { const h = document.querySelector("#view .wird .wtop + .h"); return h ? h.textContent : ""; });
+    const wt = () => page.evaluate(() => { const h = document.querySelector("#view .wird h1"); return h ? h.textContent : ""; });
     const rowT = () => page.evaluate(() => { const r = document.querySelector("#view .my li.wread"); return r ? { on: r.classList.contains("on"), t: r.innerText, href: r.querySelector("a").getAttribute("href") } : null; });
     const cnt = () => page.evaluate(() => (document.querySelector("#view .my .dash-h .m") || {}).textContent || "");
     const h = await page.evaluate(() => { const v = document.getElementById("view"), tabs = [...document.querySelectorAll("#tabs a")], my = v.querySelector(".my");
@@ -836,7 +836,7 @@ async function ideaFlows(browser, base, content, AV) {
     ok(h.tabs === "#/me #/ #/tadwin" && /المهام/.test(h.on), `4: tabs my hand / tasks / journal, the hand first, tasks current here (${h.tabs})`);
     let rt = await rowT(); ok(rt && rt.href === "#/today" && rt.t.includes(az[0].title.ar) && /قراءة اليوم/.test(rt.t) && !rt.on && /^0\/3$/.test(await cnt()), `4: today's reading opens the list, not done yet, one counter for all (${await cnt()})`);
     await page.click("#view .my li.wread a"); await page.waitForTimeout(600);
-    const r1 = await page.evaluate(() => { const v = document.getElementById("view"); return { chips: v.querySelectorAll(".wird .wfing button").length, opts: v.querySelectorAll(".wird .wq .opt").length, ta: !!v.querySelector(".wird textarea"), back: (v.querySelector(".wird > .back") || {}).getAttribute?.("href"), on: (document.querySelector("#tabs a.on") || {}).getAttribute?.("href") }; });
+    const r1 = await page.evaluate(() => { const v = document.getElementById("view"); return { chips: v.querySelectorAll(".wird .wfing button").length, opts: v.querySelectorAll(".wird .wq .opt").length, ta: !!v.querySelector(".wird textarea"), back: (v.querySelector(".wird .wbar .back") || {}).getAttribute?.("href"), on: (document.querySelector("#tabs a.on") || {}).getAttribute?.("href") }; });
     ok(await page.evaluate(() => location.hash) === "#/today" && r1.chips === 5 && r1.opts >= 2 && !r1.ta && r1.back === "#/" && r1.on === "#/", "4: the row opens the reading in its column, with five finger chips and its question; back to the tasks");
     ok(await wt() === az[0].title.ar, `4: today's reading is the first unread one on the current finger (${await wt()})`);
     await go(page, "#/me", 500); ok(await has(page, "#view .handbox") && (await page.locator("#view .handbox .chip").count()) === 5 && await has(page, "#view .pres") && !(await has(page, "#view .pact")) && await has(page, '#view .adseg a.on[href="#/me"]') && await has(page, '#view .adseg a[href="#/kids"]'), "4: the hand keeps its tab (#/me) with its percentages, and the switch to «مع أولادي» at the top");
@@ -858,7 +858,7 @@ async function ideaFlows(browser, base, content, AV) {
     const nt = ((await getS(page)).notes || []).find(n => /^wd-\d{8}-zombie$/.test(n.id));
     ok(nt && /سطر للاختبار في المساء/.test(nt.tx) && KC.muhasaba.some(m => m.stage === "zombie" && nt.tx.startsWith(m.q.ar)) && /^2\/4$/.test(await cnt()), `4: the evening answer is kept in «دفتري» with its question, and counts (${await cnt()})`);
     await go(page, "#/tadwin/nb", 500); ok(/سطر للاختبار في المساء/.test(await txt(page, "#view")), "4: it shows in the notebook");
-    await go(page, "#/today", 500); await page.click('#view .wfing [data-s="pig"]'); await page.waitForTimeout(400);
+    await go(page, "#/today", 500); await page.click("#view .wpicker summary"); await page.click('#view .wfing [data-s="pig"]'); await page.waitForTimeout(400);
     ok(await wt() === ap[0].title.ar, "4: a finger chip shows that finger's reading");
     await go(page, "#/", 500); rt = await rowT(); ok(rt && rt.t.includes(ap[0].title.ar), "4: and the list follows the chosen finger");
     // a sample child's profile on the same device

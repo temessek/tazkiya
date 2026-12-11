@@ -3161,7 +3161,7 @@
      hand, what was read this week, the tasks a parent can witness, and a talk for dinner from the finger's parent guidance and
      self-check. The rules chosen here are listed in the project's decision notes. */
   Object.assign(UA, {
-    wirdK: ["قراءة اليوم", "Today's reading"], wirdFing: ["أصابع اليد", "The fingers"], wirdRevH: ["محاسبة المساء", "Tonight's review"],
+    wirdK: ["قراءة اليوم", "Today's reading"], wirdFing: ["أصابع اليد", "The fingers"], wirdChoose: ["اختيار الإصبع", "Choose finger"], wirdRevH: ["محاسبة المساء", "Tonight's review"],
     segNav: ["يدي ومع أولادي", "My hand and my children"], segMe: ["يدي", "My hand"], segKids: ["مع أولادي", "With my children"],
     wirdAll: ["قرأت كل ما في هذا الإصبع.", "You have read everything on this finger."], wirdTo: ["إلى {f}", "On to the {f}"],
     wirdQ: ["هل وصلتك الفكرة؟", "Did it land?"], wirdRev: ["لمحاسبة المساء", "For tonight's review"],
@@ -3261,16 +3261,16 @@
     let main;
     if (!r) {
       const nx = ORDER.find(id => C.stages[id].readings.some(x => !S.read[x.id]));
-      main = `<p class="wk">${esc(u("wirdK"))} · ${esc(fing(f))} · ${esc(nm(f))}</p><h1 class="h">${esc(u("wirdAll"))}</h1>
+      main = `<p class="wk">${esc(u("wirdK"))} · ${esc(fing(f))} · ${esc(nm(f))}</p><h1 class="h" tabindex="-1">${esc(u("wirdAll"))}</h1>
         ${nx ? `<button class="btn block" data-act="wfing" data-s="${nx}">${esc(fmt(u("wirdTo"), { f: fing(nx) }))}</button>` : ""}
         <a class="linkbtn more" href="#/stage/${f}">${esc(u("wirdStage"))} ${BK() === "→" ? "←" : "→"}</a>`;
     } else {
       const body = (r.body && t(r.body)) || [], q = r.quote, rs = readSess("r:" + r.id, body); if (S.read[r.id]) rs.done = true;
       const wq = st.quiz.find(x => x.readingId === r.id), rsl = st.readings, k = rsl.indexOf(r);
       const nr = rsl.slice(k + 1).concat(rsl.slice(0, k)).find(x => !S.read[x.id]);
-      main = `<div class="wtop"><p class="wk">${esc(u("wirdK"))} · ${esc(fing(f))} · ${esc(nm(f))}</p>
+      main = `<h1 class="h" tabindex="-1">${esc(t(r.title))}</h1>
+        <div class="wtop"><p class="wk">${esc(u("wirdK"))} · ${esc(fing(f))} · ${esc(nm(f))}</p>
           <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn(r.id, 1, body.length)}<button data-act="fs" data-d="-2" aria-label="${esc(u("fsDown"))}">A−</button><button data-act="fs" data-d="2" aria-label="${esc(u("fsUp"))}">A+</button></div></div>
-        <h1 class="h">${esc(t(r.title))}</h1>
         <p class="wmeta">${r.minutes ? `${esc(String(r.minutes))} ${esc(u("minutes"))}` : ""}</p>
         <div class="body">${bodyHtml(r.id, body)}</div>
         ${q ? `<figure class="quote" style="margin-inline:0">${q.ar ? `<p class="qar" lang="ar">${esc(q.ar)}</p>` : ""}${L() === "en" && q.en ? `<p class="qen" lang="en">${esc(q.en)}</p>` : ""}
@@ -3283,7 +3283,8 @@
         <a class="linkbtn more" href="#/stage/${f}">${esc(u("wirdStage"))} ${BK() === "→" ? "←" : "→"}</a>`;
     }
     return `<div class="adhome wirdpage"><div class="adcols"><article class="wird article" style="--fs:${S.fs}px;--c:${G[f].color}">
-        <a class="back" href="#/">${BK()} ${esc(u("tasksTab"))}</a>${chips}${main}</article></div></div>`;
+        <div class="wbar"><a class="back" href="#/">${BK()} ${esc(u("tasksTab"))}</a>
+          <details class="wpicker"${r ? "" : " open"}><summary>${esc(u("wirdChoose"))}</summary>${chips}</details></div>${main}</article></div></div>`;
   }
   // «يدي» and «مع أولادي» are two views of the hand tab, switched at the top
   const adSeg = on => `<nav class="adseg" aria-label="${esc(u("segNav"))}"><a href="#/me" class="${on === "me" ? "on" : ""}"${on === "me" ? ' aria-current="page"' : ""}>${esc(u("segMe"))}</a><a href="#/kids" class="${on === "kids" ? "on" : ""}"${on === "kids" ? ' aria-current="page"' : ""}>${esc(u("segKids"))}</a></nav>`;
@@ -4951,7 +4952,7 @@
       case "revdone": S.rev = S.rev || {}; S.rev[today()] = true; save(); render(true); break;
       case "setav": { const v = el.dataset.v; if (v === "g" ? !(P.active === "p1" && gpic()) : !AV_ALL.includes(v)) break;
         S.av = v; save(); FX("tick"); setBtnFace(); settingsAgain(); break; }
-      case "wfing": if (isStage(el.dataset.s)) { ADF = { d: today(), f: el.dataset.s }; FX("tick"); render(); window.scrollTo(0, 0); } break;
+      case "wfing": if (isStage(el.dataset.s)) { ADF = { d: today(), f: el.dataset.s }; FX("tick"); render(); window.scrollTo(0, 0); view.querySelector(".wird h1")?.focus({ preventScroll: true }); } break;
       case "wq": wirdAnswer(el.dataset.s, el.dataset.q, +el.dataset.i); break;
       case "wsave": wirdSave(el.dataset.s, el.dataset.d); break;
       case "kidsaw": kidSaw(el.dataset.p, el.dataset.s, el.dataset.t); break;
