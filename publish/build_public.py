@@ -8,6 +8,10 @@ try: sys.stdout.reconfigure(errors="replace")
 except Exception: pass
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP, OUT, PUB = os.path.join(ROOT, "app"), os.path.join(ROOT, "public-dist"), os.path.join(ROOT, "publish")
+preview = "--family-preview" in sys.argv
+if preview:
+    if "--verify-release" in sys.argv: sys.exit("Preview is never a production build")
+    OUT = os.path.join(ROOT, "family-preview")
 sys.path.insert(0, PUB)
 # Keep the production check outside the web root. A public checkout can build
 # without the owner's private list but cannot use that build for production.
@@ -43,12 +47,12 @@ if "--verify-release" in sys.argv:
             sys.exit("Production check failed: untracked asset")
     print("Production files match the checked build")
     sys.exit(0)
-stamp.unlink(missing_ok=True)
+if not preview: stamp.unlink(missing_ok=True)
 import adult_page  # the adult page is generated from index.html (D3)
 adult_page.write()
 
 CANON = "https://tazkiya.family/"
-FILES = ["index.html", "404.html", "age.js", "boot.js", "styles.css", "app.js", "fx.js", "intro.js", "fallback.js", "feedback.js", "sw.js", "manifest.json",
+FILES = ["mirror/index.html", "mirror/mirror.js", "index.html", "404.html", "age.js", "boot.js", "styles.css", "app.js", "fx.js", "intro.js", "fallback.js", "feedback.js", "sw.js", "manifest.json",
          "content/content.js", "content/content-adult.js", "content/books.js", "adult/index.html", "parents/index.html", "training/index.html", "privacy/index.html"]
 MINIFY = ["app.js", "fx.js", "intro.js", "feedback.js", "styles.css"]  # minified on publish only; the source stays readable with no build step
 
@@ -87,14 +91,16 @@ def minify():
     if not npx: print("minify: npx not found, plain files kept"); return
     saved = 0
     for f in MINIFY:
-        src, dst = os.path.join(APP, f), os.path.join(OUT, f)
+        src, dst = os.path.join(OUT if preview else APP, f), os.path.join(OUT, f)
+        original_size = os.path.getsize(src)
         try:
-            r = subprocess.run([npx, "-y", "esbuild@0.28.2", src, "--minify", "--legal-comments=none", "--charset=utf8", "--outfile=" + dst],
+            r = subprocess.run([npx, "-y", "esbuild@0.28.2", src, "--allow-overwrite", "--minify", "--legal-comments=none", "--charset=utf8", "--outfile=" + dst],
                                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
             if r.returncode != 0: raise RuntimeError(r.stderr.strip()[:300])
-            saved += os.path.getsize(src) - os.path.getsize(dst)
+            saved += original_size - os.path.getsize(dst)
         except Exception as e:
-            shutil.copy2(src, dst); print(f"minify: {f} kept plain ({e})")
+            if not preview: shutil.copy2(src, dst)
+            print(f"minify: {f} kept plain ({e})")
     print(f"minify: {saved // 1024} KB saved before compression")
 # the files loaded on demand get their content hash as their address (?v=), in app.js (FILEV) and in the service worker's
 # install list, so a text fix reaches every phone and an unchanged file is not downloaded again (audit, 1 Dec 2026)
@@ -114,6 +120,9 @@ def lazy_versions():
     sub("sw.js", re.escape('"content/content-adult.js", "content/books.js"'), f'"content/content-adult.js?v={hv["adult"]}", "content/books.js?v={hv["books"]}"')
     print(f"lazy files: books {hv['books']}, adult {hv['adult']}")
 
+if preview:
+    from family_preview import prepare
+    prepare(Path(OUT))
 minify()
 
 # The base content file is needed on first open. Its authoring source applies several revisions
@@ -225,6 +234,10 @@ for f in os.listdir(APP):
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(SITEMAP)
 open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(ROBOTS)
 
+if preview:
+    from family_preview import isolate
+    isolate(Path(OUT))
+
 # privacy gate: no private names, paths or contacts in the public build. Extra private terms (names that must never
 # appear) come from publish/private-terms.txt, a local file that is never published (A4)
 extra = private_terms()
@@ -247,6 +260,6 @@ for d, _, fs in os.walk(OUT):
                 if len(im.getexif()) or "xmp" in im.info or "XML:com.adobe.xmp" in im.info or "exif" in im.info:
                     hits.append(f"{f}: image metadata (EXIF/XMP)")
 if hits: sys.exit("privacy gate failed: " + "; ".join(hits[:10]))
-if extra: stamp.write_text(release_digest(), "ascii")
+if extra and not preview: stamp.write_text(release_digest(), "ascii")
 n = sum(len(fs) for _, _, fs in os.walk(OUT))
-print(f"public-dist ready: {n} files ({len(extra)} private terms checked)")
+print(f"{os.path.basename(OUT)} ready: {n} files ({len(extra)} private terms checked)")

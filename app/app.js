@@ -1034,7 +1034,7 @@
   const AR = o => (GEN() === "f" && o.ar_f != null ? o.ar_f : o.ar);
   // a task written in two versions by age (owner's decision, 1 Dec 2026): a48 for 4-8, a914 for 9-14; other ages read the base text
   const ageV = o => (o && (o.a48 || o.a914) && !ADU() ? (S.age === "4-8" ? o.a48 : S.age === "9-14" ? o.a914 : null) || o : o);
-  const t = o => { o = ageV(o); return o == null ? "" : typeof o === "string" ? o : L() === "ar" ? (AR(o) != null ? AR(o) : (o.en != null ? o.en : "")) : (o.en != null ? o.en : (AR(o) != null ? AR(o) : "")); };
+  const t = o => { if (o?.id === "human-t2" && !ADU()) return promiseText(S); o = ageV(o); return o == null ? "" : typeof o === "string" ? o : L() === "ar" ? (AR(o) != null ? AR(o) : (o.en != null ? o.en : "")) : (o.en != null ? o.en : (AR(o) != null ? AR(o) : "")); };
   const ageRank = r => (!S.age ? 0 : r.ages === S.age ? 0 : (r.ages === "all" || !r.ages) ? 1 : 2);
   const byAge = list => S.age ? list.map((r, i) => [r, i]).sort((a, b) => ageRank(a[0]) - ageRank(b[0]) || a[1] - b[1]).map(x => x[0]) : list;
   const NAME = () => nameOf(P.active, S);
@@ -1625,7 +1625,37 @@
     for (const id of ids) for (const r of C.stages[id].readings) if (!S.read[r.id]) return { id, r };
     const id = ids[0]; return { id, r: C.stages[id].readings[0] };
   }
+  const promiseIds = ["human-r1", "human-r8", "human-r9"];
+  const forAge = st => st.age === "4-8" ? 0 : st.age === "9-14" ? 1 : 2;
+  function promiseText(st, ask = false) {
+    const lines = ask ? [
+      ["متى جاء دور صاحبك؟ هيا نجرّب العدّ معًا.", "When was your friend’s turn? Let’s count together."],
+      ["ما الذي ساعدك على تذكّر الموعد؟ هل نجرّب تذكيرًا معًا؟", "What helped you remember the time? Shall we try a reminder together?"],
+      ["هل تحب أن نفكّر معًا في طريقة لتغيير الموعد باحترام؟", "Would you like to think together about how to change plans respectfully?"]
+    ] : [
+      ["أقول لصاحبي «دورك بعد عشرة». أعدّ إلى عشرة وأعطيه اللعبة.", "I say, “Your turn after ten.” I count to ten and pass the toy."],
+      ["أتفق مع أحد في البيت على وقت لإعادة شيء استعرته. أعيده في موعده.", "I agree on a time to return something I borrowed at home. I give it back on time."],
+      ["أفي اليوم بوعد صغير. إن تغيّرت خطتي، أخبر صاحب الوعد قبل الموعد ونتفق على بديل.", "I keep a small promise today. If plans change, I let the other person know in advance and agree on another time."]
+    ];
+    return lines[forAge(st)][L() === "ar" ? 0 : 1];
+  }
+  function weekTask(id, st = S) {
+    return ["human-t4","pig-t6","ap-t6","as-t5","as-t6"].includes(id) || (id === "sabiq-t3" && st.age === "9-14");
+  }
+  function weekDays(id, st = S) {
+    return new Set(((st.tr || {})["week:" + id] || []).filter(d => d <= today()));
+  }
+  function weekStatus(id, st = S) {
+    const days = weekDays(id, st), n = Math.min(7, days.size);
+    return L() === "ar" ? n + " من ٧ أيام" + (days.has(today()) && n < 7 ? " · سُجّل اليوم" : "") :
+      n + " of 7 days" + (days.has(today()) && n < 7 ? " · Logged today" : "");
+  }
+  function promiseStory() {
+    return !ADU() && C.stages.human?.readings.find(r => r.id === promiseIds[forAge(S)]);
+  }
   function todaysMission() {
+    const r = promiseStory(), tk = r && C.stages.human.tasks.find(x => x.id === "human-t2");
+    if (tk && (!S.tasks[tk.id] && (S.start === today() || isToday(S.read[r.id])) || isToday(S.taskT?.[tk.id]))) return { ...tk, stage: "human" };
     if (!C.daily.length) return null;
     const n = Math.floor(Date.parse(today()) / 864e5);
     // first-visit audit (3 Dec 2026): «مهمة مرحلتك» comes from the finger being worked on, so it agrees with the hand; once
@@ -2027,6 +2057,7 @@
     const top = document.querySelector("header.top"); if (top) top.inert = false;
     document.body.classList.remove("coach-open");
     c.root.classList.add("bye"); setTimeout(() => c.root.remove(), RMO() ? 0 : 260);
+    if (!quiet && c.set === "hand" && view.querySelector(".family-trail")) window.scrollTo(0, 0);
     if (!quiet) { if (c.set === "hand") { S.guide = true; S.tour = true; } else S.routeTour = true; save(); }
     try { if (c.prev && document.contains(c.prev) && c.prev.focus) c.prev.focus({ preventScroll: true }); } catch (e) {}
   }
@@ -2475,6 +2506,17 @@
       if (n <= prev) continue;
       remote.trPts[id] = n;
       if (stage) for (let i = prev; i < n; i++) scoreTask(stage, id, remote);
+    }
+    // Two devices may each have fewer than seven dates but jointly have a week.
+    // Run after task replay has been queued, so an existing award wins.
+    const weekly = { "pig-t6":"pig", "human-t4":"human", "ap-t6":"pig", "as-t5":"sabiq", "as-t6":"sabiq" };
+    if (remote.age === "9-14") weekly["sabiq-t3"] = "sabiq";
+    for (const [id, stage] of Object.entries(weekly)) {
+      const dates = [...new Set(remote.tr["week:" + id] || [])].filter(d => d <= today()).sort();
+      if (dates.length < 7 || remote.tasks[id] === "ok") continue;
+      remote.tasks[id] = "ok";
+      const t = remote.taskT[id] = Date.parse(dates[6] + "T12:00:00");
+      replay.push({ t, run: () => scoreTask(stage, id, remote) });
     }
     replay.sort((a,b) => a.t - b.t).forEach(e => e.run());
     return remote;
@@ -3427,14 +3469,19 @@
   function stations(id) {
     const st = C.stages[id]; if (!st) return [];
     const rs = pathReadings(id), nd = Math.max(1, st.degrees.length), out = [];
+    const tasks = st.tasks.slice();
+    if (id === "human" && !ADU()) {
+      const a = rs.findIndex(r => promiseIds.includes(r.id)), b = tasks.findIndex(x => x.id === "human-t2");
+      if (tasks[a] && b >= 0) [tasks[a], tasks[b]] = [tasks[b], tasks[a]];
+    }
     const degOf = i => Math.min(nd - 1, Math.floor(i * nd / Math.max(1, rs.length)));
     rs.forEach((r, i) => {
-      const qs = st.quiz.filter(q => q.readingId === r.id), tk = st.tasks[i], deg = degOf(i);
+      const qs = st.quiz.filter(q => q.readingId === r.id), tk = tasks[i], deg = degOf(i);
       out.push({ kind: "read", r, deg, done: !!S.read[r.id] });
       if (qs.length) out.push({ kind: "ask", r, qs, deg, done: qs.every(q => S.answered[q.id] !== undefined) });
       if (tk) out.push({ kind: "task", r, tk, deg, done: S.tasks[tk.id] === "ok" });
     });
-    st.tasks.slice(rs.length).forEach(tk => out.push({ kind: "task", tk, deg: nd - 1, done: S.tasks[tk.id] === "ok" }));
+    tasks.slice(rs.length).forEach(tk => out.push({ kind: "task", tk, deg: nd - 1, done: S.tasks[tk.id] === "ok" }));
     // Reuse the reviewed openings, moving a whole group only inside the first degree.
     const band = storyBand(S);
     const pick = ({
@@ -3455,6 +3502,7 @@
   // the same rule applied to the story's own band (the i-th task after the i-th story)
   function loopTask(id, r) {
     const st = C.stages[id]; if (!st || !r) return null;
+    if (!ADU() && promiseIds.includes(r.id)) return st.tasks.find(x => x.id === "human-t2") || null;
     const s = stations(id).find(x => x.kind === "task" && x.r && x.r.id === r.id); if (s) return s.tk;
     const rs = st.readings.filter(x => x.ages === r.ages), i = rs.indexOf(r);
     return i >= 0 && st.tasks[i] || null;
@@ -3488,9 +3536,18 @@
         <span class="hg-tx"><span class="hg-f">${esc(fing(id))}${id === k ? ` <em class="hg-now"${id === "zombie" ? ' style="background:#c1c1bf"' : ""}>${esc(u("hgNow"))}</em>` : ""}</span><b style="color:${darker(id)}">${esc(nm(id))}</b><span class="hg-s">${esc(t(C.stages[id].short))}</span></span>
         <b class="hg-pc" dir="ltr">${S.mix[id]}%</b></a></li>`).join("")}</ol></section>`;
   }
+  function familyTrail() {
+    const r = promiseStory();
+    if (!r || (S.tasks["human-t2"] === "ok" && !isToday(S.taskT?.["human-t2"]))) return "";
+    const read = S.read[r.id], done = S.tasks["human-t2"] === "ok";
+    const quiz = C.stages.human.quiz.some(q => q.readingId === r.id && S.answered[q.id] === undefined);
+    const url = done ? "#/tasks" : !read ? "#/read/human/" + r.id : quiz ? "#/quiz/human/" + r.id : "#/task/human/human-t2";
+    const labels = L() === "ar" ? ["قصة الأسرة","ماذا ستفعل؟","جرّب في البيت","✓ وفيت بوعدي"] : ["Family story","What would you do?","Try at home","✓ Promise kept"];
+    return `<a class="family-trail" href="${url}"><img src="${esc(storyArt("human", r))}" alt=""><span><small>${labels[done ? 3 : !read ? 0 : quiz ? 1 : 2]}</small><strong>${esc(t(r.title))}</strong><span>${L() === "ar" ? "قصة وموقف ووعد صغير" : "A story, a choice and a small promise"}</span></span><b aria-hidden="true">${L() === "ar" ? "←" : "→"}</b></a>`;
+  }
   function vHomeKids() {
     const k = curFinger();
-    return `<div class="home1"><div class="h1-hero"><section class="hello">${helpBtn("hand")}<h1 class="h">${esc(u((S.name || "").trim() ? (WELCOME_BACK ? "welcomeBack" : "hello") : (WELCOME_BACK ? "welcomeBackA" : "helloA")))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
+    return `<div class="home1"><div class="h1-hero">${familyTrail()}<section class="hello">${helpBtn("hand")}<h1 class="h">${esc(u((S.name || "").trim() ? (WELCOME_BACK ? "welcomeBack" : "hello") : (WELCOME_BACK ? "welcomeBackA" : "helloA")))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
         ${hmOn() ? hmBlock() : homeHands()}</div>
       <div class="h1-side">${handGuide(k)}
         <button class="morelink linkbtn" type="button" data-act="toprog">${esc(u("moreLink"))}</button>
@@ -3542,10 +3599,11 @@
   }
   // a home task on its own card: the third stop of the loop (story, question, task)
   function taskCard(id, tk) {
-    const ok = S.tasks[tk.id] === "ok";
+    const ok = S.tasks[tk.id] === "ok", week = weekTask(tk.id), logged = week && weekDays(tk.id).has(today()) && weekDays(tk.id).size < 7;
     return `<section class="card taskcard" style="--c:${G[id].color}"><h2 class="h">${esc(u("tkT"))}</h2><p class="tk-tx">${esc(t(tk))}</p>
-      ${ok ? `<p class="status ok">✓ ${esc(u("confirmed"))}</p>` : `<p class="tk-note">${esc(u("tkNote"))}</p>${planRow(tk.id)}
-        <div class="row tk-act"><button class="btn" data-act="tdid" data-s="${id}" data-t="${esc(tk.id)}">${esc(u("did"))}</button><button class="btn ghost" data-act="tklater" data-t="${esc(tk.id)}">${esc(u("tkLater"))}</button></div>`}</section>`;
+      ${week && !ok ? `<div class="week-progress"><progress aria-label="${weekStatus(tk.id)}" max="7" value="${weekDays(tk.id).size}"></progress><b>${weekStatus(tk.id)}</b><p>${L() === "ar" ? "خطوة واحدة كل يوم. إن فاتك يوم، أكمل حين تستطيع." : "One step a day. Miss a day? Carry on when you can."}</p></div>` : ""}
+      ${ok ? `<p class="status ok">✓ ${esc(u("confirmed"))}</p>` : `${week ? "" : `<p class="tk-note">${esc(u("tkNote"))}</p>`}${planRow(tk.id)}
+        <div class="row tk-act"><button class="btn" data-act="tdid" data-s="${id}" data-t="${esc(tk.id)}" ${logged ? "disabled" : ""}>${logged ? (L() === "ar" ? "✓ تمّ تسجيل اليوم" : "✓ Logged today") : week ? (L() === "ar" ? "سجّل اليوم" : "Log today") : esc(u("did"))}</button><button class="btn ghost" data-act="tklater" data-t="${esc(tk.id)}">${esc(u("tkLater"))}</button></div>`}</section>`;
   }
   function vTask(id, tid) {
     const st = C.stages[id], tk = st && st.tasks.find(x => String(x.id) === tid); if (!tk) return vMissing();
@@ -3758,14 +3816,17 @@
     const d = kidData(st), f = d.f, fo = FINGERS.find(x => MAPS.one.L[x] === f);
     const mini = handX({ side: "L", map: MAPS.one.L, chips: false, interactive: false, light: false, degs: false, focusF: fo });
     const item = (pic, b, sub, right) => `<div class="kitem">${pic ? `<img src="${pic}" alt="" loading="lazy" decoding="async">` : ""}<span class="tx"><b>${esc(b)}</b><span>${esc(sub)}</span></span>${right || ""}</div>`;
-    const sawBtn = (sid, tk) => witnessed(id, tk.id) ? `<span class="kseen">✓ ${esc(u("kSeen"))}</span>`
+    const sawBtn = (sid, tk) => weekTask(tk.id, st) && st.tasks[tk.id] !== "ok" && weekDays(tk.id, st).size < 7 ? esc(weekStatus(tk.id, st)) : witnessed(id, tk.id) ? `<span class="kseen">✓ ${esc(u("kSeen"))}</span>`
       : `<button class="small-btn dark ksaw" data-act="kidsaw" data-p="${id}" data-s="${sid}" data-t="${esc(tk.id)}">${esc(kidG(st, "kSaw"))}</button>`;
+    const promise = d.read[0] && promiseIds.includes(d.read[0].r.id) ? d.read[0] : null;
+    const taskName = tk => tk.id === "human-t2" ? promiseText(st) : t(st.age === "4-8" && tk.a48 || st.age === "9-14" && tk.a914 || tk);
+    if (promise && !st.tasks["human-t2"]) d.next = { id: "human", tk: { id: "human-t2" } };
     const waits = [];
-    if (d.next && !d.done.some(x => x.tk.id === d.next.tk.id)) waits.push(item("", t(d.next.tk), kidG(st, "kNow"), sawBtn(d.next.id, d.next.tk)));
-    d.done.slice(0, 4).forEach(x => waits.push(item("", t(x.tk), kidG(st, "kDid") + " · " + wday(x.t), sawBtn(x.id, x.tk))));
+    if (d.next && !d.done.some(x => x.tk.id === d.next.tk.id)) waits.push(item("", taskName(d.next.tk), kidG(st, "kNow"), sawBtn(d.next.id, d.next.tk)));
+    d.done.slice(0, 4).forEach(x => waits.push(item("", taskName(x.tk), kidG(st, "kDid") + " · " + wday(x.t), sawBtn(x.id, x.tk))));
     const par = d.parent ? t(d.parent) : null, pp = Array.isArray(par) ? par : par ? [par] : [];
     const story = d.read.find(x => x.id === f);
-    const talk = pp.length || d.ask ? `<h4 class="ksec">${esc(u("kTalk"))}</h4><div class="ktalk"><p class="kt-h h">${esc(story ? fmt(u("kAbout"), { s: t(story.r.title) }) : fmt(u("kAboutF"), { f: fing(f) }))}</p>
+    const talk = promise ? `<h4 class="ksec">${esc(u("kTalk"))}</h4><div class="ktalk family-talk"><b>${esc(t(promise.r.title))}</b><p class="ask">${promiseText(st, true)}</p><small>${L() === "ar" ? "استمع إن أحبّ أن يحكي. يكفي أن تشاركه المحاولة." : "Listen if they want to talk. Trying together is enough."}</small></div>` : pp.length || d.ask ? `<h4 class="ksec">${esc(u("kTalk"))}</h4><div class="ktalk"><p class="kt-h h">${esc(story ? fmt(u("kAbout"), { s: t(story.r.title) }) : fmt(u("kAboutF"), { f: fing(f) }))}</p>
         ${pp[1] || pp[0] ? `<p>${esc(pp[1] || pp[0])}</p>` : ""}${pp[2] ? `<p class="say">${esc(pp[2])}</p>` : ""}
         ${d.ask ? `<p class="ask"><b>${esc(kidG(st, "kAsk"))}</b> ${esc(kidT(st, d.ask.q))}</p>` : ""}</div>` : "";
     return `<section class="kid" style="--c:${G[f].color}">
@@ -3775,11 +3836,12 @@
         <div class="kid-hand" aria-hidden="true"><div class="famhand">${mini}</div></div></div>
       <div class="mix kmix" aria-hidden="true">${ORDER.map(k => `<i style="flex-basis:${st.mix[k]}%;background:${G[k].color}"></i>`).join("")}</div>
       <p class="kempty">${esc(u("kidProgress"))}</p><p class="kpct">${ORDER.map(k => `<span><i style="background:${G[k].color}"></i>${esc(fing(k))} <b dir="ltr">${st.mix[k]}%</b></span>`).join("")}</p>
+      ${promise ? talk : ""}
       <h4 class="ksec">${esc(kidG(st, "kRead"))}</h4>
       ${d.read.length ? d.read.slice(0, 4).map(x => item(x.art, t(x.r.title), wday(x.t) + (x.ans === null ? "" : " · " + kidG(st, x.ans ? "kAns" : "kNoAns")))).join("") : `<p class="kempty">${esc(kidG(st, "kReadNone"))}</p>`}
       <h4 class="ksec">${esc(u("kWait"))}</h4>
       ${waits.length ? waits.join("") : `<p class="kempty">${esc(u("kNothing"))}</p>`}
-      ${talk}${kObs(id, st, f)}</section>`;
+      ${promise ? "" : talk}${kObs(id, st, f)}</section>`;
   }
   /* has the behaviour changed? once a month the parent marks three traits of the child's finger «more, the same, less»
      (owner's decision, 1 Dec 2026); kept in the parent's own profile, never shown to the child as a mark */
@@ -3825,6 +3887,7 @@
     let line = "", ok = false;
     asKid(kst, () => {
       const tk = C.stages[sid].tasks.find(x => String(x.id) === tid); if (!tk) return;
+      if (weekTask(tid) && weekDays(tid).size < 7 && S.tasks[tid] !== "ok") return;
       ok = true; line = txt(t(tk), 120);
       if (S.tasks[tk.id] !== "ok") {
         S.tasks[tk.id] = "ok"; (S.taskT = S.taskT || {})[tk.id] = Date.now(); ev({ k: "task", s: sid });
@@ -3937,6 +4000,7 @@
     if (st === "ok") right = "";
     else if (st === "done") right = S.parent ? `<button class="small-btn dark" data-act="tconfirm" data-s="${id}" data-t="${esc(tk.id)}">${esc(u("confirm"))}</button>
         <button class="small-btn" data-act="treject" data-t="${esc(tk.id)}">${esc(u("notYet"))}</button>` : "";
+    else if (weekTask(tk.id)) right = `<a class="small-btn" href="#/task/${id}/${tk.id}">${weekStatus(tk.id)}</a>`;
     else right = `<button class="small-btn" data-act="tdid" data-s="${id}" data-t="${esc(tk.id)}">${esc(u("did"))}</button>`;
     const label = st === "ok" ? `<span class="status ok">✓ ${esc(u("confirmed"))}</span>` : st === "done" ? `<span class="status wait">${esc(u("waiting"))}</span>` : "";
     return `<div class="task"><span class="bullet" style="background:${G[id].color};margin-top:0"></span><span class="grow">${esc(t(tk))}${label}</span>${right}</div>`;
@@ -4804,9 +4868,9 @@
       rows.push(`<li class="${wrOk ? "on" : ""} wread${n1 ? " next" : ""}"><a class="mychk" href="#/today"><span class="box">${wrOk ? "✓" : ""}</span><span class="grow"><span class="ttag">${esc((n1 ? here + " · " : "") + u("wirdK") + " · " + fing(wf))}</span>${esc(t(wr.title))}</span><span class="bullet" style="background:${G[wf].color};margin:0" title="${esc(sNm(wf))}"></span></a></li>`); }
     else if (wf) rows.push(`<li class="wread"><a class="mychk" href="#/today"><span class="box"></span><span class="grow"><span class="ttag">${esc(u("wirdK"))}</span>${esc(u("wirdAll"))}</span></a></li>`);
     // children and teens: the story of the day and the story's home task, as on the card above (first-visit audit, 3 Dec 2026)
-    const kf = ADU() ? null : curFinger(), kr = kf ? kidStory(kf) : null, krOk = !!(kr && isToday(S.read[kr.id])), pt = planTask(), ptOk = !!(pt && S.tasks[pt.tk.id] === "ok");
+    const trail = m?.id === "human-t2", kf = trail ? "human" : ADU() ? null : curFinger(), kr = trail ? promiseStory() : kf ? kidStory(kf) : null, krOk = !!(kr && isToday(S.read[kr.id])), pt = planTask(m), ptOk = !!(pt && S.tasks[pt.tk.id] === "ok");
     if (kr) { const n1 = nx(!krOk); rows.push(`<li class="${krOk ? "on" : ""} kread${n1 ? " next" : ""}"><a class="mychk" href="#/read/${kf}/${encodeURIComponent(kr.id)}"><span class="box">${krOk ? "✓" : ""}</span><span class="grow"><span class="ttag">${esc((n1 ? here + " · " : "") + u("kidStoryK") + " · " + fing(kf))}</span>${esc(t(kr.title))}</span><span class="bullet" style="background:${G[kf].color};margin:0" title="${esc(sNm(kf))}"></span></a></li>`); }
-    if (pt) { const n1 = nx(!ptOk); rows.push(chkRow({ act: "tdid", data: `data-s="${pt.s}" data-t="${esc(pt.tk.id)}"`, on: ptOk, lock: ptOk, tx: t(pt.tk), tag: (n1 ? here + " · " : "") + u("tkT"), s: pt.s, cls: n1 ? "next" : "" })); }
+    if (pt) { const n1 = nx(!ptOk); rows.push(chkRow({ act: "tdid", data: `data-s="${pt.s}" data-t="${esc(pt.tk.id)}"`, on: ptOk, lock: ptOk, tx: t(pt.tk) + (weekTask(pt.tk.id) && !ptOk ? " · " + weekStatus(pt.tk.id) : ""), tag: (n1 ? here + " · " : "") + u("tkT"), s: pt.s, cls: n1 ? "next" : "" })); }
     if (m && C.stages[m.stage]) { const nm1 = nx(!S.tasks[m.id]); rows.push(chkRow({ act: "dailydid", data: `data-s="${m.stage}" data-t="${esc(m.id)}"`, on: S.tasks[m.id] === "ok", lock: S.tasks[m.id] === "ok", tx: t(m), tag: (nm1 ? here + " · " : "") + u("tMission"), s: m.stage, cls: "mis" + (nm1 ? " next" : "") })); }
     l.forEach(x => { const n1 = nx(!dn[x.id]); rows.push(chkRow({ act: "mytog", data: `data-i="${esc(x.id)}"`, on: dn[x.id], tx: x.tx, s: x.s || "", del: x.id, tag: n1 ? here : "", cls: n1 ? "next" : "" })); });
     const eve = wf && wirdRevQ(wf) ? 1 : 0, eOk = eve && wirdEveDone() ? 1 : 0;
@@ -4929,9 +4993,9 @@
     const out = [], wf = ADU() ? wirdFinger() : null, wr = wf ? wirdOf(wf) : null, m = todaysMission(), dn = myDoneOn(today());
     if (wr) out.push({ id: "r:" + wr.id, k: "read", done: isToday(S.read[wr.id]), s: wf, r: wr });
     // children and teens (first-visit audit, 3 Dec 2026): the story of the day on their finger's path, then its home task
-    const kf = ADU() ? null : curFinger(), kr = kf ? kidStory(kf) : null;
+    const trail = m?.id === "human-t2", kf = trail ? "human" : ADU() ? null : curFinger(), kr = trail ? promiseStory() : kf ? kidStory(kf) : null;
     if (kr) out.push({ id: "r:" + kr.id, k: "read", done: isToday(S.read[kr.id]), s: kf, r: kr, href: `#/read/${kf}/${encodeURIComponent(kr.id)}` });
-    const pt = planTask(); if (pt) out.push({ id: "p:" + pt.tk.id, k: "plan", done: S.tasks[pt.tk.id] === "ok", s: pt.s, tk: pt.tk });
+    const pt = planTask(m); if (pt) out.push({ id: "p:" + pt.tk.id, k: "plan", done: S.tasks[pt.tk.id] === "ok", s: pt.s, tk: pt.tk });
     if (m && C.stages[m.stage]) out.push({ id: "m:" + m.id, k: "mis", done: !!S.tasks[m.id], s: m.stage, m });
     myList().forEach(x => out.push({ id: "y:" + x.id, k: "my", done: !!dn[x.id], s: C.stages[x.s] ? x.s : "", x }));
     activeTiers().forEach(a => out.push({ id: "t:" + a.x.id, k: "tier", done: trHas(a.x.id), s: a.s, a }));
@@ -4939,8 +5003,8 @@
     return out;
   }
   const kidStory = f => { const rs = storyOrder(f); return rs.find(r => isToday(S.read[r.id])) || rs.find(r => !S.read[r.id]) || null; };
-  function planTask() {
-    const p = planToday(); if (!p) return null;
+  function planTask(m) {
+    const p = planToday(); if (!p || p.t === m?.id) return null;
     for (const s of ORDER) { const tk = C.stages[s].tasks.find(x => x.id === p.t); if (tk) return { s, tk }; }
     return null;
   }
@@ -4960,6 +5024,7 @@
     }
     if (x.k === "read") return wrap("tf-read", `${head(u(x.href ? "kidStoryK" : "wirdK") + " · " + fing(x.s), x.s)}<h2 class="tf-t">${esc(t(x.r.title))}</h2><p class="tf-l">${esc(u(x.href ? "tfReadLK" : "tfReadL"))}</p>
       <a class="btn block tf-go" href="${x.href || "#/today"}">${esc(u("tfReadGo"))}</a>${later}`);
+    if (x.k === "plan" && weekTask(x.tk.id)) return wrap("tf-plan", `${head(u("tkT"), x.s)}<h2 class="tf-t">${esc(t(x.tk))}</h2><a class="btn block" href="#/task/${x.s}/${x.tk.id}">${weekStatus(x.tk.id)}</a>${later}`);
     if (x.k === "plan") return wrap("tf-plan", `${head(u("tkT") + " · " + fing(x.s), x.s)}<h2 class="tf-t">${esc(t(x.tk))}</h2><p class="tf-l">${esc(u("tfMisL"))}</p>
       <button class="btn block tf-go" data-act="tdid" data-s="${x.s}" data-t="${esc(x.tk.id)}">${esc(u("did"))}</button>${later}`);
     if (x.k === "mis") return wrap("tf-mis", `${head(u("tMission") + " · " + fing(x.s), x.s)}<h2 class="tf-t">${esc(t(x.m))}</h2><p class="tf-l">${esc(u("tfMisL"))}</p>
@@ -5581,7 +5646,7 @@
       case "library": h = vLibrary(); break;
       case "record": h = vRecord(); break;
       case "evening": h = vEvening(); break;
-      case "tadwin": h = '<section class="wrap private-book"><h1 class="h">'+esc(u("twTab"))+'</h1><div id="journal-root"></div></section>'; break;
+      case "tadwin": h = '<section class="wrap private-book"><h1 class="h">'+esc(u("twTab"))+'</h1><div id="journal-root"></div>'+(S.parent?"":'<a class="mirror-link" href="/mirror/?lang='+L()+'">'+(L()==="ar"?"مرآتي: موقف أراجعه":"My mirror: a moment to revisit")+'</a>')+'</section>'; break;
       case "choice": h = vChoice(r.id); break;
       case "book": h = vBook(r.id); break;
       case "chapter": h = vChapter(r.id, r.n); break;
@@ -5911,6 +5976,14 @@
       case "treject": delete S.tasks[el.dataset.t]; save(); render(true); break;
       case "tdid": case "dailydid": case "tconfirm": {
         if (S.tasks[el.dataset.t] === "ok") break;
+        const tid = el.dataset.t;
+        if (weekTask(tid)) {
+          const days = weekDays(tid);
+          if (el.dataset.act === "tconfirm" && days.size < 7) break;
+          days.add(today());
+          (S.tr ||= {})["week:" + tid] = [...days].sort();
+          if (days.size < 7) { save(); render(true); toast(weekStatus(tid)); break; }
+        }
         S.tasks[el.dataset.t] = "ok"; (S.taskT = S.taskT || {})[el.dataset.t] = Date.now(); ev({ k: "task", s: el.dataset.s }); const mv = scoreTask(el.dataset.s, el.dataset.t); FX("done");
         mv.forEach(m => log(Object.assign({ why: u("taskWord") }, m))); save(); render(true);
         if (mv[0] && !climb(mv)) toast(moveText(mv[0])); break;

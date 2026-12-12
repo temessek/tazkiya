@@ -1921,3 +1921,19 @@ body.coach-open { overflow: hidden; }
 .private-book .jhint,.private-book details{font-size:.89em}
 .private-book blockquote{white-space:pre-wrap;margin:.75rem 0;padding-inline-start:1rem;border-inline-start:3px solid #759280}
 #j-reflect:not(:empty){padding:1rem;background:rgba(94,154,145,.09);border-radius:1rem;margin-block:1rem}
+/* One story and its home practice */
+.family-trail,.mirror-link,.family-talk,.week-progress{border:1px solid #c0dcd2;border-radius:22px;padding:14px;color:#153d39;background:linear-gradient(125deg,#edf8f3,#fff8e6)}
+.family-trail{display:flex;gap:14px;align-items:center;margin:10px auto 16px;width:min(100%,520px);text-decoration:none;line-height:1.55;text-align:start;box-shadow:0 6px 20px #164d4010}
+.family-trail img{width:26%;max-width:104px;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.family-trail strong,.family-trail small,.mirror-link{display:block}
+.family-trail strong{font-size:1.22rem}
+.family-trail small{color:#8a4516;font-weight:700}
+.family-trail b{margin-inline-start:auto;font-size:24px}
+.family-trail:focus-visible,.mirror-link:focus-visible{outline:3px solid #09665b}
+.mirror-link{font-weight:700;margin-block:12px;grid-column:1/-1}
+.week-progress progress{width:100%;accent-color:#116b5f}
+.week-progress p{margin:4px auto}
+.taskcard button:disabled{opacity:.65}
+.sheet .grpseg button{min-height:64px;border-radius:18px}
+.sheet .grpseg button:focus-visible{outline:3px solid #09665b}
+@media(max-width:480px){.family-trail{padding:10px;gap:10px;font-size:14px}.family-trail strong{font-size:17px}.taskcard .tk-act,.kid .kitem{flex-wrap:wrap}.kid .kitem .tx{min-width:130px}.kid .ksaw{min-height:44px}}

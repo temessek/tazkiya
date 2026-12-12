@@ -10,9 +10,9 @@
  * content-adult.js and books.js are listed without ?v= here; build_public.py writes each one's content hash into the
  * published copy (and app.js asks for the same address), so a changed file gets a new address and an unchanged one is kept.
  * Release: bump CACHE, and keep the ?v= numbers below equal to those in index.html (the smoke test checks this). */
-const CACHE = "tazkiya-2026-12-25a";
+const CACHE = "tazkiya-2026-12-25b";
 const CORE = [
-  "./", "manifest.json", "age.js?v=1", "boot.js?v=1", "styles.css?v=121", "app.js?v=153", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=46",
+  "./", "manifest.json", "mirror/", "mirror/mirror.js?v=2", "privacy/", "parents/", "age.js?v=3", "boot.js?v=1", "styles.css?v=122", "app.js?v=154", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=46",
   "content/content-adult.js", "content/books.js", "feedback.js?v=2",
   "assets/hand.webp", "assets/right-hand-virtues.webp", "intro.js?v=2",
   "assets/intro/s1-fitra.webp", "assets/intro/s2-toddler.webp", "assets/intro/s3-child.webp", "assets/intro/s4-guide.webp",
@@ -33,7 +33,7 @@ const PAGE_WAIT = 5000; // ms before a slow network gives way to the saved page
 
 // fetched again on every install; any other file whose address (with its ?v=) is already saved by the previous version is
 // copied over instead of downloaded again, and files without ?v= are refreshed in the background on first use
-const FRESH = new Set(["./", "manifest.json", "privacy/", "parents/"]);
+const FRESH = new Set(["./", "mirror/", "manifest.json", "privacy/", "parents/"]);
 // without these the app cannot open offline, so a failure to save one fails the install and the working version stays
 const CRITICAL = /^(\.\/|boot\.js|styles\.css|app\.js|fx\.js|fallback\.js|feedback\.js|content\/content\.js)(\?|$)/;
 
@@ -116,7 +116,7 @@ self.addEventListener("fetch", e => {
     if (url.pathname !== root && url.pathname !== root + "index.html") {
       // Only static public pages belong in the offline library. Do not retain arbitrary
       // navigation URLs or their query strings on a shared device.
-      if (!/^(parents|training|privacy)\/(index\.html)?$/.test(url.pathname.slice(root.length))) return;
+      if (!/^(parents|training|privacy|mirror)\/(index\.html)?$/.test(url.pathname.slice(root.length))) return;
       const key = url.origin + url.pathname.replace(/index\.html$/, "");
       e.respondWith(fetch(req).then(async r => {
         if (r.status >= 500) return await savedPage(key) || r;

@@ -59,3 +59,17 @@ test("reset wins over a stale copy, consent withdrawal survives conflict", () =>
   other.aiConsent = 1;
   assert.equal(mergeProgress(stale,other).aiOn, undefined);
 });
+test("weekly dates overlap on two devices and yield exactly one award", () => {
+  const a = fresh(), b = fresh(), id = "week:human-t4";
+  a.tr[id] = ["01","02","03","04"].map(d=>"2025-12-"+d);
+  b.tr[id] = ["04","05","06","06"].map(d=>"2025-12-"+d);
+  assert.equal(mergeProgress(a,b).tasks["human-t4"], undefined);
+  a.tr[id].push("2025-12-07");
+  const prior = b.mix.human;
+  for(let i=0;i<3;i++) mergeProgress(a,b);
+  assert.equal(b.tasks["human-t4"], "ok");
+  assert.equal(b.tr[id].length,7);
+  assert.equal(b.mix.human,prior+2);
+  mergeProgress(b,a);
+  assert.deepEqual(a.mix,b.mix);
+});

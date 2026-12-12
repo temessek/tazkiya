@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+  /><title>مرآتي · موقف أراجعه | My mirror</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #edf5f2;
+      color: #173e3d;
+      font:
+        17px/1.8 "Segoe UI",
+        Arial;
+    }
+    main {
+      margin: auto;
+      width: min(94%, 710px);
+      padding: 22px 0;
+    }
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    header b {
+      font-size: 25px;
+    }
+    section {
+      background: white;
+      border-radius: 22px;
+      margin: 18px 0;
+      padding: clamp(16px, 4vw, 32px);
+    }
+    button {
+      cursor: pointer;
+      border-radius: 12px;
+      background: #f4f8f6;
+      border: 1px solid #aac6c1;
+      font: inherit;
+      padding: 8px 14px;
+      line-height: 1.65;
+      color: #194f4a;
+    }
+    button:focus-visible {
+      outline: 3px solid #e8a726;
+    }
+    button:hover {
+      background: #dcece9;
+    }
+    button[aria-pressed="true"],
+    .go {
+      background: #065d57;
+      color: white;
+    }
+    .go:hover {
+      background: #1a756e;
+    }
+    h1 {
+      font-size: 25px;
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+    p {
+      margin: 14px 0;
+    }
+    small {
+      color: #526463;
+    }
+    article {
+      padding: 16px 0;
+      border-top: 1px solid #e3efed;
+    }
+    article button {
+      padding: 7px 12px;
+      font-size: 16px;
+      margin: 3px 0;
+      margin-inline-end: 6px;
+    }
+    .block {
+      width: 100%;
+      text-align: start;
+      margin: 5px 0;
+    }
+    .wrap {
+      flex-wrap: wrap;
+    }
+    progress {
+      width: 100%;
+      height: 7px;
+      accent-color: #116b5f;
+    }
+    #wipe {
+      border: 0;
+      text-decoration: underline;
+      background: none;
+    }
+    body[dir="ltr"] {
+      line-height: 1.5;
+    }
+    button {
+      min-height: 48px;
+    }
+    button[aria-pressed="true"]::before {
+      content: "✓  ";
+    }
+    body {
+      background:
+        radial-gradient(ellipse at top, #fff3d8, transparent 55%), #e3f1ec;
+      min-height: 100vh;
+    }
+    section {
+      box-shadow: 0 16px 55px #073c3412;
+      border: 1px solid #dceae4;
+    }
+    #name {
+      color: #07554a;
+    }
+    a {
+      color: #155951;
+    }
+    footer {
+      flex-wrap: wrap;
+    }
+    article,
+    section {
+      overflow-wrap: anywhere;
+    }
+    section footer {
+      margin-top: 22px;
+    }
+    button.block {
+      padding: 13px 16px;
+    }
+    #leave {
+      display: block;
+      text-align: center;
+      margin: 16px;
+    }
+  </style>
+  <main>
+    <header><b id="name"></b><button id="lang"></button></header>
+    <section id="app" aria-live="polite"></section>
+    <footer><small id="note"></small><button id="wipe"></button></footer>
+    <a id="leave" href="/"></a>
+  </main>
+  <script src="mirror.js?v=2"></script>
+</html>
