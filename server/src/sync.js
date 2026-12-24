@@ -3,6 +3,12 @@ import { hit, limits } from "./rate.js";
 import { KINDS, PROFILE_MAX, change as vChange, profile as vProfile, pid as vPid, id as vId, isObj, bad } from "./validate.js";
 import { SESSION_COOKIE } from "./auth.js";
 
+const legacy = new Set(["note","blessing","challenge","khabia"]);
+function publicState(data) {
+  if (!data?.s) return data;
+  for (const k of Object.keys(data.s)) if (/^(?:notes?|tw|journal|bless|chal|khabia|good$|bad$|ai|draft|quotes?|summar)/i.test(k)) delete data.s[k];
+  return data;
+}
 const PAGE = 500;            // rows per pull page
 const MAX_CHANGES = 200;     // changes per sync request
 const MAX_BODY = 1024 * 1024;
@@ -45,6 +51,7 @@ export async function profilePut(req, env, url, s, [pid]) {
 export async function profileDelete(req, env, url, s, [pid]) {
   if (pid === "p1") throw bad("cannot_delete_p1");
   const aid = s.account.id, now = Date.now();
+  if(await env.DB.prepare("SELECT 1 FROM entries WHERE account_id=? AND pid=? AND kind IN ('note','blessing','challenge','khabia') AND del=0 LIMIT 1").bind(aid,pid).first())throw new HttpError(409,"protected_legacy");
   await env.DB.batch([
     env.DB.prepare("DELETE FROM entries WHERE account_id = ? AND pid = ?").bind(aid, pid),
     env.DB.prepare("UPDATE profiles SET gone = 1, name = NULL, edition = NULL, burn_at = 0, updated = ? WHERE account_id = ? AND pid = ?").bind(now, aid, pid),
@@ -79,6 +86,8 @@ export async function sync(req, env, url, s) {
 
   const rejected = [], accepted = [];
   for (const c of clean) {
+    if (legacy.has(c.kind)) { rejected.push({pid:c.pid,kind:c.kind,id:c.id,reason:"private"}); continue; }
+    if (c.kind==="state" && !c.del) publicState(c.data);
     const p = live[c.pid];
     if (!p) rejected.push({ pid: c.pid, kind: c.kind, id: c.id, reason: "no_profile" });
     else if (c.kind === "challenge" && !c.del && c.t < p.burn_at) rejected.push({ pid: c.pid, kind: c.kind, id: c.id, reason: "burned" });
@@ -113,7 +122,7 @@ export async function sync(req, env, url, s) {
   const top = (await env.DB.prepare("SELECT seq FROM accounts WHERE id = ?").bind(aid).first()).seq;
   const rows = (await env.DB.prepare(
     `SELECT rowid AS r, pid, kind, id, t, u, del, data, seq FROM entries
-     WHERE account_id = ?1 AND seq <= ?2 AND (seq > ?3 OR (seq = ?3 AND rowid > ?4))
+     WHERE account_id = ?1 AND kind IN ('state','seen') AND seq <= ?2 AND (seq > ?3 OR (seq = ?3 AND rowid > ?4))
      ORDER BY seq, rowid LIMIT ${PAGE + 1}`).bind(aid, top, cs, cr).all()).results;
   const more = rows.length > PAGE; if (more) rows.pop();
   const last = rows[rows.length - 1];
@@ -123,13 +132,14 @@ export async function sync(req, env, url, s) {
     cursor, more,
     profiles: (await profilesOf(env.DB)(aid)).map(outProfile),
     changes: rows.map(r => r.del ? { pid: r.pid, kind: r.kind, id: r.id, t: r.t, u: r.u, del: true }
-      : { pid: r.pid, kind: r.kind, id: r.id, t: r.t, u: r.u, data: JSON.parse(r.data) }),
+      : { pid: r.pid, kind: r.kind, id: r.id, t: r.t, u: r.u, data: r.kind==="state"?publicState(JSON.parse(r.data)):JSON.parse(r.data) }),
     rejected,
   });
 }
 
 // DELETE /api/entries/:pid/:kind/:id — the text is removed from the server at once; a bare marker tells other devices.
 export async function entryDelete(req, env, url, s, [pid, kind, id]) {
+  if (legacy.has(kind)) throw new HttpError(403,"private");
   vPid(pid); vId(id); if (!KINDS[kind]) throw bad("bad_kind");
   const aid = s.account.id, now = Date.now();
   const p = await env.DB.prepare("SELECT gone FROM profiles WHERE account_id = ? AND pid = ?").bind(aid, pid).first();
@@ -147,24 +157,7 @@ export async function entryDelete(req, env, url, s, [pid, kind, id]) {
 /* POST /api/burn {pid, notes?} — the year-end burn: every challenge of the profile is removed from the server,
    and challenges written before this moment are refused afterwards. notes: true also burns the notebook
    (the notebook's fate at the close of the year is still an open design choice). */
-export async function burn(req, env, url, s) {
-  const body = await readJson(req, 1024);
-  if (!isObj(body)) throw bad("bad_json");
-  for (const k of Object.keys(body)) if (!["pid", "notes"].includes(k)) throw bad("unknown_field", { field: k });
-  const pid = vPid(body.pid);
-  if (body.notes !== undefined && typeof body.notes !== "boolean") throw bad("bad_notes");
-  const aid = s.account.id, now = Date.now();
-  const p = await env.DB.prepare("SELECT gone FROM profiles WHERE account_id = ? AND pid = ?").bind(aid, pid).first();
-  if (!p || p.gone) throw new HttpError(404, "no_profile");
-  const kinds = body.notes ? "('challenge','note')" : "('challenge')";
-  const res = await env.DB.batch([
-    env.DB.prepare("UPDATE accounts SET seq = seq + 1 WHERE id = ?").bind(aid),
-    env.DB.prepare(`UPDATE entries SET del = 1, data = NULL, u = MAX(u + 1, ?3), seq = (SELECT seq FROM accounts WHERE id = ?1)
-      WHERE account_id = ?1 AND pid = ?2 AND del = 0 AND kind IN ${kinds}`).bind(aid, pid, now),
-    env.DB.prepare("UPDATE profiles SET burn_at = ?3, updated = ?3 WHERE account_id = ?1 AND pid = ?2").bind(aid, pid, now),
-  ]);
-  return json({ ok: true, burned: res[1].meta.changes || 0, burn_at: now });
-}
+export async function burn() { throw new HttpError(403, "private"); }
 
 // DELETE /api/account {confirm: "delete"} — everything of the family goes: profiles, journal, sessions, pending links.
 export async function accountDelete(req, env, url, s) {

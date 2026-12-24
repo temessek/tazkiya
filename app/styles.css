@@ -1909,3 +1909,15 @@ body.coach-open { overflow: hidden; }
 .shelf-hint { display:block; margin-block-start:2px; color:var(--ink); }
 .book .shelf-note { font-size:12px; }
 .rgrid .reading-band { grid-column:1 / -1; margin:12px 0 0; padding:0 0 6px; border-bottom:1px solid var(--line); font-size:16px; color:var(--ink); }
+
+.private-book{max-width:42rem;margin:auto;line-height:1.7;overflow-wrap:anywhere;padding-block:1.4rem 8rem}
+.private-book label,.private-book details,.private-book p{display:block;margin-block:.8rem}
+.private-book :is(textarea,select,input[type=password]){display:block;font:inherit;box-sizing:border-box;max-width:100%;width:100%;border-radius:.8rem;border:1px solid currentColor;background:transparent;color:inherit;padding:.65rem;margin:.45rem 0}
+.private-book textarea{line-height:1.8;resize:vertical}
+.private-book [hidden]{display:none!important}
+.private-book .jrow{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
+.private-book .jrow select{width:auto;flex:1}
+.private-book button,.private-book summary{min-height:44px;cursor:pointer}
+.private-book .jhint,.private-book details{font-size:.89em}
+.private-book blockquote{white-space:pre-wrap;margin:.75rem 0;padding-inline-start:1rem;border-inline-start:3px solid #759280}
+#j-reflect:not(:empty){padding:1rem;background:rgba(94,154,145,.09);border-radius:1rem;margin-block:1rem}

@@ -11,11 +11,12 @@ const DAY = 86400000;
 
 // ---------- sessions ----------
 
-async function createSession(db, accountId) {
+async function createSession(db, accountId, google = false) {
   const token = randomToken(32), now = Date.now();
   await db.batch([
     db.prepare("INSERT INTO sessions (hash, account_id, created, expires, seen) VALUES (?, ?, ?, ?, ?)")
       .bind(await sha256(token), accountId, now, now + SESSION_DAYS * DAY, now),
+    ...(google ? [db.prepare("INSERT INTO journal_google_session(session_hash) VALUES (?)").bind(await sha256(token))] : []),
     // keep the newest sessions only
     db.prepare(`DELETE FROM sessions WHERE account_id = ?1 AND hash NOT IN
       (SELECT hash FROM sessions WHERE account_id = ?1 ORDER BY created DESC LIMIT ${SESSIONS_PER_ACCOUNT})`).bind(accountId),
@@ -31,7 +32,7 @@ export async function requireSession(req, env) {
   const s = await env.DB.prepare(
     "SELECT s.account_id, s.created, s.expires, s.seen, a.email, a.google_sub, a.adult_at, a.picture FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE s.hash = ?")
     .bind(hash).first();
-  if (!s || s.expires < now || now - s.created > SESSION_MAX_DAYS * DAY) {
+  if (!s || s.expires <= now || now - s.created >= SESSION_MAX_DAYS * DAY) {
     if (s) await env.DB.prepare("DELETE FROM sessions WHERE hash = ?").bind(hash).run();
     throw new HttpError(401, "signed_out");
   }
@@ -180,7 +181,7 @@ export async function googleCallback(req, env, url) {
   }
   // the account picture: only its address, only on Google's picture host, refreshed (or cleared) at each sign-in
   await env.DB.prepare("UPDATE accounts SET picture = ? WHERE id = ?").bind(googlePicture(claims.picture), acct.id).run();
-  const setCookie = await createSession(env.DB, acct.id);
+  const setCookie = await createSession(env.DB, acct.id, true);
   const h = new Headers({ location: "/#/signed-in", ...SEC_HEADERS });
   h.append("set-cookie", setCookie); h.append("set-cookie", cookie(OAUTH_COOKIE, "", 0));
   return new Response(null, { status: 302, headers: h });

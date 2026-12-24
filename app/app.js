@@ -415,11 +415,25 @@
   const TW_MAX = 1500, TW_LEN = 200, TWID_RE = /^[a-z0-9-]{1,24}$/, NOTE_MAX = 1000, NOTE_LEN = 8000;
   // the free writing keeps its line breaks: other control characters and markup signs go, long runs of empty lines shrink
   const noteTx = v => (typeof v === "string" ? v.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f<>{}]/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{4,}/g, "\n\n\n").trim().slice(0, NOTE_LEN) : "");
+  // Keep legacy fields intact on their original device without handing them to the UI or family sync.
+  const legacyKeys = ["notes","good","bad","bless","chal","khabia","twV","twDraft","twIntro","aiSeen","aiOn","aiConsent","journal","draft","quotes","summary"];
+  function publicProfile(o) {
+    const out={...o};
+    for(const k of legacyKeys)delete out[k];
+    return out;
+  }
+  function profileRaw(id,state) {
+    const prev=JSON.parse(localStorage.getItem(keyOf(id))||"{}"),out=publicProfile(state);
+    for(const k of legacyKeys)if(Object.hasOwn(prev||{},k))out[k]=prev[k];
+    return JSON.stringify(out);
+  }
   function cleanState(o) {
+    if(isObj(o))o=publicProfile(o);
     if (!isObj(o) || !isObj(o.mix)) return null;
     const mix = {}; let sum = 0;
     for (const k of STAGE_IDS) { const n = num(o.mix[k], 0, 100); mix[k] = n === undefined ? 0 : Math.round(n); sum += mix[k]; }
     const s = { v: 1, mix: sum > 0 && sum <= 500 ? mix : null };
+    if(typeof o.reviewDay==="string" && /^\d{4}-\d{2}-\d{2}$/.test(o.reviewDay))s.reviewDay=o.reviewDay;
     s.lang = oneOf(o.lang, ["ar", "en"], "ar"); s.fs = Math.round(num(o.fs, 15, 32) || 19);
     s.answered = cmap(o.answered, bool, 3000); s.ansT = cmap(o.ansT, ts, 3000);
     s.read = cmap(o.read, v => (v === true ? true : ts(v)), 3000); s.readSecs = cmap(o.readSecs, v => num(v, 0, 864000), 3000);
@@ -463,46 +477,8 @@
       ? { d: o.recall.d, q: o.recall.q, p: o.recall.p } : undefined;
     s.obs = cmap(o.obs, m => cmap(m, r => { if (!isObj(r) || !STAGE_IDS.includes(r.f)) return undefined; const x = { f: r.f };
       ["d0", "d1", "d2"].forEach(k => { if (["more", "same", "less"].includes(r[k])) x[k] = r[k]; }); return x; }, 36, /^\d{4}-\d{2}$/), 4, PID_RE);
-    /* Tadwin, version 2 (docs/TADWIN-SPEC.md, approved 23 Nov 2026), owner-only. Field names follow the server's journal kinds
-       (outputs/server/src/validate.js), so the same lines can sync later:
-       notes  [{id, t, u?, d, tx (8000 at most, line breaks kept)}]           the free writing, «دفتري»
-       bless  [{id, t, u?, tx, f?, src?: hand | ai | deed | eve | over, n?}]  «نِعَم الله عليّ» (n: the entry or challenge it came from)
-       chal   [{id, t, u?, tx, f?, src?: hand | ai, n?, done?, dt?}]         «تحدّياتي» / «مجاهداتي»
-       khabia [{id, t, u?, tx?, n?}]                                         the hidden deed, shown among the blessings */
-    const uniqIds = l => { const seen = new Set(); return l.filter(e => { while (seen.has(e.id)) e.id = (e.id + "x").slice(-24); seen.add(e.id); return true; }); };
-    const base = (x, tx) => { const t0 = ts(x.t); if (!t0) return null; const e = { id: typeof x.id === "string" && TWID_RE.test(x.id) ? x.id : t0.toString(36), t: t0 };
-      const u0 = ts(x.u); if (u0 && u0 > t0) e.u = u0; if (tx) e.tx = tx; return e; };
-    const lineOf = (x, srcs) => { const tx = txt(x.tx, TW_LEN), e = tx ? base(x, tx) : null; if (!e) return null;
-      if (STAGE_IDS.includes(x.f)) e.f = x.f; const sr = oneOf(x.src, srcs, ""); if (sr) e.src = sr; if (typeof x.n === "string" && TWID_RE.test(x.n)) e.n = x.n; return e; };
-    const listOf = (v, f, max) => (Array.isArray(v) ? v : []).slice(-max).map(x => (isObj(x) ? f(x) : null)).filter(Boolean);
-    const notes = listOf(o.notes, x => { const tx = noteTx(x.tx), e = tx ? base(x, tx) : null; if (!e) return null; e.d = typeof x.d === "string" && DAY_RE.test(x.d) ? x.d : ymd(new Date(e.t)); return e; }, NOTE_MAX);
-    const bless = listOf(o.bless, x => lineOf(x, ["hand", "ai", "deed", "eve", "over"]), TW_MAX);
-    const chal = listOf(o.chal, x => { const e = lineOf(x, ["hand", "ai"]); if (e && x.done === true) { e.done = true; const d = ts(x.dt); if (d) e.dt = d; } return e; }, TW_MAX);
-    const khabia = listOf(o.khabia, x => { const e = base(x, txt(x.tx, TW_LEN)); if (e && typeof x.n === "string" && TWID_RE.test(x.n)) e.n = x.n; return e; }, TW_MAX);
-    if (o.twV !== 2) { // once: the first journal (commit da2b119, two scrolls) moves to version 2
-      const ent = (x, bad) => { if (!isObj(x)) return null; const t0 = ts(x.t), tx = txt(x.tx, TW_LEN), k = bad ? "" : oneOf(x.k, ["kh", "ni"], "");
-        if (!t0 || (!tx && k !== "kh")) return null;
-        const e = { id: typeof x.id === "string" && TWID_RE.test(x.id) ? x.id : t0.toString(36), t: t0 }; if (tx) e.tx = tx; if (STAGE_IDS.includes(x.f)) e.f = x.f; if (k) e.k = k;
-        if (bad && x.fx === true) e.fx = true; return e; };
-      const good = (Array.isArray(o.good) ? o.good : []).slice(-TW_MAX).map(x => ent(x, false)).filter(Boolean);
-      if (o.twMig !== true) { // before the first journal: date-only hidden deeds and the evening's blessings
-        const per = {}, have = new Set(good.map(e => e.id)), noon = d => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd, 12).getTime(); };
-        (Array.isArray(o.khab) ? o.khab : []).filter(d => typeof d === "string" && DAY_RE.test(d) && (per[d] = (per[d] || 0) + 1) <= 3)
-          .forEach(d => { const id = "k" + d.replace(/-/g, "") + "-" + per[d]--; if (!have.has(id) && noon(d)) good.push({ id, t: noon(d), k: "kh" }); });
-        Object.keys(s.eve).forEach(d => { const e = s.eve[d], id = "n" + d.replace(/-/g, ""); if (e.g && !have.has(id) && noon(d)) good.push({ id, t: e.t || noon(d), tx: e.g, k: "ni" }); });
-      }
-      // good lines become blessings (hidden deeds stay hidden deeds); the other scroll's lines become challenges, their text unchanged
-      good.forEach(e => { if (e.k === "kh") khabia.push(e.tx ? { id: e.id, t: e.t, tx: e.tx } : { id: e.id, t: e.t });
-        else bless.push(Object.assign({ id: e.id, t: e.t, tx: e.tx, src: e.k === "ni" ? "eve" : "deed" }, e.f ? { f: e.f } : {})); });
-      (Array.isArray(o.bad) ? o.bad : []).slice(-TW_MAX).map(x => ent(x, true)).filter(Boolean)
-        .forEach(e => chal.push(Object.assign({ id: e.id, t: e.t, tx: e.tx, src: "hand" }, e.f ? { f: e.f } : {}, e.fx ? { done: true } : {})));
-      [bless, chal, khabia].forEach(l => l.sort((a, b) => a.t - b.t));
-    }
-    s.notes = uniqIds(notes); s.bless = uniqIds(bless.slice(-TW_MAX)); s.chal = uniqIds(chal.slice(-TW_MAX)); s.khabia = uniqIds(khabia.slice(-TW_MAX)); s.twV = 2;
-    { const dr = noteTx(o.twDraft); if (dr) s.twDraft = dr; }
-    if (typeof o.twIntro === "boolean") s.twIntro = o.twIntro;
-    { const a = ts(o.aiOn); if (a && o.aiConsent === 1) { s.aiOn = a; s.aiConsent = 1; } } // consent expressly covers earlier pages
-    { const ids = new Set(s.notes.map(e => e.id)); const sn = (Array.isArray(o.aiSeen) ? o.aiSeen : []).filter(x => typeof x === "string" && ids.has(x)); if (sn.length) s.aiSeen = [...new Set(sn)].slice(-NOTE_MAX); } // pages the analysis has read
+    // Do not migrate any legacy notebook into the shared profile.
+    s.notes=[]; s.bless=[]; s.chal=[]; s.khabia=[];
     if (num(o.burnY, 1300, 1800) !== undefined) s.burnY = Math.round(num(o.burnY, 1300, 1800));
     Object.keys(s).forEach(k => { if (s[k] === undefined || s[k] === null) delete s[k]; });
     return s;
@@ -542,7 +518,7 @@
     if (MEM[id]) return Object.assign(fresh(), MEM[id]);
     return fresh();
   }
-  function save() { const raw = JSON.stringify(S); MEM[P.active] = JSON.parse(raw); try { localStorage.setItem(keyOf(P.active), raw); } catch (e) { storeFail(e); } askPersist(); syncSoon(); }
+  function save() { MEM[P.active] = JSON.parse(JSON.stringify(publicProfile(S))); try { localStorage.setItem(keyOf(P.active), profileRaw(P.active,S)); } catch (e) { storeFail(e); } askPersist(); syncSoon(); }
   // ask the browser to keep this site's storage (installed apps usually get it silently)
   let PERSIST = false, persistAsked = false;
   try { if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(v => { PERSIST = !!v; }); } catch (e) {}
@@ -816,15 +792,15 @@
     aiPhotoBad: ["تعذّر فتح هذه الصورة. جرّب صورة أخرى.", "This photo could not be opened. Try another one."],
     // the family account (Google sign-in, sync) and the adult statement before the first extraction
     accT: ["حساب الأسرة", "Family account"],
-    accSub: ["اختياري، ويُنشئه الوالد أو الكبير لنفسه. يحفظ تدوين كل ملف وتقدّمه على الإنترنت، فيبقى إن ضاع الجهاز، ويصل إليه أهل البيت من أجهزتهم.", "Optional, set up by a parent or by an adult for themself. It keeps each profile's journal and progress online, safe if the device is lost, and the family can reach it from their own devices."],
+    accSub: ["حساب اختياري لحفظ تقدّم الملفات على أجهزتك. مزامنة الأسرة لا تشمل الدفتر الخاص.", "An optional account keeps profile progress across devices. Family sync excludes the private journal."],
     accGoogle: ["الدخول بحساب جوجل", "Sign in with Google"], accPriv: ["الخصوصية: ما يُحفظ وكيف يُمحى", "Privacy: what is kept and how it is erased"],
     accNow: ["تجري المزامنة…", "Syncing…"], accLast: ["آخر مزامنة: {d}", "Last synced: {d}"],
     accFail: ["تعذّرت المزامنة الآن، وتُعاد وحدها حين يعود الاتصال.", "Sync could not run just now. It tries again on its own once the connection is back."],
     accSyncNow: ["مزامنة الآن", "Sync now"], accOut: ["الخروج من الحساب", "Sign out"], accDel: ["حذف الحساب", "Delete the account"],
     accDelQ: ["يُمحى الحساب وكل ما فيه من الخادم في الحال، ولا يمكن استرجاعه. ويبقى ما على هذا الجهاز كما هو.", "The account and everything in it are erased from the server at once, with no way back. What is on this device stays as it is."],
-    accDelYes: ["حذف الحساب نهائيًا", "Delete it for good"], accDeleted: ["حُذف الحساب، وبقي كل شيء على هذا الجهاز.", "The account is deleted. Everything stays on this device."],
+    accDelYes: ["حذف الحساب نهائيًا", "Delete it for good"], accDeleted: ["حُذف الحساب، وبقي التقدّم المحلي.", "The account is deleted. Local progress remains on this device."],
     accIn: ["تم الدخول. تُحفظ ملفات هذا الجهاز الآن على الإنترنت.", "Signed in. This device's profiles are now kept online."],
-    accOutDone: ["تم الخروج من الحساب، وبقي كل شيء على هذا الجهاز.", "Signed out. Everything stays on this device."],
+    accOutDone: ["تم الخروج من الحساب، وبقي التقدّم المحلي.", "Signed out. Local progress remains on this device."],
     accErr: ["لم يكتمل الدخول هذه المرة. تمكن المحاولة بعد قليل.", "Sign-in did not finish this time. You can try again shortly."],
     adFail: ["لم يُحفظ الإقرار هذه المرة. تمكن المحاولة بعد قليل.", "The statement was not saved this time. You can try again shortly."],
     twBlT: ["نِعَم الله عليّ", "God's blessings on me"],
@@ -1834,7 +1810,7 @@
     hand8: ["الأرقام على الأصابع تقول: كم من سلوكك اليوم في كل إصبع. حين تجيب إجابة صحيحة أو تنجز مهمة، يصعد شيء منه إلى إصبع أعلى.", "The numbers on the fingers tell you how much of your behaviour sits on each finger today. When you answer correctly or finish a task, some of it climbs to a higher finger."],
     hand9: ["والدوائر الصغيرة على الأصابع سمات تتعرف عليها. كل دائرة تضيء حين تقطع خطوتها.", "The small circles on the fingers are traits to get to know. Each one lights up when you take its step."],
     hand10: ["ابدأ من الإصبع المكتوب عليه «نعمل عليه الآن». اضغطه، وستجد هناك سماته وقصصه وأسئلته.", "Start with the finger marked “Working on it now”. Tap it, and you will find its traits, its stories and its questions."],
-    hand11: ["وفي أسفل الشاشة: «المهام» فيها ما تفعله اليوم، و«التدوين» دفترك. ولتسمع هذا الشرح مرة أخرى، اضغط علامة السؤال أعلى الصفحة.", "At the bottom of the screen, “Tasks” holds what to do today, and “Journal” is your notebook. To hear this again, tap the question mark at the top of the page."],
+    hand11: ["وفي أسفل الشاشة: «المهام» فيها ما تفعله اليوم. ولتسمع هذا الشرح مرة أخرى، اضغط علامة السؤال أعلى الصفحة.", "At the bottom of the screen, “Tasks” holds what to do today. To hear this again, tap the question mark at the top of the page."],
     route1: ["هذه صفحة مرحلة من مراحل يدك. ستبدأ فيها الآن، خطوة بعد خطوة.", "This is the page of one stage of your hand. You are about to start it, one step at a time."],
     route2: ["الخطوة الأولى: «افهم السمات». تعرّف على سمات هذا الإصبع، واحدة بعد واحدة.", "Step one: “Understand the traits”. Get to know this finger’s traits, one by one."],
     route3: ["الخطوة الثانية: «اقرأ القصص». في كل قصة موقف يشبه ما يحدث معك.", "Step two: “Read the stories”. Each story has a moment like the ones in your own day."],
@@ -1847,7 +1823,7 @@
     hand8: "الأرقام على الأصابع تقول: كم من سلوككِ اليوم في كل إصبع. حين تجيبين إجابة صحيحة أو تنجزين مهمة، يصعد شيء منه إلى إصبع أعلى.",
     hand9: "والدوائر الصغيرة على الأصابع سمات تتعرفين عليها. كل دائرة تضيء حين تقطعين خطوتها.",
     hand10: "ابدئي من الإصبع المكتوب عليه «نعمل عليه الآن». اضغطيه، وستجدين هناك سماته وقصصه وأسئلته.",
-    hand11: "وفي أسفل الشاشة: «المهام» فيها ما تفعلينه اليوم، و«التدوين» دفتركِ. ولتسمعي هذا الشرح مرة أخرى، اضغطي علامة السؤال أعلى الصفحة.",
+    hand11: "وفي أسفل الشاشة: «المهام» فيها ما تفعلينه اليوم. ولتسمعي هذا الشرح مرة أخرى، اضغطي علامة السؤال أعلى الصفحة.",
     route1: "هذه صفحة مرحلة من مراحل يدكِ. ستبدئين فيها الآن، خطوة بعد خطوة.",
     route2: "الخطوة الأولى: «افهم السمات». تعرّفي على سمات هذا الإصبع، واحدة بعد واحدة.",
     route3: "الخطوة الثانية: «اقرأ القصص». في كل قصة موقف يشبه ما يحدث معكِ.",
@@ -1864,7 +1840,7 @@
     hand7: ["وفوق الإبهام نور الهداية الذي جاء به الأنبياء عليهم السلام. إليه يكون الصعود.", "Above the thumb is the light of guidance the prophets brought, peace be upon them. That is where the climb leads."],
     hand8: ["النسب على الأصابع تقدير لسلوكك الآن: كم منه في كل مرحلة. تبدأ بتقدير عام، وتتغير بما تفعله: إجابة صحيحة، أو مهمة أنجزتها.", "The percentages on the fingers estimate your behaviour now: how much of it sits at each stage. They start as a general estimate, and change with what you do: a right answer, or a task finished."],
     hand9: ["ابدأ من المرحلة المكتوب عليها «نعمل عليه الآن». اضغطها، وستجد سماتها وقصصها وأسئلتها.", "Start with the stage marked “Working on it now”. Tap it, and you will find its traits, its stories and its questions."],
-    hand10: ["وفي أسفل الشاشة: «المهام» فيها قراءة اليوم ومهمته، و«التدوين» دفترك. ولتسمع هذا الشرح مرة أخرى، اضغط علامة السؤال أعلى الصفحة.", "At the bottom of the screen, “Tasks” holds today’s reading and today’s task, and “Journal” is your notebook. To hear this again, tap the question mark at the top of the page."],
+    hand10: ["وفي أسفل الشاشة: «المهام» فيها قراءة اليوم ومهمته. ولتسمع هذا الشرح مرة أخرى، اضغط علامة السؤال أعلى الصفحة.", "At the bottom of the screen, “Tasks” holds today’s reading and today’s task. To hear this again, tap the question mark at the top of the page."],
     route1: ["هذه صفحة مرحلة من مراحل يدك. ستبدأ فيها الآن، خطوة بعد خطوة.", "This is the page of one stage of your hand. You are about to start it, one step at a time."],
     route2: ["الخطوة الأولى: «افهم السمات». تعرّف على سمات هذه المرحلة، وعلاج كل سمة.", "Step one: “Understand the traits”. Get to know this stage’s traits, and the remedy for each."],
     route3: ["الخطوة الثانية: «اقرأ القصص». قصص قصيرة ومواقف من الحياة اليومية.", "Step two: “Read the stories”. Short stories and moments from everyday life."],
@@ -1875,7 +1851,7 @@
     hand1: "هذه يدكِ. كل إصبع فيها مرحلة من مراحل الأخلاق، من الخنصر في الأسفل إلى الإبهام في الأعلى.",
     hand8: "النسب على الأصابع تقدير لسلوككِ الآن: كم منه في كل مرحلة. تبدأ بتقدير عام، وتتغير بما تفعلينه: إجابة صحيحة، أو مهمة أنجزتِها.",
     hand9: "ابدئي من المرحلة المكتوب عليها «نعمل عليه الآن». اضغطيها، وستجدين سماتها وقصصها وأسئلتها.",
-    hand10: "وفي أسفل الشاشة: «المهام» فيها قراءة اليوم ومهمته، و«التدوين» دفتركِ. ولتسمعي هذا الشرح مرة أخرى، اضغطي علامة السؤال أعلى الصفحة.",
+    hand10: "وفي أسفل الشاشة: «المهام» فيها قراءة اليوم ومهمته. ولتسمعي هذا الشرح مرة أخرى، اضغطي علامة السؤال أعلى الصفحة.",
     route1: "هذه صفحة مرحلة من مراحل يدكِ. ستبدئين فيها الآن، خطوة بعد خطوة.",
     route2: "الخطوة الأولى: «افهم السمات». تعرّفي على سمات هذه المرحلة، وعلاج كل سمة.",
     route4: "الخطوة الثالثة: «اختبر فهمك». أسئلة قصيرة تثبّت ما فهمتِه.",
@@ -2215,7 +2191,7 @@
   }
   const extMine = () => ADU() && P.active === "p1"; // the server's OWNER_PID
   function extCheck() { if (extMine() && !ACC.busy && (!ACC.asked || Date.now() - ACC.chk > 60000)) accCheck(false, true); }
-  const extOn = () => extMine() && ACC.ai && !!ACC.me; // signed in; the 18+ statement is asked on the first use
+  const extOn = () => false;
   /* The journal analysis (the owner's request, 27 Nov 2026): with the adult's one-time consent (S.aiOn, the time it was given),
      each page they save, or photograph from a paper notebook, goes to POST /api/extract, which asks OpenAI on the server. The
      answer becomes dated lines in the existing lists, each one editable and removable like a line written by hand:
@@ -2225,7 +2201,7 @@
      Each line takes the page's time, so it sits on the page's day. Saving a page again replaces its earlier lines from the
      analysis, unless the writer has edited one, or marked a challenge overcome. Adults only, as above; the children's edition
      never draws any of this, and never calls the server. */
-  const aiLive = () => extOn() && !!ACC.me.adult_at && !!S.aiOn && S.aiConsent === 1;
+  const aiLive = () => false;
   const aiRequests = new Set();
   let AIQ = null; // {tok, n: the page's id ("" for a photo still being read), ph: "wait" | "pwait" | "done" | "pdone" | "none" | "pnone" | "bad" | "err" | "sign", care}
   const AI_ST = { back: "aiBack", bdone: "aiBackDone", wait: "aiWait", pwait: "aiPhotoWait", done: "aiDone", pdone: "aiPhotoDone", none: "twExtNone", pnone: "aiPhotoNone", bad: "aiPhotoBad", err: "twExtErr", sign: "twExtSign" };
@@ -2367,7 +2343,7 @@
   var SYNC = null, SYNC_T = 0, SYNC_QUIET = false; // var: save() can run before this block
   const SKEY = "tazkiya-sync", SYNC_MAX = 250000, MIN_T = Date.UTC(2020, 0, 1), PROF_MAX = 4;
   const ACC = { srv: false, google: false, ai: false, aiImg: false, me: null, asked: false, chk: 0, busy: false, run: false, again: false, err: false, last: 0 };
-  const JK = { notes: "note", bless: "blessing", chal: "challenge", khabia: "khabia" }, KJ = { note: "notes", blessing: "bless", challenge: "chal", khabia: "khabia" };
+  const JK = Object.create(null), KJ = Object.create(null);
   const ST_SKIP = new Set(["notes", "bless", "chal", "khabia", "twV", "twDraft", "parent", "fs", "lang", "intro", "tour", "map"]); // twDraft: a page not yet saved stays here
   const API_H = { "content-type": "application/json", accept: "application/json", "x-tazkiya": "1" };
   const canon = v => (Array.isArray(v) ? "[" + v.map(canon).join(",") + "]"
@@ -2375,7 +2351,7 @@
     : JSON.stringify(v === undefined ? null : v));
   const hsh = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36) + "." + s.length.toString(36); };
   const entHash = e => { const o = Object.assign({}, e); delete o.u; return hsh(canon(o)); };
-  const stOf = s => { const o = {}; Object.keys(s).forEach(k => { if (!ST_SKIP.has(k)) o[k] = s[k]; }); return o; };
+  const stOf = s => { s=publicProfile(s); const o = {}; Object.keys(s).forEach(k => { if (!ST_SKIP.has(k)) o[k] = s[k]; }); return o; };
   const stHash = s => hsh(canon(stOf(s)));
   function syncLoad() {
     try { const o = JSON.parse(localStorage.getItem(SKEY) || "null");
@@ -2385,7 +2361,7 @@
     return null;
   }
   function syncStore() { if (SYNC) try { localStorage.setItem(SKEY, JSON.stringify(SYNC)); } catch (e) {} }
-  function syncForget() { SYNC = null; clearTimeout(SYNC_T); try { localStorage.removeItem(SKEY); } catch (e) {} }
+  function syncForget() { hideDiary(); SYNC = null; clearTimeout(SYNC_T); try { localStorage.removeItem(SKEY); } catch (e) {} }
   // after a change: within a few seconds, and at most every 20 seconds (typing saves often; the server allows 600 syncs an hour)
   function syncSoon(ms) { if (!SYNC || SYNC_QUIET) return; clearTimeout(SYNC_T); SYNC_T = setTimeout(syncNow, ms != null ? ms : Math.max(4000, 20000 - (Date.now() - ACC.last))); }
   const stateOf = id => (id === P.active ? S : loadOf(id));
@@ -2395,7 +2371,7 @@
     if (!c) return stateOf(id); // a copy the app would not load is never applied
     const s = Object.assign(fresh(), c);
     if (id === P.active) { s.parent = S.parent; S = s; storyHandoff(); SYNC_QUIET = true; try { save(); } finally { SYNC_QUIET = false; } }
-    else { MEM[id] = s; try { localStorage.setItem(keyOf(id), JSON.stringify(s)); } catch (e) { storeFail(e); } }
+    else { MEM[id] = s; try { localStorage.setItem(keyOf(id), profileRaw(id,s)); } catch (e) { storeFail(e); } }
     return s;
   }
   function dropProfile(id) { // deleted on another device of the account
@@ -2420,7 +2396,7 @@
       if (!P.list.includes(p.pid) && P.list.length < PMAX && !SYNC.gone.includes(p.pid)) {
         P.list.push(p.pid);
         const s = Object.assign(fresh(), { name: txt(p.name, 20), edition: p.edition === "adult" ? "adult" : "kids", intro: true, tour: true });
-        MEM[p.pid] = s; try { localStorage.setItem(keyOf(p.pid), JSON.stringify(s)); } catch (e) { storeFail(e); }
+        MEM[p.pid] = s; try { localStorage.setItem(keyOf(p.pid), profileRaw(p.pid,s)); } catch (e) { storeFail(e); }
         changed = true;
       }
     });
@@ -2544,7 +2520,7 @@
       SYNC.at = Date.now(); ACC.err = false;
     } catch (r) {
       failed = true;
-      if (r && r.status === 401) { ACC.me = null; SYNC = null; } // signed out elsewhere: what is stored stays, for the same account later
+      if (r && r.status === 401) { hideDiary(); ACC.me = null; SYNC = null; } // signed out elsewhere: what is stored stays, for the same account later
       else ACC.err = true;
     } finally {
       ACC.run = false; syncStore();
@@ -2590,7 +2566,7 @@
         if (!SYNC) { SYNC = stored && stored.email === ACC.me.email ? stored : { email: ACC.me.email, cursor: "0", base: {}, gone: [], fresh: [], prof: {}, linked: false, at: 0 }; syncStore(); }
         if (signedIn) toast(u("accIn"), 4000);
         syncSoon(0);
-      } else if (m.status === 401) { ACC.me = null; SYNC = null; }
+      } else if (m.status === 401) { hideDiary(); ACC.me = null; SYNC = null; }
     }).catch(() => {}).then(() => { ACC.busy = false; if (was !== canon([ACC.srv, ACC.google, ACC.ai, ACC.aiImg, ACC.me])) accRefresh(); });
   }
   function accInit() {
@@ -2612,12 +2588,14 @@
       <div class="row"><button class="btn ghost" data-act="close">${esc(u("twDelNo"))}</button><button class="btn" data-act="accdelyes">${esc(u("accDelYes"))}</button></div>`, { kind: "accdel" });
   }
   function accOut() {
+    hideDiary();
     apiJson("/api/auth/logout", { method: "POST", headers: API_H, body: "{}" }, 8000).catch(() => null).then(r => {
-      if (r && r.status !== 200 && r.status !== 401) { toast(u("accFail"), 4000); return; }
+      if (!r || (r.status !== 200 && r.status !== 401)) { toast(u("accFail"), 4000); return; }
       aiStopRequests(); ACC.me = null; syncForget(); toast(u("accOutDone"), 4000); accRefresh();
     });
   }
   function accDelete() {
+    hideDiary();
     apiJson("/api/account", { method: "DELETE", headers: API_H, body: JSON.stringify({ confirm: "delete" }) }, 10000).catch(() => null).then(r => {
       if (!r || (r.status !== 200 && r.status !== 401)) { toast(u("accFail"), 4000); return; }
       aiStopRequests(); ACC.me = null; syncForget(); sheetState = null; closeSheet(); toast(u("accDeleted"), 5000); render(true);
@@ -2749,6 +2727,222 @@
     return `<section class="tw-paper chal" id="tw-chal"><div class="tw-ph"><h2 class="h">${esc(u("twChT"))}</h2><button class="tw-q q-ch" data-act="twadd" data-k="chal" type="button" aria-label="${esc(u("twAddCh"))}"><span class="qc">${Q_I.bless}</span><span class="ql">${esc(u("twQCh"))}</span></button></div><p class="sub">${esc(u("twChSub"))}</p>
       ${items.length ? `<ul class="tw-list">${shown.map(e => twLine(e, "chal")).join("")}</ul>${CH_ALL ? "" : more(items.length, shown.length, "chal")}` : `<p class="tw-none">${esc(u("twChNone"))}</p>`}</section>`;
   }
+  // Only the primary adult experience offers the door. Authorization lives on the server.
+  function journalDoor() { return ADU() && P.active==="p1" && !S.parent; }
+  let diary = null;
+  function hideDiary() { if(diary) diary.stop(); }
+  function mountDiary(root) {
+    if (!root || !journalDoor() || document.hidden) return;
+    const lang=L(), tr=(ar,en)=>lang==="ar"?ar:en;
+    const ctx=diary={lang,owner:storyAccount(),stop};
+    let active=true, info, token, key, pages, revision, expire, poll, timer, pause, pending, running, failed=false, count=0, saved=0;
+    const here=()=>active && root.isConnected && journalDoor() && !document.hidden && ctx.owner===storyAccount() && route().name==="tadwin";
+    const $=id=>root.querySelector("#j-"+id);
+    const btn=(id,label,main=false)=>'<button type="button" id="j-'+id+'" class="'+(main?'btn':'linkbtn')+'">'+esc(label)+'</button>';
+    const retry=tr("حاول مجددًا","Try again"),back=tr("العودة","Back"),locked=tr("الدفتر مقفل","Journal locked");
+    const api=async(action,fields={},keepalive=false)=>{
+      const res=await fetch("/api/journal/"+action,{method:"POST",headers:{"x-tazkiya":"1","content-type":"application/json"},
+        body:JSON.stringify(fields),cache:"no-store",credentials:"same-origin",redirect:"error",keepalive});
+      if(!res.ok)throw res.status;
+      return res.json();
+    };
+    const grant=()=>({scope:info.scope,grant:token});
+    function stop(withdraw=false) {
+      if(!active)return;
+      active=false;diary=null;
+      clearTimeout(expire);clearTimeout(pause);clearTimeout(timer);clearInterval(poll);
+      root.querySelectorAll("input,textarea").forEach(el=>el.value="");
+      root.replaceChildren();window.removeEventListener("beforeunload",warn);
+      const ticket=token && grant();
+      token=key=pages=pending=info=null;
+      if(ticket)return api(withdraw?"withdraw":"lock",ticket,true).catch(()=>null);
+    }
+    function end(msg,withdraw=false){
+      const res=stop(withdraw);
+      if(!root.isConnected || !journalDoor())return;
+      root.innerHTML='<p role="status" id="j-end"></p>'+btn("again",tr("فتح الدفتر","Unlock journal"),true);
+      $("end").textContent=msg||locked;
+      $("again").onclick=()=>{ if(!document.hidden && !diary)mountDiary(root); };
+      if(withdraw)Promise.resolve(res).then(r=>{
+        if($("end"))$("end").textContent=r?.locked?tr("سحبت إقرارك. بقيت الصفحات مشفّرة.","Consent withdrawn. Your pages remain encrypted."):tr("أُقفل الدفتر. لم يتأكد سحب الإقرار، حاول مجددًا.","Locked. Withdrawal was not confirmed. Please retry.");
+      });
+    }
+    function warn(e){if(count!==saved){e.preventDefault();e.returnValue="";}}
+    async function seal(data) {
+      const iv=crypto.getRandomValues(new Uint8Array(12)),enc=new TextEncoder();
+      const raw=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:enc.encode(info.salt)},key,enc.encode(JSON.stringify(data)));
+      if(raw.byteLength>269980)throw "size";
+      return btoa(Array.from([...iv,...new Uint8Array(raw)],c=>String.fromCharCode(c)).join("")).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");
+    }
+    async function unseal(box){
+      const bytes=Uint8Array.from(atob(box.replaceAll("-","+").replaceAll("_","/")),c=>c.charCodeAt(0));
+      const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(info.salt)},key,bytes.subarray(12));
+      const data=JSON.parse(new TextDecoder().decode(raw));
+      if(!Array.isArray(data)||!data.every(p=>typeof p.text==="string" && typeof p.day==="string" && typeof p.step==="string")) throw Error();
+      return data;
+    }
+    function gate(){
+      const setup=!info.exists;
+      root.innerHTML='<p>'+tr("لصاحب الحساب الشخصي فقط. يُشفّر هذا الدفتر هنا ويُحفظ على الخادم خارج مزامنة الأسرة. لا تفتحْه بحساب مشترك.","For your own account only. This journal is encrypted here and saved on the server outside family sync. Do not use a shared account.")+'</p>'+
+        (setup?'<p>'+tr("اختر عبارة خاصة من ١٢ حرفًا على الأقل. إذا فقدتها فلن نستطيع استعادة الصفحات. لا ننسخ الصفحات القديمة هنا.","Choose a unique passphrase of at least 12 characters. Lost phrases cannot be recovered. Previous notebooks are not imported.")+'</p>':"")+
+        '<form autocomplete="off"><label>'+tr("عبارة الدفتر السرية","Journal passphrase")+'<input id="j-pass" type="password" autocomplete="off" minlength="12" maxlength="256" required></label>'+
+        (setup?'<label>'+tr("كرّر العبارة","Repeat passphrase")+'<input id="j-confirm" type="password" autocomplete="off" required></label>':"")+
+        (!info.accepted?'<label><input id="j-accept" type="checkbox" required> '+tr("أقرّ بأنني بلغت ١٨ عامًا وأن هذا حسابي الشخصي وأوافق على حفظ دفتري مشفّرًا.","I am 18 or older, this is my personal account, and I consent to encrypted journal storage.")+'</label>':"")+
+        '<button class="btn" id="j-go">'+(setup?tr("إنشاء دفتري","Create my journal"):tr("فتح دفتري","Unlock my journal"))+'</button></form><p role="status" id="j-msg"></p>';
+      root.querySelector("form").onsubmit=async e=>{
+        e.preventDefault();
+        if(!here() || $("go").disabled)return;
+        if((setup && $("pass").value!==$("confirm").value)||$("pass").value.trim().length<12){$("msg").textContent=tr("راجع طول العبارة وتطابقها.","Check length and matching passphrases.");return;}
+        $("go").disabled=true;
+        const enc=new TextEncoder(),password=enc.encode($("pass").value), accept=!!$("accept")?.checked;
+        $("pass").value=""; if(setup)$("confirm").value="";
+        $("msg").textContent=tr("جارٍ التحقّق…","Checking…");
+        try{
+          const base=await crypto.subtle.importKey("raw",password,"PBKDF2",false,["deriveBits"]);password.fill(0);
+          if(!here())return;
+          const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",iterations:600000,salt:enc.encode(info.salt)},base,512));
+          if(!here())return;
+          const proof=Array.from(bits.subarray(32),b=>b.toString(16).padStart(2,"0")).join("");
+          const aes=await crypto.subtle.importKey("raw",bits.subarray(0,32),"AES-GCM",false,["encrypt","decrypt"]);bits.fill(0);
+          if(!here())return;
+          key=aes;
+          const scope=info.scope,initial=setup?await seal([]):undefined;
+          if(!here())return;
+          const opened=await api("open",{scope,proof,accept,initial});
+          if(!here()){api("lock",{scope,grant:opened.grant},true).catch(()=>{});return;}
+          token=opened.grant;
+          expire=setTimeout(()=>end(),Math.min(900000,Math.max(0,opened.expires-Date.now())));
+          const box=await api("read",grant());
+          if(!here())return;
+          const data=await unseal(box.cipher);
+          if(!here())return;
+          pages=data;revision=box.revision;
+          poll=setInterval(async()=>{try{await api("check",grant());}catch(e){if(active&&(e===401||e===403))end();}},30000);
+          window.addEventListener("beforeunload",warn);
+          edit(0);
+        }catch(e){
+          if(here())end(e===429?tr("محاولات كثيرة. انتظر قليلًا.","Too many attempts. Wait a few minutes."):tr("تعذّر الفتح. راجع العبارة والاتصال وتسجيل الدخول.","Could not unlock. Check your passphrase, connection and sign-in."));
+        }
+      };
+    }
+    const waitSave=tr("لم يُحفظ آخر تعديل بعد. أبقِ الصفحة مفتوحة.","Last edit not saved yet. Keep this page open.");
+    function status(s,again=false){
+      if(!$("save"))return;
+      $("save").textContent=s;
+      $("retry").hidden=!again;
+    }
+    async function flush(){
+      if(running||!here()||!token||count===saved)return;
+      running=true;failed=false;
+      const version=count;
+      try {
+        if(!pending){
+          const cipher=await seal(pages);
+          if(!here())return;
+          pending={version,wire:{...grant(),write:crypto.randomUUID(),revision,cipher}};
+        }
+        const ack=await api("save",pending.wire);
+        if(!here())return;
+        if(ack.write!==pending.wire.write||ack.revision!==revision+1)throw 409;
+        revision=ack.revision;saved=pending.version;pending=null;
+        if(saved===count)status(tr("حُفظت التعديلات مشفّرة","Changes saved encrypted"));
+      } catch(e) {
+        failed=true;
+        if(!active)return;
+        if(e===401||e===403){end(tr("انتهى الإذن. لم يتأكد حفظ آخر تعديل.","Locked. Your last edit was not confirmed."));return;}
+        status(e===409?tr("توجد نسخة أحدث. احتفظ بتعديلك قبل إعادة الفتح.","A newer version exists. Keep your edit before reopening."):
+          e==="size"?tr("امتلأ الدفتر. اختصر النص ليُحفظ.","Journal full. Shorten the text to save."):waitSave,e!==409);
+      } finally {
+        running=false;
+        if(!failed && here() && count!==saved)flush();
+      }
+    }
+    function changed(){
+      ++count;status(waitSave);
+      clearTimeout(timer);timer=setTimeout(flush,300);
+    }
+    function edit(i){
+      clearTimeout(pause);
+      if(!pages.length)pages.push({text:"",step:"",day:today()});
+      const p=pages[i];
+      root.innerHTML='<div class="jrow">'+btn("lock",tr("قفل الآن","Lock now"))+btn("new",tr("صفحة جديدة","New page"))+
+        '<select id="j-pick" aria-label="'+tr("صفحاتي","My pages")+'">'+pages.map((v,k)=>'<option value="'+k+'" '+(k===i?"selected":"")+'>'+esc(v.day)+' · '+(pages.length-k)+'</option>').join("")+'</select></div>'+
+        '<p class="jhint">'+tr("يبدأ الحفظ تلقائيًا. بعد وقفة ستجد سؤالًا اختياريًا هنا على جهازك. لا نرسل كلامك إلى نموذج.","Autosave is on. Pause for an optional prompt generated on this device. No text goes to an AI model.")+'</p>'+
+        '<textarea id="j-text" rows="8" maxlength="16000" dir="auto" autocomplete="off" spellcheck="false" aria-label="'+tr("تدوينتي","My entry")+'" placeholder="'+tr("ما الذي جرى اليوم؟","What happened today?")+'"></textarea>'+
+        '<div class="jrow"><small id="j-save" role="status"></small>'+btn("retry",retry)+'</div><div id="j-reflect"></div>'+
+        '<label id="j-meaning">'+tr("ما قصدته بكلماتي","What I meant")+'<textarea dir="auto" id="j-clarify" rows="2" autocomplete="off" spellcheck="false" maxlength="500"></textarea></label>'+
+        '<label id="j-action">'+tr("خطوتي التالية بكلماتي","My next step in my words")+'<textarea dir="auto" id="j-step" rows="2" autocomplete="off" spellcheck="false" maxlength="500"></textarea></label>'+
+        '<details><summary>'+tr("خصوصية الدفتر","Journal privacy")+'</summary><p>'+tr("يُقفل عند مغادرة الصفحة أو بعد ١٥ دقيقة. انتظر تأكيد الحفظ قبل المغادرة. لا يشمل النسخ الاحتياطي العائلي صفحاتك. سحب الإقرار يقفل الدفتر دون محو الصفحات.","Locks on leaving this page or after 15 minutes. Wait for save confirmation. Family backups exclude this journal. Withdrawing consent locks it without erasing pages.")+'</p>'+
+        btn("withdraw",tr("سحب الإقرار","Withdraw consent"))+btn("delete",tr("حذف هذه الصفحة","Delete this entry"))+'</details>';
+      $("clarify").value=p.clarify||"";$("meaning").hidden=!p.clarify;
+      $("clarify").oninput=e=>{p.clarify=e.target.value;changed();};
+      $("text").value=p.text;$("step").value=p.step;$("action").hidden=!p.step;
+      status(count!==saved?waitSave:p.text||p.step?tr("نسخة محفوظة","Saved copy"):"",failed);
+      const leave=()=>count===saved || confirm(tr("لم يتأكد الحفظ. قد تفقد آخر تعديل. هل تتابع؟","Save unconfirmed. You may lose your last edit. Continue?"));
+      $("lock").onclick=()=>{if(leave())end();};
+      $("withdraw").onclick=()=>{if(leave())end(tr("جارٍ سحب الإقرار…","Withdrawing consent…"),true);};
+      $("delete").onclick=()=>{
+        if(!confirm(tr("هل تحذف هذه الصفحة من الدفتر؟","Delete this page from your journal?")))return;
+        pages.splice(i,1);edit(0);changed();
+      };
+      $("retry").onclick=flush;
+      $("pick").onchange=e=>edit(+e.target.value);
+      $("new").onclick=()=>{
+        if(p.text||p.step||p.clarify)pages.unshift({day:today(),text:"",step:""});
+        edit(0);$("text").focus();
+      };
+      $("step").oninput=e=>{p.step=e.target.value;changed();};
+      const ref=$("reflect");
+      function reflect(){
+        if(!here()||!ref.isConnected||p.skip||p.text.trim().length<6)return;
+        const parts=p.text.split(/(?<=[.!؟?…])\s+|\n+/u).map(s=>s.trim()).filter(Boolean);
+        if(!parts.length)return;
+        ref.innerHTML='<h2 class="h">'+tr("وقفة مع ما كتبت","A moment with your words")+'</h2><label>'+tr("اختر جملة كما كتبتها","Pick a sentence in your own words")+
+          '<select id="j-line" dir="auto">'+parts.map((s,k)=>'<option value="'+k+'">'+esc(s.slice(0,56))+'</option>').join("")+'</select></label><blockquote dir="auto" id="j-quote"></blockquote><p id="j-ask"></p><div class="jrow">'+
+          btn("fact",tr("الواقعة والظن","Fact or assumption"))+btn("other",tr("تفسير آخر","Another explanation"))+btn("strength",tr("ما ساعدني","What helped"))+'</div><div class="jrow">'+btn("next",tr("أكتب خطوة","Write a step"),true)+btn("correct",tr("أقصد شيئًا آخر","I meant something else"))+btn("skip",tr("تجاوز","Dismiss"))+'</div>';
+        const select=()=>{$("quote").textContent=parts[+$("line").value];$("ask").textContent=tr("ما الذي تودّ أن تتوقف عنده هنا؟","What stands out to you here?");};
+        $("line").onchange=select;select();
+        $("fact").onclick=()=>{$("ask").textContent=tr("ما الذي رأيته أو سمعته بنفسك؟ وأي جزء ما زلت غير متأكد منه؟","What did you see or hear yourself? Which part is still uncertain?");};
+        $("other").onclick=()=>{$("ask").textContent=tr("هل يحتمل ما حدث تفسيرًا آخر؟ ما الذي قد يوضّحه؟","Could there be another explanation? What would help you check?");};
+        $("strength").onclick=()=>{$("ask").textContent=tr("هل فعلت شيئًا ساعدك وتودّ تكراره؟","Did you do something helpful that you would like to repeat?");};
+        $("next").onclick=()=>{$("action").hidden=false;$("step").focus();};
+        $("correct").onclick=()=>{$("ask").textContent=tr("ما الذي قصدته أنت؟ يمكنك توضيحه في سطر منفصل دون تغيير الأصل.","What did you mean? Clarify in a separate line, keeping the original.");$("meaning").hidden=false;$("clarify").focus();};
+        $("skip").onclick=()=>{p.skip=true;ref.replaceChildren();changed();};
+      }
+      $("text").oninput=e=>{
+        p.text=e.target.value;delete p.skip;ref.replaceChildren();clearTimeout(pause);changed();
+        pause=setTimeout(reflect,4800);
+      };
+      if(p.text)pause=setTimeout(reflect,4800);
+    }
+    root.innerHTML='<p>'+tr("جارٍ التحقق من الحساب…","Checking your account…")+'</p>';
+    function signin(msg){
+      root.innerHTML='<p>'+esc(msg)+'</p><a class="btn" href="/api/auth/google/start">'+tr("الدخول بجوجل","Sign in with Google")+'</a> '+btn("retry",retry);
+      $("retry").onclick=()=>{stop();mountDiary(root);};
+    }
+    api("status").then(data=>{
+      if(!here())return;
+      info=data;
+      if(!info.exists&&!info.fresh)return signin(tr("لإعداد الدفتر لأول مرة، سجّل الدخول مجددًا ثم عُد إلى التدوين.","Sign in again and return here for first-time setup."));
+      gate();
+    }).catch(e=>{if(here())signin(e===401?tr("الدفتر مقفل. سجّل الدخول بحسابك الشخصي للبالغين ثم عُد هنا.","Locked. Sign in with your personal adult account, then return here."):tr("تعذّر التحقق من حساب البالغ. تحقّق من الاتصال ومزامنة الملف الرئيسي.","Unable to confirm an adult account. Check your connection and primary profile sync."));});
+  }
+  function coverDiary(){if(diary){hideDiary();const el=document.getElementById("journal-root");if(el)el.replaceChildren();}}
+  window.addEventListener("pagehide",coverDiary,true);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)coverDiary();
+    else if(!diary&&journalDoor()&&route().name==="tadwin")render(true);
+  },true);
+  window.addEventListener("pageshow",e=>{if(e.persisted&&route().name==="tadwin"){coverDiary();render(true);}});
+  window.addEventListener("storage",e=>{
+    if(!diary)return;
+    let mismatch=false;
+    try{ mismatch=e.key===keyOf("p1")&&JSON.parse(e.newValue||"null")?.edition!=="adult"; }catch{mismatch=true;}
+    if(e.key===null||e.key===PKEY||e.key===SKEY&&storyAccount()!==diary.owner||mismatch){
+      coverDiary();location.reload();
+    }
+  });
+
   function vTadwin(r) {
     if (S.parent) return `<div class="wrap tw"><header class="tw-head"><span class="tw-pen" aria-hidden="true">${PEN}</span><h1 class="h tw-h">${esc(u("twT"))}</h1></header><p class="sub center">${esc(u("twOwner"))}</p></div>`;
     if (BURN) return vBurn();
@@ -2909,7 +3103,7 @@
       b = `<div class="eve-end"><p class="eve-ok" aria-hidden="true">✓</p><h1 class="h eve-q">${esc(u("eveDone"))}</h1>
         ${e.m ? `<p class="eve-thanks"><span class="m">${esc(u("eveYourM"))}:</span> <bdi>${esc(e.m)}</bdi></p>` : ""}
         ${e.w || e.f ? `<p class="eve-pick"><span class="m">${esc(u("eveYourW"))}:</span> ${e.w ? `<bdi>${esc(e.w)}</bdi>` : ""}${e.f ? ` <i class="dotc" style="background:${G[e.f].color}"></i><b>${esc(fing(e.f))}</b>` : ""}</p>` : ""}
-        ${e.g ? `<p class="eve-thanks"><span class="m">${esc(u("eveThanks"))}:</span> <bdi>${esc(e.g)}</bdi></p><a class="linkbtn eve-tw" href="#/tadwin">${esc(u("twEveNi"))} ${L() === "ar" ? "←" : "→"}</a>` : ""}
+        ${e.g ? `<p class="eve-thanks"><span class="m">${esc(u("eveThanks"))}:</span> <bdi>${esc(e.g)}</bdi></p>` : ""}
         <button class="btn block ghost" data-act="everemind">${esc(u("eveRemind"))}</button>
         <a class="btn block" style="margin-top:10px" href="#/">${esc(u("eveHome"))}</a></div>`;
     }
@@ -3075,7 +3269,7 @@
     let n = 2; while (P.list.includes("p" + n)) n++;
     const id = "p" + n, st = Object.assign(fresh(), { lang: S.lang, map: S.map, edition: ed, age: age || "" });
     P.list.push(id); saveProfiles();
-    try { localStorage.setItem(keyOf(id), JSON.stringify(st)); } catch (e) { storeFail(e); } MEM[id] = st;
+    try { localStorage.setItem(keyOf(id), profileRaw(id,st)); } catch (e) { storeFail(e); } MEM[id] = st;
     introIx = 0; sheetState = null; closeSheet();
     switchProfile(id, () => introSheet());
   }
@@ -3330,6 +3524,7 @@
   }
   // the finger's evening question, a different one each day
   function wirdRevQ(f, d) {
+    if(!journalDoor())return null;
     const m = Array.isArray(C.muhasaba) ? C.muhasaba.filter(x => x && x.stage === f && x.q) : [];
     return m.length ? m[Math.floor(Date.parse(d || today()) / 864e5) % m.length] : null;
   }
@@ -3345,16 +3540,11 @@
         return `<button class="opt ${c}" data-act="wq" data-s="${f}" data-q="${esc(q.id)}" data-i="${i}" ${ans ? "disabled" : ""}><span class="l">${(L() === "ar" ? "أبجده" : "ABCDE")[k]}</span><span>${esc(t(q.options[i]))}</span></button>`; }).join("")}</div>
       ${ans ? `<div class="fb ${S.answered[q.id] ? "ok" : "no"}" role="status"><b>${esc(u(S.answered[q.id] ? "right" : "wrong"))}</b>${q.why ? `<p>${esc(t(q.why))}</p>` : ""}</div>` : ""}</section>`;
   }
-  const wirdEveDone = () => { const p = "wd-" + today().replace(/-/g, "") + "-"; return twList("notes").some(e => e && typeof e.id === "string" && e.id.startsWith(p)); };
-  function wirdRevBox(f, inList) {
-    const m = wirdRevQ(f); if (!m) return "";
-    const q = t(m.q), id = wirdNoteId(f), note = twList("notes").find(e => e.id === id), cut = note ? note.tx.indexOf("\n\n") : -1;
-    const dr = !!(WDRAFT && WDRAFT.id === id), pre = dr ? WDRAFT.v : note ? (cut > 0 ? note.tx.slice(cut + 2) : note.tx) : "";
-    return `<section class="wbox wrev${inList ? " inlist" : ""}">${inList ? "" : `<h2 class="h">${esc(u("wirdRev"))}</h2>`}<p class="qtext">${esc(q)}</p>
-      <textarea id="wirdTx" class="wtx"${dr ? ' data-draft="1"' : ""} rows="4" maxlength="4000" dir="auto" placeholder="${esc(u("wirdPh"))}" aria-label="${esc(q)}">${esc(pre)}</textarea>
-      <button class="btn block" data-act="wsave" data-s="${f}" data-d="${today()}">${esc(u(note ? "wirdEdit" : "wirdSave"))}</button>
-      <p class="wfine">${note ? `✓ ${esc(u("wirdSaved"))} · <a href="#/tadwin/nb">${esc(u("wirdNb"))}</a>` : esc(u("wirdNote"))}</p>
-      <a class="linkbtn more" href="#/evening">${esc(u("wirdEve"))} ${BK() === "→" ? "←" : "→"}</a></section>`;
+  const wirdEveDone = () => S.reviewDay===today();
+  function wirdRevBox(f) {
+    const m=wirdRevQ(f);
+    if(!m || !journalDoor())return "";
+    return '<section class="wbox wrev"><p class="qtext">'+esc(t(m.q))+'</p><a class="btn" href="#/tadwin">'+esc(u("twTab"))+'</a> '+(wirdEveDone()?"✓":'<button class="linkbtn" data-act="reviewed">'+(L()==="ar"?"تأمّلت السؤال":"I reflected on this")+'</button>')+'</section>';
   }
   let WIRD_RID = null; // the reading shown on #/today, so the reading timer credits it like the reader does
   function vWird() {
@@ -3498,7 +3688,7 @@
       }
     });
     if (!ok) return;
-    MEM[pid] = kst; try { localStorage.setItem(keyOf(pid), JSON.stringify(kst)); } catch (e) { storeFail(e); }
+    MEM[pid] = kst; try { localStorage.setItem(keyOf(pid), profileRaw(pid,kst)); } catch (e) { storeFail(e); }
     if (!witnessed(pid, tid)) { F.seen.push({ id: Date.now().toString(36), from: P.active, to: pid, t: Date.now(), tk: tid, tx: line }); F.seen = F.seen.slice(-300); saveFamily(); }
     syncSoon(); FX("done"); render(true); toast(kidG(kst, "kSawOk"));
   }
@@ -3817,10 +4007,10 @@
         readSecs: { ...S.readSecs, [field === "read" ? id : key]: RS.secs },
         ev: [...(S.ev || []), { t: at, k: "read" }].slice(-500) };
       try {
-        const raw = JSON.stringify(next);
+        const raw = profileRaw(pid,next);
         localStorage.setItem(slot, raw);
         if (localStorage.getItem(slot) !== raw || P.active !== pid || !checkStoryDisk()) throw Error("progress changed");
-        Object.assign(S, next); MEM[pid] = JSON.parse(raw);
+        Object.assign(S, next); MEM[pid] = publicProfile(JSON.parse(raw));
       } catch (e) {
         if (el && el.isConnected) {
           el.setAttribute("role", "status");
@@ -3853,7 +4043,7 @@
   }
   // the backup payload: every profile, the family record and the sound preferences (also what the move to the new address carries)
   function backupData() {
-    save(); const states = {}; P.list.forEach(id => { states[id] = id === P.active ? S : loadOf(id); });
+    save(); const states = {}; P.list.forEach(id => { states[id] = publicProfile(id === P.active ? S : loadOf(id)); });
     const fx = window.TZFX && window.TZFX.prefs ? window.TZFX.prefs() : null;
     return Object.assign({ app: "tazkiya", v: 1, at: new Date().toISOString(), profiles: P, states, family: F }, fx ? { fx } : {});
   }
@@ -3961,7 +4151,7 @@
     try { keys.forEach(k => { prev[k] = localStorage.getItem(k); }); } catch (e) { return false; }
     try {
       P.list.filter(id => !d.profiles.list.includes(id)).forEach(id => localStorage.removeItem(keyOf(id)));
-      d.profiles.list.forEach(id => localStorage.setItem(keyOf(id), JSON.stringify(Object.assign(fresh(), d.states[id]))));
+      d.profiles.list.forEach(id => localStorage.setItem(keyOf(id), profileRaw(id,Object.assign(fresh(), d.states[id]))));
       localStorage.setItem(PKEY, JSON.stringify(d.profiles));
       if (d.family) localStorage.setItem(FKEY, JSON.stringify(d.family));
       if (d.fx) localStorage.setItem(FXKEY, JSON.stringify(Object.assign(window.TZFX && window.TZFX.prefs ? window.TZFX.prefs() : {}, d.fx)));
@@ -5009,6 +5199,7 @@
     if (p[0] === "library") return { name: "library" };
     if (p[0] === "record") return { name: "record" };
     if (p[0] === "evening") return { name: "evening" };
+    if ((p[0]==="seen" || p[0]==="tadwin") && !journalDoor()) return {name:"home"};
     if (p[0] === "seen") return { name: "tadwin", sc: "", sec: "tw-seen" }; // the former page of what the family saw: now among the blessings
     if (p[0] === "tadwin") return p[1] === "bad" ? { name: "tadwin", sc: "", sec: "tw-chal" } : { name: "tadwin", sc: p[1] === "why" ? "why" : p[1] === "nb" ? "nb" : "" }; // /bad: the first journal's second scroll, now the challenges
     if (p[0] === "choice") return { name: "choice", id: p[1] };
@@ -5115,6 +5306,7 @@
     document.title = u("brand");
   }
   function retireStoryPage() {
+    hideDiary();
     storyLeaving = true;
     blankStory();
     resetStoryUI();
@@ -5156,6 +5348,7 @@
     } catch { blankStory(); return false; }
   }
   function storyHandoff() {
+    if(diary && (!journalDoor() || diary.owner!==storyAccount()))hideDiary();
     if (!activeStories || activeStories === storyOwner()) return;
     const changedEdition = ED !== edOf(S);
     blankStory();
@@ -5188,6 +5381,10 @@
     activeStories = shelf;
   }
   function render(keepScroll) {
+    if(diary){
+      if(!document.hidden && journalDoor() && diary.owner===storyAccount() && diary.lang===L() && route().name==="tadwin" && document.getElementById("journal-root"))return;
+      hideDiary();
+    }
     if (storyLeaving || storyFrozen) return;
     if (storyLink() && storyAccount() !== sessionAccount) { retireStoryPage(); location.reload(); return; }
     syncStoryShelf();
@@ -5212,7 +5409,7 @@
     { const ab = document.getElementById("ageBtn"); if (ab) { const w = u(GRPK[GRP(S)]); ab.innerHTML = `<span>${esc(w)}</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`; ab.setAttribute("aria-label", u("agT") + ": " + w); ab.title = u("agT"); } }
     const tab = r.name === "tasks" || (r.name === "stage" && r.door === "work") || (ADU() && (r.name === "home" || r.name === "today")) ? "tasks" : r.name === "tadwin" ? "tadwin" : "hand";
     document.getElementById("tabs").setAttribute("aria-label", u("navMain"));
-    document.getElementById("tabs").innerHTML = (ADU() ? [["hand", "#/me", "meTab"], ["tasks", "#/", "tasksTab"]] : [["hand", "#/", "meTab"], ["tasks", "#/tasks", "tasksTab"]]).concat([["tadwin", "#/tadwin", "twTab"]])
+    document.getElementById("tabs").innerHTML = (ADU() ? [["hand", "#/me", "meTab"], ["tasks", "#/", "tasksTab"]] : [["hand", "#/", "meTab"], ["tasks", "#/tasks", "tasksTab"]]).concat(journalDoor()?[["tadwin", "#/tadwin", "twTab"]]:[])
       .map(([k, h, l]) => `<a href="${h}" class="${tab === k ? "on" : ""}" ${tab === k ? 'aria-current="page"' : ""}>${ICON[k]}<span>${esc(u(l))}</span></a>`).join("");
     let h;
     switch (r.name) {
@@ -5236,7 +5433,7 @@
       case "library": h = vLibrary(); break;
       case "record": h = vRecord(); break;
       case "evening": h = vEvening(); break;
-      case "tadwin": h = vTadwin(r); break;
+      case "tadwin": h = '<section class="wrap private-book"><h1 class="h">'+esc(u("twTab"))+'</h1><div id="journal-root"></div></section>'; break;
       case "choice": h = vChoice(r.id); break;
       case "book": h = vBook(r.id); break;
       case "chapter": h = vChapter(r.id, r.n); break;
@@ -5250,6 +5447,7 @@
     if (["read", "quiz", "choice", "stage", "deg", "today", "home", "me", "library", "book", "chapter", "record", "tasks"].includes(r.name)) view.dataset.storyOwner = storyVisit;
     else delete view.dataset.storyOwner;
     view.innerHTML = h;
+    if (r.name==="tadwin") mountDiary(document.getElementById("journal-root"));
     if (libraryDraft && (libraryDraft.profile !== P.active || libraryDraft.lang !== L() || libraryDraft.edition !== ED ||
       !["library", "book", "chapter", "read"].includes(r.name))) libraryDraft = null;
     if (r.name === "library") librarySearch();
@@ -5502,6 +5700,7 @@
         F.seen = F.seen.concat([m]).slice(-300); saveFamily(); SAW = null; FX("ok"); closeSheet(); render(true); toast(u("sawSent"), 3500); break;
       }
       case "khsave": case "twsave": twSave(); break;
+      case "reviewed": if(journalDoor()){S.reviewDay=today();save();render(true);} break;
       case "twstart": S.twIntro = true; save(); FX("ok"); if (route().sc) location.hash = "#/tadwin"; else { render(); window.scrollTo(0, 0); } break;
       case "twadd": if (TW_SH[el.dataset.k] && el.dataset.k !== "kh") { FX("tick"); TWD = { k: el.dataset.k, f: "" }; twSheet(true); } break;
       case "twedit": { const k = el.dataset.k, e = ["bless", "chal", "khabia"].includes(k) && twList(k).find(x => x.id === el.dataset.id); if (!e) break;
