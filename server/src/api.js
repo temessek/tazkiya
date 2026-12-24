@@ -1,3 +1,4 @@
+import { ready } from "./reading.js";
 import { journal } from "./journal.js";
 import { HttpError, json, errorResponse, checkCsrf, hostAllowed } from "./http.js";
 import { emailStart, emailVerifyPage, emailVerify, googleStart, googleCallback, logout, requireSession, authInfo } from "./auth.js";
@@ -5,7 +6,7 @@ import { me, profilePut, profileDelete, sync, entryDelete, burn, accountDelete }
 import { attestAdult } from "./extract.js";
 import { feedbackPost, feedbackAdmin } from "./feedback.js";
 
-const health = (req, env, url) => json({ ok: true, env: env.APP_ENV || "unknown", sign_in: authInfo(env), ai:false, ai_image:false });
+const health = (req, env, url) => json({ ok: true, env: env.APP_ENV || "unknown", sign_in: authInfo(env), ai:false, journal_ai:ready(env), ai_image:false });
 
 // [method, path, handler, options]. auth: a session is required. csrf: false only where the route checks its own origin.
 const ROUTES = [
@@ -24,7 +25,7 @@ const ROUTES = [
   ["POST", /^\/api\/burn$/, burn, { auth: true }],
   ["DELETE", /^\/api\/account$/, accountDelete, { auth: true }],
   ["POST", /^\/api\/account\/adult$/, attestAdult, { auth: true }],
-  ["POST", /^\/api\/journal\/(status|check|open|read|save|lock|withdraw)$/, journal, { auth: true }],
+  ["POST", /^\/api\/journal\/(status|check|open|read|save|lock|withdraw|allow|analyze|stop)$/, journal, { auth: true }],
   ["POST", /^\/api\/extract$/, () => { throw new HttpError(403,"journal_local_only"); }, { auth: true }],
   ["POST", /^\/api\/feedback$/, feedbackPost],
   ["GET", /^\/api\/feedback\/admin$/, feedbackAdmin],   // bearer FEEDBACK_ADMIN_TOKEN, checked inside

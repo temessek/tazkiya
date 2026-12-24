@@ -2734,22 +2734,23 @@
   function mountDiary(root) {
     if (!root || !journalDoor() || document.hidden) return;
     const lang=L(), tr=(ar,en)=>lang==="ar"?ar:en;
+    let closeReading=()=>{},resumeReading=()=>{};
     const ctx=diary={lang,owner:storyAccount(),stop};
     let active=true, info, token, key, pages, revision, expire, poll, timer, pause, pending, running, failed=false, count=0, saved=0;
     const here=()=>active && root.isConnected && journalDoor() && !document.hidden && ctx.owner===storyAccount() && route().name==="tadwin";
     const $=id=>root.querySelector("#j-"+id);
     const btn=(id,label,main=false)=>'<button type="button" id="j-'+id+'" class="'+(main?'btn':'linkbtn')+'">'+esc(label)+'</button>';
     const retry=tr("حاول مجددًا","Try again"),back=tr("العودة","Back"),locked=tr("الدفتر مقفل","Journal locked");
-    const api=async(action,fields={},keepalive=false)=>{
+    const api=async(action,fields={},keepalive=false,signal)=>{
       const res=await fetch("/api/journal/"+action,{method:"POST",headers:{"x-tazkiya":"1","content-type":"application/json"},
-        body:JSON.stringify(fields),cache:"no-store",credentials:"same-origin",redirect:"error",keepalive});
+        body:JSON.stringify(fields),cache:"no-store",credentials:"same-origin",redirect:"error",keepalive,signal});
       if(!res.ok)throw res.status;
       return res.json();
     };
     const grant=()=>({scope:info.scope,grant:token});
     function stop(withdraw=false) {
       if(!active)return;
-      active=false;diary=null;
+      closeReading();active=false;diary=null;
       clearTimeout(expire);clearTimeout(pause);clearTimeout(timer);clearInterval(poll);
       root.querySelectorAll("input,textarea").forEach(el=>el.value="");
       root.replaceChildren();window.removeEventListener("beforeunload",warn);
@@ -2845,7 +2846,7 @@
         if(!here())return;
         if(ack.write!==pending.wire.write||ack.revision!==revision+1)throw 409;
         revision=ack.revision;saved=pending.version;pending=null;
-        if(saved===count)status(tr("حُفظت التعديلات مشفّرة","Changes saved encrypted"));
+        if(saved===count){status(tr("حُفظت التعديلات مشفّرة","Changes saved encrypted"));resumeReading();}
       } catch(e) {
         failed=true;
         if(!active)return;
@@ -2862,12 +2863,12 @@
       clearTimeout(timer);timer=setTimeout(flush,300);
     }
     function edit(i){
-      clearTimeout(pause);
+      closeReading();resumeReading=()=>{};clearTimeout(pause);
       if(!pages.length)pages.push({text:"",step:"",day:today()});
       const p=pages[i];
       root.innerHTML='<div class="jrow">'+btn("lock",tr("قفل الآن","Lock now"))+btn("new",tr("صفحة جديدة","New page"))+
         '<select id="j-pick" aria-label="'+tr("صفحاتي","My pages")+'">'+pages.map((v,k)=>'<option value="'+k+'" '+(k===i?"selected":"")+'>'+esc(v.day)+' · '+(pages.length-k)+'</option>').join("")+'</select></div>'+
-        '<p class="jhint">'+tr("يبدأ الحفظ تلقائيًا. بعد وقفة ستجد سؤالًا اختياريًا هنا على جهازك. لا نرسل كلامك إلى نموذج.","Autosave is on. Pause for an optional prompt generated on this device. No text goes to an AI model.")+'</p>'+
+        '<p class="jhint">'+tr("يُحفظ نصّك مشفّرًا تلقائيًا. يمكنك طلب قراءة بالذكاء الاصطناعي أسفل الصفحة.","Your writing is encrypted and saved automatically. You can opt into AI reflection below.")+'</p>'+
         '<textarea id="j-text" rows="8" maxlength="16000" dir="auto" autocomplete="off" spellcheck="false" aria-label="'+tr("تدوينتي","My entry")+'" placeholder="'+tr("ما الذي جرى اليوم؟","What happened today?")+'"></textarea>'+
         '<div class="jrow"><small id="j-save" role="status"></small>'+btn("retry",retry)+'</div><div id="j-reflect"></div>'+
         '<label id="j-meaning">'+tr("ما قصدته بكلماتي","What I meant")+'<textarea dir="auto" id="j-clarify" rows="2" autocomplete="off" spellcheck="false" maxlength="500"></textarea></label>'+
@@ -2875,7 +2876,7 @@
         '<details><summary>'+tr("خصوصية الدفتر","Journal privacy")+'</summary><p>'+tr("يُقفل عند مغادرة الصفحة أو بعد ١٥ دقيقة. انتظر تأكيد الحفظ قبل المغادرة. لا يشمل النسخ الاحتياطي العائلي صفحاتك. سحب الإقرار يقفل الدفتر دون محو الصفحات.","Locks on leaving this page or after 15 minutes. Wait for save confirmation. Family backups exclude this journal. Withdrawing consent locks it without erasing pages.")+'</p>'+
         btn("withdraw",tr("سحب الإقرار","Withdraw consent"))+btn("delete",tr("حذف هذه الصفحة","Delete this entry"))+'</details>';
       $("clarify").value=p.clarify||"";$("meaning").hidden=!p.clarify;
-      $("clarify").oninput=e=>{p.clarify=e.target.value;changed();};
+
       $("text").value=p.text;$("step").value=p.step;$("action").hidden=!p.step;
       status(count!==saved?waitSave:p.text||p.step?tr("نسخة محفوظة","Saved copy"):"",failed);
       const leave=()=>count===saved || confirm(tr("لم يتأكد الحفظ. قد تفقد آخر تعديل. هل تتابع؟","Save unconfirmed. You may lose your last edit. Continue?"));
@@ -2891,29 +2892,109 @@
         if(p.text||p.step||p.clarify)pages.unshift({day:today(),text:"",step:""});
         edit(0);$("text").focus();
       };
-      $("step").oninput=e=>{p.step=e.target.value;changed();};
-      const ref=$("reflect");
-      function reflect(){
-        if(!here()||!ref.isConnected||p.skip||p.text.trim().length<6)return;
-        const parts=p.text.split(/(?<=[.!؟?…])\s+|\n+/u).map(s=>s.trim()).filter(Boolean);
-        if(!parts.length)return;
-        ref.innerHTML='<h2 class="h">'+tr("وقفة مع ما كتبت","A moment with your words")+'</h2><label>'+tr("اختر جملة كما كتبتها","Pick a sentence in your own words")+
-          '<select id="j-line" dir="auto">'+parts.map((s,k)=>'<option value="'+k+'">'+esc(s.slice(0,56))+'</option>').join("")+'</select></label><blockquote dir="auto" id="j-quote"></blockquote><p id="j-ask"></p><div class="jrow">'+
-          btn("fact",tr("الواقعة والظن","Fact or assumption"))+btn("other",tr("تفسير آخر","Another explanation"))+btn("strength",tr("ما ساعدني","What helped"))+'</div><div class="jrow">'+btn("next",tr("أكتب خطوة","Write a step"),true)+btn("correct",tr("أقصد شيئًا آخر","I meant something else"))+btn("skip",tr("تجاوز","Dismiss"))+'</div>';
-        const select=()=>{$("quote").textContent=parts[+$("line").value];$("ask").textContent=tr("ما الذي تودّ أن تتوقف عنده هنا؟","What stands out to you here?");};
-        $("line").onchange=select;select();
-        $("fact").onclick=()=>{$("ask").textContent=tr("ما الذي رأيته أو سمعته بنفسك؟ وأي جزء ما زلت غير متأكد منه؟","What did you see or hear yourself? Which part is still uncertain?");};
-        $("other").onclick=()=>{$("ask").textContent=tr("هل يحتمل ما حدث تفسيرًا آخر؟ ما الذي قد يوضّحه؟","Could there be another explanation? What would help you check?");};
-        $("strength").onclick=()=>{$("ask").textContent=tr("هل فعلت شيئًا ساعدك وتودّ تكراره؟","Did you do something helpful that you would like to repeat?");};
-        $("next").onclick=()=>{$("action").hidden=false;$("step").focus();};
-        $("correct").onclick=()=>{$("ask").textContent=tr("ما الذي قصدته أنت؟ يمكنك توضيحه في سطر منفصل دون تغيير الأصل.","What did you mean? Clarify in a separate line, keeping the original.");$("meaning").hidden=false;$("clarify").focus();};
-        $("skip").onclick=()=>{p.skip=true;ref.replaceChildren();changed();};
-      }
-      $("text").oninput=e=>{
-        p.text=e.target.value;delete p.skip;ref.replaceChildren();clearTimeout(pause);changed();
-        pause=setTimeout(reflect,4800);
+      $("step").oninput=e=>{p.step=e.target.value;changed();
+        if(controller && $("reading")&&!$("correct")){cancel();panel(tr("حُدّثت خطوتك الخاصة. لن تُرسل للتحليل.","Private step updated. It will not be sent for analysis."));}
       };
-      if(p.text)pause=setTimeout(reflect,4800);
+      const ref=$("reflect");
+      const still=()=>here() && ref.isConnected;
+      let permit=null,turn=0,controller,waiting=false,last="",composing=false;
+      const cancel=()=>{turn++;controller?.abort();clearTimeout(pause);waiting=false;};
+      const revoke=value=>{if(value && token)api("stop",{...grant(),permit:value},true).catch(()=>{});};
+      closeReading=()=>{cancel();revoke(permit);permit=null;ref.replaceChildren();};
+      const stopReading=()=>{
+        closeReading();
+        startBox(tr("توقف التحليل. لن نعرض أي رد قيد الانتظار.","Analysis stopped. Pending replies will not be shown."));
+      };
+      const tag=tr("قراءة بالذكاء الاصطناعي","AI reflection");
+      function startBox(msg=""){
+        if(!still())return;
+        if(!info.reading){ref.textContent=tr("التحليل غير متاح الآن. يمكنك مواصلة الكتابة.","Analysis is unavailable. You can still write.");return;}
+        ref.innerHTML='<p role="status">'+esc(msg)+'</p><details id="j-info"><summary>'+tag+'</summary><p>'+
+          tr("بموافقتك، يقرأ خادم تزكية وOpenAI نص هذه الصفحة وتوضيحك فقط. يُرسلان بعد الحفظ مع كل توقّف عن الكتابة لمدة ٨ ثوانٍ. لا نرسل خطوتك الخاصة أو أي صفحة أخرى.","With your permission, Tazkiya’s server and OpenAI read just this entry and your clarification. They are sent after saving and each 8-second pause in writing. Your private step and other pages are excluded.")+
+          '</p><p>'+tr("تجنّب الأسماء ومعلومات الاتصال. لا نحفظ الرد. قد تحتفظ OpenAI بالنصوص لمراقبة إساءة الاستخدام لمدة تصل إلى ٣٠ يومًا في المعتاد. قد يخطئ التحليل. يمكنك إيقافه في أي وقت، وينتهي عند مغادرة الصفحة.","Avoid names and contact details. We do not save the reply. OpenAI may retain content for abuse monitoring, generally for up to 30 days. AI can be wrong. Stop at any time. Permission ends when you leave this entry.")+
+          '</p>'+btn("allow",tr("أوافق على تحليل هذه الصفحة","Allow AI for this entry"),true)+'</details>';
+        $("allow").onclick=async()=>{
+          const current=++turn;$("allow").disabled=true;
+          try {
+            const access=await api("allow",{...grant(),accept:"openai-page-v1"});
+            if(current!==turn||!still()){revoke(access.permit);return;}
+            permit=access.permit;last="";queue();
+          }catch(e){if(still()&&turn===current)problem(e);}
+        };
+      }
+      function panel(msg){
+        ref.innerHTML='<div class="jrow"><strong>'+tag+'</strong>'+btn("disable",tr("إيقاف","Stop"))+'</div><p id="j-reading" role="status"></p>';
+        $("disable").onclick=stopReading;
+        $("reading").textContent=msg;
+      }
+      function problem(code){
+        if(code===401||code===403){end(tr("انتهى الإذن. افتح الدفتر من جديد.","Access expired. Unlock again."));return;}
+        const msg=code===429?tr("بلغت حدّ القراءات. يمكنك مواصلة الكتابة.","Reading limit reached. You can keep writing."):
+          code===409?tr("تغيّرت النسخة. لن نعرض الرد السابق.","The version changed. The previous reply was discarded."):
+          code===400?tr("راجع طول النص وأزل الروابط وبيانات الاتصال قبل التحليل.","Check length and remove links and contact details before analysis."):
+          tr("تعذّرت القراءة الآن. يمكنك متابعة الكتابة.","Could not read this entry now. You can keep writing.");
+        if(!permit)return startBox(msg);
+        panel(msg);
+        if(code!==429 && code!==409 && code!==400){
+          ref.insertAdjacentHTML("beforeend",btn("againAI",retry));
+          $("againAI").onclick=()=>{last="";queue(true);};
+        }
+      }
+      function queue(now=false){
+        cancel();
+        if(!permit || !still())return;
+        const body=p.text.trim(),note=(p.clarify||"").trim();
+        if(composing||body.length<8 || (note&&note.length<3)||/[،,:…]$|\.{2,}$/.test(note||body)){
+          panel(tr("سأنتظر حتى تكتمل الفكرة.","Waiting for a complete thought."));return;
+        }
+        if(body.length>3500){panel(tr("هذه الصفحة أطول من حدّ التحليل، ٣٥٠٠ حرف. لن نرسل جزءًا منها.","Above the 3,500-character limit. We won’t send a partial entry."));return;}
+        if(/https?:\/\/|[\w.+-]+@[\w.-]+\.[a-z]+|(?:[\d٠-٩۰-۹][\s().+\-]*){8}|\b(?:sk-|Bearer\s+)\S{12,}/iu.test(body+" "+note))return problem(400);
+        if(last===JSON.stringify([body,note])){panel(tr("سبق طلب قراءة هذه الصياغة.","This wording has already been submitted."));return;}
+        panel(tr("التحليل مفعّل لهذه الصفحة بعد الحفظ والتوقّف عن الكتابة.","Analysis is on for this entry after saving and a pause."));
+        const current=turn;
+        function begin(){
+          if(!still()||!permit||current!==turn)return;
+          if(count!==saved){waiting=true;panel(tr("بانتظار تأكيد الحفظ. لم يُرسل النص للتحليل.","Waiting for save confirmation. Nothing sent for analysis."));return;}
+          readTurn(current,body,note);
+        }
+        if(now)begin();
+        else{
+          pause=setTimeout(begin,8000);
+          ref.insertAdjacentHTML("beforeend",btn("now",tr("تحليل الآن","Read now")));
+          $("now").onclick=()=>{clearTimeout(pause);begin();};
+        }
+      }
+      resumeReading=()=>{if(waiting&&still()&&permit)queue(true);};
+      async function readTurn(current,entry,clarification){
+        const rev=revision,version=count;
+        last=JSON.stringify([entry,clarification]);
+        controller=new AbortController();
+        panel(tr("جارٍ قراءة ما كتبت…","Reading your words…"));
+        const valid=()=>still()&&permit&&current===turn&&rev===revision&&version===count;
+        try{
+          const r=await api("analyze",{...grant(),permit,revision:rev,entry,clarification,lang},false,controller.signal);
+          if(!valid()||r.revision!==rev)return;
+          const x=r.result;
+          if(x.kind==="abstain")return panel(tr("لا يكفي ما كُتب لاستنتاج واضح. يمكنك تركه كما هو.","There isn’t enough context for a clear reading. It’s fine to leave this as it is."));
+          if(x.kind==="urgent")return panel(tr("سلامتك أولًا. إن كان الخطر فوريًا، تواصل الآن مع خدمات الطوارئ المحلية أو شخص موثوق قريب منك.","Your safety comes first. If there is immediate danger, contact local emergency services or someone you trust nearby now."));
+          panel(x.reply);
+          const detail=(label,value)=>value?'<p><strong>'+esc(label)+'</strong><br><bdi>'+esc(value)+'</bdi></p>':"";
+          const ask=x.kind==="clarify";
+          ref.insertAdjacentHTML("beforeend",'<details><summary>'+tr("من كلامي","In my words")+'</summary><blockquote dir="auto">'+esc(x.quote)+'</blockquote></details>'+
+            detail(tr("نقطة قوة","A strength"),x.strength)+detail(tr("احتمال آخر","Another possibility"),x.alternative)+detail(tr("خطوة ممكنة","One possible step"),x.step)+
+            '<div class="jrow">'+btn("correct",ask?tr("أوضّح","Clarify"):tr("أصحّح الفهم","Correct this"))+(!ask?btn("next",tr("أكتب خطوتي","Write my step")):"")+btn("skip",tr("رفض القراءة","Dismiss reading"))+'</div>');
+          $("correct").onclick=()=>{$("meaning").hidden=false;$("clarify").focus();};
+          if($("next"))$("next").onclick=()=>{$("action").hidden=false;$("step").focus();};
+          $("skip").onclick=()=>{closeReading();startBox(tr("استُبعدت القراءة وبقي نصّك كما هو.","Reading dismissed. Your original words are unchanged."));};
+        }catch(e){if(valid())problem(e);}
+      }
+      $("text").oninput=e=>{p.text=e.target.value;changed();queue();};
+      $("clarify").oninput=e=>{p.clarify=e.target.value;changed();queue();};
+      for(const el of [$("text"),$("clarify")]){
+        el.oncompositionstart=()=>{composing=true;cancel();};
+        el.oncompositionend=()=>{composing=false;queue();};
+      }
+      startBox();
     }
     root.innerHTML='<p>'+tr("جارٍ التحقق من الحساب…","Checking your account…")+'</p>';
     function signin(msg){

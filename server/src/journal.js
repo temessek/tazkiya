@@ -1,3 +1,4 @@
+import { reading, ready } from "./reading.js";
 import { HttpError, json, randomToken, readJson, sha256 } from "./http.js";
 import { hit } from "./rate.js";
 
@@ -18,7 +19,7 @@ export async function journal(req,env,url,s,[action]) {
   const db=env.DB, id=s.account.id, session=s.hash;
   const b=await readJson(req,370000);
   if (!b || typeof b!=="object" || Array.isArray(b)) bad();
-  const keys={status:[],check:["grant"],open:["proof","initial","accept"],read:["grant"],save:["grant","cipher","revision","write"],lock:["grant"],withdraw:["grant"]};
+  const keys={allow:["grant","accept"],stop:["grant","permit"],analyze:["grant","permit","entry","clarification","revision","lang"],status:[],check:["grant"],open:["proof","initial","accept"],read:["grant"],save:["grant","cipher","revision","write"],lock:["grant"],withdraw:["grant"]};
   if (!Object.hasOwn(keys,action) || Object.keys(b).some(k=>!["scope",...keys[action]].includes(k))) bad();
   const scope=await sha256("journal-v1:"+id+":"+session);
   if (action!=="status" && b.scope!==scope) deny();
@@ -28,7 +29,7 @@ export async function journal(req,env,url,s,[action]) {
     const row=await db.prepare(`SELECT s.created,j.consent,EXISTS(SELECT 1 FROM journal_google_session WHERE session_hash=?2) AS verified FROM sessions s LEFT JOIN personal_journal j ON j.owner=s.account_id
       WHERE s.hash=?2 AND ${eligible}`).bind(...args).first();
     if(!row)deny();
-    return json({scope,salt:await sha256("personal-journal:v1:"+id),exists:row.consent!=null,
+    return json({scope,reading:ready(env),salt:await sha256("personal-journal:v1:"+id),exists:row.consent!=null,
       accepted:!!row.consent,fresh:!!row.verified && row.created>now-300000});
   }
   if(action==="open"){
@@ -64,6 +65,7 @@ export async function journal(req,env,url,s,[action]) {
     if(action==="withdraw"&&!out[0].meta.changes)deny();
     return json({locked:true});
   }
+  if(["allow","stop","analyze"].includes(action))return reading(action,b,req,env,url,auth,permitted);
   if(action==="check"){
     if(!await db.prepare(`SELECT 1 FROM personal_journal WHERE owner=?1 AND consent>0 AND ${permitted}`).bind(...auth()).first())deny();
     return json({ok:true});
@@ -85,4 +87,3 @@ export async function journal(req,env,url,s,[action]) {
   }
   return json({revision:row.revision,cipher:row.cipher});
 }
-
