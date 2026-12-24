@@ -1180,7 +1180,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
         { ar: "الميزان الذي يزن به ما عنده: صار يقيسه على غيره", en: "The scale he weighed his life on: he measured it against others" },
         { ar: "سخر ابن خاله من سيارته القديمة أمام العائلة", en: "His cousin had mocked his old car in front of the family" }
       ],
-      why: { ar: "في الصباح كانت سيارته كما تركها. لكنه رآها في الليل بجانب سيارة ابن خاله، فصار يقيسها عليها.", en: "In the morning his car was just as he had left it. But that night he had seen it next to his cousin’s, and now he measured it against that one." }
+      why: { ar: "بعد حديث العائلة عن السيارة الجديدة، بدت لعادل سيارته أضيق في طريق العودة مع أنها لم تتغيّر.", en: "After the family talked about the new car, Adel’s own car felt smaller on the drive home even though it had not changed." }
     },
     {
       id: "ap-q9", readingId: "ap-r6", type: "comprehension", correct: 1,
@@ -1198,7 +1198,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
       options: [
         { ar: "مائدة وافرة كل ليلة، ويد تطعم كل من يدخل", en: "A full table every night, and a hand that fed everyone who came in" },
         { ar: "صيام أكثر الأيام، ويد تدّخر لأهلها ما يكفيهم", en: "Fasting most days, and a hand that saved enough for the family" },
-        { ar: "بيت لم يشبع من خبز البُرّ، ويد لا تردّ سائلًا", en: "A house never full of wheat bread, and a hand that refused no one" }
+        { ar: "لم يشبع أهل البيت من خبز البُرّ ثلاث ليالٍ متتابعة، ولم يردّ النبي ﷺ سائلًا", en: "The family did not eat their fill of wheat bread for three nights in a row, yet the Prophet turned no one away" }
       ],
       why: { ar: "قلب يكتفي بالقليل، ويد تعطي ما يصل إليها: الغنى غنى القلب.", en: "A heart content with little, and a hand that gives whatever reaches it: wealth is the heart's wealth." }
     },
@@ -1221,7 +1221,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
       },
       options: [
         { ar: "أحذفه من قائمتي حتى لا أرى صوره بعد اليوم", ar_f: "أحذفها من قائمتي حتى لا أرى صورها بعد اليوم", en: "Remove them from my list so I don't see their pictures again" },
-        { ar: "أكتب ثلاث نعم عندي، وأدعو له بالبركة", ar_f: "أكتب ثلاث نعم عندي، وأدعو لها بالبركة", en: "Write down three blessings of mine, and pray for blessing on them" },
+        { ar: "أكتب ثلاث نعم عندي، وأدعو له بالبركة", ar_f: "أكتب ثلاث نعم عندي، وأدعو لها بالبركة", en: "List three blessings in my life and pray that my friend is blessed" },
         { ar: "أبدأ ادخارًا جادًّا حتى أسافر مثله في الصيف", ar_f: "أبدأ ادخارًا جادًّا حتى أسافر مثلها في الصيف", en: "Start saving seriously so I can travel like them next summer" }
       ],
       why: { ar: "النظرة الثانية إلى ما عندك تعيد الميزان، والدعاء لصاحب النعمة يطفئ الحسرة قبل أن تكبر.", en: "A second look at what you have sets the scale right, and praying for the one who has the blessing puts out regret before it grows." }
@@ -1847,9 +1847,9 @@ window.AKHLAQ_CONTENT_ADULT.stages.monkey = {
     {
       id: "am-q9", readingId: "am-r6", type: "situation", correct: 1,
       q: {
-        ar: "رأيت كثيرين يشترون جهازًا جديدًا ويعرضونه، وأحسست أنك تريده. أي سؤال تقترحه المقالة أولًا؟",
-        ar_f: "رأيتِ كثيرين يشترون جهازًا جديدًا ويعرضونه، وأحسستِ أنكِ تريدينه. أي سؤال تقترحه المقالة أولًا؟",
-        en: "You see many people buying and showing off a new gadget, and you feel you want it. Which question does the article suggest first?"
+        ar: "رأيت كثيرين يعرضون جهازًا جديدًا وأحسست أنك تريده. أيّ سؤال في المقالة يساعدك على تمييز أثر التقليد؟",
+        ar_f: "رأيتِ كثيرين يعرضون جهازًا جديدًا وأحسستِ أنكِ تريدينه. أيّ سؤال في المقالة يساعدكِ على تمييز أثر التقليد؟",
+        en: "You want a new gadget after seeing other people show it off. Which question in the article helps you spot the influence of imitation?"
       },
       options: [
         { ar: "أين أجده بأرخص سعر هذا الأسبوع؟", en: "Where can I find it cheapest this week?" },
@@ -1860,13 +1860,13 @@ window.AKHLAQ_CONTENT_ADULT.stages.monkey = {
     },
     {
       id: "am-q10", readingId: "am-r7", type: "comprehension", correct: 0,
-      q: { ar: "ماذا فعل النبي صلى الله عليه وآله وسلم بالأعرابي بعد أن فرغ، في رواية أنس؟", en: "In the narration of Anas, what did the Prophet do with the Bedouin once he had finished?" },
+      q: { ar: "في رواية أنس، ما الذي بيّنه النبي صلى الله عليه وآله وسلم للأعرابي حين دعاه بعد أن فرغ؟", en: "In the account of Anas, what did the Prophet explain to the Bedouin when he called him over after he had finished?" },
       options: [
-        { ar: "دعاه وعلّمه بهدوء ما تصلح له المساجد", en: "He called him and calmly taught him what mosques are for" },
-        { ar: "أمر أن يُخرج من المسجد فلا يعود إليه", en: "He ordered him out of the mosque, never to return" },
-        { ar: "تركه يمضي، ولم يكلمه في الأمر", en: "He let him go and said nothing to him about it" }
+        { ar: "أن المساجد لذكر الله والصلاة وقراءة القرآن.", en: "That mosques are for remembering Allah, praying and reading the Quran." },
+        { ar: "أن يُترك الرجل حتى يفرغ دون أن يقاطعه أحد.", en: "That the man should be allowed to finish without interruption." },
+        { ar: "أن يُصبّ دلو من الماء على المكان لتنظيفه.", en: "That a bucket of water should be poured over the spot to clean it." }
       ],
-      why: { ar: "«إِنَّمَا هِيَ لِذِكْرِ اللَّهِ عَزَّ وَجَلَّ وَالصَّلاَةِ وَقِرَاءَةِ الْقُرْآنِ»: كفّ أصحابه عنه أولًا، ثم أمر بماء فصُبّ على المكان، ثم علّمه بالكلمة الهادئة.", en: "«They are only for the remembrance of Allah, the prayer and the recitation of the Quran»: first he held his Companions back, then had water poured over the place, then taught the man with a calm word." }
+      why: { ar: "طلب من أصحابه أولًا أن يتركوه. وبعد أن فرغ، دعاه وبيّن له أن المساجد لذكر الله والصلاة وقراءة القرآن.", en: "First he told his Companions to let the man finish. Then he called him over and explained that mosques are for remembering Allah, praying and reading the Quran." }
     },
     {
       id: "am-q11", readingId: "am-r8", type: "comprehension", correct: 2,
@@ -2498,8 +2498,8 @@ window.AKHLAQ_CONTENT_ADULT.stages.human = {
         { ar: "أقرؤه مرتين وأسأل: هل أقوله في وجهه؟", en: "Read it twice and ask: would I say this to his face?" }
       ],
       why: {
-        ar: "هذا ما تنصح به المقالة وما فعله مازن: القراءة الثانية تكشف ما كتبه الغضب، ويكفيك أحيانًا ألا تكتب شيئًا.",
-        en: "This is what the article advises and what Mazen did: the second reading shows what anger wrote, and sometimes it is enough to write nothing."
+        ar: "انتبه مازن في القراءة الأولى إلى عبارة عن «أمثاله». وفي الثانية حذفها ثم حذف الردّ كله.",
+        en: "On his first reading Mazen noticed the phrase “people like him”. On the second, he deleted the phrase and then the whole reply."
       }
     },
     {
@@ -2523,15 +2523,15 @@ window.AKHLAQ_CONTENT_ADULT.stages.human = {
       readingId: "ah-r2",
       type: "comprehension",
       correct: 1,
-      q: { ar: "لماذا ترك العميل القديم هالة بحسب رسالته؟", en: "According to his message, why did the old client leave Hala?" },
+      q: { ar: "لماذا تردّد العميل القديم في الاعتماد على هالة، بحسب رسالته؟", en: "According to his message, why did the long-standing client hesitate to rely on Hala?" },
       options: [
         { ar: "لأن عملها لم يعد يعجبه كما كان في أول تعامل بينهما", en: "Because he no longer liked her work as he had at the start" },
         { ar: "لأنه لا يستطيع أن يبني موعده على وعدها", en: "Because he could not build his deadline on her promise" },
         { ar: "لأنه وجد مصممًا أرخص منها", en: "Because he found a cheaper designer" }
       ],
       why: {
-        ar: "كتب لها: «عملك جميل»، فالإتقان وحده لم يحفظ العميل، والوعد المخلف أضاعه.",
-        en: "He wrote «your work is beautiful»: skill alone did not keep the client, and the broken promises lost him."
+        ar: "أعجبه عمل هالة، لكنه لم يستطع أن يرتّب تسليمه على أساس الموعد الذي وعدته به.",
+        en: "He liked Hala’s work but could not plan his own delivery around the date she promised."
       }
     },
     {
@@ -2629,8 +2629,8 @@ window.AKHLAQ_CONTENT_ADULT.stages.human = {
         en: "You repented of backbiting, then fell into it again at a gathering. What is closest to the article?"
       },
       options: [
-        { ar: "أيأس، فقد عدت إليه بعد التوبة", en: "Despair, since I went back to it after repenting" },
-        { ar: "أتوب مرة أخرى، وأغيّر ما يسبقه عادة", en: "Repent again, and change what usually comes before it" },
+        { ar: "أيأس لأنني عدت إلى الغيبة بعد التوبة", en: "Despair, since I went back to it after repenting" },
+        { ar: "أتوب مرة أخرى وأغيّر ما يسبق الغيبة عادةً", en: "Repent again, and change what usually comes before it" },
         { ar: "أؤجل التوبة حتى أتأكد أني لن أعود", en: "Put off repenting until I'm sure I won't go back" }
       ],
       why: {
@@ -3058,8 +3058,8 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
         verify: true
       },
       source: {
-        ar: "قصة مؤلفة بشخصيات خيالية، مع حديثين في صحيح البخاري، وآية من سورة الإنسان، وإحياء علوم الدين للغزالي ",
-        en: "An original story with fictional characters, with two hadiths in Sahih al-Bukhari, a verse from al-Insan, and al-Ghazali's Ihya (Book of Condemning Status and "
+        ar: "قصة مؤلفة بشخصيات خيالية، مع حديثين في صحيح البخاري، وآية من سورة الإنسان، وإحياء علوم الدين للغزالي (كتاب ذم الجاه والرياء).",
+        en: "An original story with fictional characters, with two hadiths in Sahih al-Bukhari, a verse from al-Insan, and al-Ghazali's Ihya (Book of Condemning Status and Showing Off)."
       }
     },
     {
@@ -3322,13 +3322,13 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
       type: "comprehension",
       correct: 1,
       q: {
-        ar: "ما الذي قال المطعمون في سورة الإنسان إنهم لا يريدونه ممن أطعموهم؟",
-        en: "In Surat al-Insan, what did those who gave food say they wanted from the people they fed?"
+        ar: "كيف وصف المطعمون في سورة الإنسان ما ينتظرونه ممّن أطعموهم؟",
+        en: "In Surat al-Insan, what did those who gave food say they expected in return?"
       },
       options: [
-        { ar: "الجزاء وحده، أما الشكر فيقبلونه", en: "No reward, though they would accept thanks" },
-        { ar: "لا جزاء ولا شكر", en: "Neither reward nor thanks" },
-        { ar: "لا جزاء، ويكفيهم الدعاء", en: "No reward; a prayer for them would be enough" }
+        { ar: "يريدون الشكر فقط، دون جزاء.", en: "Thanks only, without a reward." },
+        { ar: "لا يريدون جزاءً ولا شكرًا.", en: "Neither reward nor thanks." },
+        { ar: "يريدون دعاءً فقط، دون جزاء.", en: "A prayer only, without a reward." }
       ],
       why: {
         ar: "﴿لَا نُرِيدُ مِنْكُمْ جَزَاءً وَلَا شُكُورًا﴾: أعلى الإخفاء أن يخلو القلب حتى من انتظار الكلمة الطيبة.",
@@ -3747,7 +3747,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     { id: "am-q15", readingId: "am-r9", correct: 1,
       q: { ar: "ماذا وجد الابن حين ركض إلى الحقل؟", en: "What did the son find when he ran to the field?" },
       options: O([["النبات أطول مما كان", "The plants taller than before"], ["النبات كله ذابلًا", "Every plant withered"], ["أن أباه نسي نصف الحقل", "That his father had missed half the field"]]),
-      why: { ar: "استعجل الفلاح النمو، فقطع الجذور عن ترابها.", en: "The farmer hurried the growth, and tore the roots from their soil." } },
+      why: { ar: "ظنّ الفلاح أنه يساعد الزرع على النمو حين شدّ كل نبتة إلى أعلى. وحين وصل ابنه وجد النبات ذابلًا.", en: "The farmer thought pulling each sprout up would help it grow. When his son arrived, he found the plants had withered." } },
     { id: "am-q16", readingId: "am-r9", correct: 0,
       q: { ar: "ماذا حدث في تجربة ليبرمان حين اختار المشاركون اسم الشعور؟", en: "What happened in Lieberman's experiment when participants picked the name of the feeling?" },
       options: O([["هدأ نشاط مركز من مراكز الإنذار في الدماغ", "Activity in one of the brain's alarm centres calmed"], ["زاد نشاط مراكز الإنذار لأنهم انتبهوا إلى الشعور أكثر", "Alarm-centre activity rose because they paid more attention to the feeling"], ["لم يظهر أي فرق", "No difference appeared"]]),
@@ -3903,7 +3903,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
       why: { ar: "الصبر مهارة في صرف النظر والفكر عن المغري.", en: "Waiting is a skill of turning eyes and thoughts away from the temptation." } },
     { id: "ap-q18", readingId: "ap-r10", correct: 0,
       q: { ar: "ماذا أظهرت دراسة كيد وزميليها عام 2013؟", en: "What did Kidd and her colleagues show in 2013?" },
-      options: O([["أن الأطفال الذين وُفي لهم بالوعد صبروا أطول بكثير", "That children whose promise had been kept waited much longer"], ["أن الصبر في الرابعة يحدد مستقبل الطفل ونجاحه في الدراسة", "That waiting at four decides a child's future and success at school"], ["أن الأطفال لا يتذكرون الوعود", "That children don't remember promises"]]),
+      options: O([["أن الأطفال الذين وُفي لهم بالوعد صبروا أطول بكثير", "The children waited much longer when the researcher kept his promise to them"], ["أن الصبر في الرابعة يحدد مستقبل الطفل ونجاحه في الدراسة", "That waiting at four decides a child's future and success at school"], ["أن الأطفال لا يتذكرون الوعود", "That children don't remember promises"]]),
       why: { ar: "نحو اثنتي عشرة دقيقة مقابل ثلاث: الطفل يحسب هل الانتظار يستحق.", en: "About twelve minutes against three: the child reckons whether waiting is worth it." } }
   ]);
 
@@ -3964,9 +3964,9 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
       options: O([["العقاب، ثم النسيان، ثم البدء من جديد", "Punish, forget, start again"], ["الشرح، ثم التحذير، ثم المكافأة", "Explain, warn, reward"], ["الاعتراف، ثم المصالحة، ثم الحل", "Recognise, reconcile, resolve"]]),
       why: { ar: "يرى الكبير خطأه، ويعتذر، ثم يبحث مع الطفل عن حل.", en: "The adult sees the mistake, apologises, then looks for a solution with the child." } },
     { id: "ah-q18", readingId: "ah-r10", correct: 0,
-      q: { ar: "ماذا اتفق حاتم وابنه في الغد؟", en: "What did Hatem and his son agree the next day?" },
-      options: O([["الأوراق المهمة في الدرج، والكؤوس تُشرب في المطبخ", "Important papers go in the drawer, and drinks are drunk in the kitchen"], ["ألا يدخل الولد غرفة أبيه إلا بإذن، ولا يلمس الأوراق", "That the boy stays out of his father's room without permission and leaves the papers alone"], ["أن يدفع الولد ثمن الأوراق من مصروفه، ويعيد طباعتها بنفسه", "That the boy pays for the papers from his pocket money and reprints them himself"]]),
-      why: { ar: "الحل المشترك يمنع التكرار، ولا يعاقب أحدًا.", en: "A shared solution prevents a repeat without punishing anyone." } }
+      q: { ar: "على ماذا اتّفق حاتم وابنه في اليوم التالي؟", en: "What did Hatem and his son agree on the next day?" },
+      options: O([["يضعان الأوراق المهمة في الدرج ويشربان في المطبخ", "They would put important papers in the drawer and have their drinks in the kitchen"], ["ألا يدخل الولد غرفة أبيه إلا بإذن، ولا يلمس الأوراق", "That the boy stays out of his father's room without permission and leaves the papers alone"], ["أن يدفع الولد ثمن الأوراق من مصروفه، ويعيد طباعتها بنفسه", "That the boy pays for the papers from his pocket money and reprints them himself"]]),
+      why: { ar: "اختارا مكانًا للأوراق ومكانًا للشرب لتقليل احتمال انسكاب الماء على الأوراق مرّة أخرى.", en: "They chose separate places for papers and drinks to reduce the chance of another spill on the papers." } }
   ]);
 
   /* ── الإبهام: مبادرة بالخير ── */
@@ -3994,7 +3994,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     { id: "as-q17", readingId: "as-r10", correct: 1,
       q: { ar: "ما معنى «التكلم بلغة الفضائل»؟", en: "What does “speaking the language of the virtues” mean?" },
       options: O([["أن تقرأ للطفل كل ليلة قصصًا عن الفضائل وأصحابها", "Reading the child stories every night about virtues and the people who had them"], ["أن تسمّي الفضيلة حين تراها، بما فعله صاحبها", "Naming a virtue when you see it, by what the person did"], ["أن تكافئ الطفل بهدية على كل فضيلة", "Rewarding the child with a gift for every virtue"]]),
-      why: { ar: "«انتظرت دورك بصبر» تخبر الطفل بما فعل، وتعطيه اسمًا يرجع إليه.", en: "“You waited your turn patiently” tells the child what he did and gives him a name to return to." } },
+      why: { ar: "في «انتظرت دورك بصبر» نصف ما فعله الطفل ونسمّي الصبر الذي أظهره.", en: "“You waited your turn patiently” describes what the child did and names the patience they showed." } },
     { id: "as-q18", readingId: "as-r10", correct: 0,
       q: { ar: "كيف يكون التصحيح بلغة الفضائل؟", en: "How does correction work in the language of the virtues?" },
       options: O([["يطلب الفضيلة الغائبة: «أحتاج منك الصدق الآن»", "It asks for the missing virtue: “I need honesty from you now”"], ["يسمّي الطفل باسم خطئه", "It calls the child by the name of his mistake"], ["يؤجل الكلام إلى الأسبوع التالي حتى يهدأ الطفل وينسى", "It puts off talking until next week, when the child has calmed down and forgotten"]]),
@@ -4119,7 +4119,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
   Q("pig", [
     { id: "ap-q19", readingId: "ap-r11", correct: 2,
       q: { ar: "ماذا تجعل السنة للنفقة على الزوجة، كما في القراءة؟", en: "What does the Sunnah make of spending on one's wife, according to the reading?" },
-      options: O([["حقًّا يملك به المنفق قرار البيت كله، لأنه هو الذي يتعب", "A right that gives the one who pays the whole say at home, since he is the one who toils"], ["فضلًا يُذكَّر به عند الخلاف", "A favour to be brought up in disagreements"], ["عبادة يؤجر عليها صاحبها، حتى اللقمة في فم امرأته", "An act of worship that is rewarded, even the morsel in his wife's mouth"]]),
+      options: O([["حقًّا يملك به المنفق قرار البيت كله، لأنه هو الذي يتعب", "A right that gives the one who pays the whole say at home, since he is the one who toils"], ["فضلًا يُذكَّر به عند الخلاف", "A favour to be brought up in disagreements"], ["يُؤجَر على النفقة إذا ابتغى بها وجه الله، حتى اللقمة يضعها في فم زوجته", "He is rewarded for spending to please Allah, even for a morsel he gives his wife"]]),
       why: { ar: "النفقة أمانة وعبادة، والزوجة شريكة تساويه في الكرامة ولها رأي.", en: "Spending is a trust and an act of worship, and the wife is a partner, equal in dignity, with a say of her own." } },
     { id: "ap-q20", readingId: "ap-r12", correct: 0,
       q: { ar: "بماذا حدّثت السيدة خديجة عليها السلام النبي صلى الله عليه وآله وسلم حين رجع من الغار؟", en: "What did Lady Khadija, peace be upon her, speak to the Prophet about when he came back from the cave?" },
@@ -4166,7 +4166,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
         { ar: "آخذ كلمتها على ظاهرها، وأمضي فيما أريد ما دامت قد وافقت عليه", ar_f: "آخذ كلمته على ظاهرها، وأمضي فيما أريد ما دام قد وافق عليه", en: "Take the words at face value and carry on with what I want, since they have agreed" },
         { ar: "أرد بالبرود نفسه حتى تتكلم هي أولًا", ar_f: "أرد بالبرود نفسه حتى يتكلم هو أولًا", en: "Answer just as coldly until they speak first" }
       ],
-      why: { ar: "الغضب المفهوم مبكرًا تطفئه كلمة، قبل أن يصير خلافًا عن شيء آخر.", en: "Anger understood early is put out with a word, before it becomes a quarrel about something else." } }
+      why: { ar: "حين سأل عمر عن يوم الجمعة، عرف أن زوجته تطبخ لعشرة وحدها. بدأ الحوار من هناك، وبقيت أمور تحتاج إلى حلّ.", en: "When Omar asked about Fridays, he learnt that his wife cooked for ten on her own. That opened a conversation, though they still had things to work out." } }
   ]);
 
   /* ── السبابة: الأب والأم أحدهما مع الآخر ── */
@@ -4236,7 +4236,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     { id: "as-q19", readingId: "as-r11", correct: 2,
       q: { ar: "ما الكلمة الدقيقة التي وقفت عندها القراءة في آية الإسراء؟", en: "Which precise word in the verse of al-Isra does the reading stop at?" },
       options: O([["«أفّ»", "“uff”"], ["«كريمًا»", "“noble”"], ["«عندك»", "“with you”"]]),
-      why: { ar: "«عندك»: يكبر الوالد في رعاية ولده، فيصير الولد القوي، وتطلب منه الآية أن يخفض جناحه.", en: "“With you”: the parent grows old in the child's care, so the child becomes the strong one, and the verse asks them to lower their wing." } },
+      why: { ar: "توقّفت القراءة عند «عندك» في الآية ٢٣، ثم ذكرت خفض الجناح رحمةً بالوالدين في الآية التالية.", en: "The reading highlights “with you” in verse 23. The next verse speaks of lowering the wing of humility out of mercy." } },
     { id: "as-q20", readingId: "as-r11", type: "situation", correct: 0,
       q: { ar: "أمك المسنة تصرّ أن تطبخ، وتتعب من الوقوف. ما الأقرب لما في القراءة؟", en: "Your elderly mother insists on cooking, and standing tires her. What is closest to the reading?" },
       options: O([["أطبخ معها، وأترك لها ما تقدر عليه، وأحمل عنها الوقوف الطويل", "Cook with her, leave her what she can manage, and take the long standing off her"], ["أمنعها من المطبخ كله لراحتها، وأتولى أنا الطبخ كل يوم بدلًا منها", "Keep her out of the kitchen entirely for her rest, and take over all the cooking myself every day"], ["أتركها وحدها ما دامت تصرّ", "Leave her to it, since she insists"]]),

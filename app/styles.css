@@ -1880,3 +1880,32 @@ body.coach-open { overflow: hidden; }
 #libMatches .next { border-top:1px solid var(--line); padding:12px 4px; }
 #libMatches .next:hover { background:var(--card); }
 .lib-resume { border-inline-start:4px solid #38735a; }
+
+/* Library spotlights are drawn from the current story shelf only. */
+.shelf-pick { display:grid; grid-template-columns:minmax(0,1fr) clamp(82px,27vw,146px); grid-template-rows:auto auto 1fr auto; column-gap:12px; row-gap:6px; margin:14px 0 20px; padding:18px; background:#fff2d7; color:#3f3223; border:1px solid #342b1c20; border-radius:21px; text-decoration:none; box-shadow:0 3px 8px #45311509; }
+.shelf-pick[data-band="9-14"] { background:#e1f2ec; color:#17463f; }
+.shelf-pick[data-band="15+"] { background:#202f54; color:#fffcf0; }
+.shelf-pick[data-band="18+"] { background:#e9e6f5; color:#352d51; }
+.shelf-pick > img { width:100%; align-self:center; grid-column:2; grid-row:1 / 5; }
+.shelf-pick > span, .shelf-pick > b { grid-column:1; }
+.pick-line { font-size:14px; font-weight:600; }
+.pick-title { font-size:clamp(20px,4vw,25px); line-height:1.4; }
+.pick-hook { font-size:16px; line-height:1.52; }
+.pick-link { font-size:15px; font-weight:700; padding-top:4px; }
+.shelf-pick:focus-visible { outline:3px solid var(--viridian); outline-offset:3px; }
+.shelf-pick + .books-heading { margin-top:16px; }
+.books-heading { font-size:22px; margin-bottom:2px; }
+.rcard .rc-art .scene-thumb { width:100%;height:100%;object-fit:cover;display:block; }
+@media (max-width:365px) {
+ .shelf-pick { padding:14px;grid-template-columns:minmax(0,1fr) 74px; }
+ .shelf-pick .pick-hook, .shelf-pick .pick-link { grid-column:1 / -1; }
+ .shelf-pick > img { grid-row:1 / 3; }
+}
+.rcard .rc-art:has(.scene-thumb) { overflow:hidden; grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1fr); }
+
+.shelf-note { display:block; font-size:13px; line-height:1.45; overflow-wrap:anywhere; }
+.rcard .shelf-note { padding:0 11px 6px; }
+.shelf-kind { font-weight:600; color:#235c52; }
+.shelf-hint { display:block; margin-block-start:2px; color:var(--ink); }
+.book .shelf-note { font-size:12px; }
+.rgrid .reading-band { grid-column:1 / -1; margin:12px 0 0; padding:0 0 6px; border-bottom:1px solid var(--line); font-size:16px; color:var(--ink); }

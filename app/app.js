@@ -9,19 +9,85 @@
   const LOWER = ["zombie", "pig", "monkey"];
   const C = { stages: {}, virtues: (RAW && RAW.virtues && RAW.virtues.length) ? RAW.virtues : (FB.virtues || []) };
   // editions: "kids" (content.js) and "adult" (content/content-adult.js, loaded on demand).
-  // An adult stage replaces the children's stage whole; a stage not yet written for adults falls back to the children's one.
+  // Keep story IDs and progress keys stable. A child without a band sees only shared stories.
+  const storyBand = st => st.edition === "adult" ? "18+" :
+    ["4-8", "9-14", "15+"].includes(st.age) ? st.age : "shared";
+  const storyLabel = band => band === "9-14" ? "9–12" : band === "15+" ? "13–17" : band;
+  function storyAllowed(x, tag, band) {
+    const floor = band === "18+" ? 18 : band === "15+" ? 13 : band === "9-14" ? 9 : 4;
+    if (!x?.id || x.id === "monkey-r12" || (x.adultOnly && band !== "18+")) return false;
+    if (x.minAge != null && (!Number.isInteger(x.minAge) || x.minAge > floor)) return false;
+    return band === "18+" ? tag === "18+" : tag === "all" || (band !== "shared" && tag === band);
+  }
+  let builtStories = "", activeStories = "";
   const ADULT = () => (window.AKHLAQ_CONTENT_ADULT && window.AKHLAQ_CONTENT_ADULT.stages) ? window.AKHLAQ_CONTENT_ADULT : null;
   let ED = "kids"; // edition of the content currently built into C
-  function buildC(ed) {
+  // Age-specific readings. Keep source passages available for existing stage questions.
+  const storiesByAge = {"4-8":{"band":"4-8","items":{"pig-d1q":{"en":{"id":"pig-d1q","band":"4-8","lang":"en","title":"The star stamp","body":["There was one star stamp on the table. Layla stamped a star on her hand and another on her paper.","Anas held out his paper. “I’ve still got the whole sky to fill!” said Layla.","“I only need one star. Look.” Anas had drawn a little boat at night.","Layla handed him the stamp. He stamped a star above the boat and handed it back.","Layla slid her paper next to his. “Now your boat has a great big sky!”"],"question":"What did Layla do with the stamp when she saw the boat?","answer":"She handed it to Anas.","options":["She handed it to Anas.","She stamped a star on her hand.","She finished her sky first."],"why":"She had stamped her hand before Anas showed her the boat.","evidence":4},"ar":{"id":"pig-d1q","band":"4-8","lang":"ar","title":"ختم النجمة","body":["كان على الطاولة ختم واحد على شكل نجمة. طبعت ليلى نجمة على يدها، ثم نجمة على ورقتها.","مدّ أنس ورقته. قالت ليلى «بقيت لي السماء كلّها!»","قال أنس «وأنا أحتاج نجمة واحدة. انظري». كان قد رسم قاربًا صغيرًا في الليل.","ناولته ليلى الختم. طبَع نجمة فوق القارب وأعاد إليها الختم.","قرّبت ليلى ورقتها من ورقته. قالت «الآن لقاربك سماء كبيرة!»"],"question":"ماذا فعلت ليلى بالختم حين رأت القارب؟","answer":"أعطت أنسًا الختم.","options":["أعطت أنسًا الختم.","طبعت به نجمة على يدها.","أكملت به سماءها أولًا."],"why":"كانت قد طبعت نجمة على يدها قبل أن يريها أنس القارب.","evidence":4}},"human-d3q":{"en":{"id":"human-d3q","band":"4-8","lang":"en","title":"A paper ear","body":["Hanaa made a paper rabbit. It had two long ears and a pink nose.","Her brother Badr picked it up by one ear and made it jump over a chair. The ear stayed in his hand. The rabbit landed under the chair.","Badr slipped the ear into his pocket. Then he heard Hanaa ask, “Where’s his ear?”","He took it out. “I tore it when I played with him. I’m sorry, Hanaa. Shall we stick it back on?”","Hanaa held the ear in place while Badr taped it on. One ear stood up and the other flopped to the side.","“Can you hear me?” Badr whispered into the floppy ear. Hanaa made the rabbit nod twice."],"question":"What did Badr do with the ear when he heard Hanaa’s question?","answer":"He took it out and said he had torn it.","options":["He put it in his pocket.","He took it out and said he had torn it.","He left it under the chair."],"why":"The ear was in his pocket when he heard the question. The rabbit was under the chair.","evidence":4},"ar":{"id":"human-d3q","band":"4-8","lang":"ar","title":"أذن من ورق","body":["صنعت هناء أرنبًا من ورق. له أذنان طويلتان وأنف وردي.","أمسكه أخوها بدر من أذنه وقفز به فوق الكرسي. بقيت الأذن في يده، ووقع الأرنب تحت الكرسي.","وضع بدر الأذن في جيبه. ثم سمع هناء تسأل «أين أذنُه؟».","أخرجها وقال «أنا قطعتُها حين لعبتُ به. آسف يا هناء. هل نُلصقها؟».","أمسكت هناء الأذن في مكانها وثبّتها بدر بشريط لاصق. صارت أذنٌ واقفة وأذنٌ مائلة.","همس بدر في الأذن المائلة «هل تسمعني؟». حرّكت هناء رأس الأرنب مرتين."],"question":"حين سمع بدر سؤال هناء، ماذا فعل بالأذن؟","answer":"أخرجها وقال إنه قطعها.","options":["وضعها في جيبه.","أخرجها وقال إنه قطعها.","تركها تحت الكرسي."],"why":"كانت الأذن في جيبه حين سمع السؤال. تحت الكرسي كان الأرنب.","evidence":4}},"monkey-d2q":{"en":{"id":"monkey-d2q","band":"4-8","lang":"en","title":"Stop, little cat","body":["Reem put two paper ears on her head. Now she was a cat chasing her brother Nader. He laughed and leapt across the rug.","At the door Nader put out his palm. “Stop!”","Reem stood still. “Shall we keep playing?” Nader shook his head. “I want to sit down.”","The cat sat down a little way off. A moment later Nader slid an empty saucer towards her. “Here’s your milk.”"],"question":"What did Reem do as soon as she heard “Stop”?","answer":"She stopped where she was.","evidence":3},"ar":{"id":"monkey-d2q","band":"4-8","lang":"ar","title":"توقّفي يا قطّة","body":["وضعت ريم أذنين من ورق فوق رأسها. صارت قطّة تطارد أخاها نادر. ضحك نادر وقفز فوق السجادة.","عند الباب قال نادر «توقّفي!» ومدّ كفّه أمامه.","وقفت ريم مكانها وسألته «نكمل؟». هزّ نادر رأسه وقال «أريد أن أجلس».","جلست القطّة بعيدًا قليلًا. وبعد لحظة دفع نادر نحوها طبقًا فارغًا. «هذا حليبك»."],"question":"ماذا فعلت ريم فور سماعها «توقّفي»؟","answer":"وقفت مكانها.","evidence":3}},"human-r2":{"en":{"id":"human-r2","band":"4-8","lang":"en","title":"Room for the picture","body":["Noor stuck her picture on the class board. Laith came running past and knocked a cup of water over it.","“I ruin everything,” said Laith. Noor looked at the paper. “Only this corner got wet.”","Laith fetched a little towel and dried the corner. “Where shall I put my picture?” he asked Noor.","Noor moved her picture over. “Here, next to mine.”"],"question":"What did Laith do to fix Noor’s picture after the water spilled?","answer":"He dried the corner with a little towel.","evidence":3},"ar":{"id":"human-r2","band":"4-8","lang":"ar","title":"مكان للصورة","body":["لصقت نور صورتها على لوحة الصف. مرّ ليث مسرعًا فاصطدم بكوب ماء وانسكب الماء على الصورة.","قال ليث «أنا أفسد كل شيء». نظرت نور إلى الورقة وقالت «هذا الركن فقط ابتلّ».","أحضر ليث منشفة صغيرة وجفّف الركن. سأل نور «أين أعلّق صورتي؟».","حرّكت نور صورتها قليلًا. «هنا، بجانب صورتي»."],"question":"ماذا فعل ليث لإصلاح صورة نور بعدما انسكب الماء؟","answer":"جفّف الركن بمنشفة صغيرة.","evidence":3}},"zombie-r2":{"en":{"id":"zombie-r2","band":"4-8","lang":"en","title":"A house at my feet","body":["Faris was counting paving stones as he walked. One, two, three. He heard Salma call, “Watch out for the house!”","Faris looked up. “What house?” Salma pointed down.","He saw a tiny heap of sand and an ant pulling a grain into a hole. He moved his foot to the next paving stone.","He sat beside Salma. This time they counted how many ants went into the house."],"question":"What did Faris do with his foot when he saw the ant?","answer":"He moved it to the next paving stone.","evidence":3},"ar":{"id":"zombie-r2","band":"4-8","lang":"ar","title":"بيت عند قدمي","body":["كان فارس يمشي ويعدّ بلاط الرصيف. واحد، اثنان، ثلاثة. سمع سلمى تقول «انتبه للبيت!».","رفع فارس رأسه. «أيّ بيت؟». أشارت سلمى إلى الأرض.","رأى كومة رمل صغيرة ونملة تجرّ حبّة إلى فتحة فيها. نقل قدمه إلى البلاطة التالية.","جلس إلى جانب سلمى. هذه المرّة عدّا معًا كم نملة دخلت البيت."],"question":"ماذا فعل فارس بقدمه حين رأى النملة؟","answer":"نقلها إلى البلاطة التالية.","evidence":3}},"pig-d3q":{"en":{"id":"pig-d3q","band":"4-8","lang":"en","title":"The runaway scarf","body":["Rana was making a train out of empty boxes. Dad walked past with a pile of folded clothes. A scarf slipped off, then a sock.","“Dad, shall I bring them to you?” “Yes, please. Last room down the hall.”","Rana rolled up the scarf and tucked it into the last carriage with the sock.","Rana whistled at the bedroom door. Dad held out his hand. “My luggage is here!”"],"question":"How did Rana deliver the scarf and sock?","answer":"She carried them in the last carriage of her train.","evidence":3},"ar":{"id":"pig-d3q","band":"4-8","lang":"ar","title":"الوشاح الهارب","body":["كانت رنا تصنع قطارًا من علب فارغة. مرّ أبوها يحمل كومة من الثياب المطويّة. سقط وشاح، ثم سقط جورب.","«بابا، هل أوصلهما لك؟» قال «نعم، إلى الغرفة الأخيرة».","لفّت رنا الوشاح ووضعته مع الجورب في آخر عربة.","عند باب الغرفة صفّرت رنا. مدّ أبوها يده وقال «وصلت أمتعتي!»."],"question":"كيف أوصلت رنا الوشاح والجورب؟","answer":"حملتهما في آخر عربة من قطارها.","evidence":3}},"monkey-d1q":{"en":{"id":"monkey-d1q","band":"4-8","lang":"en","title":"A car for the bird","body":["Ziyad stuck three wheels on his paper car. Then he spotted a box of coloured feathers. “I’ll make a bird!”","He pushed the car aside to make room for the bird. It tipped over. “Oh, I forgot you!”","Ziyad put the feathers back in the box and attached the fourth wheel. He tried the car again. It stood straight.","When he finally made his bird, it had a seat beside the driver."],"question":"What did Ziyad add to make the car stand straight?","answer":"The fourth wheel.","evidence":3},"ar":{"id":"monkey-d1q","band":"4-8","lang":"ar","title":"سيارة للطائر","body":["ألصق زياد ثلاث عجلات بسيارته المصنوعة من الورق. ثم لمح علبة الريش الملوّن. «سأصنع طائرًا!»","دفع السيارة ليُفسح مكانًا للطائر. مالت على جنبها. «آه، نسيتُكِ!».","أعاد زياد الريش إلى العلبة وألصق العجلة الرابعة. جرّب السيارة فاستقامت.","وحين صنع طائره أخيرًا، كان له مقعد بجانب السائق."],"question":"ماذا أضاف زياد إلى السيارة حتى تستقيم؟","answer":"العجلة الرابعة.","evidence":3}},"human-d2q":{"en":{"id":"human-d2q","band":"4-8","lang":"en","title":"Before we go out","body":["Malik told his sister Nada, “I’ll fill the bird’s water bowl.” Then he heard his bike bell in the hall. Grandpa had fixed it!","He put on his helmet and ran to the door. The bird chirped in the next room. Malik looked down. He was still holding the empty bowl.","Malik went back, filled the bowl and put it in place. The bird dipped its beak into the water.","“My turn for a drink!” Malik called from inside his helmet. He asked Nada for his bottle."],"question":"What did Malik fill before asking for his bottle?","answer":"The bird’s bowl, filled with water.","evidence":3},"ar":{"id":"human-d2q","band":"4-8","lang":"ar","title":"قبل أن نخرج","body":["قال مالك لأخته ندى «سأملأ وعاء الماء للعصفور». ثم سمع صوت جرس درّاجته في الممر. أصلحها جدّه!","لبس خوذته وركض إلى الباب. من الغرفة جاء صوت العصفور. نظر مالك إلى يديه. كان لا يزال يحمل الوعاء الفارغ.","عاد مالك وملأ الوعاء ووضعه في مكانه. غمس العصفور منقاره في الماء.","صاح مالك من خلف خوذته «الآن دوري أن أشرب!» وطلب من ندى زجاجته."],"question":"ما الذي ملأه مالك قبل أن يطلب زجاجته؟","answer":"وعاء العصفور بعد أن ملأه بالماء.","evidence":3}},"monkey-r2":{"en":{"id":"monkey-r2","band":"4-8","lang":"en","title":"The narrow tunnel","body":["Jana dug a tunnel in the sand for her toy car. Omar walked past and half the tunnel fell in. Jana grabbed a handful of sand and raised her hand.","She opened her fingers over the tunnel. The sand fell back onto the sand. “I’m angry. Walk round the other side, Omar.”","Omar walked round the tunnel. Jana started digging again. This time she left a wide path beside it for Omar’s feet."],"question":"Where did the sand in Jana’s hand land?","answer":"On the sand by the tunnel.","evidence":2},"ar":{"id":"monkey-r2","band":"4-8","lang":"ar","title":"النفق الضيّق","body":["صنعت جنى من الرمل نفقًا لسيارتها. مرّ عمر بجانبه فانهار نصفه. قبضت جنى على حفنة رمل ورفعت يدها.","فتحت أصابعها فوق النفق. تساقط الرمل على الرمل. قالت «أنا غاضبة. امشِ من الجهة الأخرى يا عمر».","دار عمر حول النفق. أخذت جنى تحفر من جديد. هذه المرّة تركت إلى جانبه طريقًا عريضًا لقدمي عمر."],"question":"أين سقط الرمل الذي كان في يد جنى؟","answer":"على الرمل عند النفق.","evidence":2}},"pig-r2":{"en":{"id":"pig-r2","band":"4-8","lang":"en","title":"Two red berries","body":["Maha put two strawberries on her pancake. She loved them so much that she’d saved them for the last bite.","Badr came to the table. He lifted the lid of the empty dish and put it back. “Do you like strawberries too?” Maha asked. Badr nodded.","Maha put one berry on his pancake and kept one on hers.","Badr ate his berry first. Maha ate her way round hers until only the last bite was left."],"question":"How many berries were left on Maha’s pancake after she shared with Badr?","answer":"One berry.","evidence":3},"ar":{"id":"pig-r2","band":"4-8","lang":"ar","title":"حبتان حمراوان","body":["وضعت مها حبّتي فراولة على فطيرتها. كانت قد تركتهما لآخر لقمة، فهي تحبّهما كثيرًا.","جاء بدر إلى المائدة. رفع غطاء الطبق الفارغ ثم أعاده. قالت مها «تحبّ الفراولة أيضًا؟». أومأ بدر.","نقلت مها حبّة إلى فطيرته وأبقت حبّة على فطيرتها.","أكل بدر حبّته أوّلًا. أمّا مها فأكلت ما حول الحبّة من فطيرتها حتى بقيت لها آخر لقمة."],"question":"كم حبّة بقيت على فطيرة مها بعد أن شاركت بدرًا؟","answer":"حبّة واحدة.","evidence":3}},"zombie-d2q":{"en":{"id":"zombie-d2q","band":"4-8","lang":"en","title":"The sleeping bell","body":["Lina’s brother hung a bell on the door handle so they could play shop. “Open the door just a little so the bell won’t hit the wall,” he said. “Okay,” said Lina.","She pushed hard. The bell clanged against the wall and fell silent. Her brother hung it up again.","Lina put her hand on the handle. “I only need a little gap.” She opened the door slowly and slipped in sideways.","The bell gave a soft ring. “Welcome to my first customer!” her brother said."],"question":"How did Lina open the door the second time?","answer":"She opened it slowly, just a little way.","evidence":3},"ar":{"id":"zombie-d2q","band":"4-8","lang":"ar","title":"الجرس النائم","body":["علّق أخو لينا جرسًا على مقبض الباب ليلعبا لعبة الدكّان. قال «افتحي الباب قليلًا حتى لا يصطدم الجرس بالحائط». قالت لينا «حاضر».","دفعت الباب بقوّة. طَنّ الجرس على الحائط ثم سكت. أعاد أخوها تعليقه.","وضعت لينا يدها على المقبض وقالت «فتحة صغيرة تكفيني». فتحت الباب ببطء ودخلت من الجانب.","رنّ الجرس رنّة خفيفة. قال أخوها «أهلًا بأوّل زبونة!»."],"question":"كيف فتحت لينا الباب في المرّة الثانية؟","answer":"فتحته قليلًا وببطء.","evidence":3}},"zombie-d3q":{"en":{"id":"zombie-d3q","band":"4-8","lang":"en","title":"The morning hunt","body":["Every time Hani came home, he took off his shoes as he walked. One by the door, one under the table. Every morning the hunt began.","Hani drew two shoes side by side on a piece of cardboard. He put it by the door. When he came back from playing, he parked each shoe on its outline.","In the morning both shoes were waiting for him. His cat was asleep on top of them."],"question":"What did Hani draw on the cardboard?","answer":"Two shoes side by side.","evidence":2},"ar":{"id":"zombie-d3q","band":"4-8","lang":"ar","title":"البحث كل صباح","body":["كلّما عاد هاني إلى البيت، خلع حذاءه وهو يمشي. فردة عند الباب وفردة تحت المائدة. وفي الصباح يبدأ البحث.","رسم هاني على قطعة كرتون شكل حذاءين متجاورين. وضعها عند الباب. وحين عاد من اللعب أوقف كلّ فردة فوق رسمها.","في الصباح وجد الحذاءين في انتظاره. ووجد فوقهما قطّته نائمة."],"question":"ماذا رسم هاني على قطعة الكرتون؟","answer":"شكل حذاءين جنبًا إلى جنب.","evidence":2}},"sabiq-r2":{"en":{"id":"sabiq-r2","band":"4-8","lang":"en","title":"Joud’s hands are full","body":["Joud came into nursery carrying a plant in both hands. Each child was to put a name card next to their plant. Joud looked at the cards and then at her hands.","Amna noticed. “Shall I carry your card?” Joud nodded and pointed to the card with a fish on it.","Amna pushed the card into the soil. Joud laughed. “I’ve never seen a fish living under a tree before!”"],"question":"How did Amna know which card to pick up?","answer":"Joud pointed to the card with a fish on it.","evidence":2},"ar":{"id":"sabiq-r2","band":"4-8","lang":"ar","title":"يدا جود مشغولتان","body":["دخلت جود الروضة تحمل نبتة بكلتا يديها. كان على كلّ طفل أن يضع اسمه بجوار نبتته. نظرت جود إلى البطاقات ثم إلى يديها.","رأت آمنة ذلك وسألت «أحمل بطاقتك؟». أومأت جود وأشارت إلى البطاقة التي عليها سمكة.","غرست آمنة البطاقة في التراب. ضحكت جود وقالت «أوّل مرّة أرى سمكة تسكن تحت شجرة!»."],"question":"كيف عرفت آمنة أيّ بطاقة تأخذ؟","answer":"أشارت جود إلى البطاقة التي عليها سمكة.","evidence":2}},"sabiq-r4":{"en":{"id":"sabiq-r4","band":"4-8","lang":"en","title":"A cloth flower","body":["Before bed Noura heard Grandma say, “I love opening my book in the morning, but I keep losing my place.”","“Tomorrow I’ll make her a bookmark,” Noura thought. In the morning she found a green ribbon with a cloth flower in her basket.","Noura laid the ribbon across Grandma’s glasses next to the book and left the flower dangling over the edge of the table.","That evening the flower was peeking out between two pages."],"question":"Where was the flower that evening?","answer":"It was peeking out between two pages.","evidence":4},"ar":{"id":"sabiq-r4","band":"4-8","lang":"ar","title":"زهرة من القماش","body":["قبل النوم سمعت نورا جدّتها تقول «أحبّ أن أفتح كتابي في الصباح، لكنّي أضيع بين الصفحات».","قالت نورا في نفسها «سأصنع لها غدًا علامة». وفي الصباح وجدت في سلّتها شريطًا أخضر عليه زهرة قماش.","وضعت نورا الشريط فوق نظّارة جدّتها إلى جوار الكتاب، وتركت الزهرة تتدلّى من حافّة الطاولة.","وفي المساء كانت الزهرة تطلّ من بين صفحتين."],"question":"أين وجدت الزهرة مكانها في المساء؟","answer":"كانت تطلّ من بين صفحتين.","evidence":4}}}},"9-14":{"band":"9-14","items":{"pig-d1q":{"en":{"id":"pig-d1q","band":"9-14","lang":"en","title":"Three tries","body":["Omar and his two teammates took their model car to the track. They had time for three tries before the next team’s turn.","Omar launched the car. It veered left and hit the barrier. He took it back to the start and reached for the button again.","“I fitted the wheels and I haven’t had a go yet,” said Reem. “And I want to see where it veers off,” said Hana.","Omar pulled his hand back. “I’ve had my go. Reem, you launch it now. Hana, watch the bend. Then swap.”","The car didn’t win the race. But Hana came back to the table with a strip of tape that had been dragging on the left wheel. Nobody could see it from the start."],"question":"What did Omar suggest for the two remaining tries?","answer":"Reem and Hana swap launching and watching","options":["Reem and Hana swap launching and watching","Omar launches while both teammates watch","Reem launches the car both times"],"why":"He suggested Reem launch first while Hana watched, then they’d swap. Omar had already had a turn.","evidence":4},"ar":{"id":"pig-d1q","band":"9-14","lang":"ar","title":"ثلاث محاولات","body":["حمل عمر وزميلتاه سيّارتهم الصغيرة إلى مسار السباق. بقي وقت لثلاث محاولات قبل أن يأتي دور الفريق التالي.","أطلق عمر السيارة. مالت يسارًا واصطدمت بالحاجز. أعادها إلى خط البداية، ومدّ يده إلى الزر مرة أخرى.","قالت ريم «أنا ركّبت العجلات ولم أجرّبها بعد». وقالت هناء «وأنا أريد أن أرى أين تنحرف».","سحب عمر يده. قال «أنا أخذت محاولتي. ريم تطلقها الآن، وهناء تراقب المنعطف، ثم تتبادلان الدور».","لم تفز السيارة بالسباق. لكنّ هناء عادت إلى الطاولة ومعها شريط لاصق كان يجرّ العجلة اليسرى. لم يكن أحد يراه من خط البداية."],"question":"ماذا اقترح عمر للمحاولتين الباقيتين؟","answer":"تتبادل ريم وهناء الإطلاق والمراقبة","options":["تتبادل ريم وهناء الإطلاق والمراقبة","يطلق عمر السيارة وتراقب زميلتاه","تطلق ريم السيارة في المحاولتين"],"why":"اقترح أن تبدأ ريم وتراقب هناء، ثم تتبادلا الدور. كان عمر قد جرّب السيارة.","evidence":4}},"human-d3q":{"en":{"id":"human-d3q","band":"9-14","lang":"en","title":"A goal on paper","body":["Nada sat beside the pitch keeping score. In the last minute she bent down to pick up her pencil. The referee blew his whistle and she added a mark for her team.","Her friends ran over. The sheet showed three goals for them and two for the other team.","“When did we score the third goal?” asked the goalkeeper. “That last whistle was for the end of the match.”","Nada checked the marks with the referee. She had the pencil, and her friends were already cheering. She wished the referee would correct the score himself.","She held up the sheet and told both teams, “I counted the final whistle as a goal for us. I’m sorry.” She crossed out the last mark and wrote two goals for each team.","“Another game?” asked the goalkeeper. Nada turned the sheet over and drew two empty boxes."],"question":"What score did Nada record after checking with the referee?","answer":"Two goals for each team","options":["Three goals for Nada’s team and two for the other","Two goals for each team","One goal for each team"],"why":"Nada took one goal off her own team’s score only.","evidence":5},"ar":{"id":"human-d3q","band":"9-14","lang":"ar","title":"هدف على الورقة","body":["جلست ندى بجوار الملعب تسجّل الأهداف. في آخر دقيقة انحنت لتلتقط قلمها. صفّر الحكم، فوضعت ندى خطًّا جديدًا لفريقها.","ركض أصدقاؤها إليها. على الورقة ثلاثة أهداف لهم وهدفان للفريق الآخر.","سألها حارس المرمى «متى دخل الهدف الثالث؟ الصفّارة الأخيرة كانت لنهاية المباراة».","راجعت ندى العلامات مع الحكم. كان معها القلم، وكان أصدقاؤها قد بدأوا يهتفون. تمنّت لو يصحّح الحكم النتيجة بنفسه.","رفعت الورقة وقالت للفريقين «حسبتُ صفّارة النهاية هدفًا لنا. أنا آسفة». شطبت الخطّ الأخير وكتبت هدفين لكلّ فريق.","سألها الحارس «نلعب جولة أخرى؟». قلبت ندى الورقة ورسمت خانتين فارغتين."],"question":"كم هدفًا سجّلت ندى لكلّ فريق بعد مراجعة النتيجة؟","answer":"هدفان لكلّ فريق","options":["ثلاثة أهداف لفريق ندى وهدفان للآخر","هدفان لكلّ فريق","هدف واحد لكلّ فريق"],"why":"حذفت ندى هدفًا واحدًا من رصيد فريقها وحده.","evidence":5}},"monkey-d2q":{"en":{"id":"monkey-d2q","band":"9-14","lang":"en","title":"The second whistle","body":["Saif led the treasure hunt. He told the players to start on one whistle and stop on two. Mazen stood at the front of his team.","The corner of the blue envelope poked out from under the bench. Mazen reached for it and heard two blasts. “Just a few more inches!” his teammate yelled.","Mazen pulled his hand back and left the envelope where it was. Saif had spotted a string stretched between two players’ feet.","Once Saif had cleared the string, he blew the whistle once. This time the youngest player on the team beat Mazen to the envelope."],"question":"What did Saif see that made him stop the game?","answer":"A string stretched between two players’ feet.","evidence":3},"ar":{"id":"monkey-d2q","band":"9-14","lang":"ar","title":"الصافرة الثانية","body":["قاد سيف لعبة البحث عن الكنز. اتفق مع اللاعبين أن ينطلقوا عند صفّارة واحدة ويتوقّفوا عند صفّارتين. وقف مازن في مقدّمة فريقه.","ظهر طرف الظرف الأزرق تحت المقعد. مدّ مازن يده، وسمع صفّارتين. صاح زميله «بقي شبر واحد!»","سحب مازن يده وترك الظرف مكانه. كان سيف قد رأى خيطًا مشدودًا بين قدمي لاعبَين.","بعدما أزال سيف الخيط، أطلق صفّارة واحدة. هذه المرّة سبقت مازن إلى الظرف أصغر لاعبة في الفريق."],"question":"ما الذي رآه سيف فاستدعى إيقاف اللعبة؟","answer":"خيطًا مشدودًا بين قدمي لاعبَين.","evidence":3}},"human-r2":{"en":{"id":"human-r2","band":"9-14","lang":"en","title":"The list of names","body":["Basma was picking players for her team. Beside Maha’s name she wrote “unreliable”. Maha read the list. “When did I let the team down?”","“Thursday. We waited for you at the pitch.” Maha took out her schedule. “I did miss Thursday’s practice. I came to the three before it.”","Basma apologised and crossed out the label. In its place she wrote “Missed Thursday’s practice.”","Maha pointed to a blank space at the top of the sheet. “How will we know who told the coach they’d be late?” Basma drew another column."],"question":"What did Basma write in place of the original label?","answer":"“Missed Thursday’s practice.”","evidence":3},"ar":{"id":"human-r2","band":"9-14","lang":"ar","title":"ورقة الأسماء","body":["اختارت بسمة لاعبات فريقها. أمام اسم مها كتبت «لا يُعتمد عليها». قرأت مها الورقة وسألت «متى تركتُ الفريق؟».","قالت بسمة «يوم الخميس. انتظرناك عند الملعب». أخرجت مها جدولها. «فاتني تدريب الخميس فعلًا. حضرتُ التدريبات الثلاثة قبله».","اعتذرت بسمة وشطبت الوصف. كتبت مكانه «غابت عن تدريب الخميس».","أشارت مها إلى خانة فارغة أعلى الورقة. «كيف نعرف مَن أخبر المدرّبة أنّه سيتأخّر؟». فرسمت بسمة عمودًا جديدًا."],"question":"ما الجملة التي حلّت محلّ الوصف الأول؟","answer":"«غابت عن تدريب الخميس».","evidence":3}},"zombie-r2":{"en":{"id":"zombie-r2","band":"9-14","lang":"en","title":"Three taps","body":["Tala’s team had one minute to make the sounds of a storm. Tala shook a tin of rice for rain. Hazem beat a drum for thunder.","At the second rehearsal Hazem asked, “Where’s the traveller knocking at the door?” Tala was sure she hadn’t heard a knock.","They played back the recording. Tala turned down the rain track and heard three soft taps.","During the performance the storm fell quiet for a moment. Before the third tap a child in the front row called out, “Let him in!”"],"question":"What did Tala change so she could hear the taps on the recording?","answer":"She turned down the rain track.","evidence":3},"ar":{"id":"zombie-r2","band":"9-14","lang":"ar","title":"ثلاث دقّات","body":["كان على فريق تالا أن يصنع في دقيقة واحدة أصوات عاصفة. هزّت تالا علبة الأرز للمطر، وضرب حازم الدفّ للرعد.","في التدريب الثاني سأل حازم «أين صوت المسافر الذي يطرق الباب؟». أقسمت تالا أنها لم تسمع أحدًا يطرق.","شغّلوا التسجيل. خفّضت تالا صوت المطر في المقطع، فسمعت ثلاث دقّات خفيفة.","في العرض سكنت العاصفة لحظة. وقبل الدقّة الثالثة صاح طفل من الصف الأول «افتحوا له!»."],"question":"ما الذي غيّرته تالا لتسمع الدقّات في التسجيل؟","answer":"خفّضت صوت المطر.","evidence":3}},"pig-d3q":{"en":{"id":"pig-d3q","band":"9-14","lang":"en","title":"The card with no number","body":["After the science fair everyone headed outside. At the door Joud spotted Rabie collecting the name cards alone. There were five minutes of break left.","She took two steps back. “What’s left?” “I have to get every card into the right class envelope.”","Joud opened the envelopes and lined them up on the front row of seats. Rabie read out the class numbers while she slipped each card into its envelope.","One card had no number. Rabie laughed and glanced down at the shirt he’d pinned it to. “That one’s mine!”"],"question":"What job did Rabie take on once Joud joined him?","answer":"He read out the class number on each card.","evidence":3},"ar":{"id":"pig-d3q","band":"9-14","lang":"ar","title":"بطاقة بلا رقم","body":["بعد معرض العلوم خرج الجميع إلى الساحة. عند الباب رأت جود زميلها ربيعًا يجمع بطاقات الأسماء وحده. بقيت خمس دقائق للّعب.","عادت خطوتين وسألته «ماذا بقي؟». قال «عليّ أن أعيد كل بطاقة إلى ظرف فصلها».","فتحت جود الأظرف ورتّبتها فوق مقاعد الصفّ الأول. أخذ ربيع يقرأ رقم الفصل وهي تضع البطاقة في ظرفها.","بقيت بطاقة واحدة بلا رقم. ضحك ربيع ونظر إلى القميص الذي كان يعلّقها عليه. «هذه لي!»."],"question":"ما العمل الذي تولّاه ربيع بعد أن انضمّت إليه جود؟","answer":"كان يقرأ رقم الفصل على كل بطاقة.","evidence":3}},"monkey-d1q":{"en":{"id":"monkey-d1q","band":"9-14","lang":"en","title":"A cardboard house","body":["Mariam was measuring the walls of a cardboard house. Every new idea sent her digging in the box. She came back with three buttons for windows and no idea how long the wall was.","She stuck a small note to the end of her ruler. When she thought of curtains, she wrote “curtains” on the note and kept measuring.","This time all four walls met at the corners. Mariam held the note up to a window to check its width.","She folded the note like a fan and hung it over the window. Her first curtain was ready."],"question":"How did Mariam keep the curtain idea without interrupting her measuring?","answer":"She wrote it on a note stuck to her ruler.","evidence":2},"ar":{"id":"monkey-d1q","band":"9-14","lang":"ar","title":"بيت من الكرتون","body":["كانت مريم تقيس جدران بيت من الكرتون. مع كل فكرة جديدة تترك المسطرة وتبحث عن شيء في الصندوق. عادت بثلاثة أزرار للشبابيك ونسيت طول الجدار.","ألصقت ورقة صغيرة بطرف المسطرة. حين خطرت لها فكرة الستائر كتبت «ستائر» على الورقة وأكملت القياس.","هذه المرة التقت الجدران الأربعة عند الزوايا. رفعت مريم الورقة إلى النافذة لتقيس عرضها.","طوَت الورقة مثل المروحة وعلّقتها فوق النافذة. كانت الستارة الأولى جاهزة."],"question":"كيف احتفظت مريم بفكرة الستائر من دون أن تترك القياس؟","answer":"كتبتها على ورقة ملصقة بالمسطرة.","evidence":2}},"human-d2q":{"en":{"id":"human-d2q","band":"9-14","lang":"en","title":"Before assembly","body":["Hind promised Tamer she’d bring the letters for the class magazine title before morning assembly. She cut them out that evening and left them to dry on the table.","At the school gate she opened her bag. The letters were still on the table at home. Her friends had started her favourite game in the yard.","She found Tamer. “I forgot them. Could I write the title by hand on this strip?” They tried one letter. Then Tamer held the strip while Hind finished the title.","The bell rang as they put up the magazine. That evening Hind found enough letters on her table for the second issue."],"question":"What alternative did Hind try with Tamer?","answer":"Writing the title by hand on a strip.","evidence":3},"ar":{"id":"human-d2q","band":"9-14","lang":"ar","title":"قبل الطابور","body":["وعدت هند تامر أن تُحضر حروف عنوان مجلّة الفصل قبل طابور الصباح. قصّت الحروف مساءً، وتركتها تجف على الطاولة.","عند باب المدرسة فتحت حقيبتها. الحروف على الطاولة في البيت. وفي الساحة بدأ أصحابها لعبة تحبّها.","ذهبت إلى تامر وقالت «نسيتها. هل ينفع أن أكتب العنوان بيدي على هذا الشريط؟». جرّبا حرفًا واحدًا، ثم أمسك تامر الشريط وأكملت هند العنوان.","رنّ الجرس وهما يعلّقان المجلّة. في المساء وجدت هند على طاولتها حروفًا تكفي للعدد الثاني."],"question":"ما البديل الذي جرّبته هند مع تامر؟","answer":"كتابة العنوان باليد على شريط.","evidence":3}},"monkey-r2":{"en":{"id":"monkey-r2","band":"9-14","lang":"en","title":"A clue in clay","body":["Anas found a deep fingerprint in the side of his clay pot. Sara stood beside him. “Why did you…” He stopped. His own finger was hovering over her pot.","He drew his hand back. “Did you see what happened to the pot?” Sara said, “It was tipping off the shelf and I caught it. I left that mark. I’m sorry.”","Anas rubbed the mark. It wouldn’t come out. He pressed his finger beside it, then pressed again.","When the pot dried, a ring of fingerprints ran all the way round it. Only Sara and Anas knew where the ring began."],"question":"Why did Sara grab Anas’s pot?","answer":"She saw it tipping off the shelf.","evidence":2},"ar":{"id":"monkey-r2","band":"9-14","lang":"ar","title":"دليل من الطين","body":["وجد أنس أثر إصبع عميقًا في جانب الإناء الذي صنعه من الطين. كانت سارة تقف بجانبه. صاح «لماذا…» وتوقّف. كان إصبعه الآن فوق إنائها هي.","أبعد يده وسأل «هل رأيتِ ما حدث للإناء؟». قالت سارة «بدأ يميل من فوق الرفّ فأمسكتُه. تركتُ هذه العلامة. آسفة».","مرّر أنس إصبعه على الأثر. لم يختفِ. ضغط بإصبعه بجواره، ثم ضغط مرّة أخرى.","عندما جفّ الإناء، دار حوله صفّ كامل من البصمات. لم يعرف أحد غير سارة وأنس من أين بدأ الصفّ."],"question":"لماذا أمسكت سارة إناء أنس؟","answer":"رأته يميل من فوق الرفّ.","evidence":2}},"pig-r2":{"en":{"id":"pig-r2","band":"9-14","lang":"en","title":"A slice by the window","body":["There were six slices of cheese pie in the box, one for each member of the art team. Layan took the paint jars to the sink. A big canvas hid her seat.","Everyone in the room took a slice. A teammate pointed to the last one. “Shall we split the spare?” Noor had been hoping for seconds.","Noor noticed the clean jars by the sink. “Layan hasn’t had her share.” She put the last slice on a plate by the window and covered it.","Layan came back with wet hands. Noor passed her a napkin and pointed at the plate. Five blue fingerprints appeared on the napkin."],"question":"Why did Noor keep the last slice whole?","answer":"It was Layan’s share and she hadn’t had it yet.","evidence":3},"ar":{"id":"pig-r2","band":"9-14","lang":"ar","title":"قطعة عند النافذة","body":["كان في الصندوق ستّ قطع من فطيرة الجبن، واحدة لكلّ عضو في فريق الرسم. حملت ليان برطمانات الألوان إلى المغسلة وغاب مقعدها خلف لوحة كبيرة.","أخذ كلّ من في الغرفة قطعة. أشار زميل إلى الأخيرة وقال «نقسم الزائدة؟». كانت نور تتمنّى قطعة ثانية.","لاحظت نور البرطمانات النظيفة قرب المغسلة ثم قالت «ليان لم تأخذ حصّتها». وضعت القطعة الأخيرة في طبق بجوار النافذة وغطّتها.","عادت ليان ويداها مبلّلتان. دفعت نور إليها منديلاً وأشارت إلى الطبق. ارتسم على المنديل أثر خمسة أصابع زرقاء."],"question":"لماذا أبقت نور القطعة الأخيرة كاملة؟","answer":"كانت حصّة ليان التي لم تأخذها بعد.","evidence":3}},"zombie-d2q":{"en":{"id":"zombie-d2q","band":"9-14","lang":"en","title":"The trolley at the door","body":["Before the class exhibition opened, Jana told Sami, “Put the lamp cord under the table so nobody trips over it.” Sami nodded and got busy hanging pictures.","The man with the book trolley came in. He stopped at the cord. “Which way can I get through?”","“Now I see where you meant,” said Sami. He asked the teacher to move the cord. The teacher ran it under the table and Sami moved the chair out of the aisle.","The trolley rolled through and came back with another box. This time Sami didn’t even look up from the pictures."],"question":"What did the teacher move, and what did Sami move himself?","answer":"The teacher moved the cord and Sami moved the chair.","evidence":3},"ar":{"id":"zombie-d2q","band":"9-14","lang":"ar","title":"العربة عند الباب","body":["قبل فتح معرض الفصل قالت جنى لسامي «ضع سلك المصباح تحت الطاولة حتى لا يتعثّر به أحد». هزّ سامي رأسه وانشغل بتعليق الصور.","دخل صاحب العربة التي تحمل الكتب. توقّف عند السلك وقال «من أين أمرّ؟».","قال سامي «فهمت الآن أين تقصدين». طلب من المعلّم أن ينقل السلك. مرّر المعلّم السلك تحت الطاولة وأبعد سامي الكرسي عن الممرّ.","مرّت العربة وعادت محمّلة بصندوق ثانٍ. هذه المرة لم يرفع سامي رأسه عن الصور."],"question":"ماذا نقل المعلّم وأيّ شيء أزاحه سامي بنفسه؟","answer":"نقل المعلّم السلك وأزاح سامي الكرسي.","evidence":3}},"zombie-d3q":{"en":{"id":"zombie-d3q","band":"9-14","lang":"en","title":"Two doors in a story","body":["Whenever Layla sat down to write her competition story, she sorted her pencils, sharpened one and tried to think of a title. Three days went by. The page stayed blank.","On the fourth day she wrote on the cover of her notebook, “One line before I sort my pencils.” She opened it and wrote, “Someone knocked on the door from the inside.”","She picked up the second pencil. Who could be behind the door if everyone was outside? She wrote the question under her first line.","By supper the pencils were still a mess. The story had two doors now, and still no title."],"question":"What did Layla decide to do before sorting her pencils?","answer":"Write one line of the story.","evidence":2},"ar":{"id":"zombie-d3q","band":"9-14","lang":"ar","title":"بابان في قصّة","body":["كلّما جلست ليلى لتكتب قصّة المسابقة رتّبت أقلامها، وبرت واحدًا منها، ثم بحثت عن عنوان. مرّت ثلاثة أيام وصفحتها بيضاء.","في اليوم الرابع كتبت على غلاف الدفتر «سطر واحد قبل ترتيب الأقلام». فتحته وكتبت «طرق أحدهم الباب من الداخل».","أمسكت القلم الثاني. من يكون خلف الباب إذا كان الجميع في الخارج؟ عادت إلى السطر وكتبت تحته سؤالها.","عند العشاء كانت الأقلام مبعثرة كما هي. وصار للقصّة بابان، ولم تجد لها عنوانًا بعد."],"question":"أيّ عمل قرّرت ليلى أن تسبق به ترتيب الأقلام؟","answer":"كتابة سطر واحد من القصّة.","evidence":2}},"sabiq-r2":{"en":{"id":"sabiq-r2","band":"9-14","lang":"en","title":"A map on the cover","body":["On library day three new pupils asked Hasan where to find the adventure books. Each time he walked them to the shelf behind the pillar.","Hasan drew a short route from the door to the shelf on his notebook cover. He asked Huda to try the map on her own. She ended up at the cookbooks.","“There are two pillars,” Huda said. Hasan added the wall clock beside the right pillar to his drawing.","Huda tried the map again. When she came back she was reading the first chapter of a journey around the world."],"question":"What landmark did Hasan add to show which pillar he meant?","answer":"The wall clock.","evidence":3},"ar":{"id":"sabiq-r2","band":"9-14","lang":"ar","title":"خريطة على الغلاف","body":["في يوم المكتبة سأل ثلاثة تلاميذ جدد حسنًا أين يجدون كتب المغامرات. في كل مرة مشى معهم إلى الرفّ خلف العمود.","رسم حسن طريقًا قصيرًا من الباب إلى الرفّ على غلاف دفتره. طلب من هدى أن تجرّب الخريطة وحدها. وصلت إلى كتب الطبخ.","قالت هدى «عندنا عمودان». أضاف حسن إلى الرسم ساعة الحائط بجوار العمود المقصود.","جرّبت هدى الخريطة ثانية. وحين عادت كانت تقرأ الفصل الأول من رحلة حول العالم."],"question":"ما العلامة التي أضافها حسن لتمييز العمود المقصود؟","answer":"ساعة الحائط.","evidence":3}},"sabiq-r4":{"en":{"id":"sabiq-r4","band":"9-14","lang":"en","title":"A pen that works","body":["There was a tin of spare pens in the activity room. Basel tried three pens before he found one that worked.","As he put it back he decided to come five minutes early the next day. He asked the supervisor for scrap paper and an empty tin.","In the morning he drew a line with each pen. He put the working pens back and left the rest in the other tin for the supervisor to check.","He sat at the back. A classmate arrived late, took the first pen he found, signed his name and joined the game."],"question":"How did Basel test the pens before sorting them?","answer":"He drew a line with each pen.","evidence":3},"ar":{"id":"sabiq-r4","band":"9-14","lang":"ar","title":"القلم الذي يكتب","body":["في قاعة الأنشطة علبة أقلام يستعير منها من نسي قلمه. جرّب باسل ثلاثة أقلام قبل أن يجد واحدًا يكتب.","وهو يعيد القلم قرّر أن يأتي غدًا قبل النشاط بخمس دقائق. طلب من المشرفة ورقة قديمة وعلبة فارغة.","رسم في الصباح خطًّا بكلّ قلم. أعاد الأقلام التي تكتب إلى علبتها ووضع الباقي في العلبة الأخرى لتفحصها المشرفة.","جلس في آخر القاعة. دخل زميل متأخر، وأخذ أوّل قلم ووقّع به اسمه، ثم انضمّ إلى اللعب."],"question":"كيف اختبر باسل الأقلام قبل فرزها؟","answer":"رسم خطًّا بكلّ قلم.","evidence":3}}}},"15+":{"band":"15+","items":{"pig-d1q":{"en":{"id":"pig-d1q","band":"15+","lang":"en","title":"Who opens the interview?","body":["At the final rehearsal for the school radio show, Mariam put her name down for the introduction and the first question. She’d arranged the interview with the runner and had waited a month for this chance.","The producer cut their slot in half. They had time for an introduction and one question. “Take the mic,” her teammate said. “I’ll record it as usual.”","She was about to press record when she noticed the card in his hand. He’d crossed out half a question and rewritten it in blue.","“If you had the choice, which part would you want?” she asked. “The question. I want to know how she got back on the track after that last defeat.”","Mariam kept her name by the introduction and put his by the question. Once she’d introduced their guest, she turned the mic towards him and he asked his question.","The runner fell silent. Mariam pointed at the clock, then lowered her hand. Seven seconds remained when their guest said, “The first day back, I walked.”"],"question":"How did they split the time on the mic after Mariam asked her teammate?","answer":"Mariam introduced the guest and her teammate asked the question","options":["Mariam introduced the guest and her teammate asked the question","Her teammate introduced the guest and Mariam asked the question","Mariam did both parts while her teammate recorded the interview"],"why":"Mariam kept the introduction and passed the mic for the question her teammate chose. He’d offered to record before she asked what he wanted.","evidence":5},"ar":{"id":"pig-d1q","band":"15+","lang":"ar","title":"من يفتتح اللقاء؟","body":["في البروفة الأخيرة لإذاعة المدرسة، كتبت مريم اسمها أمام الافتتاح وأمام السؤال الأول. هي التي رتّبت اللقاء مع العدّاءة، وكانت تنتظر هذه الفرصة منذ شهر.","قلّص المشرف وقت اللقاء إلى النصف. لم يبقَ إلا الافتتاح وسؤال واحد. قال لها زميلها «خذي الميكروفون، وسأتولّى التسجيل كالعادة».","كادت تضغط زر التسجيل. ثم رأت في يده بطاقة عليها سؤال شطب نصفه وأعاد كتابته بقلم أزرق.","سألته «لو اخترت أنت، أيّ جزء تريد؟». قال «السؤال. أريد أن أعرف كيف رجعت إلى المضمار بعد آخر هزيمة».","أبقت مريم اسمها أمام الافتتاح وكتبت اسمه أمام السؤال. وحين انتهت من تقديم الضيفة أدارت الميكروفون نحوه، فطرح سؤاله.","سكتت العدّاءة قليلًا. أشارت مريم إلى الساعة، ثم أنزلت يدها. بقيت سبع ثوانٍ حين قالت الضيفة «في أول يوم عدت فيه، مشيت»."],"question":"كيف توزّع وقت الميكروفون بعد أن سألت مريم زميلها؟","answer":"قدّمت مريم الضيفة وطرح زميلها السؤال","options":["قدّمت مريم الضيفة وطرح زميلها السؤال","قدّم زميلها الضيفة وطرحت مريم السؤال","تولّت مريم الجزأين وسجّل زميلها اللقاء"],"why":"احتفظت مريم بالافتتاح ومرّرت الميكروفون للسؤال الذي اختاره زميلها. عرضُه أن يسجّل اللقاء كان قبل سؤاله عمّا يريد.","evidence":5}},"human-d3q":{"en":{"id":"human-d3q","band":"15+","lang":"en","title":"The missing credit","body":["Minutes before entries closed, Samer uploaded the team’s film to the festival site. In the morning he shared the link with the school film club.","Salma sent him a message. “I watched the credits twice. Where’s my name?” She’d spent three mornings recording the market at dawn.","He opened two nearly identical files on his laptop. He’d submitted the older one. When he tried to replace it, the screen said, “Editing closed.”","“I uploaded the wrong version. I’m sorry, Salma. I want to correct my post in the club. How would you like your name to appear?” She sent him her name and asked for a sound recording credit.","He added her name and role to the club post and wrote to the festival asking to replace the file.","That evening Salma asked, “Did they change the film there?” Samer replied, “I credited you for sound recording in the club post. I’m still waiting to hear from the festival.”"],"question":"Which correction did the last message confirm?","answer":"The club post credited Salma for her work","options":["Samer was given access to edit his entry again","The club post credited Salma for her work","The credits changed in the film on the festival site"],"why":"Samer edited his own post. He hadn’t yet received a reply to his request to replace the film.","evidence":6},"ar":{"id":"human-d3q","band":"15+","lang":"ar","title":"الاسم الغائب","body":["قبل إغلاق باب المشاركة بدقائق، رفع سامر فيلم الفريق إلى موقع المهرجان. وفي الصباح شارك رابط الفيلم مع نادي المدرسة.","وصلته رسالة من سلمى «شاهدتُ النهاية مرتين. أين اسمي؟». كانت قد سجّلت أصوات السوق فجرًا على مدى ثلاثة أيام.","فتح ملفّين متشابهين على حاسوبه. أرسل النسخة الأقدم. حاول استبدالها، فظهرت عبارة «انتهى موعد التعديل».","كتب لها «رفعتُ النسخة الخطأ. آسف يا سلمى. أريد أن أصحّح ما نشرته في النادي. كيف تحبّين أن أكتب اسمك؟». أرسلت له الاسم وطلبت أن يذكر تسجيل الصوت.","أضاف اسمها ومهمّتها إلى منشور النادي، وراسل إدارة المهرجان يطلب استبدال الملف.","في المساء سألت سلمى «هل تغيّر الفيلم هناك؟». أجاب سامر «أضفتُ اسمك إلى منشور النادي لتسجيل الصوت. ما زلت أنتظر ردّ المهرجان»."],"question":"أيّ تصحيح تأكّد حصوله في آخر رسالة؟","answer":"ظهر اسم سلمى ومهمّتها في منشور النادي","options":["أُعيد فتح باب التعديل لسامر","ظهر اسم سلمى ومهمّتها في منشور النادي","تغيّرت أسماء المشاركين في نهاية الفيلم المعروض بالمهرجان"],"why":"عدّل سامر منشوره بنفسه. أمّا طلب استبدال الفيلم فلم يصله ردّ عليه بعد.","evidence":6}},"monkey-d2q":{"en":{"id":"monkey-d2q","band":"15+","lang":"en","title":"Out of frame","body":["Dina was filming backstage at the school play. Aya laughed as she wrestled with a jammed door on the set, and everyone joined in. It looked like the perfect ending for the film.","When Aya noticed the lens, she said, “Stop filming.” Dina stopped the camera. “I thought you were laughing with us.” Aya replied, “I was. I don’t want to be in the film.”","Dina offered to delete the clip. Aya agreed, and Dina deleted it in front of her.","The film ended with a shot of the door alone. It opened at the first push. From behind the camera came Dina’s voice. “Now you work?”"],"question":"What did Aya make clear about laughing and being in the film?","answer":"She really was laughing, but she didn’t want to be in the film.","evidence":2},"ar":{"id":"monkey-d2q","band":"15+","lang":"ar","title":"خارج الكادر","body":["كانت دينا تصوّر كواليس العرض المدرسي. ضحكت آية وهي تحاول فكّ باب علق في الديكور، فضحك من حولها. بدت اللقطة مثالية لنهاية الفيلم.","حين انتبهت آية إلى العدسة قالت «أوقفي التصوير». أوقفت دينا الكاميرا. قالت لها «حسبت أنك تضحكين معنا». ردّت آية «كنت أضحك فعلًا. لا أريد أن أظهر في الفيلم».","عرضت دينا عليها حذف اللقطة. وافقت آية، فحذفتها دينا أمامها.","انتهى الفيلم بلقطة للباب وحده. انفتح من أول دفعة، ومن خارج الكادر جاء صوت دينا «الآن؟»."],"question":"ما الذي أوضحته آية عن ضحكها وظهورها في الفيلم؟","answer":"كانت تضحك فعلًا، لكنها لم ترد أن تظهر في الفيلم.","evidence":2}},"human-r2":{"en":{"id":"human-r2","band":"15+","lang":"en","title":"One line in the minutes","body":["Before the club minutes went out, Ali read what Hala had written about him. “Ali has no respect for other people’s views.” He remembered interrupting his teammate during her presentation of the trip budget.","“I interrupted her twice and apologised to her. I want that on the record. Could we write down exactly what happened?”","Hala reread her notes and wrote, “Ali interrupted the presentation twice and then apologised to the speaker.”","At the next meeting Ali wrote his objection in the margin. By the time his turn came, the speaker had answered half of it."],"question":"Which two actions did Hala record in the final wording?","answer":"Interrupting twice and then apologising.","evidence":3},"ar":{"id":"human-r2","band":"15+","lang":"ar","title":"سطر في المحضر","body":["قبل إرسال محضر اجتماع النادي، قرأ علي ما كتبته هالة عنه. «علي لا يحترم آراء الآخرين». تذكّر كيف قاطع زميلته وهي تعرض ميزانية الرحلة.","قال «قاطعتُها مرتين، واعتذرت لها. أريد أن يبقى هذا في المحضر. لكن هل يمكن أن نكتب ما حدث بالضبط؟».","أعادت هالة قراءة ملاحظاتها وكتبت «قاطع علي العرض مرتين، ثم اعتذر للمتحدثة».","في الاجتماع التالي كتب علي اعتراضه على هامش الورقة. وحين جاء دوره، كانت المتحدثة قد أجابت عن نصفه."],"question":"ما الفعلان اللذان أثبتتهما هالة في الصياغة الأخيرة؟","answer":"المقاطعة مرتين ثم الاعتذار.","evidence":3}},"zombie-r2":{"en":{"id":"zombie-r2","band":"15+","lang":"en","title":"Beyond the attendance sheet","body":["Marwan ticked off names at the training room door. At the end of the month he told the coach, “Adam hasn’t missed a day.” The coach asked, “What did he pick for his project?”","He didn’t know. He sat beside Adam every Thursday. They’d say hello and Marwan would turn to the late arrivals.","This time Marwan closed the register and asked Adam about his project. Adam showed him a map of pavements his sister found hard to navigate in her wheelchair.","On their way out they stopped at the threshold of the training room itself. “This one too?” Marwan asked. Adam took out his pen and marked a dot at the door."],"question":"What did Marwan ask Adam about that the register couldn’t tell him?","answer":"He asked about Adam’s project and found out what he was mapping.","evidence":3},"ar":{"id":"zombie-r2","band":"15+","lang":"ar","title":"خارج جدول الحضور","body":["كان مروان يضع علامة أمام كل اسم عند باب قاعة التدريب. في نهاية الشهر قال للمدرّب «لم يغب آدم يومًا». سأله المدرّب «وماذا اختار لمشروعه؟».","لم يعرف. كان يجلس إلى جوار آدم كل خميس. يتبادلان التحية، ثم ينشغل مروان بتسجيل المتأخرين.","هذه المرّة أغلق مروان جدول الحضور وسأل آدم عن مشروعه. أراه آدم خريطة للأرصفة التي يصعب على أخته عبورها بكرسيها المتحرك.","عند الخروج توقّفا أمام عتبة القاعة نفسها. قال مروان «هذه أيضًا؟». أخرج آدم قلمه ورسم نقطة عند الباب."],"question":"عن أيّ شيء سأل مروان آدم ولم يجد جوابه في جدول الحضور؟","answer":"سأله عن مشروعه، فعرف ما الذي يرسمه على الخريطة.","evidence":3}},"pig-d3q":{"en":{"id":"pig-d3q","band":"15+","lang":"en","title":"Last one out","body":["Every Thursday Yusuf left the rehearsal room with the cast. Each time he saw Ghada at the door waiting for the last person to leave.","One evening he forgot his script. Twenty minutes later she was still coiling cables and putting chairs back in rows. “Want a hand tonight?” “I’m almost done tonight. What about next week?”","Yusuf suggested using the last ten minutes of every rehearsal to put the room back in order. The team agreed. Yusuf and a teammate took the chairs.","At the door Ghada asked, “Got your script?” He opened his bag to check. It was the first time they’d walked down the stairs together."],"question":"What did Yusuf suggest that would cover the following week too?","answer":"The team agreed to set aside time to tidy up at every rehearsal.","evidence":3},"ar":{"id":"pig-d3q","band":"15+","lang":"ar","title":"آخر من يطفئ النور","body":["كان يوسف يغادر قاعة المسرح مع الممثلين كل خميس. وفي كل مرة كان يرى غادة عند الباب تنتظر أن يخرج آخر واحد منهم.","نسي نصّه ذات مساء. عاد بعد عشرين دقيقة فوجدها ما زالت تفكّ الأسلاك وتعيد الكراسي إلى الصفوف. قال «أساعدك الليلة؟». قالت «الليلة أوشكت أن أنتهي. والأسبوع المقبل؟».","اقترح يوسف أن يخصّص الفريق آخر عشر دقائق من كلّ بروفة لترتيب القاعة. وافقوا، واختار يوسف وزميله ترتيب الكراسي.","عند الباب سألت غادة «هل معك نصّك؟». فتح حقيبته ليتأكّد. كانت تلك أوّل مرة ينزلان فيها الدرج معًا."],"question":"ما الذي اقترحه يوسف ليشمل الأسبوع المقبل أيضًا؟","answer":"اتفق الفريق على وقت ثابت للترتيب في كلّ بروفة.","evidence":3}},"monkey-d1q":{"en":{"id":"monkey-d1q","band":"15+","lang":"en","title":"At seventeen seconds","body":["Yasmin was checking subtitles for a short interview. Each unfamiliar word sent her to a new page. Half an hour later she was reading about the history of the harbour. The interview was still at seventeen seconds.","An urgent message came in from her sister. Before replying, Yasmin marked the spot where static had drowned out a word. “17 seconds. Did he say marina or studio?”","When she came back, she played the next few seconds instead of opening another page. The man said, “This is where I keep my brushes and paints.”","She typed “studio” and cleared that note from the top of the file. A note about the harbour could wait its turn."],"question":"What did Yasmin hear that pointed to “studio”?","answer":"The man mentioned his brushes and paints.","evidence":3},"ar":{"id":"monkey-d1q","band":"15+","lang":"ar","title":"عند الثانية السابعة عشرة","body":["كانت ياسمين تراجع ترجمة مقابلة قصيرة. كلما سمعت كلمة غريبة فتحت صفحة للبحث عنها. بعد نصف ساعة كانت تقرأ عن تاريخ الميناء، والمقابلة متوقفة عند الثانية السابعة عشرة.","وصلتها رسالة ضرورية من أختها. قبل أن تردّ دوّنت موضع الكلمة التي غطّاها التشويش. «الثانية ١٧. هل قال مَرْسى أم مَرْسَم؟».","حين عادت شغّلت الثواني التالية بدل أن تفتح صفحة جديدة. قال الرجل «وهنا أترك فرشي وألواني».","كتبت «مَرْسَم» ومسحت ملاحظة واحدة من أعلى الملف. بقيت ملاحظة عن الميناء تنتظر دورها."],"question":"ما الذي سمعته ياسمين فرجّح كلمة «مَرْسَم»؟","answer":"ذكر الرجل فرشه وألوانه.","evidence":3}},"human-d2q":{"en":{"id":"human-d2q","band":"15+","lang":"en","title":"Six o’clock","body":["Salim promised Lamia the final cycle route map by six. She’d booked a slot at the print shop for half past six.","At four the bridge closed for repairs. Nobody on the team had tried the alternative route. Salim typed “I’ll try” and erased it. What could Lamia do with that?","He called her. “I can send the first section at six. I need until tomorrow morning to check the detour.” Lamia chose to postpone printing. They agreed to ride the route together.","The first section arrived at six. The next morning they mapped a way around a long flight of steps that hadn’t shown up in the photos."],"question":"What could Salim send at six, and what needed more time?","answer":"He could send the first section of the map. He needed until morning to check the detour.","evidence":3},"ar":{"id":"human-d2q","band":"15+","lang":"ar","title":"الساعة السادسة","body":["وعد سليم لمياء بإرسال النسخة النهائية من خريطة مسار الدرّاجات عند السادسة. حجزت لمياء موعدًا في المطبعة عند السادسة والنصف.","عند الرابعة أُغلق الجسر للصيانة. بقي طريق بديل لم يجرّبه أحد في الفريق. كتب سليم «سأحاول» ثم مسحها. ماذا ستفعل لمياء بهذه الكلمة؟","اتصل بها وقال «أستطيع إرسال خريطة الجزء الأول في السادسة. أحتاج إلى صباح الغد للتأكد من الطريق البديل». اختارت لمياء تأجيل الطباعة واتفقا أن يجرّبا الطريق معًا.","وصل الجزء الأول في السادسة. وفي الصباح رسما طريقًا يلتفّ حول درج طويل لم يظهر في صور الطريق."],"question":"ما الذي استطاع سليم إرساله في السادسة، وما الذي احتاج إلى وقت أطول؟","answer":"استطاع إرسال خريطة الجزء الأول. احتاج إلى الصباح ليتأكّد من الطريق البديل.","evidence":3}},"monkey-r2":{"en":{"id":"monkey-r2","band":"15+","lang":"en","title":"Ten seconds of video","body":["Bassem posted a clip of Adel missing a penalty in the team chat. He replayed it twice in slow motion. Adel typed a reply reminding Bassem of a penalty he’d missed too.","Adel read his reply before sending it. If they started this, how many clips could each of them find of the other?","He erased the reply and wrote, “Bassem, please take that clip down. I didn’t agree to have it posted. Send me the full play privately so I can review it.”","The clip disappeared from the chat. When the full video arrived, Adel paused it three steps before the kick. “That’s where I started leaning.”"],"question":"What did Adel ask Bassem to do in the group and in private?","answer":"Take down the group clip and send him the full play privately.","evidence":3},"ar":{"id":"monkey-r2","band":"15+","lang":"ar","title":"مقطع من عشر ثوانٍ","body":["نشر باسم في مجموعة الفريق مقطعًا لعادل وهو يضيّع ركلة الجزاء. كرّر فيه اللقطة مرتين بالحركة البطيئة. كتب عادل ردًّا يذكّره بركلة أضاعها هو أيضًا.","قرأ عادل ردّه قبل الإرسال. لو فتحا هذا الباب فكم مقطعًا سيجده كلّ واحد منهما للآخر؟","مسح الردّ وكتب «يا باسم، احذف المقطع من فضلك. لم أوافق على نشره. أرسل لي اللقطة كاملة على الخاص لأراجعها».","اختفى المقطع من المجموعة. وحين وصل الفيديو الكامل وضع عادل إصبعه على الشاشة قبل الركلة بثلاث خطوات. «هنا بدأت أميل»."],"question":"ماذا طلب عادل بشأن المقطع في المجموعة، وماذا طلب لنفسه؟","answer":"أن يحذف المقطع من المجموعة ويرسل إليه اللقطة الكاملة على الخاص.","evidence":3}},"pig-r2":{"en":{"id":"pig-r2","band":"15+","lang":"en","title":"What was left of the trip","body":["On the way back from camp the coach broke down. Malik took out the cheese sandwich he’d saved for supper. “Have you got any food left?” Karim asked. “My bag’s on the first coach.”","“Take the whole sandwich, Karim. Malik won’t mind,” a teammate said. Everyone turned to look. Malik was hungry and didn’t like having someone else decide what he’d give.","He sat beside Karim. “I need half. Would you like the other half?” “Yes. And I have enough water for both of us.”","When the coach finally moved, they were gathering the crumbs in the sandwich wrapper. Malik couldn’t remember which half had been bigger."],"question":"How did Malik’s offer differ from his teammate’s suggestion?","answer":"He offered half the sandwich. His teammate had suggested giving the whole thing.","evidence":3},"ar":{"id":"pig-r2","band":"15+","lang":"ar","title":"ما بقي من الرحلة","body":["في طريق العودة من المخيّم تعطّلت الحافلة. أخرج مالك شطيرة الجبن التي ادّخرها للعشاء. سأله كريم «هل بقي معك طعام؟ تركت حقيبتي في الحافلة الأولى».","قال زميل لكريم «خذ الشطيرة كلّها، مالك لن يمانع». التفتت الوجوه إليه. كان جائعًا، وضايقه أن يقرّر غيره ما سيعطيه.","جلس إلى جوار كريم وقال «أحتاج نصفها. هل يناسبك النصف الآخر؟». قال كريم «نعم، ومعي ما يكفينا من الماء».","حين تحرّكت الحافلة أخيرًا كانا يجمعان الفتات في ورقة الشطيرة. لم يتذكّر مالك أيّ النصفين كان أكبر."],"question":"كيف اختلف عرض مالك عن اقتراح زميله؟","answer":"عرض نصف الشطيرة، وكان زميله قد اقترح الشطيرة كلّها.","evidence":3}},"zombie-d2q":{"en":{"id":"zombie-d2q","band":"15+","lang":"en","title":"The back row","body":["After the first practice talk Sanaa told Hind, “I can’t read the chart from here.” Hind replied, “I’ve already made the title bigger twice.”","Hind sat in Sanaa’s seat in the back row while Sanaa took the controls. The title was perfectly clear.","“Do you mean the little numbers below the bars?” Hind asked. “Exactly. I can’t tell which month each bar stands for.”","Hind split the chart across two slides. At the next rehearsal Sanaa raised her hand from the back row. “Why did the number drop in March?”"],"question":"Which part of the chart had Sanaa found hard to read?","answer":"The small numbers below the bars that identified the months.","evidence":3},"ar":{"id":"zombie-d2q","band":"15+","lang":"ar","title":"آخر صفّ","body":["بعد أول عرض تجريبي قالت سناء لهند «لا أستطيع قراءة الرسم من هنا». ردّت هند «كبّرت العنوان مرتين».","جلست هند مكان سناء في آخر صفّ، وأمسكت سناء بجهاز العرض. بدا العنوان واضحًا فعلًا.","قالت هند «تقصدين الأرقام الصغيرة تحت الأعمدة؟». قالت سناء «بالضبط. لا أعرف أيّ شهر يمثّله كل عمود».","قسّمت هند الرسم بين شريحتين. في البروفة التالية رفعت سناء يدها من آخر صفّ. «لماذا انخفض العدد في مارس؟»."],"question":"أيّ جزء من الرسم كانت سناء تجد صعوبة في قراءته؟","answer":"الأرقام الصغيرة تحت الأعمدة التي تدلّ على الشهور.","evidence":3}},"zombie-d3q":{"en":{"id":"zombie-d3q","band":"15+","lang":"en","title":"One more episode?","body":["Nadim would put on a short episode over dinner. He took his plate to the kitchen as the credits rolled. By the time he came back, the next episode had started, so he sat down to finish it.","He tried setting a bedtime reminder. It sat in the corner of the screen for two episodes.","The next evening he switched off autoplay before he started watching. When he came back from the kitchen, the screen was waiting for him to choose.","On Thursday he chose a second episode. The night before training he turned off the screen after one and put his running shoes by the door."],"question":"What did Nadim choose on Thursday and on the night before training?","answer":"He watched another episode on Thursday and stopped after one the night before training.","evidence":4},"ar":{"id":"zombie-d3q","band":"15+","lang":"ar","title":"حلقة أخرى؟","body":["كان نديم يفتح حلقة قصيرة أثناء العشاء. يرفع طبقه مع شارة النهاية، وحين يعود من المطبخ يجد الحلقة التالية قد بدأت فيجلس ليكملها.","جرّب أن يكتب تذكيرًا بموعد النوم. ظلّ التذكير ظاهرًا في زاوية الشاشة طوال حلقتين.","في الليلة التالية أوقف التشغيل التلقائي قبل أن يبدأ المشاهدة. حين عاد من المطبخ كانت الشاشة تنتظر أن يختار.","ليلة الخميس اختار حلقة ثانية. وفي الليلة التي سبقت التدريب أغلق الشاشة بعد الأولى ووضع حذاء الجري عند الباب."],"question":"ماذا اختار نديم ليلة الخميس، وماذا اختار قبل التدريب؟","answer":"شاهد حلقة ثانية يوم الخميس، وأغلق الشاشة بعد الأولى قبل التدريب.","evidence":4}},"sabiq-r2":{"en":{"id":"sabiq-r2","band":"15+","lang":"en","title":"Before booking opens","body":["Sahar volunteered to help run a neighbourhood film screening. Last year the seats went in ten minutes. This time she wanted people who missed out to get an early invitation.","She asked Rami, who’d missed out, when he’d like to get the message. “It came in time. I couldn’t tell from the announcement whether the films had Arabic subtitles. By the time I found out, booking had closed.”","Sahar checked the films with the organisers. Before booking opened, she added the spoken language and available subtitles under each title.","On the day of the screening Rami arrived with his grandfather. His grandfather pointed to a short film in the programme. “That’s the one I picked.”"],"question":"Why did Rami miss out even though the invitation arrived on time?","answer":"He only found out about Arabic subtitles after booking had closed.","evidence":2},"ar":{"id":"sabiq-r2","band":"15+","lang":"ar","title":"قبل فتح الحجز","body":["تطوّعت سحر لتنظيم عرض أفلام في الحيّ. في العام السابق نفدت المقاعد في عشر دقائق. هذه المرة أرادت أن تصل الدعوة مبكّرًا إلى من فاتهم العرض.","سألت رامي، وهو من الذين فاتهم العرض، متى يفضّل أن تصله الرسالة. قال «وصلتني في وقتها. لم أجد في الإعلان إن كانت الأفلام مترجمة إلى العربية. وحين عرفت، كان الحجز قد انتهى».","راجعت سحر الأفلام مع المنظّمين، وأضافت تحت كلّ عنوان لغة الحوار ولغات الترجمة المتاحة قبل فتح الحجز.","يوم العرض وصل رامي ومعه جدّه. أشار الجدّ إلى فيلم قصير في البرنامج وقال «هذا الذي اخترته أنا»."],"question":"لماذا فات رامي الحجز مع أن الدعوة وصلته في وقتها؟","answer":"لم يعرف إن كانت هناك ترجمة عربية إلا بعد انتهاء الحجز.","evidence":2}},"sabiq-r4":{"en":{"id":"sabiq-r4","band":"15+","lang":"en","title":"The smaller file","body":["After each astronomy club meeting Mariam uploaded full-resolution sky photos. As he left, Yazan said, “I wait till I get to the library to download them. One photo uses up most of my data.”","She decided to make a smaller version for the next meeting. When she tried compressing the photos that evening, two stars vanished from Orion.","Mariam adjusted the image quality until both stars came back. She put two links under each photo and listed the file size beside each one.","She didn’t tell the group who’d mentioned their data allowance. On the way home she got a message from Yazan. “Look below the belt. Is that the nebula?”"],"question":"What showed Mariam that image quality had improved after her adjustment?","answer":"Both stars came back.","evidence":3},"ar":{"id":"sabiq-r4","band":"15+","lang":"ar","title":"نسخة خفيفة","body":["بعد كلّ لقاء في نادي الفلك كانت مريم ترفع صور السماء بدقّتها الكاملة. قال يزن وهو يغادر «أنتظر حتى أصل إلى المكتبة لأحمّلها. معظم باقة الإنترنت عندي تذهب في صورة واحدة».","قرّرت أن تجهّز في اللقاء المقبل نسخة خفيفة. جرّبت ضغط الصور مساءً فاختفت نجمتان من كوكبة الجبّار.","عدّلت مريم جودة الصورة حتى ظهرت النجمتان. ثم وضعت تحت كلّ صورة رابطين وكتبت حجم الملف بجوار كلّ رابط.","لم تذكر في المجموعة اسم من حدّثها عن باقته. وفي طريق العودة وصلتها رسالة من يزن «انظري تحت الحزام. أهذا هو السديم؟»."],"question":"كيف عرفت مريم أن جودة الصورة تحسّنت بعد التعديل؟","answer":"ظهرت النجمتان من جديد.","evidence":3}}}}};
+  const sceneIds = new Set(["pig-d1q", "human-d3q", "monkey-d2q", "human-r2", "zombie-r2", "pig-d3q", "monkey-d1q", "human-d2q", "monkey-r2", "pig-r2", "zombie-d2q", "zombie-d3q", "sabiq-r2", "sabiq-r4"]);
+  const supersededAudio = new Set(["deg-pig-0", "deg-human-2", "deg-monkey-1", "human-r2", "zombie-r2", "deg-pig-2", "deg-monkey-0", "deg-human-1", "monkey-r2", "pig-r2", "deg-zombie-1", "deg-zombie-2", "sabiq-r2", "sabiq-r4"]);
+  function sceneBand(band) { return ["4-8", "9-14", "15+"].includes(band); }
+  function sceneItem(id, band, lang) {
+    if (!sceneBand(band) || !sceneIds.has(id) || !["ar","en"].includes(lang)) return null;
+    const file = storiesByAge?.[band];
+    const row = file?.items?.[id]?.[lang];
+    if (file?.band !== band || row?.id !== id || row.band !== band || row.lang !== lang) return null;
+    if (!Array.isArray(row.body) || !Number.isInteger(row.evidence) || !row.body[row.evidence - 1]) return null;
+    // This local set is single-script per field. Do not generalise to mixed-language books.
+    if (row.options != null && (!Array.isArray(row.options) || row.options.length !== 3 || !row.options.includes(row.answer))) return null;
+    const strings = [row.title, row.question, row.answer, ...row.body, ...(row.options || [])];
+    if (row.why != null) strings.push(row.why);
+    const expected = lang === "ar" ? /[ء-ي]/ : /[A-Za-z]/;
+    const foreign = lang === "ar" ? /[A-Za-z]/ : /[ء-ي]/;
+    if (!strings.every(t => typeof t === "string" && expected.test(t) && !foreign.test(t))) return null;
+    return row;
+  }
+  function currentScene(item) {
+    if (!item?.sceneId || S.edition !== "kids" || item.sceneBand !== storyBand(S) ||
+        builtStories !== item.sceneBand || (activeStories && activeStories !== storyOwner())) return null;
+    const row = sceneItem(item.sceneId, item.sceneBand, L());
+    return row && row === item.sceneRows[L()] ? row : null;
+  }
+  function withScene(item, band, degree) {
+    const id = degree ? item.q?.id : item.id;
+    if (!sceneBand(band) || !sceneIds.has(id)) return item;
+    const ar = sceneItem(id, band, "ar"), en = sceneItem(id, band, "en");
+    const title = {ar: ar?.title || "القراءة غير متاحة", en: en?.title || "Reading unavailable"};
+    const body = {ar: ar?.body || [], en: en?.body || []};
+    const tag = {sceneId:id, sceneBand:band, sceneRows:{ar,en}};
+    if (degree) return {...item, ...tag, story:body, sceneTitle:title, stageText:item.story};
+    return {...tag, id, ages:item.ages, title, body, stageText:item};
+  }
+  function sceneQuestion(row) {
+    const label = L()==="ar" ? "الجواب وشاهده" : "Answer and evidence";
+    const options = row.options ? "<ol>"+row.options.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ol>" : "";
+    return '<section class="card scene-question"><h3>'+esc(row.question)+'</h3>'+options+
+      '<details><summary>'+label+'</summary><p>'+esc(row.answer)+'</p><blockquote>'+
+      esc(row.body[row.evidence-1])+'</blockquote>'+(row.why ? '<p>'+esc(row.why)+'</p>' : '')+'</details></section>';
+  }
+  function buildC(ed, band = storyBand(S)) {
+    builtStories = band;
     const A = ed === "adult" ? ADULT() : null;
     ORDER.forEach(id => {
       const ad = A && A.stages[id], k = (RAW && RAW.stages[id]) || {};
       const a = ad || k, b = FB.stages[id] || {};
       const s = {};
-      ["name", "short", "signs", "climb", "degrees", "readings", "quiz", "tasks", "selfcheck"].forEach(key => {
+      ["name", "short", "signs", "climb", "degrees", "tasks", "selfcheck"].forEach(key => {
         const v = a[key], kv = ad ? k[key] : null;
         s[key] = (v && (!Array.isArray(v) || v.length)) ? v : (kv && (!Array.isArray(kv) || kv.length)) ? kv : (b[key] || (key === "name" || key === "short" ? { ar: "", en: "" } : []));
       });
+      // No fallback across editions on a missing stage or while a script is loading.
+      const source = ed === "adult" ? ad : k;
+      const rows = key => Array.isArray(source?.[key]) ? source[key] : [];
+      if (band === "18+") s.degrees = Array.isArray(ad?.degrees) ? ad.degrees : [];
+      s.readings = rows("readings").filter(r => storyAllowed(r, r?.ages, band));
+      if (ed === "kids" && sceneBand(band)) {
+        s.degrees = rows("degrees").map(d => withScene(d,band,true));
+        s.readings = s.readings.map(r => withScene(r,band,false));
+      }
+      const allowed = new Set(s.readings.map(r => r.id));
+      s.quiz = rows("quiz").filter(q => q && allowed.has(q.readingId) &&
+        storyAllowed(q, q.ages ?? (band === "shared" ? "all" : band), band));
       s.parent = (!ad && a.parent && (a.parent.ar || a.parent.en)) ? a.parent : null;
       s.adult = !!ad;
       C.stages[id] = s;
@@ -30,13 +96,13 @@
     const kidsDaily = (RAW && Array.isArray(RAW.daily)) ? RAW.daily : [];
     C.onboarding = (A && Array.isArray(A.onboarding) && A.onboarding.length) ? A.onboarding : kidsOnb;
     C.daily = A ? (Array.isArray(A.daily) ? A.daily : []).concat(kidsDaily.filter(d => !A.stages[d.stage])) : kidsDaily;
-    // choice stories: the adult edition's own, and the children's for any stage without an adult one
+    // Choice stories store their band in age, not ages.
     const okCh = a => (Array.isArray(a) ? a : []).filter(x => x && x.id && ORDER.includes(x.stage) && Array.isArray(x.opts) && x.opts.length >= 2);
     const kidsCh = okCh(RAW && RAW.choices), adCh = okCh(A && A.choices);
-    C.choices = A ? adCh.concat(kidsCh.filter(x => !adCh.some(y => y.stage === x.stage))) : kidsCh;
+    C.choices = (ed === "adult" ? adCh : kidsCh).filter(x => storyAllowed(x, x.age, band));
     ED = A ? "adult" : "kids";
   }
-  buildC("kids");
+  buildC("kids", "shared");
   C.faq = (RAW && Array.isArray(RAW.faq)) ? RAW.faq : [];
   const okBooks = a => (Array.isArray(a) ? a : []).filter(b => b && b.id && Array.isArray(b.chapters) && b.chapters.length);
   C.books = okBooks(Array.isArray(window.AKHLAQ_BOOKS) ? window.AKHLAQ_BOOKS : RAW && RAW.books);
@@ -518,10 +584,21 @@
   const GRP = st => (st.edition === "adult" ? "adult" : st.age === "15+" ? "teen" : "child");
   const GRPK = { child: "agChild", teen: "agTeen", adult: "agAdult" }, GRPS = ["child", "teen", "adult"];
   const FX = (k, a) => { try { if (window.TZFX) window.TZFX.play(k, a); } catch (e) {} };
+  // Story links may choose a page, never a different profile or edition.
+  function storyLink() {
+    try { return ["read", "quiz", "choice", "stage", "deg", "today", "wird", "library", "book", "record"].includes(decodeURIComponent(location.hash.replace(/^#\/?/, "").split("/")[0])); }
+    catch { return true; }
+  }
   let edLink = null, edLinkNote = null;
   { const AD_PATH = /\/adult\/(index\.html)?$/.test(location.pathname);
     const ep = params.get("ed") || (AD_PATH ? "adult" : null);
-    if (ep === "adult" || ep === "kids") {
+    if ((storyLink() || (ORDER.includes(params.get("sel")) && params.has("deg"))) && (ep === "adult" || ep === "kids")) {
+      try {
+        params.delete("ed");
+        const q = params.toString();
+        history.replaceState(history.state, "", location.pathname.replace(/adult\/(index\.html)?$/, "") + (q ? "?" + q : "") + location.hash);
+      } catch {}
+    } else if (ep === "adult" || ep === "kids") {
       if (edOf(S) === ep) { if (!S.edition) S.edition = ep; }
       else if (!S.edition && !S.intro && !hasProgress(S)) S.edition = ep; // a brand-new profile with no edition chosen yet
       else {
@@ -1263,6 +1340,7 @@
     const st = C.stages[id], d = st.degrees[i]; if (!d || !(d.looks || d.step || d.q || d.story)) return "";
     let h = "";
     const looks = d.looks ? `<div class="dg"><h3>${esc(u("dgLooks"))}</h3><p>${esc(t(d.looks))}</p></div>` : "";
+    if (d.sceneId && !currentScene(d)) return vMissing();
     const story = d.story ? t(d.story) : null;
     const storyBtn = story && story.length ? `<a class="btn ghost dg-story" href="#/deg/${id}/${i}" data-act="go">📖 ${esc(u("dgStory"))}</a>` : "";
     const exp = sheetExpandNext;
@@ -1270,8 +1348,9 @@
     if (d.step) more += `<div class="dg step"><h3>${esc(u(d.turn ? "dgCure" : "dgStep"))}</h3><p>${esc(t(d.step))}</p></div>`;
     if (d.turn) more += `<div class="dg turn"><h3>${esc(u("dgTurn"))}: ${esc(t(d.turnName))}</h3><p>${esc(t(d.turn))}</p></div>`;
     if (d.q && d.q.options) {
-      if (!DQ || DQ.id !== d.q.id) DQ = { id: d.q.id, sq: shuffleQ(d.q), picked: null };
+      if (!DQ || DQ.id !== d.q.id || DQ.owner !== activeStories) DQ = { owner: activeStories, id: d.q.id, sq: shuffleQ(d.q), picked: null };
       const q = DQ.sq, ans = DQ.picked != null, ok = ans && DQ.picked === q.correct;
+      if (d.sceneId && d.stageText?.[L()]?.length) more += `<details class="card"><summary>${L()==="ar" ? "اقرأ النص المرتبط بسؤال المرحلة" : "Read the passage for the stage question"}</summary>${d.stageText[L()].map(p=>`<p>${esc(p)}</p>`).join("")}</details>`;
       more += `<div class="dg q"><h3>${esc(u("dgQ"))}</h3><p>${esc(t(q.q))}</p><div class="opts">${q.options.map((op, k) => {
         let c = ""; if (ans) c = k === q.correct ? "right" : k === DQ.picked ? "wrong" : "dim";
         return `<button class="opt ${c}" data-act="dpick" data-s="${id}" data-d="${i}" data-i="${k}" ${ans ? "disabled" : ""}><span class="l">${(L() === "ar" ? "أبجده" : "ABCDE")[k]}</span><span>${esc(t(op))}</span></button>`; }).join("")}</div>
@@ -1296,16 +1375,18 @@
   }
   function vDegStory(id, i) {
     const st = C.stages[id], d = st && st.degrees[+i]; if (!d || !d.story) return vMissing();
+    const sample = currentScene(d); if (d.sceneId && !sample) return vMissing();
     const body = t(d.story) || []; if (!body.length) return vMissing();
     aloudIx = Math.max(0, Math.min(aloudIx, body.length - 1)); const lastP = aloudIx === body.length - 1;
     return `<div class="wrap article aloud${lastP ? " last" : ""}" style="--fs:${Math.max(S.fs, 24)}px">
       <div class="reader-bar"><a class="back" href="#/stage/${id}">${BK()} ${esc(nm(id))}</a><span class="fsz">${ttsBtn("deg-" + id + "-" + i, aloudIx + 1, 1)}</span></div>
       <p class="meta" style="margin:0"><span>${esc(fing(id))} · ${esc(u("degree"))} ${+i + 1}</span></p>
-      <h1 class="h">${esc(t(d.name))}</h1>
+      <h1 class="h">${esc(sample ? sample.title : t(d.name))}</h1>
       <div class="aloud-page"><p>${esc(body[aloudIx])}</p></div>
       ${pager(body.length)}
-      ${lastP && d.step ? `<div class="card ask"><b>${esc(u(d.turn ? "dgCure" : "dgStep"))}</b><p>${esc(t(d.step))}</p></div>` : ""}
-      ${lastP && d.turn ? `<div class="card ask turnc"><b>${esc(u("dgTurn"))}: ${esc(t(d.turnName))}</b><p>${esc(t(d.turn))}</p></div>` : ""}
+      ${lastP && sample ? sceneQuestion(sample) : ""}
+      ${lastP && !sample && d.step ? `<div class="card ask"><b>${esc(u(d.turn ? "dgCure" : "dgStep"))}</b><p>${esc(t(d.step))}</p></div>` : ""}
+      ${lastP && !sample && d.turn ? `<div class="card ask turnc"><b>${esc(u("dgTurn"))}: ${esc(t(d.turnName))}</b><p>${esc(t(d.turn))}</p></div>` : ""}
       ${lastP ? `<a class="btn block work" style="margin-top:18px" href="${workUrl(id, +i)}">${esc(u("toTrait"))} →</a>
         <a class="btn ghost block" style="margin-top:10px" href="#/stage/${id}">${esc(u("dgBack"))}</a>` : ""}</div>`;
   }
@@ -1719,15 +1800,17 @@
   }
   function jointSheet(id, i) {
     const st = C.stages[id], d = st && st.degrees[i]; if (!d) return;
+    const sample = currentScene(d); if (d.sceneId && !sample) { openSheet(vMissing(), { kind:"joint", s:id, i }); return; }
     const lt = hmLit(id)[i], story = d.story ? t(d.story) : null, climb = d.step || (st.climb && st.climb[i]);
     openSheet(`<div class="meta"><span>${esc(fing(id))}</span><span>·</span><span>${esc(fmt(u("hmOf"), { a: numL(i + 1), b: numL(st.degrees.length) }))}</span></div>
       <h2 class="h" style="color:${darker(id)}">${esc(t(d.name))}</h2>
       <p class="hm-state${lt ? " lit" : ""}" style="--c:${G[id].color}"><i aria-hidden="true"></i>${esc(u(lt ? "hmLitS" : "hmDimS"))}</p>
       <p class="hm-desc">${esc(t(d.desc))}</p>
       ${d.looks ? `<div class="dg"><h3>${esc(u("dgLooks"))}</h3><p>${esc(t(d.looks))}</p></div>` : ""}
-      ${story && story.length ? (HM.story ? `<div class="dg hm-story"><h3>${esc(u("hmStoryH"))}</h3>${story.map(p => `<p>${esc(p)}</p>`).join("")}</div>`
+      ${story && story.length ? (HM.story ? `<div class="dg hm-story"><h3>${esc(sample ? sample.title : u("hmStoryH"))}</h3>${story.map(p => `<p>${esc(p)}</p>`).join("")}</div>`
         : `<button class="btn ghost block hm-tell" type="button" data-act="hmstory">${esc(u("hmTell"))}</button>`) : ""}
-      ${climb ? `<div class="dg step"><h3>${esc(u("hmClimb"))}</h3><p>${esc(t(climb))}</p></div>` : ""}
+      ${sample && HM.story ? sceneQuestion(sample) : ""}
+      ${!sample && climb ? `<div class="dg step"><h3>${esc(u("hmClimb"))}</h3><p>${esc(t(climb))}</p></div>` : ""}
       <a class="linkbtn hm-all" href="#/stage/${id}" data-act="go">${esc(u("pathAll"))}</a>`, { kind: "joint", s: id, i });
   }
   /* ---------- the voiced guide (owner's request, 2 Dec 2026: the newcomer must be guided from the first second) ----------
@@ -2311,7 +2394,7 @@
     const c = cleanState(JSON.parse(JSON.stringify(st)));
     if (!c) return stateOf(id); // a copy the app would not load is never applied
     const s = Object.assign(fresh(), c);
-    if (id === P.active) { s.parent = S.parent; S = s; SYNC_QUIET = true; try { save(); } finally { SYNC_QUIET = false; } }
+    if (id === P.active) { s.parent = S.parent; S = s; storyHandoff(); SYNC_QUIET = true; try { save(); } finally { SYNC_QUIET = false; } }
     else { MEM[id] = s; try { localStorage.setItem(keyOf(id), JSON.stringify(s)); } catch (e) { storeFail(e); } }
     return s;
   }
@@ -2319,7 +2402,7 @@
     if (id === "p1" || !P.list.includes(id)) return;
     try { localStorage.removeItem(keyOf(id)); localStorage.removeItem(keyOf(id) + ":unreadable"); } catch (e) {} delete MEM[id];
     P.list = P.list.filter(x => x !== id); if (SYNC) delete SYNC.base[id];
-    if (P.active === id) { const lang = S.lang; P.active = "p1"; S = loadOf("p1"); S.lang = lang; }
+    if (P.active === id) { const lang = S.lang; P.active = "p1"; S = loadOf("p1"); S.lang = lang; storyHandoff(); }
     saveProfiles(); F.seen = F.seen.filter(m => m.to !== id && m.from !== id); saveFamily();
   }
   // the account's profiles: new ones join this device (up to four), deleted ones leave it (except on the first sync, where this
@@ -2515,6 +2598,12 @@
     if (inNow || err) { try { history.replaceState(null, "", location.pathname + location.search + "#/"); } catch (e) {} if (err) toast(u("accErr"), 5000); }
     accCheck(inNow); // also on a device never signed in: only /api/health, to know whether to offer the Google button
     window.addEventListener("online", () => { if (SYNC) syncSoon(500); else if (syncLoad()) accCheck(false); });
+    window.addEventListener("storage", e => {
+      if ((e.key === SKEY || e.key === null) && storyAccount() !== sessionAccount) {
+        retireStoryPage(); location.reload(); return;
+      }
+      if ((e.key === PKEY || e.key === keyOf(P.active) || e.key === null) && storySurface()) checkStoryDisk();
+    });
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && SYNC && Date.now() - (SYNC.at || 0) > 60000) syncSoon(500); });
   }
   // the account block in settings: shown once the server answers (never on a copy of the site without it)
@@ -2999,11 +3088,8 @@
      A finger's path: its stories for the profile's age band in content order, each followed by its question and by one of
      the stage's general tasks (the i-th task after the i-th story; tasks left over close the path), grouped under the
      finger's degrees in equal shares. The defaults chosen here are listed in the project's decision notes. */
-  const pathBand = () => S.age || "9-14";
   function pathReadings(id) {
-    const rs = C.stages[id] ? C.stages[id].readings : [], b = pathBand();
-    const own = rs.filter(r => r.ages === b || r.ages === "all" || !r.ages);
-    return own.length ? own : rs;
+    return C.stages[id]?.readings || [];
   }
   function stations(id) {
     const st = C.stages[id]; if (!st) return [];
@@ -3016,7 +3102,21 @@
       if (tk) out.push({ kind: "task", r, tk, deg, done: S.tasks[tk.id] === "ok" });
     });
     st.tasks.slice(rs.length).forEach(tk => out.push({ kind: "task", tk, deg: nd - 1, done: S.tasks[tk.id] === "ok" }));
-    return out;
+    // Reuse the reviewed openings, moving a whole group only inside the first degree.
+    const band = storyBand(S);
+    const pick = ({
+      "9-14": { zombie: "zombie-r3", pig: "pig-r4", monkey: "monkey-r3", human: "human-r3", sabiq: "sabiq-r3" },
+      "15+": { pig: "pig-r5", human: "human-r5", sabiq: "sabiq-r5" }
+    })[band]?.[id];
+    if (!pick) return out;
+    const group = out.filter(x => x.r?.id === pick);
+    if (!group.length || group.some(x => x.deg !== 0 || x.r.ages !== band || x.r.summit || x.r.companions)) return out;
+    const rest = out.filter(x => x.r?.id !== pick);
+    if (rest.some(x => x.done || (x.tk && S.tasks[x.tk.id]) || x.qs?.some(q => S.answered[q.id] !== undefined))) return out;
+    return group.concat(rest);
+  }
+  function storyOrder(id) {
+    return stations(id).filter(x => x.kind === "read").map(x => x.r);
   }
   // the home task that follows a story in the loop: its stop on the path, or, for a story outside the profile's age band,
   // the same rule applied to the story's own band (the i-th task after the i-th story)
@@ -3437,10 +3537,18 @@
     const href = r => `#/read/${id}/${encodeURIComponent(r.id)}`;
     const mins = r => r.minutes ? `<span class="rc-min">${IC.clock}<bdi>${r.minutes}</bdi> ${esc(u("minutes"))}</span>` : "";
     const doneB = on => on ? `<span class="rc-done" aria-label="${esc(u("read"))}">✓</span>` : "";
-    const card = r => `<a class="rcard" href="${href(r)}"><span class="rc-art" aria-hidden="true">${symImg(id, "rc-sym")}</span>
-        <b class="rc-t">${esc(t(r.title))}</b><span class="rc-m">${r.world ? `<span class="rtag w">${esc(u(r.world === "wisdom" ? "tagWisdom" : "tagWorld"))}</span>` : ""}${mins(r)}${ADU() ? "" : `<span>${agesHtml(r.ages)}</span>`}</span>${doneB(S.read[r.id])}</a>`;
+    const card = r => `<a class="rcard" lang="${L()}" dir="${L() === "ar" ? "rtl" : "ltr"}" href="${href(r)}"><span class="rc-art" aria-hidden="true">${STORY_ART.has(r.id) ? `<img class="scene-thumb" src="${esc(storyArt(id,r))}" alt="" loading="lazy" decoding="async">` : symImg(id, "rc-sym")}</span>
+        <b class="rc-t">${esc(t(r.title))}</b>${shelfNote(r)}<span class="rc-m">${r.world ? `<span class="rtag w">${esc(u(r.world === "wisdom" ? "tagWisdom" : "tagWorld"))}</span>` : ""}${mins(r)}${ADU() ? "" : `<span>${agesHtml(storyLabel(r.ages))}</span>`}</span>${doneB(S.read[r.id])}</a>`;
+    const groupCard = (r, i, list) => {
+      const shared = r.ages === "all";
+      if (i && (list[i - 1].ages === "all") === shared) return card(r);
+      const label = shared ? (L() === "ar" ? "قراءات مشتركة بين الصغار والمراهقين" : "Shared by children and teens")
+        : ADU() ? (L() === "ar" ? "قراءات البالغين" : "Adult reads")
+        : (L() === "ar" ? "قراءات الفئة" : "Reads for ages") + " " + agesHtml(storyLabel(r.ages));
+      return `<h4 class="reading-band" data-shelf="${shared ? 'shared' : 'own'}">${label}</h4>${card(r)}`;
+    };
     const roleCard = (r, k) => `<a class="rolecard" href="${href(r)}"><span class="rtag ${k}">${esc(u(k === "s" ? "tagSummit" : "tagComp"))}</span>
-        <b>${esc(t(r.title))}</b><span class="rc-m">${mins(r)}${ADU() ? "" : `<span>${agesHtml(r.ages)}</span>`}</span><span class="rc-go" aria-hidden="true">${IC.chev}</span>${doneB(S.read[r.id])}</a>`;
+        <b>${esc(t(r.title))}</b><span class="rc-m">${mins(r)}${ADU() ? "" : `<span>${agesHtml(storyLabel(r.ages))}</span>`}</span><span class="rc-go" aria-hidden="true">${IC.chev}</span>${doneB(S.read[r.id])}</a>`;
     const kind = (k, ic, title, sub) => `<div class="kind ${k}"><span class="kic" aria-hidden="true">${ic}</span><div><h3 class="h">${esc(u(title))}</h3><p>${esc(u(sub))}</p></div></div>`;
     const summ = st.readings.filter(r => r.summit === true), comp = st.readings.filter(r => r.companions === true && r.summit !== true);
     const norm = st.readings.filter(r => r.summit !== true && r.companions !== true);
@@ -3449,7 +3557,7 @@
     const bks = shelfFor(id), chs = choicesFor(id);
     h += `<section class="sec" id="sec-read"><h2 class="h">${esc(u("secRead"))}</h2><p class="sub">${esc(u("readKinds"))}</p>
       ${bks.length ? `${kind("k-book", IC.book, "kBooks", "kBooksD")}<div class="shelf row">${bks.map(b => bookCover(b)).join("")}</div><a class="linkbtn more" href="#/library">${esc(fmt(U.allBooks, { n: BOOKS().length }))} ${BK() === "→" ? "←" : "→"}</a>` : ""}
-      ${norm.length ? `${kind("k-short", IC.story, "kShort", "kShortD")}<div class="rgrid" style="--c:${G[id].color}">${byAge(norm).map(card).join("")}</div>` : ""}
+      ${norm.length ? `${kind("k-short", IC.story, "kShort", "kShortD")}<div class="rgrid" style="--c:${G[id].color}">${byAge(norm).map(groupCard).join("")}</div>` : ""}
       ${chs.length ? `<div id="sec-choices">${kind("k-choice", IC.fork, "kChoice", "kChoiceD")}<div class="chgrid">${chs.map(chRow).join("")}</div></div>` : ""}</section>`;
     const qby = st.readings.map(r => ({ r, qs: st.quiz.filter(q => q.readingId === r.id) })).filter(x => x.qs.length);
     h += `
@@ -3500,7 +3608,7 @@
     return `<div class="task"><span class="bullet" style="background:${G[id].color};margin-top:0"></span><span class="grow">${esc(t(tk))}${label}</span>${right}</div>`;
   }
   function nextReading(id, after) {
-    const rs = (C.stages[id] ? C.stages[id].readings : []).filter(r => r.summit !== true && r.companions !== true);
+    const rs = storyOrder(id).filter(r => r.summit !== true && r.companions !== true);
     const from = after ? rs.findIndex(r => String(r.id) === String(after)) + 1 : 0;
     return rs.slice(from).find(r => !S.read[r.id]) || rs.find(r => !S.read[r.id]) || null;
   }
@@ -3587,7 +3695,7 @@
   // without it she gets no button, since the timings are for the other wording's words
   const femDiff = id => Object.values(C.stages).some(st => (st.readings || []).some(r => r.id === id && r.body && Array.isArray(r.body.ar_f) && Array.isArray(r.body.ar) && r.body.ar_f.some((p, i) => p !== r.body.ar[i])));
   const audioKey = id => L() + "/" + id + (L() === "ar" && GEN() === "f" && femDiff(id) ? ".f" : "");
-  const audioOf = id => !!id && STORY_AUDIO.has(audioKey(id));
+  const audioOf = id => !!id && !(supersededAudio.has(id) && (sceneBand(builtStories) || sceneBand(storyBand(S)))) && STORY_AUDIO.has(audioKey(id));
   const audioSrc = (id, n) => { const k = audioKey(id), i = k.indexOf("/"); return "assets/audio/" + k.slice(0, i) + "/" + encodeURIComponent(k.slice(i + 1)) + "/" + n; };
   let NAR = null; // the recording now playing
   const setPlaying = on => { speaking = on; try { window.TZ_AUDIO_PLAYING = on; } catch (e) {} // fx.js lowers the background sound by it
@@ -3693,14 +3801,43 @@
   const readStat = rs => `<p class="readstat ${rs.done ? "ok" : ""}" id="readStat">${esc(u(rs.done ? "readOk" : "readWait"))}</p>`;
   function readKey() { const r = route(); if (r.name === "today" && ADU() && WIRD_RID) return "r:" + WIRD_RID; return r.name === "read" ? "r:" + r.rid : r.name === "chapter" ? (() => { const b = bookOf(r.id); return b ? "c:" + chKey(b, Math.max(1, Math.min(+r.n || 1, b.chapters.length))) : null; })() : null; }
   function creditRead() {
-    RS.done = true; const k = RS.key.slice(0, 1), id = RS.key.slice(2); S.readSecs = S.readSecs || {};
-    if (k === "r") { if (!S.read[id]) { S.read[id] = Date.now(); S.readSecs[id] = RS.secs; ev({ k: "read" }); } }
-    else { S.bookRead = S.bookRead || {}; if (!S.bookRead[id]) { S.bookRead[id] = Date.now(); S.readSecs["c:" + id] = RS.secs; ev({ k: "read" }); } }
-    save(); const el = document.getElementById("readStat"); if (el) { el.textContent = u("readOk"); el.classList.add("ok"); }
+    if (!RS || RS.done || readKey() !== RS.key) return;
+    if (RS.key.startsWith("c:") && (!checkStoryDisk() || activeStories !== storyOwner() || view.dataset.storyOwner !== storyVisit)) return;
+    if (RS.key.startsWith("r:") && (!checkStoryDisk() || activeStories !== storyOwner() ||
+        view.dataset.storyOwner !== storyVisit || !ORDER.some(id => findReading(id, RS.key.slice(2))))) return;
+    if (RS.key.startsWith("r:")) {
+      const current = findReading(route().id, RS.key.slice(2));
+      if (current?.sceneId && !currentScene(current)) return;
+    }
+    const key = RS.key, id = key.slice(2), field = key.startsWith("r:") ? "read" : "bookRead";
+    const pid = P.active, slot = keyOf(pid), at = Date.now();
+    const el = document.getElementById("readStat");
+    if (!S[field]?.[id]) {
+      const next = { ...S, [field]: { ...S[field], [id]: at },
+        readSecs: { ...S.readSecs, [field === "read" ? id : key]: RS.secs },
+        ev: [...(S.ev || []), { t: at, k: "read" }].slice(-500) };
+      try {
+        const raw = JSON.stringify(next);
+        localStorage.setItem(slot, raw);
+        if (localStorage.getItem(slot) !== raw || P.active !== pid || !checkStoryDisk()) throw Error("progress changed");
+        Object.assign(S, next); MEM[pid] = JSON.parse(raw);
+      } catch (e) {
+        if (el && el.isConnected) {
+          el.setAttribute("role", "status");
+          el.textContent = L() === "ar" ? "لم يتأكد حفظ القراءة. سنحاول مجددًا." : "Reading progress unconfirmed. Retrying shortly.";
+        }
+        RS && (RS.retryAt = Date.now() + 5000);
+        return;
+      }
+      askPersist(); syncSoon();
+    }
+    RS.done = true;
+    if (el) { el.textContent = u("readOk"); el.classList.add("ok"); }
     const nx = document.getElementById("nextCh"); if (nx) { nx.removeAttribute("aria-disabled"); nx.removeAttribute("tabindex"); } FX("read"); toast(u("readSaved"));
   }
   setInterval(() => {
-    if (!RS || RS.done || document.visibilityState !== "visible" || readKey() !== RS.key) return;
+    if (storyFrozen || storyLeaving || !RS || RS.done || document.visibilityState !== "visible" || readKey() !== RS.key) return;
+    if (RS.retryAt && RS.retryAt > Date.now()) return;
     RS.secs++;
     if (!RS.end) { const e = view.querySelector(".read-end"); if (e && e.getBoundingClientRect().top < window.innerHeight) RS.end = true; }
     if (RS.end && RS.secs >= minRead(RS.words)) creditRead();
@@ -3840,25 +3977,27 @@
     if (p && p.t === el.dataset.t) { if (i) p.i = i; else delete p.i; save(); } else if (i && ID_RE.test(el.dataset.t || "")) { S.plan = { d: today(), t: el.dataset.t, w: "school", i }; save(); render(true); } });
   function vReader(id, rid) {
     const r = findReading(id, rid); if (!r) return vMissing();
+    const sample = currentScene(r); if (r.sceneId && !sample) { RS = null; return vMissing(); }
     const body = (r.body && t(r.body)) || [];
     const rs = readSess("r:" + r.id, body); if (S.read[r.id]) rs.done = true;
-    const q = r.quote, hasQ = C.stages[id].quiz.some(x => x.readingId === r.id);
+    const q = r.quote, hasQ = C.stages[id].quiz.some(x => x.readingId === r.id && (!sample || !finishedQ(x)));
     const young = r.ages === "4-8" || r.picture === true;
     if (young && aloudAuto !== r.id) { aloudAuto = r.id; aloudOn = true; aloudIx = 0; }
     if (young && aloudOn && body.length) return vStoryBook(id, r, body, rs, hasQ);
     return `<div class="wrap article${r.summit === true ? " summit-read" : ""}" style="--fs:${S.fs}px">
       <div class="reader-bar"><a class="back" href="#/stage/${id}">${BK()} ${esc(nm(id))}</a>
         <div class="fsz" role="group" aria-label="${esc(u("textSize"))}">${ttsBtn(r.id, 1, body.length)}<button data-act="fs" data-d="-2" aria-label="${esc(u("fsDown"))}">A−</button><button data-act="fs" data-d="2" aria-label="${esc(u("fsUp"))}">A+</button></div></div>
-      ${(() => { const src = storyArt(id, r); return src ? `<figure class="rd-art" aria-hidden="true"><img src="${src}" alt="" decoding="async"></figure>` : ""; })()}
+      ${(() => { const src = sample ? null : storyArt(id, r); return src ? `<figure class="rd-art" aria-hidden="true"><img src="${src}" alt="" decoding="async"></figure>` : ""; })()}
       <h1 class="h">${esc(t(r.title))}</h1>${r.origin ? `<p class="origin">${esc(t(r.origin))}</p>` : ""}
-      <div class="meta"><span>${r.minutes ? r.minutes + " " + esc(u("minutes")) : ""}</span>${ADU() ? "" : `<span>${esc(u("ages"))}: ${agesHtml(r.ages)}</span>`}${young ? `<button class="small-btn" data-act="aloud">${esc(u("aloud"))}</button>` : ""}</div>
-      <div class="body">${bodyHtml(r.id, body)}</div>
+      <div class="meta"><span>${r.minutes ? r.minutes + " " + esc(u("minutes")) : ""}</span>${ADU() ? "" : `<span>${esc(u("ages"))}: ${agesHtml(storyLabel(sample ? r.sceneBand : r.ages))}</span>`}${young ? `<button class="small-btn" data-act="aloud">${esc(u("aloud"))}</button>` : ""}</div>
+      <div class="body">${bodyHtml(sample ? "sample-" + r.id : r.id, body)}</div>
       ${q ? `<figure class="quote" style="margin-inline:0">${q.ar ? `<p class="qar" lang="ar">${esc(q.ar)}</p>` : ""}${L() === "en" && q.en ? `<p class="qen" lang="en">${esc(q.en)}</p>` : ""}
         <figcaption class="ref">${q.ref ? `<bdi>${esc(refFmt(q.ref))}</bdi>` : ""}<a class="src-mini" href="#/sources">${esc(u("srcLink"))}</a></figcaption></figure>` : ""}
       ${r.source ? `<p class="source">${esc(t(r.source))}</p>` : ""}
       <div class="read-end"></div>${readStat(rs)}
-      ${hasQ ? `<a class="btn block" style="margin-top:12px" href="#/quiz/${id}/${encodeURIComponent(r.id)}">${esc(u(ADU() ? "toQuiz" : "toAsk"))}</a>` : ""}
-      ${(() => { const rs = C.stages[id].readings, k = rs.indexOf(r), n = rs[k + 1]; return n ? `<a class="card next" href="#/read/${id}/${encodeURIComponent(n.id)}"><span class="tx"><span class="m">${esc(u("nextReading"))}</span><b>${esc(t(n.title))}</b></span><span class="arrow">→</span></a>` : ""; })()}
+      ${sample ? sceneQuestion(sample) : ""}
+      ${hasQ ? `<a class="btn block" style="margin-top:12px" href="#/quiz/${id}/${encodeURIComponent(r.id)}">${esc(sample ? (L() === "ar" ? "متابعة أسئلة المرحلة مع نصّها" : "Continue stage questions with their passage") : u(ADU() ? "toQuiz" : "toAsk"))}</a>` : ""}
+      ${(() => { const rs = storyOrder(id), k = rs.indexOf(r), n = rs[k + 1]; return n ? `<a class="card next" href="#/read/${id}/${encodeURIComponent(n.id)}"><span class="tx"><span class="m">${esc(u("nextReading"))}</span><b>${esc(t(n.title))}</b></span><span class="arrow">→</span></a>` : ""; })()}
     </div>`;
   }
   /* ---------- the storybook (direction 2): a picture-book story as a book ----------
@@ -3868,9 +4007,24 @@
   const PAN = [["30%", "40%"], ["70%", "55%"], ["50%", "30%"], ["40%", "70%"], ["60%", "45%"]];
   let bkDir = 0;
   const wordsHtml = s => String(s).split(/(\s+)/).map(w => /^\s*$/.test(w) ? w : `<span class="w">${esc(w)}</span>`).join("");
+  const finishedQ = q => S.answered[q.id] !== undefined;
   function quizState(id, rid) {
-    const key = id + "/" + (rid || "");
-    if (!QZ || QZ.key !== key) QZ = { key, list: teenQuiz(id, C.stages[id].quiz.filter(q => !rid || q.readingId === rid), rid).map(shuffleQ), i: 0, picked: null, right: 0, moves: null, again: false };
+    const key = activeStories + "/" + id + "/" + (rid || "");
+    if (!QZ || QZ.key !== key) {
+      const list = teenQuiz(id, C.stages[id].quiz.filter(q =>
+        rid ? q.readingId === rid : !(findReading(id,q.readingId)?.sceneId && finishedQ(q))
+      ), rid).map(shuffleQ);
+      QZ = { key, list, i: 0, picked: null, right: 0, moves: null, again: false };
+      // Resume a partial story from this profile's existing answers. Completed quizzes may be replayed.
+      if (rid) {
+        const seen = list.filter(q => S.answered[q.id] !== undefined);
+        if (seen.length && seen.length < list.length) {
+          QZ.list = seen.concat(list.filter(q => S.answered[q.id] === undefined));
+          QZ.i = seen.length;
+          QZ.right = seen.filter(q => S.answered[q.id] === true).length;
+        }
+      }
+    }
     return QZ;
   }
   function bookEnd(id, r) {
@@ -3974,12 +4128,36 @@
   const chOpen = (b, n) => n <= 1 || chRead(b, n) || chRead(b, n - 1);
   function bookProgress(b) { const done = b.chapters.filter((c, i) => S.bookRead && S.bookRead[chKey(b, i + 1)]).length; return { done, all: b.chapters.length }; }
   function bookArt(b, cls) { const src = ART.book[b.id] || (b.picture ? ART.sym[b.stage] : ART.book["book-" + b.stage]) || ART.sym[b.stage]; return src ? `<img class="${cls}" src="${src}" alt="" loading="lazy" decoding="async">` : ""; }
+  // Labels describe the existing catalogue. They never grant access or change its order.
+  const sharedBookIds = new Set(["book-human", "book-human-2", "book-human-adult", "book-human-kids", "book-monkey", "book-monkey-2", "book-monkey-adult", "book-monkey-kids", "book-pig", "book-pig-2", "book-pig-adult", "book-pig-kids", "book-sabiq", "book-sabiq-2", "book-sabiq-adult", "book-sabiq-kids", "book-zombie", "book-zombie-2", "book-zombie-adult", "book-zombie-kids"]);
+  const shelfHints = {
+    "pig-r4": ["علبة حلوى", "A box of sweets"],
+    "monkey-r3": ["كلمة سيئة في الملعب", "Something nasty in the playground"],
+    "human-r3": ["لقب يضحك له الصف", "A nickname the class laughs at"],
+    "zombie-r5": ["مئتا رسالة لم تُقرأ", "Two hundred unread messages"],
+    "pig-r5": ["العرض ينتهي بعد ساعتين", "The offer ends in two hours"],
+    "sabiq-r5": ["ثم يأتي اليوم الرابع", "Then comes day four"],
+    "az-r1": ["متى قرأت آخر كتاب يا أبي؟", "When did you last read a book, Dad?"],
+    "as-r1": ["السطر الأخير في التقرير", "The last line of the report"],
+    "book-monkey-adult": ["تبدأ حصة الرياضيات", "Maths begins"],
+    "book-pig-adult": ["حذاء رياضي بإصدار محدود", "A limited-edition trainer"]
+  };
+  function shelfNote(item, book = false) {
+    const ar = L() === "ar";
+    if (!book && !storyAllowed(item, item.ages, storyBand(S))) return "";
+    const tag = book ? (sharedBookIds.has(item.id) ? (ar ? "كتاب مشترك" : "Shared book") : "")
+      : item.ages === "all" ? (ar ? "قراءة مشتركة" : "Shared read")
+      : item.ages === storyBand(S) ? (ar ? "قراءة لفئتك" : "For your age group") : "";
+    if (!tag) return "";
+    const hint = shelfHints[item.id]?.[ar ? 0 : 1];
+    return `<span class="shelf-note" lang="${L()}" dir="${ar ? "rtl" : "ltr"}"><span class="shelf-kind">${tag}</span>${hint ? `<span class="shelf-hint">${esc(hint)}</span>` : ""}</span>`;
+  }
   function bookCover(b, big) {
     const st = C.stages[b.stage], col = st ? G[b.stage].color : "#e6af3f", pr = bookProgress(b);
     return `<a class="book ${big ? "big" : ""}" href="#/book/${encodeURIComponent(b.id)}" style="--c:${col}">
       <span class="spine" aria-hidden="true"></span>
       <span class="cover"><span class="b-top">${st ? esc(fing(b.stage)) + " · " + esc(nm(b.stage)) : ""}</span>
-        <b class="b-title">${esc(t(b.title))}</b>
+        <b class="b-title" lang="${L()}" dir="${L() === "ar" ? "rtl" : "ltr"}">${esc(t(b.title))}</b>${shelfNote(b, true)}
         ${bookArt(b, "b-art") || `<span class="b-orn" aria-hidden="true"><i></i><i></i><i></i></span>`}
         <span class="b-meta">${esc(fmt(b.picture ? U.bookPg : U.bookCh, { c: pr.all }))}${b.ages && !ADU() ? ` · ${agesHtml(b.ages)}` : ""}</span>
         <span class="b-prog" aria-label="${esc(fmt(u(b.picture ? "bookProgP" : "bookProg"), { a: pr.done, b: pr.all }))}">${b.chapters.map((c, i) => `<i class="${S.bookRead && S.bookRead[chKey(b, i + 1)] ? "on" : ""}"></i>`).join("")}</span></span></a>`;
@@ -4085,16 +4263,42 @@
       update();
     };
   }
+  // One editorial invitation per reading band. Select only from this reader's built shelf.
+  function libraryPick() {
+    const band = storyBand(S);
+    const pick = {
+      "4-8": ["zombie", "zombie-r1", "", "نادته أمّه للفطور. ما الذي جعل سامي يرفع رأسه أخيرًا؟", "Mum called Sami for breakfast. What finally made him look up?"],
+      "9-14": ["monkey", "monkey-r14", "book-monkey-2", "ماذا فات هند حين ألقت نظرة واحدة على هاتفها في الحصّة؟", "What did Hind miss when she glanced at her phone in class?"],
+      "15+": ["zombie", "zombie-r9", "book-zombie-2", "ظلّ زياد يتابع مجموعة الصف حتى الواحدة. أيّ رسالة فاتته؟", "Ziyad followed the class chat until one in the morning. Which message did he miss?"],
+      "18+": ["monkey", "am-r1", "book-monkey-adult", "يتنقّل أيمن بين عشرين تبويبًا. ما الذي أنجزه في آخر اليوم؟", "Ayman switches between twenty tabs. What has he finished by the end of the day?"]
+    }[band];
+    if (!pick || builtStories !== band || ED !== edOf(S)) return "";
+    const [stage, rid, art, ar, en] = pick, r = findReading(stage, rid);
+    if (!r || r.ages !== band || !storyAllowed(r, r.ages, band)) return "";
+    const src = art ? ART.book[art] : storyArt(stage, r);
+    const rtl = L() === "ar", read = !!S.read[r.id];
+    const label = rtl ? "قراءة قصيرة لفئتك" : "Short read for your age group";
+    const link = read ? (rtl ? "إعادة القراءة" : "Read again") : (rtl ? "فتح القصة" : "Open story");
+    return `<a class="shelf-pick" data-band="${band}" href="#/read/${stage}/${encodeURIComponent(r.id)}">
+      <span class="pick-line" lang="${L()}" dir="${rtl ? "rtl" : "ltr"}">${label} · <bdi dir="ltr">${esc(storyLabel(band))}</bdi></span>
+      <b class="pick-title">${esc(t(r.title))}</b>
+      <span class="pick-hook">${esc(rtl ? ar : en)}</span>
+      <span class="pick-link">${link} <span aria-hidden="true">${rtl ? "←" : "→"}</span></span>
+      <img src="${esc(src)}" alt="" decoding="async">
+    </a>`;
+  }
 
   function vLibrary() {
     if (!C.books.length && booksState !== "ready") return booksWait();
     return `<div class="wrap"><div class="st-back"><a class="back" href="#/" data-act="histback">${BK()} ${esc(u("back"))}</a></div><h1 class="h" style="font-size:30px;margin:6px 0 2px">${esc(u("libT"))}</h1><div class="lib-tools">
         <label>${svgI('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>')}<input id="libQuery" type="search" autocomplete="off" maxlength="96" spellcheck="false" aria-label="${esc(u("libQuery"))}" placeholder="${esc(u("libQuery"))}"></label>
-        ${ADU() ? "" : `<select id="libAge" aria-label="${esc(u("ages"))}"><option value="">${esc(u("agesAll"))}</option>${BANDS.filter(a => a !== "all").map(a => `<option dir="ltr" value="${a}">${a}</option>`).join("")}</select>`}
+        ${ADU() ? "" : `<select id="libAge" aria-label="${esc(u("ages"))}"><option value="">${esc(u("agesAll"))}</option>${BANDS.filter(a => a !== "all").map(a => `<option dir="ltr" value="${a}">${storyLabel(a)}</option>`).join("")}</select>`}
         <button id="libStories" type="button" aria-pressed="false">${esc(u("libStories"))}</button></div>
       <p id="libCount" role="status"></p><div id="libMatches"></div>
-      <div id="libShelves">${resumeBook()}<p class="sub">${esc(u("libSub"))}</p>
-      ${BOOKS().length ? bandOrder().map(band => { const bs = sortBooks(BOOKS().filter(b => (b.ages || "all") === band)); return bs.length ? `<section class="sec shelf-band"><h2 class="h">${ADU() ? esc(u("edAdult")) : band === "all" ? esc(u("agesAll")) : `${esc(u("ages"))} ${agesHtml(band)}`}${!ADU() && S.age && S.age === band ? ` <span class="ph mine">${esc(u("yourAge"))}</span>` : ""}</h2><div class="shelf">${bs.map(b => bookCover(b)).join("")}</div></section>` : ""; }).join("") : `<p class="sub">${esc(u("libEmpty"))}</p>`}</div></div>`;
+      <div id="libShelves">${resumeBook()}${libraryPick()}
+      <h2 class="h books-heading">${L() === "ar" ? "كتب بفصول" : "Chapter books"}</h2>
+      <p class="sub">${L() === "ar" ? "قد يظهر الكتاب نفسه في أكثر من فئة عمرية. العلامات على الغلاف تُظهر الفصول التي قرأتها أنت." : "A shared book appears in more than one age group. The marks on its cover show your own progress."}</p>
+      ${BOOKS().length ? bandOrder().map(band => { const bs = sortBooks(BOOKS().filter(b => (b.ages || "all") === band)); return bs.length ? `<section class="sec shelf-band"><h2 class="h">${ADU() ? esc(u("edAdult")) : band === "all" ? esc(u("agesAll")) : `${L() === "ar" ? "وسم الكتب" : "Book age label"} · ${agesHtml(band)}`}</h2><div class="shelf">${bs.map(b => bookCover(b)).join("")}</div></section>` : ""; }).join("") : `<p class="sub">${esc(u("libEmpty"))}</p>`}</div></div>`;
   }
   const booksWait = () => `<div class="wrap"><p class="sub center" style="margin-top:40px">${esc(u("loading"))}</p></div>`;
   function vBook(bid) {
@@ -4159,16 +4363,26 @@
     return Object.assign({}, q, { options: order.map(i => q.options[i]), correct: order.indexOf(q.correct) });
   }
   let QZ = null; // {key, list, i, picked, right, moves}
-  // the stage quiz in the teen edition: questions on 15+ readings first, then 9-14, then the rest; those on 4-8 stories are left out
-  // (a reading's own quiz keeps all its questions). Default chosen 24 Nov 2026.
+  // Within the eligible questions, put teen-specific readings ahead of shared ones.
   function teenQuiz(id, list, rid) {
     if (rid || GRP(S) !== "teen") return list;
-    const rank = q => { const r = findReading(id, q.readingId), a = r && r.ages; return a === "15+" ? 0 : a === "9-14" ? 1 : a === "4-8" ? 9 : 2; };
-    const kept = list.map((q, i) => [rank(q), i, q]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
-    return kept.length ? kept : list;
+    const rank = q => findReading(id, q.readingId)?.ages === "15+" ? 0 : 1;
+    return list.slice().sort((a, b) => rank(a) - rank(b));
   }
   function vQuiz(id, rid) {
     const st = C.stages[id]; if (!st) return vMissing();
+    const item = rid && findReading(id,rid);
+    if (item?.sceneId) {
+      if (!currentScene(item)) return vMissing();
+      const live = QZ?.key === activeStories + "/" + id + "/" + rid;
+      if (!live && !st.quiz.some(q => q.readingId === rid && !finishedQ(q))) {
+        if (S.read[rid]) return vReader(id,rid);
+        return `<div class="wrap"><a class="back" href="#/stage/${id}">${BK()} ${esc(nm(id))}</a>
+          <p>${L() === "ar" ? "أجبت عن الأسئلة. بقيت قراءة القصة." : "Questions answered. The story is still unread."}</p>
+          <a class="btn block" href="#/read/${id}/${encodeURIComponent(rid)}">${esc(t(item.title))}</a></div>`;
+      }
+    }
+    if (rid && !findReading(id, rid)) return vMissing();
     quizState(id, rid);
     const list = QZ.list;
     if (!list.length) return `<div class="wrap"><a class="back" href="#/stage/${id}">${BK()} ${esc(nm(id))}</a><p>${esc(u("noQuiz"))}</p></div>`;
@@ -4178,7 +4392,7 @@
         <p class="lp-res"><b>${esc(u("result"))}</b> <bdi dir="ltr">${QZ.right} / ${list.length}</bdi></p>
         ${taskCard(id, lt)}
         ${S.tasks[lt.id] === "ok" ? `<a class="btn block" style="margin-top:16px" href="#/">${esc(u("toNext"))}</a>` : ""}
-        <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="qagain">${esc(u("again"))}</button></div></div>`;
+        <div class="row" style="margin-top:10px">${item?.sceneId ? `<a class="btn ghost" href="#/read/${id}/${encodeURIComponent(rid)}">${L() === "ar" ? "العودة إلى القصة" : "Back to story"}</a>` : `<button class="btn ghost" data-act="qagain">${esc(u("again"))}</button>`}</div></div>`;
       return `<div class="wrap"><a class="back" href="#/stage/${id}">${BK()} ${esc(nm(id))}</a>
         <h1 class="h" style="font-size:30px;margin:10px 0 4px">${esc(u("result"))}</h1>
         <p style="font-size:20px;margin:0" dir="ltr" class="${L() === "ar" ? "" : ""}">${QZ.right} / ${list.length}</p>
@@ -4188,13 +4402,21 @@
         <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="qagain">${esc(u("again"))}</button><a class="btn ghost" href="${HANDH()}">${esc(u("meTab"))}</a></div></div>`;
     }
     const q = list[QZ.i], ans = QZ.picked != null, ok = ans && QZ.picked === q.correct;
+    const reading = findReading(id,q.readingId);
+    let passage = "";
+    if (reading?.sceneId) {
+      const source = reading.stageText, lines = source?.body?.[L()];
+      if (!currentScene(reading) || !Array.isArray(lines) || !lines.length || !source?.title?.[L()]) return vMissing();
+      passage = '<details class="card stage-text"><summary>' + (L() === "ar" ? "اقرأ نصّ السؤال كاملًا" : "Read the full passage") +
+        '</summary><h2>' + esc(source.title[L()]) + '</h2>' + lines.map(line => '<p>' + esc(line) + '</p>').join("") + '</details>';
+    }
     const sitType = q.type === "situation";
     return `<div class="wrap"><a class="back" href="#/stage/${id}">${BK()} ${esc(nm(id))}</a>
       <h1 class="vh">${esc(u("quiz"))}: ${esc(nm(id))}</h1>
       <div class="qhead"><span class="qtype ${sitType ? "sit" : ""}">${esc(u(sitType ? "sit" : "comp"))}</span><span dir="ltr">${QZ.i + 1} / ${list.length}</span></div>
       <div class="progress"><i style="width:${(QZ.i + (ans ? 1 : 0)) / list.length * 100}%"></i></div>
-      ${(() => { const r = findReading(id, q.readingId); return r ? `<a class="qsrc" href="#/read/${id}/${encodeURIComponent(r.id)}">${IC.story}<span>${esc(u("qSrc"))}:</span> <b>${esc(t(r.title))}</b></a>` : ""; })()}
-      <p class="qtext">${esc(t(q.q))}</p>
+      ${passage || (() => { const r = findReading(id, q.readingId); return r ? `<a class="qsrc" href="#/read/${id}/${encodeURIComponent(r.id)}">${IC.story}<span>${esc(u("qSrc"))}:</span> <b>${esc(t(r.title))}</b></a>` : ""; })()}
+      <p class="qtext"${passage ? ' style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:none;height:auto;display:block;overflow:visible"' : ""}>${esc(t(q.q))}</p>
       <div class="opts">${q.options.map((op, i) => {
         let c = ""; if (ans) c = i === q.correct ? "right" : i === QZ.picked ? "wrong" : "dim";
         return `<button class="opt ${c}" data-act="pick" data-i="${i}" ${ans ? "disabled" : ""}><span class="l">${(L() === "ar" ? "أبجده" : "ABCDE")[i]}</span><span>${esc(t(op))}</span></button>`;
@@ -4378,7 +4600,7 @@
     if (wf && wirdRevQ(wf)) out.push({ id: "e:" + wf, k: "eve", done: wirdEveDone(), s: wf });
     return out;
   }
-  const kidStory = f => { const rs = pathReadings(f); return rs.find(r => isToday(S.read[r.id])) || rs.find(r => !S.read[r.id]) || null; };
+  const kidStory = f => { const rs = storyOrder(f); return rs.find(r => isToday(S.read[r.id])) || rs.find(r => !S.read[r.id]) || null; };
   function planTask() {
     const p = planToday(); if (!p) return null;
     for (const s of ORDER) { const tk = C.stages[s].tasks.find(x => x.id === p.t); if (tk) return { s, tk }; }
@@ -4763,6 +4985,9 @@
     // a malformed %-escape is a missing page, not a crash (security review و3, 24 Nov 2026)
     const p = (location.hash.replace(/^#\/?/, "") || "").split("/").map(x => { try { return decodeURIComponent(x); } catch (e) { return null; } });
     if (p.includes(null)) return { name: "missing" };
+    if ((p[0] === "read" && (p.length !== 3 || !p[2])) ||
+        (p[0] === "quiz" && (p.length > 3 || (p.length === 3 && !p[2]))) ||
+        (p[0] === "choice" && (p.length !== 2 || !p[1]))) return { name: "missing" };
     if (!p[0]) return { name: "home" };
     // only the five stage keys reach a stage view: names such as "constructor" or "__proto__" are not stages (و2)
     if (["stage", "read", "quiz", "sign", "card", "deg", "task"].includes(p[0]) && !isStage(p[1])) return { name: "missing" };
@@ -4841,8 +5066,10 @@
   let adultState = ADULT() ? "ready" : "idle", adultWait = [], adultTries = 0, adultTimer = 0;
   let BOOTED = false;
   function applyEdition(cb) {
+    storyHandoff();
     const want = S.edition === "adult" ? "adult" : "kids";
     if (want === "adult" && adultState !== "ready") {
+      syncStoryShelf();
       adultWait.push(cb || null);
       if (adultState === "idle" || adultState === "failed") {
         adultState = "loading"; clearTimeout(adultTimer);
@@ -4850,7 +5077,7 @@
         el.src = lazySrc("content/content-adult.js", "adult");
         const done = () => { adultState = "ready"; const w = adultWait; adultWait = []; if (S.edition === "adult" && ADULT() && ED !== "adult") { buildC("adult"); QZ = null; DQ = null; BQ = {}; edRemap(); } w.forEach(f => f && f()); };
         el.onload = done;
-        // failed: the page opens meanwhile (in the children's text) and the adult file is tried again, then the page redrawn
+        // Leave the adult story shelf empty while waiting to retry.
         el.onerror = () => {
           el.remove(); adultState = "failed"; const w = adultWait; adultWait = []; w.forEach(f => f && f());
           adultTimer = setTimeout(() => { if (adultState === "failed" && S.edition === "adult") { adultState = "idle"; applyEdition(() => render(true)); } }, retryIn(adultTries++));
@@ -4859,8 +5086,8 @@
       }
       return;
     }
-    const target = want === "adult" && ADULT() ? "adult" : "kids";
-    if (ED !== target) {
+    const target = want;
+    if (ED !== target || builtStories !== storyBand(S)) {
       buildC(target); QZ = null; DQ = null; BQ = {}; edRemap();
     }
     if (cb) cb();
@@ -4869,7 +5096,102 @@
   function edRemap() { if (BOOTED && ["home", "me"].includes(route().name)) { try { history.replaceState(history.state, "", location.pathname + location.search + HANDH()); } catch (e) {} } }
   let progPending = false;
   const toProg = () => { const e = document.getElementById("h1-prog"); if (e) e.scrollIntoView({ block: "start" }); };
+  const storyAccount = () => syncLoad()?.email || "";
+  const sessionAccount = storyAccount();
+  // The reader namespace is fixed at boot. Only an opaque tab token enters history.
+  let storyVisit = "", storyLeaving = false, storyFrozen = false;
+  const storyOwner = () => KEY + "/" + P.active + "/" + storyBand(S);
+  const storySurface = () => !!view.dataset.storyOwner || storyLink();
+  function resetStoryUI() {
+    RS = QZ = CHQ = DQ = null; BQ = {}; libraryDraft = null;
+    WIRD_RID = aloudAuto = null; aloudIx = 0; aloudOn = false;
+    for (const key of Object.keys(WQ)) delete WQ[key];
+    ttsStop();
+  }
+  function blankStory() {
+    if (!storySurface()) return;
+    view.replaceChildren();
+    delete view.dataset.storyOwner;
+    document.title = u("brand");
+  }
+  function retireStoryPage() {
+    storyLeaving = true;
+    blankStory();
+    resetStoryUI();
+  }
+  function checkStoryDisk() {
+    if (storyLeaving || storyFrozen) return false;
+    let changed = storyAccount() !== sessionAccount;
+    if (!changed) {
+      // Look only at the active profile and band. Never apply another profile's state here.
+      try {
+        const profiles = cleanProfiles(JSON.parse(localStorage.getItem(PKEY) || "null"));
+        const current = JSON.parse(localStorage.getItem(keyOf(P.active)) || "null");
+        changed = (profiles ? profiles.active !== P.active : P.active !== "p1") ||
+          (current && storyBand(current) !== storyBand(S));
+      } catch { /* existing in-memory mode when storage is unavailable */ }
+    }
+    if (!changed) return true;
+    retireStoryPage();
+    location.reload();
+    return false;
+  }
+  function visitToken(rotate) {
+    const key = keyOf(P.active) + ":story-tab:" + storyBand(S);
+    try { if (!rotate) { const v = sessionStorage.getItem(key); if (v) return v; } } catch {}
+    const token = Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");
+    try { sessionStorage.setItem(key, token); } catch {}
+    return token;
+  }
+  function storyHistory() {
+    if (!storyLink()) return true;
+    const state = history.state || {};
+    try {
+      if (state.tzStory && state.tzStory !== storyVisit) {
+        blankStory();
+        const next = { ...state }; delete next.tzStory;
+        history.replaceState(next, "", location.pathname + location.search + HANDH());
+      } else if (!state.tzStory) history.replaceState({ ...state, tzStory: storyVisit }, "");
+      return true;
+    } catch { blankStory(); return false; }
+  }
+  function storyHandoff() {
+    if (!activeStories || activeStories === storyOwner()) return;
+    const changedEdition = ED !== edOf(S);
+    blankStory();
+    syncStoryShelf();
+    DQ = null; BQ = {};
+    if (changedEdition) edRemap();
+    storyHistory();
+  }
+  window.addEventListener("pagehide", () => {
+    if (!storySurface()) return;
+    storyFrozen = true; blankStory(); ttsStop();
+  });
+  window.addEventListener("pageshow", e => {
+    if (!e.persisted || !storyFrozen) return;
+    storyFrozen = false;
+    if (checkStoryDisk()) render(true);
+  });
+  window.addEventListener("popstate", () => {
+    if (!storySurface() || !checkStoryDisk()) return;
+    if (storyLink() && history.state?.tzStory && history.state.tzStory !== storyVisit) {
+      resetStoryUI(); if (storyHistory()) render();
+    }
+  });
+  function syncStoryShelf() {
+    const band = storyBand(S), shelf = storyOwner();
+    if (builtStories !== band || (band === "18+" && ED !== "adult" && ADULT())) buildC(edOf(S), band);
+    if (activeStories === shelf) return;
+    if (activeStories) { blankStory(); resetStoryUI(); }
+    storyVisit = visitToken(!!activeStories);
+    activeStories = shelf;
+  }
   function render(keepScroll) {
+    if (storyLeaving || storyFrozen) return;
+    if (storyLink() && storyAccount() !== sessionAccount) { retireStoryPage(); location.reload(); return; }
+    syncStoryShelf();
+    if (!storyHistory()) return;
     const r = route();
     { // an unsaved evening answer on the adult home survives the re-render (direction 4)
       const w = document.getElementById("wirdTx"), b = w && view.querySelector('[data-act="wsave"]'); if (b) WDRAFT = w.value !== w.defaultValue || w.dataset.draft ? { id: wirdNoteId(b.dataset.s, b.dataset.d), v: w.value } : null; }
@@ -4925,6 +5247,8 @@
     }
     const y = window.scrollY;
     const fk = focusKey(view);
+    if (["read", "quiz", "choice", "stage", "deg", "today", "home", "me", "library", "book", "chapter", "record", "tasks"].includes(r.name)) view.dataset.storyOwner = storyVisit;
+    else delete view.dataset.storyOwner;
     view.innerHTML = h;
     if (libraryDraft && (libraryDraft.profile !== P.active || libraryDraft.lang !== L() || libraryDraft.edition !== ED ||
       !["library", "book", "chapter", "read"].includes(r.name))) libraryDraft = null;
@@ -4941,6 +5265,15 @@
   /* ---------- events ---------- */
   function act(el) {
     const a = el.dataset.act;
+    if (["pick", "qnext", "qagain", "bpick", "wq", "recall", "chpick", "chagain", "chend", "chrestart"].includes(a)) {
+      if (!view.contains(el) || view.dataset.storyOwner !== storyVisit ||
+          activeStories !== storyOwner() || !checkStoryDisk()) return;
+      const here = route();
+      if (["pick", "qnext", "qagain"].includes(a) &&
+          (!["read", "quiz"].includes(here.name) || !QZ || QZ.key !== activeStories + "/" + here.id + "/" + (here.rid || ""))) return;
+      if (a === "bpick" && here.name !== "chapter") return;
+      if (a.startsWith("ch") && (here.name !== "choice" || CHQ?.id !== here.id)) return;
+    }
     if (!sheet.contains(el) && el.matches && el.matches(":focus-visible, [role=button]:focus")) rememberFocus(el);
     switch (a) {
       case "finger": if (route().name === "evening" && EVE && EVE.i === 1) {
@@ -4990,7 +5323,7 @@
         if (g === was) { if (!fromSet) { grpMark(el); setTimeout(closeSheet, 450); } break; }
         if (grpBusy > Date.now()) break;
         S.edition = g === "adult" ? "adult" : "kids"; if (g === "teen") S.age = "15+"; else if (S.age === "15+") S.age = "";
-        save(); homeSel = null; homeDeg = -1;
+        storyHandoff(); save(); homeSel = null; homeDeg = -1;
         const go = () => applyEdition(() => { render(true); if (fromSet) settingsAgain(); else closeSheet(); toast(fmt(U.agSwitched, { e: u(GRPK[g]) })); });
         if (fromSet) go(); else { grpMark(el); grpBusy = Date.now() + 600; setTimeout(go, 450); }
         break;
@@ -4999,7 +5332,7 @@
       case "introed": {
         const g = GRPS.includes(el.dataset.g) ? el.dataset.g : (el.dataset.e === "adult" ? "adult" : "child");
         if (grpBusy > Date.now()) break;
-        S.edition = g === "adult" ? "adult" : "kids"; S.age = g === "teen" ? "15+" : (S.age === "15+" ? "" : S.age); save(); introIx = 0; FX("tick");
+        S.edition = g === "adult" ? "adult" : "kids"; S.age = g === "teen" ? "15+" : (S.age === "15+" ? "" : S.age); storyHandoff(); save(); introIx = 0; FX("tick");
         grpMark(el); grpBusy = Date.now() + 600;
         setTimeout(() => applyEdition(() => { render(true); whoSheet(); }), 450);
         break;
@@ -5073,7 +5406,10 @@
       }
       case "sheetmore": if (sheet.querySelector(".sheet-more")) setExpanded(!sheet.classList.contains("expanded")); break;
       case "dpick": {
-        if (!DQ || DQ.picked != null) return;
+        if (!DQ || DQ.picked != null || !sheet.contains(el) || DQ.owner !== activeStories ||
+            activeStories !== storyOwner() || !checkStoryDisk()) return;
+        const current = C.stages[el.dataset.s]?.degrees?.[+el.dataset.d]?.q;
+        if (!current || current.id !== DQ.id || !Number.isInteger(+el.dataset.i) || !DQ.sq.options[+el.dataset.i]) return;
         const id = el.dataset.s, di = +el.dataset.d, k = +el.dataset.i, q = DQ.sq, ok = k === q.correct;
         DQ.picked = k; let mv = null;
         if (S.answered[q.id] === undefined) { S.answered[q.id] = ok; (S.ansT = S.ansT || {})[q.id] = Date.now(); ev({ k: "q", s: id, ok }); mv = scoreQuiz(id, ok); mv.forEach(m => log(Object.assign({ why: u("quizWord") }, m))); save(); }
@@ -5204,8 +5540,11 @@
       case "seen": { FX("tick"); const d = today(); S.seen[d] = S.seen[d] || {}; S.seen[d][el.dataset.k] = !S.seen[d][el.dataset.k]; save(); render(true); break; }
       case "fs": S.fs = Math.max(15, Math.min(32, S.fs + +el.dataset.d)); save(); render(true); break;
       case "pick": {
-        if (!QZ || QZ.picked != null) return;
+        if (!QZ || !QZ.list[QZ.i] || QZ.picked != null) return;
         const q = QZ.list[QZ.i], i = +el.dataset.i, ok = i === q.correct;
+        const reading = findReading(route().id,q.readingId);
+        if (reading?.sceneId && (!currentScene(reading) || !reading.stageText?.body?.[L()]?.length)) return;
+        if (!Number.isInteger(i) || !q.options[i] || !C.stages[route().id]?.quiz.some(x => x.id === q.id)) return;
         QZ.picked = i; if (ok) QZ.right++; FX(ok ? "ok" : "no");
         const r = route();
         if (S.answered[q.id] === undefined) {
@@ -5214,7 +5553,7 @@
         } else { QZ.moves = null; QZ.again = true; }
         render(true); if (ok && QZ.moves) climb(QZ.moves); break;
       }
-      case "qnext": FX("tick"); QZ.i++; QZ.picked = null; QZ.moves = null; render(); window.scrollTo(0, 0); break;
+      case "qnext": if (QZ.picked == null) return; FX("tick"); QZ.i++; QZ.picked = null; QZ.moves = null; render(); window.scrollTo(0, 0); break;
       case "qagain": QZ = null; render(); break;
       case "mytog": { const d = today(); S.myDone = S.myDone || {}; const o = S.myDone[d] = S.myDone[d] || {}; o[el.dataset.i] = !o[el.dataset.i];
         const ks = Object.keys(S.myDone).sort(); ks.slice(0, Math.max(0, ks.length - 90)).forEach(k => delete S.myDone[k]); save(); render(true); break; }
