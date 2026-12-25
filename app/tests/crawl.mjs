@@ -50,8 +50,9 @@ await Promise.all([["adult", "ar"], ["adult", "en"], ["4-8", "ar"], ["4-8", "en"
     const h = queue.shift(); if (seen.has(h)) continue; seen.add(h); errs = [];
     await p.evaluate(h => { document.getElementById("view").dataset.crawl = "1"; document.getElementById("view").firstElementChild?.setAttribute("data-old", "1"); location.hash = h; }, h);
     await p.waitForTimeout(120);
-    const r = await p.evaluate(() => ({ links: [...document.querySelectorAll('#view a[href^="#/"]')].map(a => a.getAttribute("href")), missing: document.body.dataset.route === "missing", old: !!document.querySelector("#view > [data-old]") }));
+    const r = await p.evaluate(() => ({ links: [...document.querySelectorAll('#view a[href^="#/"]')].map(a => a.getAttribute("href")), missing: document.body.dataset.route === "missing", old: !!document.querySelector("#view > [data-old]"), wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
     if (errs.length || r.missing || (r.old && h !== "#/")) fail.push(`${h}: ${errs[0] || (r.missing ? "missing page" : "not drawn")}`);
+    if (r.wide > 1) fail.push(`${h}: ${r.wide}px wider than the screen`);
     r.links.forEach(x => { if (!seen.has(x)) queue.push(x); });
   }
   if (queue.length) fail.push("time limit, not visited: " + queue.length);

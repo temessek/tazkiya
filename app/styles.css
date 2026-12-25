@@ -1960,4 +1960,4 @@ body.coach-open { overflow: hidden; }
 .sthadith p { margin: 8px 0 0; }
 .keepwhy { font-weight: 600; color: #7a4a12; }
 
-@media (max-width: 760px) { .family-trail { margin-inline: 14px; } }
+@media (max-width: 760px) { .family-trail { width: min(calc(100% - 28px), 520px); } }
