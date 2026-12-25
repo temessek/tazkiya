@@ -255,7 +255,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.zombie = {
         ],
         en: [
           "Karim works as an accountant at a large company. He gets home at seven, has dinner with his family, then lies down to rest a little. He opens his phone on a news item, then a clip, then another clip.",
-          "When he looks up it is one in the morning. He cannot remember what he watched, and he does not feel rested. He sleeps late, misses the Fajr prayer, and begins his day tired and blaming himself.",
+          "When he looks up it is one in the morning. He cannot remember what he watched, and he does not feel rested. He goes to bed late, misses the Fajr prayer, and begins his day tired and blaming himself.",
           "One night his daughter asked him: when did you last read a book, Dad? He had no answer. He understood that her question was about time more than about books: where had the hours gone that he kept saying he did not have?",
           "The Quran warns of exactly this state, meaning: do not be like those who forgot Allah, so He made them forget themselves (al-Hashr 59:19). Whoever forgets Allah forgets himself too: what he wants, what he needs, and who is waiting for him.",
           "Karim decided on something small: the charger stays in the living room, and he reads ten pages before sleep. In the first week he slipped three nights. By the second month he was praying Fajr on time most days. One night his daughter came in and found him turning the last page of a book, and she sat beside him to ask what it was about."
@@ -339,7 +339,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.zombie = {
         ],
         en: [
           "Reem has an elegant notebook where she writes down every lesson she attends and every lecture she hears: on patience, honouring parents, guarding the tongue, the night prayer. In three years the notebook filled up.",
-          "One day she wanted to advise a friend and opened the notebook to find something on patience. Then she stopped at a question: how many of these pages have I acted on?",
+          "One day she wanted to advise a friend and opened the notebook to find something on patience. Then she stopped at a question: how much of the advice on these pages have I put into practice?",
           "The Quran describes those who benefit from what they hear, meaning: those who listen to speech and follow the best of it; they are the ones Allah has guided (az-Zumar 39:18). In the verse, guidance belongs to those who hear and then follow.",
           "So Reem changed her method: each week she writes one piece of advice at the top of a new page, with seven lines beneath it, and on each line she writes what she did with it that day. The notebook fills slowly now, a page a week, and under each piece of advice are seven days of acting on it."
         ]
@@ -462,7 +462,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.zombie = {
   quiz: [
     {
       id: "az-q1", readingId: "az-r1", type: "comprehension", correct: 0,
-      q: { ar: "ما الذي جعل كريمًا يتوقف ويراجع لياليه؟", en: "What made Karim stop and look at his nights?" },
+      q: { ar: "ما الذي جعل كريمًا يتوقف ويراجع لياليه؟", en: "What made Karim rethink how he spent his evenings?" },
       options: [
         { ar: "سؤال ابنته: متى قرأت آخر كتاب؟", en: "His daughter's question: when did you last read a book?" },
         { ar: "فوات صلاة الفجر عليه مرة بعد مرة", en: "Missing the Fajr prayer time after time" },
@@ -502,13 +502,13 @@ window.AKHLAQ_CONTENT_ADULT.stages.zombie = {
         { ar: "أنها لا تذكر شيئًا واحدًا أتقنته، مع انشغالها طوال اليوم", en: "That she could not recall one thing she did well, though she was busy all day" },
         { ar: "أن رسائل كثيرة بقيت في بريدها دون رد حتى المساء", en: "That many messages were still sitting unanswered in her inbox" }
       ],
-      why: { ar: "كانت مشغولة طوال اليوم، ولم تحضر لحظة منه. ومن هذه الملاحظة بدأت جملة النية والمهمة الواحدة.", en: "She was busy all day and present for not a moment of it. From that noticing came the sentence of intention and the single task." }
+      why: { ar: "كانت مشغولة طوال اليوم، ولم تحضر لحظة منه. ومن هذه الملاحظة بدأت جملة النية والمهمة الواحدة.", en: "She was busy all day and present for not a moment of it. That realisation led her to set an intention and focus on one task at a time." }
     },
     {
       id: "az-q5", readingId: "az-r3", type: "comprehension", correct: 0,
       q: { ar: "إلى أي سببين يردّ الغزالي شرود القلب في الصلاة؟", en: "To which two causes does al-Ghazali trace the heart's wandering in prayer?" },
       options: [
-        { ar: "شاغل من الخارج يأخذ السمع والبصر، وهمّ من الداخل يملأ القلب", en: "Something outside that takes the ears and eyes, and a worry inside that fills the heart" },
+        { ar: "شاغل من الخارج يأخذ السمع والبصر، وهمّ من الداخل يملأ القلب", en: "An outside distraction that catches the eye or ear, and a worry inside that fills the heart" },
         { ar: "طول القراءة في الصلاة، وقلة النوم في الليلة السابقة", en: "Long recitation in the prayer, and too little sleep the night before" },
         { ar: "ضعف حفظ السور، وسرعة الإمام في الركوع والسجود", en: "Weak memorisation of surahs, and an imam who rushes the bowing and prostration" }
       ],
@@ -557,16 +557,16 @@ window.AKHLAQ_CONTENT_ADULT.stages.zombie = {
       },
       options: [
         { ar: "أعد نفسي كل صباح ألا ألمسه أبدًا في ساعات العمل", en: "Promise myself each morning never to touch it during work hours" },
-        { ar: "ألاحظ لحظة الملل، وأضع مكانه فعلًا صغيرًا كشرب الماء مع ذكر", en: "Notice the moment of boredom and put a small act in the phone's place, like getting water with a remembrance" },
+        { ar: "ألاحظ لحظة الملل، وأضع مكانه فعلًا صغيرًا كشرب الماء مع ذكر", en: "Notice when I feel bored and do something small instead of reaching for my phone, like drinking water while remembering Allah" },
         { ar: "أعالج الملل نفسه، فأطلب من مديري عملًا أكثر تحديًا", en: "Treat the boredom itself by asking my manager for more challenging work" }
       ],
       why: { ar: "عادة واحدة، وما يسبقها، وبديل صغير في الوقت نفسه: هكذا تتغير العادات.", en: "One habit, what comes before it, and a small replacement at the same moment: that is how habits change." }
     },
     {
       id: "az-q10", readingId: "az-r6", type: "comprehension", correct: 0,
-      q: { ar: "لماذا صارت مريم تحكي لأمها وحدها؟", en: "Why did Maryam start telling only her mother?" },
+      q: { ar: "لماذا صارت مريم تحكي لأمها وحدها؟", en: "Why did Maryam start sharing her stories only with her mother?" },
       options: [
-        { ar: "لأن أباها كان يسمعها وعيناه في الهاتف، فلم يحفظ ما قالت", en: "Because her father listened with his eyes on his phone, and kept nothing of what she said" },
+        { ar: "لأن أباها كان يسمعها وعيناه في الهاتف، فلم يحفظ ما قالت", en: "Because her father had his eyes on his phone and forgot what she told him" },
         { ar: "لأن أباها كان يقاطعها ليصحّح طريقة كلامها", en: "Because her father kept interrupting to correct the way she spoke" },
         { ar: "لأن أمها طلبت منها ألا تشغل أباها وقت العشاء بعد يوم عمل طويل", en: "Because her mother asked her not to bother her father at dinner after his long working day" }
       ],
@@ -598,7 +598,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.zombie = {
       options: [
         { ar: "هل تقبل صديقتي النصيحة مني أصلًا؟", en: "Will my friend even accept advice from me?" },
         { ar: "في أي صفحة كتبتُ درس الصبر؟", en: "On which page did I write the lesson on patience?" },
-        { ar: "كم نصيحة من هذه الصفحات عملتُ بها؟", en: "How many of these pages have I acted on?" }
+        { ar: "كم نصيحة من هذه الصفحات عملتُ بها؟", en: "How much of the advice on these pages have I put into practice?" }
       ],
       why: { ar: "سؤال واحد صادق حوّل الدفتر من سجلّ لما سمعته إلى سجلّ لما فعلته.", en: "One honest question turned the notebook from a record of what she heard into a record of what she did." }
     },
@@ -875,7 +875,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
           "وبيّن النبي صلى الله عليه وآله وسلم المقدار: «مَا مَلأَ آدَمِيٌّ وِعَاءً شَرًّا مِنْ بَطْنٍ بِحَسْبِ ابْنِ آدَمَ أُكُلاَتٌ يُقِمْنَ صُلْبَهُ فَإِنْ كَانَ لاَ مَحَالَةَ فَثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ وَثُلُثٌ لِنَفَسِهِ» (جامع الترمذي 2380، وقال: حسن صحيح).",
           "والمقصود أن يبقى في الجسد متّسع: للنَّفَس، وللخفة، وللقيام إلى الصلاة دون ثقل. والحساب الدقيق للأثلاث أقل أهمية من هذا المتّسع.",
           "ومحاسبة البطن تبدأ بسؤال قبل اللقمة: أجائع أنا، أم متعب، أم ضَجِر؟ كثير مما يؤكل في آخر الليل جواب عن تعب النهار: يطلب الجسد النوم، فنعطيه طعامًا.",
-          "خطوات عملية: ابدأ بطبق صغير، وكُل ببطء، واشرب الماء قبل الطعام، وانتظر دقائق قبل أن تقوم إلى الطبق الثاني. فإن لم تعد إليه فقد عرفت أنك كنت شبعان."
+          "خطوات عملية: ابدأ بطبق صغير، وكُل ببطء، واشرب الماء قبل الطعام، وانتظر دقائق قبل أن تقوم إلى الطبق الثاني. ثم اسأل نفسك إن كنت لا تزال جائعًا."
         ],
         ar_f: [
           "في البوفيه المفتوح يشعر كثير منا أن عليه أن يستوفي ما دفع: طبق أول، ثم ثانٍ، ثم حلوى، ثم شيء أخير لأنه موجود. ويقوم عن المائدة ثقيلًا، وينام بعدها نومًا لا يريح.",
@@ -883,7 +883,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
           "وبيّن النبي صلى الله عليه وآله وسلم المقدار: «مَا مَلأَ آدَمِيٌّ وِعَاءً شَرًّا مِنْ بَطْنٍ بِحَسْبِ ابْنِ آدَمَ أُكُلاَتٌ يُقِمْنَ صُلْبَهُ فَإِنْ كَانَ لاَ مَحَالَةَ فَثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ وَثُلُثٌ لِنَفَسِهِ» (جامع الترمذي 2380، وقال: حسن صحيح).",
           "والمقصود أن يبقى في الجسد متّسع: للنَّفَس، وللخفة، وللقيام إلى الصلاة دون ثقل. والحساب الدقيق للأثلاث أقل أهمية من هذا المتّسع.",
           "ومحاسبة البطن تبدأ بسؤال قبل اللقمة: أجائعة أنا، أم متعبة، أم ضَجِرة؟ كثير مما يؤكل في آخر الليل جواب عن تعب النهار: يطلب الجسد النوم، فنعطيه طعامًا.",
-          "خطوات عملية: ابدئي بطبق صغير، وكُلي ببطء، واشربي الماء قبل الطعام، وانتظري دقائق قبل أن تقومي إلى الطبق الثاني. فإن لم تعودي إليه فقد عرفتِ أنكِ كنتِ شبعى."
+          "خطوات عملية: ابدئي بطبق صغير، وكُلي ببطء، واشربي الماء قبل الطعام، وانتظري دقائق قبل أن تقومي إلى الطبق الثاني. ثم اسألي نفسك إن كنتِ لا تزالين جائعة."
         ],
         en: [
           "At an open buffet many of us feel we must get our money's worth: a first plate, then a second, then dessert, then one last thing because it is there. We get up from the table heavy and sleep afterwards without rest.",
@@ -891,7 +891,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
           "The Prophet, peace and blessings be upon him and his family, set the measure, meaning: no human fills a vessel worse than his belly; a few morsels to keep his back straight are enough for the son of Adam, and if he must, then a third for his food, a third for his drink and a third for his breath (Jami' at-Tirmidhi 2380, graded hasan sahih by him).",
           "The point is to leave room in the body: room to breathe, to feel light, to stand for prayer without heaviness. Counting the thirds exactly matters less than keeping that room.",
           "Taking the stomach to account begins with a question before the first bite: am I hungry, or tired, or bored? Much of what is eaten late at night is an answer to the day's tiredness: the body asks for sleep, and we give it food.",
-          "Practical steps: start with a small plate, eat slowly, drink water before eating, and wait a few minutes before going back for a second plate. If you don't go back, you have learned that you were already full."
+          "Practical steps: start with a small plate, eat slowly, drink water before eating, and wait a few minutes before going back for a second plate. Then ask yourself whether you are still hungry."
         ]
       },
       quote: {
@@ -1027,7 +1027,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
     },
     {
       id: "ap-r7", summit: true, minutes: 3, ages: "18+",
-      title: { ar: "القمة: بيت لم يشبع من خبز البُرّ", en: "The summit: a house that never had its fill of wheat bread" },
+      title: { ar: "القمة: القناعة والسخاء في بيت النبوّة", en: "The summit: contentment and generosity in the Prophet’s home" },
       body: {
         ar: [
           "قالت السيدة عائشة رضي الله عنها: «مَا شَبِعَ آلُ مُحَمَّدٍ» صلى الله عليه وآله وسلم «مُنْذُ قَدِمَ الْمَدِينَةَ مِنْ طَعَامِ الْبُرِّ ثَلاَثَ لَيَالٍ تِبَاعًا، حَتَّى قُبِضَ» (البخاري 5416).",
@@ -1108,11 +1108,11 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
         en: "Every evening you find yourself browsing shopping apps to unwind. Which step is like what Dina did?"
       },
       options: [
-        { ar: "أحذف التطبيقات، وأجعل لكل شراء غير ضروري مهلة أيام", en: "Delete the apps and give every non-essential purchase a few days' wait" },
+        { ar: "أحذف تطبيقين، وأنتظر ثلاثة أيام قبل أي شراء غير ضروري", en: "Delete two shopping apps and wait three days before buying anything non-essential" },
         { ar: "أُبقي التطبيقات، وأضع لنفسي حدًّا شهريًّا لا أتجاوزه", en: "Keep the apps and set myself a monthly limit I won't go over" },
         { ar: "أجمع مشترياتي كلها في طلب واحد آخر كل أسبوع", en: "Gather all my purchases into one order at the end of each week" }
       ],
-      why: { ar: "تغيير المكان والمهلة قبل الشراء يكسران حلقة الشراء للترويح، ويتركان في المال مكانًا للصدقة.", en: "Changing the setting and waiting before buying break the cycle of shopping to unwind, and leave room in the budget for charity." }
+      why: { ar: "حذفت دينا تطبيقين وأعطت نفسها مهلة قبل الشراء، وبقي معها في آخر الشهر ما تتصدّق به.", en: "Dina deleted two apps and gave herself time to think before buying. She had money left for charity at the end of the month." }
     },
     {
       id: "ap-q3", readingId: "ap-r2", type: "comprehension", correct: 2,
@@ -1146,7 +1146,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
         { ar: "أشكره، وأقول له إن أكثر التقرير من عمل زميلتي", en: "Thank him, and tell him most of the report was my colleague's work" },
         { ar: "أخبر زميلتي سرًّا أن المدير أعجبه التقرير", en: "Tell my colleague privately that the manager liked the report" }
       ],
-      why: { ar: "نسبة الجهد إلى صاحبه حق له، وهي أيضًا ما يجعل الناس يثقون بكلامك.", en: "Crediting effort to its owner is their right, and it is also what makes people trust your word." }
+      why: { ar: "نسبة الجهد إلى صاحبه حق له، وهي أيضًا ما يجعل الناس يثقون بكلامك.", en: "People deserve credit for their work. Giving them that credit also helps them trust what you say." }
     },
     {
       id: "ap-q6", readingId: "ap-r4", type: "comprehension", correct: 1,
@@ -1170,7 +1170,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.pig = {
         { ar: "أشرح له بهدوء أنني متعب أيضًا من العمل", ar_f: "أشرح له بهدوء أنني متعبة أيضًا من العمل", en: "Calmly explain that I am tired from work too" },
         { ar: "أسأله عمّا يثقل عليه، وأسمع، وآخذ عملًا ثابتًا", en: "Ask what is weighing on them, listen, and take on a fixed job" }
       ],
-      why: { ar: "الغضب من الصغير كثيرًا ما يكون تعبًا متراكمًا. والسؤال والمشاركة يخففانه قبل أن يصير خلافًا.", en: "Anger over small things is often built-up tiredness. Asking and sharing the load ease it before it becomes a quarrel." }
+      why: { ar: "الغضب من أمور صغيرة كثيرًا ما يكون تعبًا متراكمًا. والسؤال والمشاركة يخففانه قبل أن يصير خلافًا.", en: "Anger over small things is often built-up tiredness. Asking and sharing the load ease it before it becomes a quarrel." }
     },
     {
       id: "ap-q8", readingId: "ap-r5", type: "comprehension", correct: 1,
@@ -1519,7 +1519,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.monkey = {
         ar: [
           "عادت منى من عملها مهمومة، وبدأت تحكي لزوجها زياد عن خلاف مع مديرتها. وقبل أن تكمل الجملة الثانية قال زياد: «لا تهتمي، اكتبي لها رسالة واضحة، أو ابحثي عن عمل آخر».",
           "سكتت منى، ثم قالت: «لم أطلب حلًّا يا زياد، أردت أن تسمعني». واستغرب زياد، فقد ظن أنه يساعدها.",
-          "كثير منا يحضّر جوابه وهو يسمع. يبدأ تحضير الجواب والآخر ما زال يتكلم، فيقاطعه، أو يكمل جملته عنه، أو يقفز إلى نصيحة لم تُطلب. والقرآن يأمر بأحسن القول، ويحذّر مما يفعله الكلام السيئ بين الناس: ﴿وَقُلْ لِعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ ۚ إِنَّ الشَّيْطَانَ يَنْزَغُ بَيْنَهُمْ﴾ (الإسراء 17:53).",
+          "كثير منا يحضّر جوابه والآخر ما زال يتكلم، فيقاطعه، أو يكمل جملته عنه، أو يقفز إلى نصيحة لم تُطلب. والقرآن يأمر بأحسن القول، ويحذّر مما يفعله الكلام السيئ بين الناس: ﴿وَقُلْ لِعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ ۚ إِنَّ الشَّيْطَانَ يَنْزَغُ بَيْنَهُمْ﴾ (الإسراء 17:53).",
           "والمقاطعة من أسرع ما يفتح باب هذا النزغ: يشعر المقاطَع أنه غير مهم، فيرفع صوته، ويتحول الحديث إلى خصام.",
           "خطوات عملية: دع المتكلم ينهي كلامه كله. أعد عليه ما فهمته في جملة: «تقصد أن...». واسأل قبل أن تنصح: «تريد رأيي، أم تريد أن أسمعك؟». وفي الاجتماعات اكتب فكرتك على ورقة بدل أن تقطع بها كلام غيرك.",
           "بعد أيام عادت منى متعبة مرة أخرى. أطفأ زياد الموقد، وجلس قبالتها، وسألها: «تريدين رأيي، أم أسمعك؟». قالت: «اسمعني أولًا». فسمع عشر دقائق لم يقل فيها شيئًا، ثم كانت هي التي سألته عن رأيه."
@@ -1527,7 +1527,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.monkey = {
         ar_f: [
           "عادت منى من عملها مهمومة، وبدأت تحكي لزوجها زياد عن خلاف مع مديرتها. وقبل أن تكمل الجملة الثانية قال زياد: «لا تهتمي، اكتبي لها رسالة واضحة، أو ابحثي عن عمل آخر».",
           "سكتت منى، ثم قالت: «لم أطلب حلًّا يا زياد، أردت أن تسمعني». واستغرب زياد، فقد ظن أنه يساعدها.",
-          "كثير منا يحضّر جوابه وهو يسمع. يبدأ تحضير الجواب والآخر ما زال يتكلم، فيقاطعه، أو يكمل جملته عنه، أو يقفز إلى نصيحة لم تُطلب. والقرآن يأمر بأحسن القول، ويحذّر مما يفعله الكلام السيئ بين الناس: ﴿وَقُلْ لِعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ ۚ إِنَّ الشَّيْطَانَ يَنْزَغُ بَيْنَهُمْ﴾ (الإسراء 17:53).",
+          "كثير منا يحضّر جوابه والآخر ما زال يتكلم، فيقاطعه، أو يكمل جملته عنه، أو يقفز إلى نصيحة لم تُطلب. والقرآن يأمر بأحسن القول، ويحذّر مما يفعله الكلام السيئ بين الناس: ﴿وَقُلْ لِعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ ۚ إِنَّ الشَّيْطَانَ يَنْزَغُ بَيْنَهُمْ﴾ (الإسراء 17:53).",
           "والمقاطعة من أسرع ما يفتح باب هذا النزغ: يشعر المقاطَع أنه غير مهم، فيرفع صوته، ويتحول الحديث إلى خصام.",
           "خطوات عملية: دعي المتكلم ينهي كلامه كله. أعيدي عليه ما فهمتِه في جملة: «تقصد أن...». واسألي قبل أن تنصحي: «تريد رأيي، أم تريد أن أسمعك؟». وفي الاجتماعات اكتبي فكرتك على ورقة بدل أن تقطعي بها كلام غيرك.",
           "بعد أيام عادت منى متعبة مرة أخرى. أطفأ زياد الموقد، وجلس قبالتها، وسألها: «تريدين رأيي، أم أسمعك؟». قالت: «اسمعني أولًا». فسمع عشر دقائق لم يقل فيها شيئًا، ثم كانت هي التي سألته عن رأيه."
@@ -1535,7 +1535,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.monkey = {
         en: [
           "Mona came home from work troubled and began telling her husband Ziyad about a disagreement with her manager. Before she had finished her second sentence Ziyad said: «Don't worry about it; write her a clear message, or look for another job.»",
           "Mona fell silent, then said: «I didn't ask for a solution, Ziyad. I wanted you to listen.» Ziyad was surprised; he had thought he was helping.",
-          "Many of us are preparing our answer while we listen. We start preparing the answer while the other is still talking, so we interrupt, finish their sentence for them, or jump to advice nobody asked for. The Quran commands the best speech and warns of what bad words do between people, meaning: tell My servants to say what is best; Satan sows discord among them (al-Isra 17:53).",
+          "Many of us start planning a reply while the other person is still speaking, so we interrupt, finish their sentence for them, or jump to advice nobody asked for. The Quran commands the best speech and warns of what bad words do between people, meaning: tell My servants to say what is best; Satan sows discord among them (al-Isra 17:53).",
           "Interrupting is one of the quickest ways to open the door to that discord: the person cut off feels unimportant, raises their voice, and the conversation turns into a quarrel.",
           "Practical steps: let the speaker finish everything. Sum up what you understood in one sentence: «You mean that...». Ask before advising: «Do you want my opinion, or do you want me to listen?» In meetings, write your idea on paper instead of cutting into someone else's words with it.",
           "A few days later Mona came home tired again. Ziyad turned off the stove, sat down facing her and asked: «Do you want my opinion, or shall I listen?» She said: «Listen first.» He listened for ten minutes without a word, and in the end it was she who asked what he thought."
@@ -1628,25 +1628,25 @@ window.AKHLAQ_CONTENT_ADULT.stages.monkey = {
           "وصل إلى وائل في مجموعة الأصدقاء مقطع قصير: رجل مسنّ عند صندوق الدفع في متجر، يحاول أن يدفع بهاتفه فيضغط الزر الخطأ مرة بعد مرة، والطابور خلفه يتأفف. وفوق المقطع موسيقى مضحكة، وتحته تعليق: «جيل لا أمل فيه».",
           "ضحك وائل، وأعاد توجيهه إلى مجموعة العمل، وزاد عليه ثلاثة رموز ضاحكة. وفي دقائق امتلأت المجموعة بالضحكات، ومضى كل واحد إلى عمله.",
           "وفي صباح الجمعة وقف وائل في طابور الصيدلية، فرأى أباه أمامه عند الصندوق يحاول أن يدفع بهاتفه الجديد. أخطأ أبوه الزر مرتين، وتنهّد الشاب الذي خلفه بصوت مسموع، فاحمرّ وجه الأب ونظر حوله كأنه يعتذر. تقدّم وائل ووقف بجانبه، وأمسك الهاتف معه حتى تم الدفع.",
-          "قال الله تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ عَسَىٰ أَنْ يَكُونُوا خَيْرًا مِنْهُمْ﴾ (الحجرات 49:11). والرجل في المقطع له اسم وبيت وأولاد، ولعل له عند الله منزلة لا يبلغها أحد ممن ضحكوا منه. وقال النبي صلى الله عليه وآله وسلم: «بِحَسْبِ امْرِئٍ مِنَ الشَّرِّ أَنْ يَحْقِرَ أَخَاهُ الْمُسْلِمَ» (صحيح مسلم 2564).",
+          "قال الله تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ عَسَىٰ أَنْ يَكُونُوا خَيْرًا مِنْهُمْ﴾ (الحجرات 49:11). والرجل في المقطع له اسم وكرامة، ولعل له عند الله منزلة لا يبلغها أحد ممن ضحكوا منه. وقال النبي صلى الله عليه وآله وسلم: «بِحَسْبِ امْرِئٍ مِنَ الشَّرِّ أَنْ يَحْقِرَ أَخَاهُ الْمُسْلِمَ» (صحيح مسلم 2564).",
           "ويعرّف الغزالي السخرية بأنها «الاستهانة والتحقير والتنبيه على العيوب والنقائص على وجه يضحك منه»، ويذكر أنها قد تكون «بالمحاكاة في الفعل والقول»، وقد تكون «بالإشارة والإيماء» (إحياء علوم الدين، كتاب آفات اللسان، الآفة الحادية عشرة). وفي زماننا صار للإشارة شكل جديد: رمز ضاحك تحت مقطع، أو إعادة توجيه بضغطة واحدة.",
           "خطوات عملية: قبل أن تعيد توجيه مقطع يُضحك، اسأل: هل فيه إنسان يُضحك منه؟ وهل أرضى أن يدور مثله عن أبي، أو عني؟ وإذا دار في مجموعة فلا تزد عليه رمزًا، ويكفيك أن تسكت، أو أن تكتب: «لعل له عذرًا». وإن أرسلته ثم تبيّن لك، فاحذفه، واعتذر في المجموعة نفسها التي أرسلته فيها.",
-          "في السيارة فتح وائل مجموعة العمل، فوجد المقطع ما زال في أعلاها. حذفه، وكتب تحته: «أرسلت أمس مقطعًا لا يليق، وأعتذر. رأيت اليوم أبي في الموقف نفسه». ثم أعاد الهاتف إلى جيبه، وسأل أباه إن كان يريد أن يتعلم الدفع بالهاتف في البيت."
+          "في السيارة فتح وائل مجموعة العمل، فوجد المقطع ما زال في أعلاها. حذفه، وكتب في المجموعة: «أرسلت أمس مقطعًا لا يليق، وأعتذر. رأيت اليوم أبي في الموقف نفسه». ثم أعاد الهاتف إلى جيبه، وسأل أباه إن كان يريد أن يتعلم الدفع بالهاتف في البيت."
         ],
         ar_f: [
           "وصل إلى وائل في مجموعة الأصدقاء مقطع قصير: رجل مسنّ عند صندوق الدفع في متجر، يحاول أن يدفع بهاتفه فيضغط الزر الخطأ مرة بعد مرة، والطابور خلفه يتأفف. وفوق المقطع موسيقى مضحكة، وتحته تعليق: «جيل لا أمل فيه».",
           "ضحك وائل، وأعاد توجيهه إلى مجموعة العمل، وزاد عليه ثلاثة رموز ضاحكة. وفي دقائق امتلأت المجموعة بالضحكات، ومضى كل واحد إلى عمله.",
           "وفي صباح الجمعة وقف وائل في طابور الصيدلية، فرأى أباه أمامه عند الصندوق يحاول أن يدفع بهاتفه الجديد. أخطأ أبوه الزر مرتين، وتنهّد الشاب الذي خلفه بصوت مسموع، فاحمرّ وجه الأب ونظر حوله كأنه يعتذر. تقدّم وائل ووقف بجانبه، وأمسك الهاتف معه حتى تم الدفع.",
-          "قال الله تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ عَسَىٰ أَنْ يَكُونُوا خَيْرًا مِنْهُمْ﴾ (الحجرات 49:11). والرجل في المقطع له اسم وبيت وأولاد، ولعل له عند الله منزلة لا يبلغها أحد ممن ضحكوا منه. وقال النبي صلى الله عليه وآله وسلم: «بِحَسْبِ امْرِئٍ مِنَ الشَّرِّ أَنْ يَحْقِرَ أَخَاهُ الْمُسْلِمَ» (صحيح مسلم 2564).",
+          "قال الله تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ عَسَىٰ أَنْ يَكُونُوا خَيْرًا مِنْهُمْ﴾ (الحجرات 49:11). والرجل في المقطع له اسم وكرامة، ولعل له عند الله منزلة لا يبلغها أحد ممن ضحكوا منه. وقال النبي صلى الله عليه وآله وسلم: «بِحَسْبِ امْرِئٍ مِنَ الشَّرِّ أَنْ يَحْقِرَ أَخَاهُ الْمُسْلِمَ» (صحيح مسلم 2564).",
           "ويعرّف الغزالي السخرية بأنها «الاستهانة والتحقير والتنبيه على العيوب والنقائص على وجه يضحك منه»، ويذكر أنها قد تكون «بالمحاكاة في الفعل والقول»، وقد تكون «بالإشارة والإيماء» (إحياء علوم الدين، كتاب آفات اللسان، الآفة الحادية عشرة). وفي زماننا صار للإشارة شكل جديد: رمز ضاحك تحت مقطع، أو إعادة توجيه بضغطة واحدة.",
           "خطوات عملية: قبل أن تعيدي توجيه مقطع يُضحك، اسألي: هل فيه إنسان يُضحك منه؟ وهل أرضى أن يدور مثله عن أبي، أو عني؟ وإذا دار في مجموعة فلا تزيدي عليه رمزًا، ويكفيكِ أن تسكتي، أو أن تكتبي: «لعل له عذرًا». وإن أرسلتِه ثم تبيّن لكِ، فاحذفيه، واعتذري في المجموعة نفسها التي أرسلتِه فيها.",
-          "في السيارة فتح وائل مجموعة العمل، فوجد المقطع ما زال في أعلاها. حذفه، وكتب تحته: «أرسلت أمس مقطعًا لا يليق، وأعتذر. رأيت اليوم أبي في الموقف نفسه». ثم أعاد الهاتف إلى جيبه، وسأل أباه إن كان يريد أن يتعلم الدفع بالهاتف في البيت."
+          "في السيارة فتح وائل مجموعة العمل، فوجد المقطع ما زال في أعلاها. حذفه، وكتب في المجموعة: «أرسلت أمس مقطعًا لا يليق، وأعتذر. رأيت اليوم أبي في الموقف نفسه». ثم أعاد الهاتف إلى جيبه، وسأل أباه إن كان يريد أن يتعلم الدفع بالهاتف في البيت."
         ],
         en: [
           "A short clip reached Wael in his friends' group: an elderly man at a shop checkout trying to pay with his phone, pressing the wrong button again and again while the queue behind him sighs. Comic music plays over it, and beneath it a caption: «A hopeless generation».",
           "Wael laughed, forwarded it to his work group and added three laughing emojis. Within minutes the group was full of laughter, and everyone went back to work.",
           "On Friday morning Wael was standing in the pharmacy queue when he saw his father ahead of him at the counter, trying to pay with his new phone. His father pressed the wrong button twice, the young man behind him sighed audibly, and his father's face reddened as he looked around as if to apologise. Wael stepped up beside him and held the phone with him until the payment went through.",
-          "Allah says, in meaning: O you who believe, let no people mock another people; perhaps they are better than them (al-Hujurat 49:11). The man in the clip has a name, a home and children, and perhaps a standing with Allah that none of those laughing at him will reach. The Prophet, peace and blessings be upon him and his family, said: «It is evil enough for a man to look down on his Muslim brother» (Sahih Muslim 2564).",
+          "Allah says, in meaning: O you who believe, let no people mock another people; perhaps they are better than them (al-Hujurat 49:11). The man in the clip has a name and his own dignity, and perhaps a standing with Allah that none of those laughing at him will reach. The Prophet, peace and blessings be upon him and his family, said: «It is evil enough for a man to look down on his Muslim brother» (Sahih Muslim 2564).",
           "Al-Ghazali defines mockery as «belittling and scorning, and pointing out faults and shortcomings in a way that makes people laugh», and notes that it can be «by imitation in deed and word» or «by gesture and hint» (Ihya 'Ulum al-Din, Book of the Afflictions of the Tongue, eleventh affliction). In our time the gesture has taken a new form: a laughing emoji under a clip, or a forward with a single tap.",
           "Practical steps: before you forward a funny clip, ask: is there a person in it being laughed at? Would I accept something like it going round about my father, or about me? If it is circulating in a group, add no emoji to it; silence is enough, or write: «Perhaps he has an excuse.» And if you sent it and then saw it for what it was, delete it and apologise in the same group where you sent it.",
           "In the car Wael opened the work group and found the clip still at the top. He deleted it and wrote: «Yesterday I sent a clip that wasn't fitting, and I apologise. Today I saw my father in the same situation.» Then he put the phone back in his pocket and asked his father whether he would like to learn to pay with his phone at home."
@@ -1761,17 +1761,17 @@ window.AKHLAQ_CONTENT_ADULT.stages.monkey = {
       q: { ar: "لماذا لم ينجز أيمن شيئًا مع أنه يعمل على كل شيء؟", en: "Why did Ayman get nothing done although he was working on everything?" },
       options: [
         { ar: "لأن عمله في ذلك اليوم كان أكثر من طاقته", en: "Because he had more work that day than he could handle" },
-        { ar: "لأن انتباهه توزّع على عشرين أمرًا مفتوحًا", en: "Because his attention was spread over twenty open things" },
+        { ar: "لأن انتباهه توزّع على عشرين أمرًا مفتوحًا", en: "Because his attention was divided among twenty open tabs" },
         { ar: "لأنه كان ينتظر ردود زملائه على البريد", en: "Because he was waiting for his colleagues to answer his emails" }
       ],
-      why: { ar: "للإنسان قلب واحد وانتباه واحد. وكل انتقال يأخذ من الذهن وقتًا ليعود.", en: "A person has one heart and one attention, and every switch costs the mind time to come back." }
+      why: { ar: "للإنسان قلب واحد وانتباه واحد. وكل انتقال يأخذ من الذهن وقتًا ليعود.", en: "Our attention is limited. Each time we switch tasks, it takes time to refocus." }
     },
     {
       id: "am-q2", readingId: "am-r1", type: "situation", correct: 0,
       q: {
-        ar: "تخاف أن تنسى أمورًا كثيرة، فتتركها كلها مفتوحة أمامك. أي خطوة تقترحها المقالة؟",
-        ar_f: "تخافين أن تنسي أمورًا كثيرة، فتتركينها كلها مفتوحة أمامك. أي خطوة تقترحها المقالة؟",
-        en: "You are afraid of forgetting many things, so you leave them all open in front of you. Which step does the article suggest?"
+        ar: "تخاف أن تنسى أمورًا كثيرة، فتتركها كلها مفتوحة أمامك. أي خطوة تقترحها القصة؟",
+        ar_f: "تخافين أن تنسي أمورًا كثيرة، فتتركينها كلها مفتوحة أمامك. أي خطوة تقترحها القصة؟",
+        en: "You are afraid of forgetting many things, so you leave them all open in front of you. Which step does the story suggest?"
       },
       options: [
         { ar: "أكتبها على ورقة، وأغلق ما لا يحتاج إليه عملي", en: "Write them on paper, and close what my current work doesn't need" },
@@ -1802,7 +1802,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.monkey = {
         { ar: "أكتبها على ورقة، وأنتظر حتى ينتهي", ar_f: "أكتبها على ورقة، وأنتظر حتى تنتهي", en: "Write it on paper and wait until they finish" },
         { ar: "أهمس بها لمن بجانبي حتى لا أنساها", en: "Whisper it to the person next to me so I don't forget it" }
       ],
-      why: { ar: "الورقة تحفظ الفكرة، والانتظار يحفظ حق المتكلم ويجعل الناس يسمعونك حين تتكلم.", ar_f: "الورقة تحفظ الفكرة، والانتظار يحفظ حق المتكلم ويجعل الناس يسمعونكِ حين تتكلمين.", en: "The paper keeps the idea; waiting keeps the speaker's right and makes people listen when it is your turn." }
+      why: { ar: "تدوين الفكرة يحفظها، والانتظار يتيح للمتكلّم أن يتمّ كلامه.", ar_f: "تدوين الفكرة يحفظها، والانتظار يتيح للمتكلّمة أن تتمّ كلامها.", en: "Writing the idea down helps you remember it and gives your colleague time to finish speaking." }
     },
     {
       id: "am-q5", readingId: "am-r3", type: "comprehension", correct: 0,
@@ -1830,9 +1830,9 @@ window.AKHLAQ_CONTENT_ADULT.stages.monkey = {
       options: [
         { ar: "أن ابنها الصغير يتعمد إزعاجها كل صباح", en: "That her youngest annoys her on purpose every morning" },
         { ar: "أن الصراخ لا بد منه أحيانًا مع الأولاد", en: "That shouting is sometimes unavoidable with children" },
-        { ar: "أن ضغط الصباح كان يغلي فيها قبل الحليب", en: "That the morning's pressure was boiling in her before the milk" }
+        { ar: "أنها كانت متوترة من ضغط الصباح قبل أن ينسكب الحليب", en: "That she was already stressed by the morning rush before the milk spilled" }
       ],
-      why: { ar: "أكثر الغضب على الأولاد يبدأ من ضغط سابق. ومن عرف السبب عرف أين يبدأ العلاج.", en: "Most anger at children starts from pressure already there. Knowing the cause shows where the cure begins." }
+      why: { ar: "تراكم الضغط على سلمى وهي تُعِدّ أولادها للحافلة، فبدأت تجهّز ما تستطيع في الليلة السابقة.", en: "The pressure had built up as Salma got the children ready for the bus. She started preparing what she could the night before." }
     },
     {
       id: "am-q8", readingId: "am-r5", type: "comprehension", correct: 0,
@@ -1854,7 +1854,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.monkey = {
       options: [
         { ar: "أين أجده بأرخص سعر هذا الأسبوع؟", en: "Where can I find it cheapest this week?" },
         { ar: "هل كنت سأريده لو لم أره عند غيري؟", en: "Would I want it if I hadn't seen it with others?" },
-        { ar: "كم شخصًا سيرى صورتي وأنا أستعمله؟", en: "How many people will see my photo using it?" }
+        { ar: "كم شخصًا سيرى صورتي وأنا أستعمله؟", en: "How many people will see a photo of me using it?" }
       ],
       why: { ar: "التقليد الأعمى يأخذ ما يراه دون سؤال. والسؤال الصادق يكشف هل الرغبة منك أم من الشاشة.", en: "Blind imitation takes what it sees without asking. An honest question shows whether the wish is yours or the screen's." }
     },
@@ -2197,7 +2197,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.human = {
         ar: [
           "تعمل هالة مصممة مستقلة. كانت تقبل كل مشروع يُعرض عليها، وتعد كل عميل بموعد قريب لتكسبه، ثم تتأخر. تعتذر بالمرض مرة، وبانقطاع الإنترنت مرة، وبضغط العمل مرات.",
           "وفي يوم كتب لها عميل قديم: «عملك جميل، لكني لا أستطيع أن أبني موعدي على وعدك». وخسرت أكبر عملائها في الشهر نفسه.",
-          "قال النبي صلى الله عليه وآله وسلم: «آيَةُ الْمُنَافِقِ ثَلاَثٌ إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ» (البخاري 33). وخُلف الموعد في العمل يحمل الثلاث معًا: وعد يُخلَف، وأمانة وقت لا تُؤدّى، وعذر قد يكون كذبًا.",
+          "قال النبي صلى الله عليه وآله وسلم: «آيَةُ الْمُنَافِقِ ثَلاَثٌ إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ» (البخاري 33). وقد يجتمع في خُلف الموعد في العمل ما ذُكر من الخصال الثلاث: وعد يُخلَف، وأمانة وقت لا تُؤدّى، وعذر قد يكون كذبًا.",
           "وفي صفات المؤمنين المفلحين: ﴿وَالَّذِينَ هُمْ لِأَمَانَاتِهِمْ وَعَهْدِهِمْ رَاعُونَ﴾ (المؤمنون 23:8). والرعاية حفظ يدوم في الأيام السهلة والصعبة.",
           "جلست هالة ليلة مع تقويمها، وحسبت كم يأخذ كل عمل حقًّا، وزادت عليه يومين. ولم تعد تعد إلا بموعد تقدر عليه، ولو خسرت به المشروع.",
           "وفي الشهر التالي اتصل بها صاحب متجر يريد شعارًا خلال أسبوع. نظرت في التقويم، فرأت مشروعين قبله، فقالت: «أستطيع أن أسلّمه بعد ثلاثة أسابيع، لا قبل ذلك». سكت الرجل قليلًا، ثم قال: «هذا أول موعد يعطينيه أحد وأصدّقه». وسلّمته الشعار قبل الموعد بيومين."
@@ -2335,7 +2335,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.human = {
           "Khalid bought his eldest son Yusuf a new phone the day his top results came out, and said at the dinner table: «This is for whoever works hard.» His middle son Sami had passed with lower grades after a hard year with reading, a year in which he studied an hour longer than his brother every night.",
           "Sami said nothing. But he began leaving his books closed on the desk, and when asked about school he said: «I'm not like Yusuf.» One night Khalid heard his little daughter whisper to her mother: «Does Baba love Yusuf more than us?»",
           "In Sahih al-Bukhari, an-Nu'man ibn Bashir, may Allah be pleased with them both, related that his father gave him a gift, and his mother, Amra bint Rawaha, may Allah be pleased with her, said: I will not be content until you have the Messenger of Allah, peace and blessings be upon him and his family, witness it. His father went to him, and he asked: «Have you given the rest of your children the like of this?» He said: No. He said: «Be mindful of Allah, and be fair between your children.» So he went back and took the gift back (Bukhari 2587).",
-          "Fairness between children reaches beyond gifts. It lives in the praise spoken in front of siblings, in the comparison that wounds, and in time: whom the father sits with, whom the mother asks about their day. A child measures his parents' love by what he sees his siblings given before what he is given himself.",
+          "Fairness between children reaches beyond gifts. It lives in the praise spoken in front of siblings, in avoiding hurtful comparisons, and in time: whom the father sits with, whom the mother asks about their day. A child measures his parents' love by what he sees his siblings given before what he is given himself.",
           "Practical steps: when you give one of your children something, ask yourself: what do the others see? Praise each child for his own effort, and do not compare him with his brother. This week, give each of them some time alone with you, even a quarter of an hour.",
           "On Friday Khalid took Sami alone to the library, let him choose two books, and said to him on the way: «I've seen you studying every night, and I know how hard you work.» That evening he sat with each of his three children for a quarter of an hour, asking about their day. Sami fell asleep that night with the library book open on his chest."
         ]
@@ -2581,7 +2581,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.human = {
       },
       options: [
         { ar: "لا أعتذر، حتى لا تضيع هيبتي", en: "Don't apologise, so as not to lose my authority" },
-        { ar: "أعتذر إليه، وأسمّي خطئي، دون «لكن»", en: "Apologise to him, naming my mistake, without «but»" },
+        { ar: "أعتذر إليه عن ظلمي له، وأصحّح ما قلته أمام إخوته", en: "Apologise for blaming him unfairly and set the record straight with his siblings" },
         { ar: "أشتري له شيئًا يحبه، وأنسى الأمر", en: "Buy him something he likes and forget it" }
       ],
       why: { ar: "الأولاد يتعلمون الرجوع عن الخطأ حين يرون آباءهم وأمهاتهم يرجعون.", en: "Children learn to turn back from mistakes by watching their parents turn back." }
@@ -2667,7 +2667,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.human = {
       ],
       why: {
         ar: "«إِنَّ اللَّهَ إِنَّمَا نَجَّانِي بِالصِّدْقِ». كان قادرًا على العذر، واختار الاعتراف.",
-        en: "«Allah saved me only through truthfulness.» He could have made excuses, and chose to admit."
+        en: "«Allah saved me only through truthfulness.» He could have made excuses, but chose to admit he had none."
       }
     },
     {
@@ -2682,8 +2682,8 @@ window.AKHLAQ_CONTENT_ADULT.stages.human = {
         { ar: "جعل يوسف يذاكر معه كل ليلة", en: "Had Yusuf study with him every night" }
       ],
       why: {
-        ar: "الهاتف الثاني يسوّي الهدايا، والوقت والكلمة يصلان إلى ما جرحته المقارنة.",
-        en: "A second phone evens out the gifts; time and a word reach what the comparison wounded."
+        ar: "اختار سامي كتابين، وسمع من أبيه أنه يلاحظ اجتهاده كل ليلة.",
+        en: "Sami chose two books and heard his father say that he had noticed how hard Sami studied each night."
       }
     },
     {
@@ -3113,7 +3113,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
       body: {
         ar: [
           "في سورة فاطر آية ترسم المراتب كلها: ﴿فَمِنْهُمْ ظَالِمٌ لِنَفْسِهِ وَمِنْهُمْ مُقْتَصِدٌ وَمِنْهُمْ سَابِقٌ بِالْخَيْرَاتِ بِإِذْنِ اللَّهِ ۚ ذَٰلِكَ هُوَ الْفَضْلُ الْكَبِيرُ﴾ (فاطر 35:32). ظالم لنفسه بما يقع فيه، ومقتصد يؤدي ما عليه ويكفّ أذاه، وسابق يزيد على الواجب.",
-          "وفي الآية كلمتان تحرسان السابق من أخطر ما يصيبه، وهو العُجب: «بِإِذْنِ اللَّهِ»، و«ذَٰلِكَ هُوَ الْفَضْلُ الْكَبِيرُ». فالسبق نفسه إذن من الله وفضل منه، يشكره السابق عليه، ولا يرى نفسه فوق من خلفه.",
+          "وفي الآية عبارتان تحرسان السابق من أخطر ما يصيبه، وهو العُجب: «بِإِذْنِ اللَّهِ»، و«ذَٰلِكَ هُوَ الْفَضْلُ الْكَبِيرُ». فالسبق نفسه إذن من الله وفضل منه، يشكره السابق عليه، ولا يرى نفسه فوق من خلفه.",
           "ومن علامات العجب أن ينظر الإنسان إلى من دونه في الخير نظرة استعلاء، أو أن يحب أن يُعرف بعمله، أو أن يظن أنه وصل فيتوقف. والسابق الحقيقي يرى ما بقي عليه أكثر مما قطع، ويخاف أن يتغير قلبه، فقد قال النبي صلى الله عليه وآله وسلم: «بَادِرُوا بِالأَعْمَالِ فِتَنًا كَقِطَعِ اللَّيْلِ الْمُظْلِمِ» (صحيح مسلم 118).",
           "والقرآن يأمر بالسباق صراحة: ﴿فَاسْتَبِقُوا الْخَيْرَاتِ﴾ (البقرة 2:148). لكنه سباق لا خاسر فيه: من سبقك لم يأخذ مكانك، ومن أعنته شاركته في أجره. ولذلك يفرح السابق إذا سبقه غيره.",
           "خطوات عملية: إذا عملت خيرًا فقل: الحمد لله الذي وفّقني، ولا تحدّث به إلا لحاجة. وإذا رأيت من هو دونك في الخير فادعُ له ولا تحتقره، فلعله يسبقك غدًا. واسأل الله الثبات كل يوم، فالقلوب تتقلب.",
@@ -3121,7 +3121,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
         ],
         ar_f: [
           "في سورة فاطر آية ترسم المراتب كلها: ﴿فَمِنْهُمْ ظَالِمٌ لِنَفْسِهِ وَمِنْهُمْ مُقْتَصِدٌ وَمِنْهُمْ سَابِقٌ بِالْخَيْرَاتِ بِإِذْنِ اللَّهِ ۚ ذَٰلِكَ هُوَ الْفَضْلُ الْكَبِيرُ﴾ (فاطر 35:32). ظالم لنفسه بما يقع فيه، ومقتصد يؤدي ما عليه ويكفّ أذاه، وسابق يزيد على الواجب.",
-          "وفي الآية كلمتان تحرسان السابق من أخطر ما يصيبه، وهو العُجب: «بِإِذْنِ اللَّهِ»، و«ذَٰلِكَ هُوَ الْفَضْلُ الْكَبِيرُ». فالسبق نفسه إذن من الله وفضل منه، يشكره السابق عليه، ولا يرى نفسه فوق من خلفه.",
+          "وفي الآية عبارتان تحرسان السابق من أخطر ما يصيبه، وهو العُجب: «بِإِذْنِ اللَّهِ»، و«ذَٰلِكَ هُوَ الْفَضْلُ الْكَبِيرُ». فالسبق نفسه إذن من الله وفضل منه، يشكره السابق عليه، ولا يرى نفسه فوق من خلفه.",
           "ومن علامات العجب أن ينظر الإنسان إلى من دونه في الخير نظرة استعلاء، أو أن يحب أن يُعرف بعمله، أو أن يظن أنه وصل فيتوقف. والسابق الحقيقي يرى ما بقي عليه أكثر مما قطع، ويخاف أن يتغير قلبه، فقد قال النبي صلى الله عليه وآله وسلم: «بَادِرُوا بِالأَعْمَالِ فِتَنًا كَقِطَعِ اللَّيْلِ الْمُظْلِمِ» (صحيح مسلم 118).",
           "والقرآن يأمر بالسباق صراحة: ﴿فَاسْتَبِقُوا الْخَيْرَاتِ﴾ (البقرة 2:148). لكنه سباق لا خاسر فيه: من سبقك لم يأخذ مكانك، ومن أعنته شاركته في أجره. ولذلك يفرح السابق إذا سبقه غيره.",
           "خطوات عملية: إذا عملتِ خيرًا فقولي: الحمد لله الذي وفّقني، ولا تحدّثي به إلا لحاجة. وإذا رأيتِ من هي دونك في الخير فادعي لها ولا تحتقريها، فلعلها تسبقك غدًا. واسألي الله الثبات كل يوم، فالقلوب تتقلب.",
@@ -3174,7 +3174,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
           "The sent wind does not wait to be asked, does not choose one land over another, and reaches near and far alike. This is initiative at its highest: good that comes before the request, and reaches everyone.",
           "The report also holds the secret of this generosity: he was most generous when Jibril, peace be upon him, studied the Quran with him. The nearer the heart comes to Allah's words, the wider the hand opens. Racing to good is the fruit of nearness before it is effort.",
           "A question to reflect on: what good do you give only when asked? What would it be like if you gave it before the asking?",
-          "One night in Ramadan Huda finished her portion of the Quran and remembered a colleague who had mentioned in passing that her rent was overdue. The colleague had asked for nothing, and they were not close friends. In the morning Huda sent her the money with a one-line message: «A loan with no date. Repay it when things ease, and no one will know.»"
+          "One night in Ramadan Huda finished her portion of the Quran and remembered a colleague who had mentioned in passing that her rent was overdue. The colleague had asked for nothing, and they were not close friends. In the morning Huda sent her the money with a one-line message: «There’s no fixed repayment date. Pay me back when you can. This stays between us.»"
         ]
       },
       quote: {
@@ -3264,8 +3264,8 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
         { ar: "أسلّمه، وأنبّه إلى أن آخره لم يُراجع", en: "Hand it in, noting that the end hasn't been checked" }
       ],
       why: {
-        ar: "الإحسان عشر دقائق زائدة في الجزء الذي لا يفحصه أحد: «فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ».",
-        en: "Ihsan is ten extra minutes on the part no one checks: «if you do not see Him, He sees you»."
+        ar: "مراجعة آخر التقرير مثال على الإحسان في جزء لا يفحصه المدير: «فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ».",
+        en: "Reviewing the last pages is an example of ihsan in work the manager rarely checks: «if you do not see Him, He sees you»."
       }
     },
     {
@@ -3305,7 +3305,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
       readingId: "as-r3",
       type: "comprehension",
       correct: 1,
-      q: { ar: "ماذا فعل فؤاد حين اشتد عليه ألم ركبته في الشتاء الثاني؟", en: "What did Fuad do when his knee got worse in the second winter?" },
+      q: { ar: "ماذا فعل فؤاد حين أصابه ألم في ركبته في الشتاء الثاني؟", en: "What did Fuad do when his knee began to hurt in the second winter?" },
       options: [
         { ar: "أوقف الدرس شهرًا حتى يُشفى", en: "Stopped the class for a month until he recovered" },
         { ar: "ترك الشرح للشاب، وجلس في الصف الأخير يسمع", en: "Left the teaching to the young man and sat in the back row listening" },
@@ -3360,7 +3360,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
       type: "comprehension",
       correct: 1,
       q: {
-        ar: "ما الكلمتان في آية فاطر اللتان تحرسان السابق من العُجب؟",
+        ar: "ما العبارتان في آية فاطر اللتان تحرسان السابق من العُجب؟",
         en: "Which two phrases in the verse of Fatir guard the one who races ahead from self-admiration?"
       },
       options: [
@@ -3382,8 +3382,8 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
       },
       options: [
         { ar: "أترك المشروع حتى لا يدخلني العجب", en: "Give up the project so that pride doesn't get in" },
-        { ar: "أكثر من الحديث عنه ليشارك الناس", en: "Talk about it more so that people join in" },
-        { ar: "أحمد الله، وأُبرز من يعمل معي", en: "Praise Allah, and bring forward those who work with me" }
+        { ar: "أُكثر من الحديث عن دوري فيه لأسمع مزيدًا من الثناء", en: "Talk more about my role in it to hear more praise" },
+        { ar: "أحمد الله وأواصل عملي، ولا أتحدّث عنه إلا لحاجة", en: "Thank Allah, keep working and speak about it only when needed" }
       ],
       why: {
         ar: "يبقى العمل، ويُردّ الفضل إلى صاحبه: «بِإِذْنِ اللَّهِ». وهكذا تقول المقالة: لا تحدّث به إلا لحاجة.",
@@ -3466,7 +3466,7 @@ window.AKHLAQ_CONTENT_ADULT.stages.sabiq = {
       options: [
         { ar: "أطفأته، ونوت أن تقوم في الليلة التالية", en: "Switched it off, intending to get up the next night" },
         { ar: "قامت، وصلّت ركعتين قرب السرير", en: "Got up and prayed two rak'as beside the bed" },
-        { ar: "قامت، وقرأت جزءًا كاملًا كأول ليلة", en: "Got up and read a whole juz', as on the first night" }
+        { ar: "قامت، وقرأت جزءًا كاملًا", en: "Got up and read a whole juz'" }
       ],
       why: {
         ar: "القليل الذي تقدر عليه في أتعب أيامك هو الذي يبقى: «أَحَبَّ الأَعْمَالِ أَدْوَمُهَا إِلَى اللَّهِ، وَإِنْ قَلَّ».",
@@ -3669,13 +3669,13 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
         "ثم جاء دورها. حُملت إلى بيت دافئ، وعُلّقت عليها الأضواء والحلوى، وتجمّع حولها الأطفال ليلة واحدة. وكانت طوال الليلة تفكر في الغد: ماذا سيأتي بعد هذا؟ ما الأجمل منه؟ وفي الصباح حملوها إلى العلّية المظلمة.",
         "في العلّية حكت للفئران عن الغابة: عن الشمس والنسيم والأرانب. وبينما هي تحكي فهمت أن تلك كانت أيامها السعيدة، ولم تعرف ذلك وهي فيها. وفي الربيع أُخرجت إلى الساحة، ورأت الحديقة تزهر وهي يابسة، وقالت في نفسها: ليتني فرحتُ حين كان الفرح ممكنًا.",
         "سلوك الغفلة عند الكبير يأتي أحيانًا في ثوب الطموح: «حين أُرقّى سأرتاح»، «حين يكبر الأولاد نسافر»، «حين أنهي هذا المشروع أقرأ». ويصير الحاضر في كل ذلك ممرًّا إلى يوم آخر.",
-        "وقد قاس هذا باحثان من جامعة هارفارد، ماثيو كيلينغزورث ودانيال غيلبرت. سألا آلاف البالغين عبر هواتفهم، في لحظات عشوائية من يومهم: ماذا تفعل الآن؟ وفيمَ تفكر؟ وكيف تشعر؟ فوجدا الذهن شاردًا عمّا بين يدي صاحبه في نحو 47% من اللحظات التي سُئلوا فيها، ووجدا الناس وهم شاردون أقل سعادة منهم وهم حاضرون. والشرود إلى أمر سارّ لم يجعلهم أسعد من حضورهم في عملهم نفسه (مجلة Science، 2010).",
+        "وقد درس شرود الذهن باحثان من جامعة هارفارد، ماثيو كيلينغزورث ودانيال غيلبرت. سألا آلاف البالغين عبر هواتفهم، في لحظات عشوائية من يومهم: ماذا تفعل الآن؟ وفيمَ تفكر؟ وكيف تشعر؟ فوجدا الذهن شاردًا عمّا بين يدي صاحبه في نحو 47% من اللحظات التي سُئلوا فيها، ووجدا الناس وهم شاردون أقل سعادة منهم وهم حاضرون. والشرود إلى أمر سارّ لم يجعلهم أسعد من حضورهم في عملهم نفسه (مجلة Science، 2010).",
         "للتفكير في الغد وقته ومكانه. وما فعلته الشجرة شيء آخر: جعلت كل يوم انتظارًا لليوم الذي بعده. والعلاج يبدأ صغيرًا محسوسًا: عمل واحد في اليوم يُؤدّى كله وصاحبه فيه. وجبة تُؤكل والهاتف في غرفة أخرى. حديث مع الابن إلى آخره، دون إعداد الجواب في الرأس. مشي عشر دقائق ينظر فيه الماشي إلى ما حوله."],
       en: ["In one of Andersen's tales a little fir tree stands in a forest, with sunshine and breezes around it and hares leaping over it. None of it made the tree happy. It wanted to be big. When the woodcutters felled the tall trees and carried them away, it longed to be a ship's mast. When the small trees were carried into houses in winter, it longed to be decorated like them.",
         "Then its turn came. It was carried into a warm house, hung with lights and sweets, and the children gathered round it for one night. All night it thought about tomorrow: what comes after this? What could be even lovelier? In the morning they carried it up to the dark attic.",
         "In the attic it told the mice about the forest: the sunshine, the breezes, the hares. And as it talked, it understood that those had been its happy days, and it had not known it while it was in them. In spring it was dragged out into the yard and saw the garden in bloom while it stood dry, and it thought: if only I had been glad when gladness was possible.",
         "In an adult, the behaviour of heedlessness sometimes comes dressed as ambition: “When I'm promoted I'll rest.” “When the children are older we'll travel.” “When I finish this project I'll read.” In each, the present becomes a corridor to some other day.",
-        "Two Harvard researchers, Matthew Killingsworth and Daniel Gilbert, measured this. They asked thousands of adults through their phones, at random moments of the day: What are you doing right now? What are you thinking about? How do you feel? They found the mind wandering away from the task at hand in about 47% of the moments sampled, and people less happy while wandering than while present. Wandering to something pleasant made them no happier than staying with what they were actually doing (Science, 2010).",
+        "Two Harvard researchers, Matthew Killingsworth and Daniel Gilbert, studied how often people’s minds wander. They asked thousands of adults through their phones, at random moments of the day: What are you doing right now? What are you thinking about? How do you feel? They found the mind wandering away from the task at hand in about 47% of the moments sampled, and people less happy while wandering than while present. Wandering to something pleasant made them no happier than staying with what they were actually doing (Science, 2010).",
         "Thinking about tomorrow has its time and place. What the tree did was something else: it made every day a wait for the next. The remedy starts small and concrete: one act a day done wholly, with yourself in it. A meal eaten with the phone in another room. A conversation with your child to the very end, without preparing your answer in your head. A ten-minute walk spent looking at what is around you."] },
       tryAr: "جرّب هذا الأسبوع: اختر كل يوم عملًا عاديًّا واحدًا، وأدّه بحضور كامل، ثم اكتب في المساء سطرًا: ماذا رأيتُ فيه لم أكن أراه؟",
       tryArF: "جرّبي هذا الأسبوع: اختاري كل يوم عملًا عاديًّا واحدًا، وأدّيه بحضور كامل، ثم اكتبي في المساء سطرًا: ماذا رأيتُ فيه لم أكن أراه؟",
@@ -3721,7 +3721,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     { id: "ap-q16", readingId: "ap-r9", correct: 0,
       q: { ar: "ما «نيّة التنفيذ» التي وصفها غولفيتزر؟", en: "What is the “implementation intention” Gollwitzer described?" },
       options: O([["خطة بصيغة: إذا حدث كذا، فإني أفعل كذا", "A plan in the form: if this happens, then I will do that"], ["الانتظار حتى تأتي الحماسة، ثم البدء بالعمل كله", "Waiting until motivation arrives, then starting the whole task"], ["وعد يُقال أمام الناس", "A promise made in front of others"]]),
-      why: { ar: "تربط النية بموقف محدد، فيأتي الفعل حين يأتي الموقف.", en: "It ties the intention to a specific situation, so the action comes when the situation does." } }
+      why: { ar: "تربط النية بموقف محدد، فيزداد احتمال أن تنفّذ ما نويت عند وقوعه.", en: "Linking a plan to a specific situation makes you more likely to carry it out when that situation arises." } }
   ]);
 
   /* ── الوسطى: الغضب السريع ── */
@@ -3797,7 +3797,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
         "وما زالت العقدة تعمل بعد أكثر من قرن، لأنها تعالج أمرًا يعرفه كل كبير: الخير الذي ننويه في الصباح يذوب في زحمة النهار، والنسيان يسبق التردد.",
         "جرّبتها مها، وهي محاسبة وأمّ لثلاثة، بطريقتها: ربطت خيطًا أحمر حول ساعة يدها. في اليوم الأول تذكّرته في الحادية عشرة، فأرسلت لزميلة مريضة تسأل عنها. وفي الثاني نسيته حتى الليل، فجمعت غسيل جارتها المسنّة عن الحبل قبل أن يمطر. وفي الخامس لم تجد شيئًا حتى المساء، ثم رأت عيني ابنها الأوسط تطلبان من يسمعه، فجلست معه، وفكّت العقدة بعد نصف ساعة.",
         "وفي علم النفس اسم لما تفعله العقدة: تذكير مربوط بموقف. فقد وجد غولفيتزر وشيران، في مراجعتهما لأربع وتسعين دراسة (2006)، أن من يربط نيّته بموقف محدد بصيغة «إذا... فإني...» يفعل ما نوى أكثر بوضوح ممن يكتفي بالنية العامة. «إذا جلستُ إلى الغداء، فإني أسأل نفسي: لمن أفعل خيرًا اليوم؟».",
-        "والعادة تحتاج وقتًا أطول مما نظن. في دراسة لالي وزملائها (2010) كان الوسط نحو 66 يومًا حتى يصير السلوك تلقائيًّا، وتفويت يوم لم يكسر الطريق. والعقدة تُربط من جديد في الصباح التالي.",
+        "والعادة تحتاج وقتًا أطول مما نظن. في دراسة لالي وزملائها (2010) كان الوسيط نحو 66 يومًا حتى يصير السلوك تلقائيًّا، وتفويت يوم لم يكسر الطريق. والعقدة تُربط من جديد في الصباح التالي.",
         "وبعد شهرين صارت مها تفكّ الخيط قبل الظهر في أكثر الأيام. ثم نسيت أن تربطه ذات صباح، وفي الطريق إلى العمل وجدت نفسها تحمل عن رجل عجوز كيس خبزه إلى باب بيته."],
       en: ["In 1908 Robert Baden-Powell, founder of the Scouts, published Scouting for Boys. In it is a simple habit: a Scout does a good turn for someone every day, unpaid. And he suggested a way to keep it that needs no willpower: a knot in your handkerchief or necktie, not untied until the good turn is done.",
         "The knot still works more than a century later, because it deals with something every adult knows: the good we intend in the morning dissolves in the rush of the day, and forgetting comes before hesitating.",
@@ -3813,7 +3813,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     { id: "as-q15", readingId: "as-r9", correct: 0,
       q: { ar: "بماذا اقترح بادن باول أن يتذكر الكشّاف عمله الطيب؟", en: "How did Baden-Powell suggest a Scout remember the good turn?" },
       options: O([["بعقدة في المنديل أو ربطة العنق لا تُفكّ حتى يفعله", "A knot in his handkerchief or necktie, not untied until it is done"], ["بدفتر صغير يكتب فيه كل مساء ما فعله من خير", "A small notebook in which he writes each evening the good he did"], ["بشارة تُعلَّق على صدره، ولا تُنزع حتى يتم عمله الطيب", "A badge pinned to his chest, not taken off until the good turn is done"]]),
-      why: { ar: "تذكير يُرى ويُلمس، مربوط بالجسد طوال النهار.", en: "A reminder you can see and touch, tied to you all day." } },
+      why: { ar: "تذكّره العقدة بالعمل الطيب كلما رآها أو لمسها، ويفكّها بعد أن يفعله.", en: "The Scout can see or feel the knot and untie it after doing the good turn." } },
     { id: "as-q16", readingId: "as-r9", correct: 1,
       q: { ar: "ماذا فعلت مها في الصباح الذي نسيت فيه أن تربط الخيط؟", en: "What did Maha do on the morning she forgot to tie the thread?" },
       options: O([["رجعت إلى البيت لتربطه", "Went home to tie it"], ["حملت عن رجل عجوز كيس خبزه", "Carried an old man's bag of bread for him"], ["أرسلت رسالة لزميلتها المريضة", "Messaged her colleague who was ill"]]),
@@ -3872,7 +3872,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     { id: "az-q18", readingId: "az-r10", correct: 1,
       q: { ar: "ماذا وجدت ويندي وود وزميلاها عن الأفعال المعتادة؟", en: "What did Wendy Wood and her colleagues find about habitual acts?" },
       options: O([["أنها نادرة في حياة الطلاب، ولا تزيد على عُشر ما سجّلوه من أفعالهم في اليوم", "That they are rare in students' lives, making up no more than a tenth of the acts they recorded in a day"], ["أنها كانت بين ثلث ما سُجّل ونحو 43% منه، والفكر فيها أكثر شرودًا", "That they made up between a third and about 43% of what was recorded, with thoughts wandering more during them"], ["أن الناس يفكرون فيها أكثر مما يفكرون في غيرها", "That people think about them more than about other acts"]]),
-      why: { ar: "العادة تحرّر الفكر، فيذهب إلى غير ما تفعله اليد.", en: "Habit frees the mind, so it drifts away from what the hand is doing." } }
+      why: { ar: "في الدراسة الأولى كان الذهن شاردًا في نحو ٦٠٪ من الأفعال المعتادة و٤٠٪ من غير المعتادة.", en: "In the first study, students reported mind-wandering about 60% of the time during habitual activities and 40% during other activities." } }
   ]);
 
   /* ── البنصر: الشَّرَه وضبط النفس ── */
@@ -3882,14 +3882,14 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     body: { common: {
       ar: ["في أواخر الستينيات، في روضة جامعة ستانفورد، كان عالم النفس والتر ميشيل وزملاؤه يُجلسون طفلًا في الرابعة تقريبًا أمام طاولة عليها حلوى، ويقولون له: «سأخرج قليلًا. إن انتظرت حتى أرجع أخذت اثنتين، وإن لم تصبر فاقرع الجرس، وخذ واحدة الآن».",
         "أول ما وجدوه لم يكن عن «قوة الإرادة»، بل عن الانتباه. في دراسة نشروها عام 1972 صبر الأطفال أطول حين اقتُرح عليهم أن يفكروا في شيء ممتع، أو أن يلعبوا بلعبة، وصبروا أقل حين بقيت عيونهم وأفكارهم على الحلوى (مجلة Journal of Personality and Social Psychology). فالصبر هنا مهارة في توجيه النظر والفكر، تُتعلّم.",
-        "ثم في 1990 تابع ميشيل وشودا وبيك بعض أولئك الأطفال في مراهقتهم، فوجدوا من صبر أطول في الروضة أعلى في نتائج اختبار القبول الجامعي. وكانت العينة صغيرة، من روضة جامعة واحدة، والنتيجة ارتباطًا لا سببًا. لكن الصحف والكتب حوّلتها إلى نبوءة: انظر كم ينتظر طفلك تعرف مستقبله.",
-        "وفي 2018 أعاد الباحثون تايلر واتس وغريغ دنكان وهاونان كوان الفكرة على عينة أكبر بكثير وأكثر تنوعًا. فكان الارتباط بين الانتظار في الرابعة والتحصيل في الخامسة عشرة نحو نصف ما وُجد في الدراسات الأولى، ولما أدخلوا في الحساب خلفية الأسرة وقدرات الطفل المبكرة نقص بنحو الثلثين (مجلة Psychological Science). فجزء كبير مما بدا «إرادة» كان ظروف البيت.",
+        "ثم في 1990 تابع ميشيل وشودا وبيك بعض أولئك الأطفال في مراهقتهم، فوجدوا من صبر أطول في الروضة أعلى في نتائج اختبار القبول الجامعي. وكانت العينة صغيرة، من روضة جامعة واحدة، وكانت النتيجة ارتباطًا لا يثبت السببية. لكن الصحف والكتب حوّلتها إلى نبوءة: انظر كم ينتظر طفلك تعرف مستقبله.",
+        "وفي 2018 أعاد الباحثون تايلر واتس وغريغ دنكان وهاونان كوان الفكرة على عينة أكبر بكثير وأكثر تنوعًا. فكان الارتباط بين الانتظار في الرابعة والتحصيل في الخامسة عشرة نحو نصف ما وُجد في الدراسات الأولى، ولما أدخلوا في الحساب خلفية الأسرة وقدرات الطفل المبكرة نقص بنحو الثلثين (مجلة Psychological Science). وتشير النتيجة إلى أن ظروف الأسرة وقدرات الطفل المبكرة قد تفسّر جانبًا من هذا الارتباط.",
         "وقبلها، في 2013، أضافت سيليست كيد وزميلاها في جامعة روتشستر قطعة مهمة. قبل الحلوى، وعد باحث ثمانية وعشرين طفلًا بأدوات رسم أجمل إن انتظروا. فوفى لنصفهم، وأخلف مع النصف الآخر. ثم جاء اختبار الحلوى: صبر أطفال الوعد الموفى نحو اثنتي عشرة دقيقة في المتوسط، وأطفال الوعد المخلف نحو ثلاث دقائق. وانتظر تسعة من أربعة عشر في المجموعة الأولى الخمس عشرة دقيقة كلها، وواحد فقط في الثانية (مجلة Cognition). فالطفل الذي لا يصبر قد يكون يحسب حسابًا صحيحًا: الوعود في عالمه لا تُوفى.",
         "ما الذي يبقى للكبير من هذا كله؟ ثلاثة أمور، كل منها أصغر من «نبوءة» وأنفع منها. أن الصبر يسهل حين يغيب المُغري عن العين: الهاتف في غرفة أخرى، والحلوى في الخزانة. وأنه يُعلَّم بحيل الانتباه: ماذا نفعل ونحن ننتظر. وأن البيت الذي تُوفى فيه الوعود الصغيرة يعلّم الطفل أن الانتظار يستحق."],
       en: ["In the late 1960s, at Stanford University's nursery school, the psychologist Walter Mischel and his colleagues would sit a child of about four at a table with a treat on it and say: “I'm going out for a bit. If you wait till I come back, you get two. If you can't wait, ring the bell and have one now.”",
         "The first thing they found was not about “willpower” but about attention. In a study published in 1972, children waited longer when they were encouraged to think about something fun or to play with a toy, and less when their eyes and thoughts stayed on the treat (Journal of Personality and Social Psychology). Waiting here was a skill of steering one's eyes and thoughts, and skills can be taught.",
         "Then in 1990 Shoda, Mischel and Peake followed up some of those children as teenagers, and found that those who had waited longer at nursery scored higher on college entrance tests. The sample was small, from a single university nursery, and the finding was a correlation, not a cause. But newspapers and books turned it into a prophecy: see how long your child waits and you'll know their future.",
-        "In 2018 the researchers Tyler Watts, Greg Duncan and Haonan Quan revisited the idea with a much larger and more diverse sample. The link between waiting at four and achievement at fifteen was about half the size found in the first studies, and when they took family background and the child's early abilities into account, it shrank by about two thirds (Psychological Science). Much of what had looked like “will” was the circumstances of the home.",
+        "In 2018 the researchers Tyler Watts, Greg Duncan and Haonan Quan revisited the idea with a much larger and more diverse sample. The link between waiting at four and achievement at fifteen was about half the size found in the first studies, and when they took family background and the child's early abilities into account, it shrank by about two thirds (Psychological Science). This suggests that family circumstances and early abilities may explain part of the association.",
         "Before that, in 2013, Celeste Kidd and two colleagues at the University of Rochester added an important piece. Before the treat, a researcher promised twenty-eight children nicer art supplies if they waited. For half of them he kept his word; for the other half he broke it. Then came the treat test: the children whose promise had been kept waited about twelve minutes on average, and those whose promise had been broken about three. Nine of fourteen in the first group waited the full fifteen minutes, and only one in the second (Cognition). A child who won't wait may be reckoning correctly: in their world, promises are not kept.",
         "What is left for an adult from all this? Three things, each smaller than a prophecy and more useful. Waiting is easier when the temptation is out of sight: the phone in another room, the sweets in the cupboard. It can be taught with tricks of attention: what we do while we wait. And a home where small promises are kept teaches a child that waiting is worth it."] },
       tryAr: "جرّب هذا الأسبوع: أبعد عن نظرك إغراءً واحدًا تضعف أمامه، وعِد طفلك وعدًا صغيرًا محددًا، ووفِّ به في موعده بالضبط.",
@@ -3904,7 +3904,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     { id: "ap-q18", readingId: "ap-r10", correct: 0,
       q: { ar: "ماذا أظهرت دراسة كيد وزميليها عام 2013؟", en: "What did Kidd and her colleagues show in 2013?" },
       options: O([["أن الأطفال الذين وُفي لهم بالوعد صبروا أطول بكثير", "The children waited much longer when the researcher kept his promise to them"], ["أن الصبر في الرابعة يحدد مستقبل الطفل ونجاحه في الدراسة", "That waiting at four decides a child's future and success at school"], ["أن الأطفال لا يتذكرون الوعود", "That children don't remember promises"]]),
-      why: { ar: "نحو اثنتي عشرة دقيقة مقابل ثلاث: الطفل يحسب هل الانتظار يستحق.", en: "About twelve minutes against three: the child reckons whether waiting is worth it." } }
+      why: { ar: "انتظر من وُفي لهم بالوعد نحو اثنتي عشرة دقيقة في المتوسط، مقابل ثلاث دقائق للمجموعة الأخرى. قد تؤثر الثقة بالوعد في قرار الانتظار.", en: "The children who saw the promise kept waited about twelve minutes on average, compared with three in the other group. Trust in the promise may affect a child’s decision to wait." } }
   ]);
 
   /* ── الوسطى: لا يسمع ولا يتوقف ── */
@@ -3917,10 +3917,10 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
         "صاح بها، فلم تقف. أمسكها، فأفلتت. فأخذ فأسًا وشقّها نصفين، فقام كل نصف مكنسة كاملة، تحمل دلوًا. صار الماء يجري في الغرف والدرج، والتلميذ يصرخ: «يا معلّمي، الشدّة كبيرة! الأرواح التي دعوتها لا أستطيع أن أصرفها».",
         "ورجع الساحر، فقال كلمة واحدة، فرجعت المكنسة إلى ركنها.",
         "الكلمة الغاضبة عند الكبير تبدأ مثل المكنسة: جملة واحدة، ثم جملة تأتي بأخرى، ثم صوت يعلو فيعلو صوت الطرف الآخر. وكثيرًا ما يعرف الأب أو الأم كيف يبدأ الشجار، ولا يعرف كيف يوقفه.",
-        "ويستعمل الطبيب النفسي الأمريكي دانيال سيغل لذلك صورة باليد: اقبض أصابعك على إبهامك. الإبهام المطويّ هو الجزء الذي ينفعل ويخاف ويدافع، والأصابع فوقه هي الجزء الذي يفكر ويزن الكلام. فإذا اشتد الغضب «انفتحت» الأصابع، وبقي الانفعال وحده يعمل. وهي صورة للتعليم، أبسط من الدماغ نفسه، تشرح لماذا لا تنفع النصيحة في ذروة الغضب. ومدارس «التربية الإيجابية» تعلّمها للأطفال وللآباء معًا، وتقترح أن تتفق الأسرة في وقت هادئ على «كلمة توقف» وعلى ركن يهدأ فيه من غضب، صغيرًا كان أو كبيرًا، ثم يرجع إلى الحديث."],
+        "ويستعمل الطبيب النفسي الأمريكي دانيال سيغل لذلك صورة باليد: نطوي أصابع اليد على الإبهام. الإبهام المطويّ هو الجزء الذي ينفعل ويخاف ويدافع، والأصابع فوقه هي الجزء الذي يفكر ويزن الكلام. فإذا اشتد الغضب «انفتحت» الأصابع، وبقي الانفعال وحده يعمل. وهي صورة للتعليم، أبسط من الدماغ نفسه، تشرح لماذا لا تنفع النصيحة في ذروة الغضب. ومدارس «التربية الإيجابية» تعلّمها للأطفال وللآباء معًا، وتقترح أن تتفق الأسرة في وقت هادئ على «كلمة توقف» وعلى ركن يهدأ فيه من غضب، صغيرًا كان أو كبيرًا، ثم يرجع إلى الحديث."],
       en: ["In a poem by the German poet Goethe, an old sorcerer leaves his house and his apprentice alone in it. The apprentice has heard his master say words that make the broom walk and work. He says the words, and the broom stands up on two legs, takes the bucket, and begins carrying water from the river to the basin.",
         "At first the apprentice is delighted. Then the basin is full, and the broom keeps bringing bucket after bucket. Water spills over the floor. Only now does the apprentice remember that he learned the word for starting, and not the word for stopping.",
-        "He shouts at it; it won't stop. He grabs it; it slips away. He takes an axe and splits it in two, and each half stands up a whole broom carrying a bucket. Water runs through the rooms and down the stairs, and the apprentice cries out: “Master, the need is great! The spirits I called up, I cannot now send away.”",
+        "He shouts at it; it won't stop. He grabs it; it slips away. He takes an axe and splits it in two, and each half springs up as a whole broom with a bucket of its own. Water runs through the rooms and down the stairs, and the apprentice cries out: “Master, the need is great! The spirits I called up, I cannot now send away.”",
         "The sorcerer comes back, says one word, and the broom returns to its corner.",
         "An adult's angry words start like the broom: one sentence, then a sentence that brings another, then a raised voice that raises the other person's voice. Parents often know how to start a quarrel and not how to stop it.",
         "The American psychiatrist Daniel Siegel uses a picture made with the hand for this: fold your fingers over your thumb. The tucked thumb is the part that reacts, fears and defends; the fingers over it are the part that thinks and weighs words. When anger peaks, the fingers “flip up”, and the reacting part works alone. It is a teaching picture, simpler than the brain itself, and it explains why advice is useless at the height of anger. Positive Discipline teaches it to children and parents alike, and suggests that the family agree, at a calm time, on a “stop word” and on a corner where anyone who is angry, child or adult, can calm down and then come back to talk."] },
@@ -3947,12 +3947,12 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
       ar: ["كان حاتم متعبًا من يوم طويل، ودخل البيت فوجد الماء مسكوبًا على أوراق مهمة تركها على الطاولة، وابنه ذو الأعوام السبعة واقفًا بجانبها والكأس في يده. فصرخ صرخة سمعها الجيران، وقال كلمة ندم عليها قبل أن يكملها. وركض الولد إلى غرفته.",
         "جلس حاتم وحده. وكان أمامه طريقان يعرفهما كل أب وأم: أن يقول في نفسه «يستحق، ليتعلم»، وينتظر أن ينسى الولد، أو أن يعتبر ما جرى خطأ منه هو يحتاج إلى إصلاح.",
         "تقترح جين نيلسن، صاحبة منهج «التربية الإيجابية» (أول طبعة من كتابها عام 1981)، ثلاث خطوات لما تسميه «التعافي من الخطأ»، وتراها في متناول كل والد. الأولى: الاعتراف، أن يرى الكبير خطأه ويسمّيه دون أن يجلد نفسه. الثانية: المصالحة، أن يعتذر للطفل اعتذارًا صريحًا. الثالثة: الحل، أن يبحثا معًا، بعد أن يهدأ الاثنان، عن طريق يمنع تكرار ما حدث.",
-        "طرق حاتم باب الغرفة، وجلس على الأرض بجانب ابنه، وقال: «صرختُ عليك، وقلتُ كلمة لا تليق. أنا آسف». نظر إليه الولد طويلًا، ثم قال: «وأنا آسف على الأوراق». وفي الغد اتفقا: الأوراق المهمة في الدرج، والكؤوس تُشرب في المطبخ.",
+        "طرق حاتم باب الغرفة، وجلس على الأرض بجانب ابنه، وقال: «صرختُ عليك، وقلتُ كلمة لا تليق. أنا آسف». نظر إليه الولد طويلًا، ثم قال: «وأنا آسف على الأوراق». وفي الغد اتفقا: الأوراق المهمة في الدرج، ونشرب الماء في المطبخ.",
         "وفي هذا المنهج يُنظر إلى الخطأ على أنه فرصة للتعلّم. والطفل الذي يرى أباه يعترف ويعتذر ويصلح يتعلم ما لا تعلّمه النصيحة: أن الخطأ لا يُنهي المحبة، وأن الرجوع عنه قوة. وكثير من الآباء يخافون أن يُضعف الاعتذار هيبتهم، وما يحدث غالبًا عكس ذلك: يصير لكلامهم وزن أكبر، لأن الطفل عرف أنه صادق."],
       en: ["Hatem was tired after a long day. He came home to find water spilled over important papers he had left on the table, and his seven-year-old standing beside them with the glass in his hand. He let out a shout the neighbours heard, and said a word he regretted before he had finished it. The boy ran to his room.",
         "Hatem sat alone. Before him lay two roads every parent knows: to tell himself “he deserved it, he'll learn” and wait for the boy to forget, or to treat what had happened as his own mistake that needed repairing.",
         "Jane Nelsen, founder of the Positive Discipline approach (her book first appeared in 1981), suggests three steps for what she calls recovery from mistakes, within reach of every parent. First, recognise: the adult sees the mistake and names it, without beating himself up. Second, reconcile: apologise to the child plainly. Third, resolve: once both are calm, look together for a way to keep it from happening again.",
-        "Hatem knocked on the bedroom door, sat on the floor beside his son, and said: “I shouted at you, and I said a word that wasn't right. I'm sorry.” The boy looked at him for a long time, then said: “And I'm sorry about the papers.” The next day they agreed: important papers go in the drawer, and drinks are drunk in the kitchen.",
+        "Hatem knocked on the bedroom door, sat on the floor beside his son, and said: “I shouted at you, and I said a word that wasn't right. I'm sorry.” The boy looked at him for a long time, then said: “And I'm sorry about the papers.” The next day they agreed: important papers go in the drawer, and we drink water in the kitchen.",
         "In this approach a mistake is seen as a chance to learn. A child who watches a parent admit, apologise and repair learns what advice cannot teach: that a mistake does not end love, and that turning back from it is strength. Many parents fear an apology will weaken their authority. What usually happens is the opposite: their words carry more weight, because the child has learned they are sincere."] },
       tryAr: "جرّب هذا الأسبوع: حين تخطئ مع أحد أهل بيتك، امشِ في الخطوات الثلاث: سمِّ خطأك، واعتذر بجملة صريحة، ثم ابحثا معًا عن حل.",
       tryArF: "جرّبي هذا الأسبوع: حين تخطئين مع أحد أهل بيتكِ، امشي في الخطوات الثلاث: سمّي خطأكِ، واعتذري بجملة صريحة، ثم ابحثا معًا عن حل.",
@@ -3984,7 +3984,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
         "That means naming a virtue when you see it. Instead of “good boy”, you say: “You waited your turn patiently.” Instead of “well done”, you say: “That was kind of you to your brother.” Instead of “you liar”, you say: “I need honesty from you now. What really happened?”",
         "The difference in words is small; the difference in effect is large. “Good boy” is a verdict on the whole child, lifting him today and perhaps dropping him tomorrow. “You waited your turn patiently” tells him what he did and gives the act a name he can return to. And correction in the language of the virtues asks for the missing virtue, rather than pinning the child to the behaviour he got wrong.",
         "The project rests on the idea that virtues are like seeds: present in every child, needing someone to see and water them. An adult who speaks this language takes the initiative in the good of others: looking for it and naming it before anyone asks.",
-        "The same language works with adults: with a spouse after a hard day (“Your patience today was huge”), with a colleague who did careful work (“Your precision in this report saved us a week”), and with yourself when you get it wrong (“I need courage now to admit it”).",
+        "The same language works with adults: with a spouse after a hard day (“You showed such patience today”), with a colleague who did careful work (“Your precision in this report saved us a week”), and with yourself when you get it wrong (“I need courage now to admit it”).",
         "The project has four further practices after this one: seizing teachable moments, setting clear boundaries based on the virtues, honouring the spirit in a person, and companioning someone in distress by listening without rushing to fix. Language comes first because it starts today, with the very next sentence."] },
       tryAr: "جرّب هذا الأسبوع: سمِّ كل يوم فضيلة واحدة رأيتها في أحد أهل بيتك، باسمها وبما فعله، دون «شاطر» و«أحسنت».",
       tryArF: "جرّبي هذا الأسبوع: سمّي كل يوم فضيلة واحدة رأيتِها في أحد أهل بيتكِ، باسمها وبما فعله، دون «شاطر» و«أحسنت».",
@@ -4034,9 +4034,9 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
       askArF: ["سؤال للمحاسبة: ما النصيحة التي تكررينها لابنك أو ابنتك الكبيرة؟ وهل سألتِه مرة: ما رأيك أنت؟ وما الذي تحتاجين أن تكفّي عن قوله لتسمعي ما لا يقوله؟"],
       en: ["Samer's mother calls him every morning at half past seven. The call began when he went away to university in his first year, so she could be sure he was up. Samer is now thirty-four, with two children, and he wakes before she does.",
         "The call is no longer about his sleep. It has become instructions: “Don't let the boy stay up late.” “Your wife puts too much salt in.” “Why didn't you buy the flat I told you about?” Samer listens while driving, says “All right” three times, and arrives at work tired before his day has begun.",
-        "His mother means no harm. Her heart stayed standing at a year that has passed, and a habit nobody examines keeps running on its own after its reason is gone. It is a tender kind of heedlessness: to love your child and not see that he has grown up.",
+        "His mother means no harm. In her mind he was still the student who had just left home, and a habit nobody examines keeps running on its own after its reason is gone. It is a tender kind of heedlessness: to love your child and not see that he has grown up.",
         "The Quran shows a father speaking to his son once he was old enough to work beside him, about the gravest thing a son could be told: “My son, I have seen in a dream that I am sacrificing you, so consider what you think” (as-Saffat 37:102). It was a command from Allah, and still Ibrahim, peace be upon him, asked his son for his view and waited for his answer.",
-        "A grown child is still your child, and what he is owed by his parents changes its shape. When small, he was owed carrying and guidance; grown, he is owed being consulted, being left his own decisions in his own home, and being prayed for. Many children who call their parents less love them just as much; they are tired of the child's role they are put back into on every call.",
+        "Your son is still your son when he grows up, but his needs change. As a child he needed you to carry him and guide him. Now he needs you to ask his opinion, let him make decisions in his own home and pray for him. Many children who call their parents less love them just as much; they are tired of the child's role they are put back into on every call.",
         "One day Samer's mother asked her daughter-in-law about a dish she had learnt from her own mother, and asked her to write down how she made it. And on the phone she told Samer, “You know your own home best. I pray for you all.” Nothing else changed. But Samer became the one who called her in the evenings, and told her things he had never told her before."],
       askEn: ["A question for your evening review: what advice do you keep repeating to your grown son or daughter? Have you ever asked them, “What do you think?” And what would you need to stop saying in order to hear what they leave unsaid?"]
     },
@@ -4054,7 +4054,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     { id: "az-q20", readingId: "az-r11", type: "situation", correct: 0,
       q: { ar: "ابنتك المتزوجة اختارت لأولادها مدرسة لا تعجبك. ما الأقرب لما في القراءة؟", en: "Your married daughter has chosen a school for her children that you don't like. What is closest to the reading?" },
       options: O([["أقول رأيي مرة واحدة بلطف، ثم أترك لها القرار وأدعو لها", "Say what I think once, kindly, then leave the decision to her and pray for her"], ["أكرر رأيي في كل مكالمة بلطف، وأرسل لها ما يؤيده حتى تقتنع", "Repeat my view kindly on every call, and send her whatever supports it until she is convinced"], ["أسكت وأحمل في نفسي عليها", "Say nothing and hold it against her inside"]]),
-      why: { ar: "حق الولد الكبير أن يُستشار ويُترك له قرار بيته. يُقال الرأي مرة، ثم يُترك القرار لصاحبه مع الدعاء.", en: "A grown child is owed being consulted and being left the decisions of their own home. The advice is given once, then the decision is left to them, with prayers." } }
+      why: { ar: "حق الولد الكبير أن يُستشار ويُترك له قرار بيته. يُقال الرأي مرة، ثم يُترك القرار لصاحبه مع الدعاء.", en: "Ask your grown child what they think. Offer your advice once, then leave decisions about their home to them and pray for them." } }
   ]);
 
   /* ── البنصر: الرجل والمال، ونظرته إلى زوجته ── */
@@ -4062,22 +4062,22 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     title: { ar: "المال الذي في يده", en: "The money in his hand" },
     origin: { ar: "من حديث سعد بن أبي وقاص رضي الله عنه في الصحيحين", en: "From a hadith of Sa'd ibn Abi Waqqas in both Sahih collections" },
     body: {
-      ar: ["حين وُلد ولدهما الثاني تركت هدى عملها في المختبر، باتفاق بينها وبين خالد. صار راتب خالد مال البيت كله، وصارت بطاقته هي البطاقة.",
+      ar: ["حين وُلد ولدهما الثاني تركت هدى عملها في المختبر، باتفاق بينها وبين خالد. صار راتب خالد مصدر الدخل الوحيد للأسرة، وبطاقته وسيلتهما لدفع نفقات البيت.",
         "ولم يحدث شيء كبير. لكن أشياء صغيرة صارت تتكرر: «كم دفعتِ في هذه؟». «من قال إننا نحتاجها؟». وفي خلاف على سفر الإجازة قال خالد جملة ندم عليها قبل أن يكملها: «أنا الذي أدفع، فأنا الذي أقرر».",
         "سكتت هدى، ثم قالت بهدوء: «وأنا التي تركت عملي لنربي أولادنا. هل بقي لي رأي؟».",
         "المال في البيت يغري صاحبه بأن يرى نفسه مالكًا لمن ينفق عليهم. والسنة تقلب هذه النظرة، فتجعل النفقة على الزوجة عبادة يُؤجر عليها صاحبها. قال النبي صلى الله عليه وآله وسلم لسعد بن أبي وقاص رضي الله عنه: «إِنَّكَ لَنْ تُنْفِقَ نَفَقَةً تَبْتَغِي بِهَا وَجْهَ اللَّهِ إِلَّا أُجِرْتَ عَلَيْهَا، حَتَّى مَا تَجْعَلُ فِي فَمِ امْرَأَتِكَ» (البخاري 56، ومسلم 1628). اللقمة التي يضعها في فم زوجته يُكتب له أجرها.",
         "وقال صلى الله عليه وآله وسلم: «وَالرَّجُلُ رَاعٍ عَلَى أَهْلِ بَيْتِهِ وَهُوَ مَسْئُولٌ عَنْهُمْ، وَالْمَرْأَةُ رَاعِيَةٌ عَلَى بَيْتِ بَعْلِهَا وَوَلَدِهِ وَهِيَ مَسْئُولَةٌ عَنْهُمْ» (مسلم 1829، وأصله في البخاري 893). كلاهما راعٍ، وكلاهما مسؤول أمام الله.",
         "الرجل الذي في يده المال يحمل أمانة. وزوجته شريكته في البيت وتساويه في الكرامة، ولها رأي في ما يخصها ويخص أولادها، أنفقت أم لم تنفق. والعمل الذي تعمله في البيت عمل حقيقي، وإن لم يأتِ معه راتب.",
-        "اعتذر خالد في الليلة نفسها، اعتذارًا بلا «لكن». ثم فعل ما هو أصعب من الاعتذار: فتح لهدى حسابًا باسمها يحوّل إليه كل شهر مبلغًا ثابتًا لا تُسأل عنه. وصار قرار الإجازة يُكتب على ورقة واحدة، فيها رأيان."],
+        "اعتذر خالد في الليلة نفسها، اعتذارًا بلا «لكن». ثم اتفقا على خطوة عملية. فتحت هدى حسابًا باسمها، وصار خالد يحوّل إليه كل شهر مبلغًا ثابتًا تتصرّف فيه كما تشاء. وصار قرار الإجازة يُكتب على ورقة واحدة، فيها رأيان."],
       askAr: ["سؤال للمحاسبة: هل قلتَ يومًا، بلسانك أو بنبرتك، «أنا الذي أدفع»؟ وهل في بيتك من يستأذن في حاجته استئذان من لا حق له؟"],
       askArF: ["سؤال للمحاسبة: هل قلتِ يومًا، بلسانك أو بنبرتك، «أنا التي أدفع»؟ وهل في بيتك من يستأذن في حاجته استئذان من لا حق له؟"],
-      en: ["When their second child was born, Huda left her job at the laboratory, by agreement between her and Khalid. Khalid's salary became all the household's money, and his card became the card.",
+      en: ["When their second child was born, Huda left her job at the laboratory, by agreement between her and Khalid. Khalid’s salary became the family’s only income, and they relied on his card to pay household expenses.",
         "Nothing big happened. But small things began to repeat: “How much did you pay for this?” “Who said we need it?” And in a disagreement over the holiday, Khalid said a sentence he regretted before he had finished it: “I'm the one who pays, so I'm the one who decides.”",
         "Huda was quiet. Then she said calmly, “And I'm the one who left her job so we could bring up our children. Do I still get a say?”",
         "Money at home tempts the one who holds it to see himself as the owner of those he spends on. The Sunnah turns that view over, and makes spending on one's wife an act of worship that is rewarded. The Prophet, peace and blessings be upon him and his family, told Sa'd ibn Abi Waqqas, may Allah be pleased with him: “You will not spend anything seeking the face of Allah without being rewarded for it, even the morsel you put in your wife's mouth” (al-Bukhari 56, Muslim 1628). The mouthful he puts in his wife's mouth is written down as his reward.",
         "And he said, peace and blessings be upon him and his family: “A man is a shepherd over the people of his house and is answerable for them, and a woman is a shepherd over her husband's house and children and is answerable for them” (Muslim 1829, its source in al-Bukhari 893). Both are shepherds, and both are answerable before Allah.",
-        "The man with the money in his hand is holding a trust. His wife is his partner in the home and his equal in dignity, and she has a say in what concerns her and her children, whether or not she earns. The work she does at home is real work, even when no salary comes with it.",
-        "Khalid apologised that same night, an apology without a “but”. Then he did something harder than apologising: he opened an account in Huda's name and transferred a fixed sum into it every month, with no questions asked. And the holiday decision was written on a single sheet of paper, with two opinions on it."],
+        "The man with the money in his hand is holding a trust. His wife is his partner in the home and his equal in dignity, and she has a say in what concerns her and her children, whether or not she contributes money. The work she does at home is real work, even when no salary comes with it.",
+        "Khalid apologised that same night, an apology without a “but”. Together they agreed on a practical step. Huda opened an account in her own name, and Khalid began transferring a fixed sum into it each month for her to use as she wished. And the holiday decision was written on a single sheet of paper, with two opinions on it."],
       askEn: ["A question for your evening review: have you ever said, in words or in tone, “I'm the one who pays”? Is there anyone in your home who asks for what they need the way someone asks who has no right to it?"]
     },
     quote: {
@@ -4095,7 +4095,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
       ar: ["كانت رنا تبحث في محادثتها مع زوجها عن رقم السبّاك. فصعدت في الرسائل أسبوعًا، ثم شهرًا، وتوقفت.",
         "«حوّل لي فاتورة الكهرباء». «المدرسة تريد القسط». «نحتاج غسالة جديدة، هذه صورتها». «لا تنسَ الحليب». «عيد ميلاد ابن أختي، حوّل لي». وبينها ردوده: «تم». «تم». «حاضر». «تم».",
         "لم تجد فيها سؤالًا واحدًا عن يومه، ولا كلمة شكر بعد «تم». وآخر مرة سألته فيها عن نفسه كانت قبل شهرين، حين مرض.",
-        "لو سألها أحد لأنكرت بشدة أنها ترى زوجها صندوق مال. لكن المحادثة كانت تقول ذلك. ومن يُكلَّم بالطلبات وحدها يبدأ يشعر أنه مطلوب لما يدفع، فيتعب، ويقل كلامه، ويظنه أهل البيت باردًا أو بخيلًا. والرجل يحتاج أن يُرى بنفسه وتعبه وقلبه، كما تحتاج المرأة.",
+        "لو سألها أحد لأنكرت بشدة أنها ترى زوجها صندوق مال. وخشيت أن تترك رسائلها عنده هذا الانطباع. فمن لا يسمع إلا الطلبات قد يشعر أن قيمته فيما يدفعه، فيقلّ كلامه، وقد يفسّر أهله صمته برودًا أو بخلًا. والرجل يحتاج أن يُرى بنفسه وتعبه وقلبه، كما تحتاج المرأة.",
         "وفي السيرة صورة أخرى. رجع النبي صلى الله عليه وآله وسلم من غار حراء يرتجف من أول الوحي، وكانت السيدة خديجة عليها السلام ذات مال وتجارة. فلم تحدّثه عن مال، وحدّثته عن نفسه: «كَلَّا وَاللَّهِ مَا يُخْزِيكَ اللَّهُ أَبَدًا، إِنَّكَ لَتَصِلُ الرَّحِمَ، وَتَحْمِلُ الْكَلَّ، وَتَكْسِبُ الْمَعْدُومَ، وَتَقْرِي الضَّيْفَ، وَتُعِينُ عَلَى نَوَائِبِ الْحَقِّ» (البخاري 3). رأت فيه رجلًا بأخلاقه وعمله للناس.",
         "وبقي ذلك في قلبه سنين بعد وفاتها. كان إذا ذبح الشاة أرسل منها إلى صديقاتها، ولما ذكرتها السيدة عائشة رضي الله عنها يومًا بما أغضبه قال: «إِنِّي قَدْ رُزِقْتُ حُبَّهَا» (مسلم 2435).",
         "فتحت رنا المحادثة، وكتبت تحت آخر «تم»: «جزاك الله خيرًا، أتعبناك هذا الشهر. كيف كان يومك اليوم؟». ومرّت دقائق، ثم جاء الرد: صورة كوب قهوة على مكتب مزدحم، و«يوم طويل. أحكي لك في البيت». وحكى لها في المساء نصف ساعة: عن مديره، وعن صديق قديم اتصل به، وعن خوف لم يقله لأحد."],
@@ -4104,7 +4104,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
       en: ["Rana was scrolling through her chat with her husband for the plumber's number. She scrolled back a week, then a month, and stopped.",
         "“Send me the money for the electricity bill.” “The school wants the fees.” “We need a new washing machine, here's a photo.” “Don't forget the milk.” “It's my nephew's birthday, send me some money.” And in between, his replies: “Done.” “Done.” “OK.” “Done.”",
         "She couldn't find a single question about his day, or one word of thanks after a “Done”. The last time she had asked him about himself was two months ago, when he was ill.",
-        "If anyone had asked her, she would have denied hotly that she saw her husband as a cash box. But the chat said so. Someone who is spoken to only in requests begins to feel wanted for what he pays, so he grows tired, talks less, and the family think him cold or mean. A man needs to be seen for himself, his effort and his heart, just as a woman does.",
+        "If anyone had asked her, she would have denied hotly that she saw her husband as a cash box. She worried that her messages might have given him that impression. Someone who hears only requests may feel valued only for what he pays. He may grow quiet, and his family might mistake that silence for coldness or stinginess. A man needs to be seen for himself, his effort and his heart, just as a woman does.",
         "The life of the Prophet gives another picture. He came back from the cave of Hira trembling from the first revelation, and Lady Khadija, peace be upon her, was a woman of wealth and trade. She didn't speak to him about money; she spoke to him about himself: “Never, by Allah, Allah will never disgrace you. You keep ties with your kin, you carry the burden of the weak, you earn for those who have nothing, you honour your guests, and you help people through true hardship” (al-Bukhari 3). She saw a man by his character and his work for others.",
         "And that stayed in his heart for years after she died. When he slaughtered a sheep he would send some to her friends, and when Lady Aisha once spoke of her in a way that angered him, he said: “I was given her love” (Muslim 2435).",
         "Rana opened the chat and wrote under the last “Done”: “May Allah reward you, we've worn you out this month. How was your day today?” A few minutes passed, then the reply came: a photo of a coffee cup on a cluttered desk, and “Long day. I'll tell you at home.” That evening he talked to her for half an hour: about his manager, about an old friend who had called, and about a worry he had told no one."],
@@ -4178,17 +4178,17 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
         "قرار صغير في يوم طفل رضيع، ولم يجعله القرآن لواحد منهما. جعله لهما معًا: رضا الاثنين، وتشاور بينهما. والولد أمانة عند الاثنين: ينفق الأب وترضع الأم، والقرار يُتخذ بينهما.",
         "سمعت جنى، وهي في العاشرة، أباها وأمها يختلفان على مدرستها الجديدة. قال الأب على العشاء: «الأولى أقرب». قالت الأم: «والثانية أقوى في اللغة». وارتفع الصوتان قليلًا، وجنى تنظر في صحنها.",
         "ثم توقف الأب وقال: «نكمل الحديث بعد العشاء، أنا وأمك». وجلسا في الغرفة ساعة. كتبت الأم ما تخاف منه، وكتب الأب ما يخاف منه، واتصلا بالمدرستين في الصباح.",
-        "وحين أخبراها قالاه معًا، بجملة واحدة: «اخترنا لك الثانية، وأبوك سيوصلك كل صباح». ولم تعرف جنى أبدًا أيّهما مال أولًا إلى أيّ المدرستين.",
-        "وتعلّمت جنى تلك الليلة شيئًا لم يقله لها أحد: أن أباها وأمها يحترم كل منهما رأي الآخر، ويختلفان دون أن يصغّر واحد الآخر أمامها. والولد الذي يرى أبويه يتشاوران يتعلم كيف يختلف مع زوجه غدًا، وكيف يبقى الاحترام في وسط الخلاف."],
+        "وحين عادا إلى جنى أخبراها بقرارهما معًا: «اخترنا لك الثانية، وأبوك سيوصلك كل صباح». لم تسمع جنى تفاصيل حديثهما في الغرفة، لكنّها عرفت أنهما اتفقا.",
+        "وتعلّمت جنى من هذا الموقف شيئًا لم يقله لها أحد: أن أباها وأمها يحترم كل منهما رأي الآخر، ويختلفان دون أن يصغّر واحد الآخر أمامها. والولد الذي يرى أبويه يتشاوران يتعلم كيف يختلف مع زوجه غدًا، وكيف يبقى الاحترام في وسط الخلاف."],
       askAr: ["سؤال للمحاسبة: آخر خلاف بينك وبين زوجتك أمام الأولاد، هل رأى الأولاد فيه احترامًا؟ وهل تُتخذ قرارات أولادكما عن تراضٍ وتشاور، أم بالصوت الأعلى؟"],
       askArF: ["سؤال للمحاسبة: آخر خلاف بينك وبين زوجك أمام الأولاد، هل رأى الأولاد فيه احترامًا؟ وهل تُتخذ قرارات أولادكما عن تراضٍ وتشاور، أم بالصوت الأعلى؟"],
       en: ["The verse on nursing in Surat al-Baqara holds a detail readers pass over quickly. The mother nurses the child, the father provides, and if they want to wean him before the two full years: “If they both decide on weaning by mutual consent and consultation, there is no blame on them” (al-Baqara 2:233).",
         "A small decision in a baby's day, and the Quran gave it to neither of them alone. It gave it to both: the consent of the two, and consultation between them. The child is a trust held by both: the father provides, the mother nurses, and the decision is made between them.",
         "Jana, who was ten, heard her father and mother disagree about her new school. Her father said over dinner, “The first one is closer.” Her mother said, “And the second is stronger in languages.” Their voices rose a little, and Jana looked down at her plate.",
         "Then her father stopped and said, “We'll finish this after dinner, your mother and I.” They sat in their room for an hour. Her mother wrote down what she was worried about, her father wrote down what he was worried about, and in the morning they called both schools.",
-        "When they told her, they said it together, in one sentence: “We've chosen the second one for you, and Dad will drive you every morning.” Jana never found out which of them had thought what.",
-        "That night Jana learnt something nobody told her in words: that her father and mother each respect the other's opinion, and disagree without either making the other small in front of her. A child who sees their parents consult each other learns how to disagree with their own spouse one day, and how respect can stay in the middle of a disagreement."],
-      askEn: ["A question for your evening review: the last time you and your spouse disagreed in front of the children, did they see respect in it? Are your children's decisions made by mutual consent and consultation, or by the louder voice?"]
+        "When they told her, they said it together, in one sentence: “We've chosen the second one for you, and Dad will drive you every morning.” Jana had not heard their conversation in the other room, but she knew they had come to an agreement.",
+        "From this experience Jana learnt something nobody told her in words: that her father and mother each respect the other's opinion, and disagree without either making the other small in front of her. A child who sees their parents consult each other learns how to disagree with their own spouse one day, and how respect can stay in the middle of a disagreement."],
+      askEn: ["A question for your evening review: the last time you and your spouse disagreed in front of the children, did they see respect in it? Are decisions about your children made by mutual consent and consultation, or by the louder voice?"]
     },
     quote: {
       ar: "﴿فَإِنْ أَرَادَا فِصَالًا عَنْ تَرَاضٍ مِنْهُمَا وَتَشَاوُرٍ فَلَا جُنَاحَ عَلَيْهِمَا﴾",
@@ -4200,7 +4200,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     { id: "ah-q20", readingId: "ah-r12", correct: 0,
       q: { ar: "ماذا فعل والدا جنى حين ارتفع صوتاهما على العشاء؟", en: "What did Jana's parents do when their voices rose over dinner?" },
       options: O([["أجّلا الحديث، وتشاورا وحدهما، ثم أخبراها بقرار واحد", "Put the talk off, consulted alone, then told her one decision"], ["تركا لها أن تختار المدرسة بنفسها", "Let her choose the school herself"], ["أخذ الأب القرار وحده أمامها، لأنه هو الذي سيوصلها كل صباح", "The father decided alone in front of her, because he would be the one driving her every morning"]]),
-      why: { ar: "قرار الولد يُتخذ عن تراضٍ وتشاور، والولد يرى الاحترام في طريقة الخلاف نفسها.", en: "A child's decisions are made by consent and consultation, and the child sees respect in the very way they disagree." } }
+      why: { ar: "قرار الولد يُتخذ عن تراضٍ وتشاور، والولد يرى الاحترام في طريقة الخلاف نفسها.", en: "Jana saw her parents disagree respectfully and make a decision about her school together." } }
   ]);
 
   /* ── الإبهام: الابن الكبير مع أبيه المسن ── */
@@ -4214,7 +4214,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
         "وفي القرآن: ﴿إِمَّا يَبْلُغَنَّ عِنْدَكَ الْكِبَرَ أَحَدُهُمَا أَوْ كِلَاهُمَا فَلَا تَقُلْ لَهُمَا أُفٍّ وَلَا تَنْهَرْهُمَا وَقُلْ لَهُمَا قَوْلًا كَرِيمًا﴾ (الإسراء 17:23). والكلمة الدقيقة فيها «عندك»: يكبر الأب في بيت ابنه وتحت رعايته، فيصير الابن هو القوي. والآية التالية تطلب من القوي أن يخفض جناحه: ﴿وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ مِنَ الرَّحْمَةِ﴾ (الإسراء 17:24).",
         "فهم ماجد أن البر بالوالد المسن يحفظ له مقامه وهو يحميه: يُستشار فيما يقدر عليه، ويُترك له ما يقدر أن يفعله ولو أبطأ، ويُخبر بالقرار قبل أن يُنفَّذ، بكلام كريم يحفظ له وجهه.",
         "وفي صحيح مسلم: «رَغِمَ أَنْفُ، ثُمَّ رَغِمَ أَنْفُ، ثُمَّ رَغِمَ أَنْفُ». قيل: من يا رسول الله؟ قال: «مَنْ أَدْرَكَ أَبَوَيْهِ عِنْدَ الْكِبَرِ، أَحَدَهُمَا أَوْ كِلَيْهِمَا، فَلَمْ يَدْخُلِ الْجَنَّةَ» (مسلم 2551). الوالد المسن في بيتك باب إلى الجنة، مفتوح ما دام حيًّا، يسبق إليه من يسبق.",
-        "رجع ماجد إلى أبيه بالمفتاح، وقال: «يا أبي، الطبيب قال إن عينك لا تقوى على الليل. ما رأيك: تقود في النهار إلى المسجد والسوق، وأنا أوصلك في الليل؟». نظر الأب إلى المفتاح طويلًا، ثم قال: «في النهار فقط». وأضاف: «واكتب لي ورقة الدواء بخط كبير، وضعها على الثلاجة. ما زلت أقرأ»."],
+        "رجع ماجد إلى أبيه، وجلس بجانبه وقال: «يا أبي، تسرّعت حين قررت وحدي. ما رأيك أن نتحدث مع الطبيب عن القيادة؟ وإلى أن نطمئن، أُوصلك أنا حيث تريد». قال الأب: «اتفقنا. ولنبدأ غدًا بالسوق». وأضاف: «واكتب لي ورقة الدواء بخط كبير، وضعها على الثلاجة. ما زلت أقرأ»."],
       askAr: ["سؤال للمحاسبة: ما القرار الذي اتخذته عن أبيك أو أمك دون أن تسأله؟ وما الذي ما زال يقدر عليه، وأخذته منه لأنك أسرع؟"],
       askArF: ["سؤال للمحاسبة: ما القرار الذي اتخذتِه عن أبيك أو أمك دون أن تسأليه؟ وما الذي ما زال يقدر عليه، وأخذتِه منه لأنك أسرع؟"],
       en: ["Majid's father began asking the same question three times in an hour: “Did I take my midday medicine?” He started putting his glasses in the fridge, and getting angry when told so.",
@@ -4223,7 +4223,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
         "The Quran says: “If one or both of them reach old age with you, do not say to them even ‘uff’, do not scold them, and speak to them with noble words” (al-Isra 17:23). The precise word is “with you”: the father grows old in his son's house and in his care, so the son becomes the strong one. And the next verse asks the strong one to lower his wing: “And lower to them the wing of humility, out of mercy” (al-Isra 17:24).",
         "Majid understood that honouring an ageing parent keeps their standing while protecting them: they are consulted on what they can still manage, left what they can still do even if slowly, and told of a decision before it is carried out, in noble words that save their face.",
         "In Sahih Muslim: “May his nose be in the dust, then may his nose be in the dust, then may his nose be in the dust.” It was asked, “Who, Messenger of Allah?” He said: “Whoever lives to see his parents in old age, one or both of them, and does not enter Paradise” (Muslim 2551). An ageing parent in your home is a door to Paradise, open as long as they live, for whoever hurries to it.",
-        "Majid went back to his father with the key and said, “Father, the doctor says your eyes can't cope at night. What do you think: you drive in the daytime to the mosque and the market, and I drive you at night?” His father looked at the key for a long time, then said, “Daytime only.” And he added, “And write my medicine list in big letters and put it on the fridge. I can still read.”"],
+        "Majid went back and sat beside his father. “Dad, I was too quick to decide on my own. Shall we talk to the doctor about driving? Until we know it’s safe, I can drive you wherever you want to go.” His father said, “Agreed. Let’s start with the market tomorrow.” And he added, “And write my medicine list in big letters and put it on the fridge. I can still read.”"],
       askEn: ["A question for your evening review: what decision have you made for your father or mother without asking them? And what can they still do that you took from them because you are quicker?"]
     },
     quote: {
@@ -4239,8 +4239,8 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
       why: { ar: "توقّفت القراءة عند «عندك» في الآية ٢٣، ثم ذكرت خفض الجناح رحمةً بالوالدين في الآية التالية.", en: "The reading highlights “with you” in verse 23. The next verse speaks of lowering the wing of humility out of mercy." } },
     { id: "as-q20", readingId: "as-r11", type: "situation", correct: 0,
       q: { ar: "أمك المسنة تصرّ أن تطبخ، وتتعب من الوقوف. ما الأقرب لما في القراءة؟", en: "Your elderly mother insists on cooking, and standing tires her. What is closest to the reading?" },
-      options: O([["أطبخ معها، وأترك لها ما تقدر عليه، وأحمل عنها الوقوف الطويل", "Cook with her, leave her what she can manage, and take the long standing off her"], ["أمنعها من المطبخ كله لراحتها، وأتولى أنا الطبخ كل يوم بدلًا منها", "Keep her out of the kitchen entirely for her rest, and take over all the cooking myself every day"], ["أتركها وحدها ما دامت تصرّ", "Leave her to it, since she insists"]]),
-      why: { ar: "البر يحميها ويحفظ لها مقامها معًا: يبقى لها ما تقدر عليه، ويُحمل عنها ما يتعبها.", en: "Honouring her protects her and keeps her standing at once: she keeps what she can do, and what tires her is carried for her." } }
+      options: O([["أطبخ معها، وأترك لها ما تقدر عليه، وأحمل عنها الوقوف الطويل", "Cook with her, let her do what she can manage and take on the tasks that require standing for a long time"], ["أمنعها من المطبخ كله لراحتها، وأتولى أنا الطبخ كل يوم بدلًا منها", "Keep her out of the kitchen entirely for her rest, and take over all the cooking myself every day"], ["أتركها وحدها ما دامت تصرّ", "Leave her to it, since she insists"]]),
+      why: { ar: "البر يحميها ويحفظ لها مقامها معًا: يبقى لها ما تقدر عليه، ويُحمل عنها ما يتعبها.", en: "Helping with the tiring tasks lets her keep doing what she enjoys while respecting her dignity." } }
   ]);
 
   /* ── مهام البيت للعلاقات ── */
@@ -4262,7 +4262,7 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
   [
     ["az-r1", 4, "وأدرك كريم أن الساعات التي استردّها من الهاتف عادت إلى من كان ينتظره: إلى ربه في صلاة الفجر، وإلى ابنته التي كانت تريد أباها قبل أن تريد أي كتاب.", null, "Karim saw then that the hours he had taken back from the phone had gone to those who were waiting for him: to his Lord at Fajr, and to a daughter who had wanted her father long before she wanted any book."],
     ["az-r2", 4, "وصارت ساعات يومها تُحسب لها، فقد دخلته بنية، وحضرت فيه.", null, "And the hours of her day now counted for her, because she had entered it with an intention and been present in it."],
-    ["az-r4", 3, "وشعرت ريم أن ما تكتبه الآن صار منها، تحمله في يومها ولا تحتاج أن تفتح الدفتر لتجده، ورجت أن يكون هذا أول الاتباع الذي جعل الله الهداية لأهله.", null, "Reem felt that what she wrote now had become part of her; she carried it through her day and had no need to open the notebook to find it, and she hoped this was the beginning of the following to which Allah had promised guidance."],
+    ["az-r4", 3, "وشعرت ريم أن ما تكتبه الآن صار منها، تحمله في يومها ولا تحتاج أن تفتح الدفتر لتجده، ورجت أن يكون هذا أول الاتباع الذي جعل الله الهداية لأهله.", null, "Reem felt that what she wrote now had become part of her; she carried it through her day and had no need to open the notebook to find it, and she hoped she was beginning to follow the good advice she heard, like the people Allah describes as guided."],
     ["az-r6", 3, "ورأى في عينيها وهي تحكي أن إصغاءه هو الذي يقول لها إنها تهمّه، وأنه كاد يضيّع ذلك في «همم» على عشاء عابر.", null, "As she talked he saw in her eyes that his listening was what told her she mattered to him, and how near he had come to losing that in a few «mm»s over an ordinary dinner."],
     ["az-r9", 2, "كانت الشمس والنسيم نعمًا تُعطاها كل يوم، وفاتها أن تراها لأن عينها كانت دائمًا على ما بعدها.", null, "The sunshine and the breezes had been gifts given to it every day, and it had missed them because its eyes were always on what came next."],
     ["ap-r1", 5, "وكان المكان الفارغ في صدرها قد صغر منذ صارت تعطي ما لا تحتاج إليه، وتسمع في الليالي الثقيلة صوتًا يحبها، فذاقت شيئًا من غنى النفس الذي في الحديث.", null, "The empty space in her chest had grown smaller since she began giving away what she did not need and hearing, on the heavy nights, a voice that loved her; she had tasted a little of the richness of the soul the hadith speaks of."],
@@ -4271,9 +4271,9 @@ window.AKHLAQ_CONTENT_ADULT.choices = [
     ["ap-r9", 1, "وكانت وصيته محبةً بعيدة النظر: أراد أن يتركهم وفي أيديهم رزق يتجدد كل عام، وكرامةُ من يأكل من تعب يديه.", null, "His last words had been a far-sighted love: he wanted to leave them with a living in their hands that renewed itself every year, and the dignity of eating from the work of their own hands."],
     ["am-r1", 5, "ورأى في فرح الصغير وهو يبسط ورقته أن ما جاء يطلبه أول مرة نظرةُ أبيه كلها.", null, "In the boy's delight as he smoothed out his paper, Ayman saw that what he had come for the first time was his father's whole gaze."],
     ["am-r2", 5, "وفهم زياد أنها كانت تحتاج أن تشعر بأن همّها وصل إليه كما هو، وأن الإصغاء نفسه كان العون الذي جاءت تطلبه.", null, "Ziyad understood that she had needed to feel her worry reach him whole, and that the listening itself was the help she had come for."],
-    ["am-r3", 5, "وتذكّر الطفل الخائف في المقعد الخلفي، وعرف أن الهدوء الذي أمسكه الآن حفظ طفلًا آخر من مثل ذلك الخوف، وحفظ له قلبه من يوم آخر يقضيه خافقًا.", null, "He thought of the frightened child in that back seat, and knew that the calm he had held onto had spared some other child the same fear, and spared his own heart another day of pounding."],
+    ["am-r3", 5, "وتذكّر الطفل الخائف في المقعد الخلفي، وارتاح لأنه لم يطارد السيارة هذه المرة ولم يرفع صوته. وحين وصل كان قلبه هادئًا.", null, "He thought of the frightened child in that back seat, and was glad that this time he had neither chased the car nor raised his voice. When he arrived, his heart was calm."],
     ["am-r4", 5, "وعرفت سلمى من يده الصغيرة أنه كان ينتظر هذه الكلمة منذ الصباح، وأن الاعتذار أعاد إلى البيت الرفق الذي نزعته الصرخة.", null, "From his small hand Salma knew he had been waiting for those words since the morning, and that the apology had brought back into the house the gentleness the shout had taken from it."],
-    ["am-r5", 2, "ورأى وائل في احمرار وجه أبيه ما لم يره في المقطع: أن الرجل هناك أبٌ لأحد، وأن ضحكته أمس كانت على وجه مثل هذا الوجه.", null, "In his father's reddened face Wael saw what the clip had not shown him: that the man in it was someone's father, and that yesterday he had laughed at a face like this one."],
+    ["am-r5", 2, "ورأى وائل في احمرار وجه أبيه ما لم يره في المقطع: أن الرجل هناك قد يكون أبًا لأحد، وأن ضحكته أمس كانت على وجه مثل هذا الوجه.", null, "In his father's reddened face Wael saw what the clip had not shown him: that the man in it might be someone’s father, and that yesterday he had laughed at a face like this one."],
     ["am-r6", 5, "ووجد في ذلك اليوم، وقد مرّ بلا صورة واحدة، راحةً لم تعطه إياها الصور كلها: يومًا يعيشه مع أولاده، ويعرف كل ما وراءه.", null, "In that day, which passed without a single photo, he found a rest all the pictures had never given him: a day lived with his children, with nothing behind it that he did not know."],
     ["am-r9", 1, "وفي كل مرة منها يتعلم الصغير ما لم يقصد أبواه أن يعلّماه: أن بطأه يُغضب من يحبهم، فيستعجل، أو يكفّ عن المحاولة.", null, "Each time, the child learns something his parents never meant to teach him: that his slowness angers the people he loves, so he hurries, or stops trying."],
     ["ah-r1", 5, "ونام وقد سلم منه الأب الآخر، وكان آخر ما كتبته يده في تلك الليلة كلمة طيبة.", null, "He went to sleep with the other father safe from him, and the last thing his hand had written that night was a kind word."],

@@ -1086,6 +1086,16 @@
     const line = kidsBook ? u("climbSmall") : fmt(deg ? (L() === "ar" && GEN() === "f" ? UF.climbDeg : U.climbDeg) : (L() === "ar" && GEN() === "f" ? UF.climbStep : U.climbStep), { f: fn, s: nm(b) });
     const R = !f, g = R ? GR.thumb : GF[f], src = R ? "assets/right-hand-virtues.webp" : "assets/hand.webp";
     const old = document.querySelector(".climb"); if (old) old.remove();
+    // The floating hand can cover an explanation and Next on small phones.
+    if (["quiz","read","chapter"].includes(rr.name)) {
+      const feedback = rr.name === "chapter" ? null : view.querySelector(".fb.ok");
+      if (feedback) {
+        const note = document.createElement("span");
+        note.className = "climb-note"; note.textContent = line; feedback.appendChild(note);
+        feedback.scrollIntoView({block:"nearest"});
+      }
+      return true;
+    }
     const d = document.createElement("div"); d.className = "climb"; d.setAttribute("aria-hidden", "true");
     d.innerHTML = `<div class="mini"><img src="${src}" alt=""><svg viewBox="0 0 1448 1086" aria-hidden="true">
       <circle class="bloom" cx="${g.chip[0]}" cy="${g.chip[1]}" r="120" fill="${G[b].color}"/>
@@ -4093,8 +4103,126 @@
   // without it she gets no button, since the timings are for the other wording's words
   const femDiff = id => Object.values(C.stages).some(st => (st.readings || []).some(r => r.id === id && r.body && Array.isArray(r.body.ar_f) && Array.isArray(r.body.ar) && r.body.ar_f.some((p, i) => p !== r.body.ar[i])));
   const audioKey = id => L() + "/" + id + (L() === "ar" && GEN() === "f" && femDiff(id) ? ".f" : "");
-  const audioOf = id => !!id && !(supersededAudio.has(id) && (sceneBand(builtStories) || sceneBand(storyBand(S)))) && STORY_AUDIO.has(audioKey(id));
-  const audioSrc = (id, n) => { const k = audioKey(id), i = k.indexOf("/"); return "assets/audio/" + k.slice(0, i) + "/" + encodeURIComponent(k.slice(i + 1)) + "/" + n; };
+  // Keep original tracks on disk until the revised narration and timing have been checked.
+  const pendingNarration = new Set([
+    "ar/ah-r10",
+    "ar/ah-r10.f",
+    "ar/ah-r12",
+    "ar/ah-r12.f",
+    "ar/ah-r2",
+    "ar/am-r10",
+    "ar/am-r10.f",
+    "ar/am-r11",
+    "ar/am-r2",
+    "ar/am-r2.f",
+    "ar/am-r3",
+    "ar/am-r3.f",
+    "ar/am-r5",
+    "ar/am-r5.f",
+    "ar/ap-r10",
+    "ar/ap-r10.f",
+    "ar/ap-r11",
+    "ar/ap-r11.f",
+    "ar/ap-r12",
+    "ar/ap-r12.f",
+    "ar/ap-r2",
+    "ar/ap-r2.f",
+    "ar/as-r11",
+    "ar/as-r11.f",
+    "ar/as-r5",
+    "ar/as-r6",
+    "ar/as-r6.f",
+    "ar/as-r9",
+    "ar/as-r9.f",
+    "ar/az-r9",
+    "ar/az-r9.f",
+    "ar/book-human-2-c2",
+    "ar/book-human-2-c3",
+    "ar/book-human-2-c4",
+    "ar/book-human-c3",
+    "ar/book-human-c4",
+    "ar/book-monkey-2-c2",
+    "ar/book-monkey-2-c3",
+    "ar/book-monkey-2-c5",
+    "ar/book-monkey-c3",
+    "ar/book-pig-2-c5",
+    "ar/book-sabiq-2-c1",
+    "ar/book-sabiq-2-c3",
+    "ar/book-sabiq-2-c4",
+    "ar/book-sabiq-c2",
+    "ar/book-zombie-2-c3",
+    "ar/book-zombie-2-c4",
+    "ar/book-zombie-c4",
+    "ar/human-r11",
+    "ar/human-r16",
+    "ar/human-r17",
+    "ar/monkey-r11",
+    "ar/pig-r11",
+    "ar/pig-r16",
+    "ar/sabiq-r1",
+    "ar/sabiq-r13",
+    "ar/sabiq-r14",
+    "ar/sabiq-r4",
+    "ar/sabiq-r4.f",
+    "ar/zombie-r4",
+    "ar/zombie-r4.f",
+    "en/ah-r10",
+    "en/ah-r12",
+    "en/ah-r5",
+    "en/am-r10",
+    "en/am-r2",
+    "en/am-r3",
+    "en/am-r5",
+    "en/ap-r10",
+    "en/ap-r11",
+    "en/ap-r12",
+    "en/ap-r2",
+    "en/as-r10",
+    "en/as-r11",
+    "en/as-r7",
+    "en/az-r1",
+    "en/az-r11",
+    "en/az-r4",
+    "en/az-r9",
+    "en/book-human-2-c2",
+    "en/book-human-2-c3",
+    "en/book-human-2-c4",
+    "en/book-human-c3",
+    "en/book-human-c4",
+    "en/book-human-c5",
+    "en/book-monkey-2-c2",
+    "en/book-monkey-2-c3",
+    "en/book-monkey-2-c5",
+    "en/book-monkey-c3",
+    "en/book-pig-2-c1",
+    "en/book-pig-2-c5",
+    "en/book-pig-c5",
+    "en/book-sabiq-2-c1",
+    "en/book-sabiq-2-c3",
+    "en/book-sabiq-2-c4",
+    "en/book-sabiq-c2",
+    "en/book-zombie-2-c4",
+    "en/book-zombie-c4",
+    "en/book-zombie-c5",
+    "en/human-r11",
+    "en/human-r16",
+    "en/human-r17",
+    "en/monkey-r11",
+    "en/pig-r11",
+    "en/sabiq-r1",
+    "en/sabiq-r11",
+    "en/sabiq-r13",
+    "en/sabiq-r14",
+    "en/sabiq-r4",
+    "en/zombie-r4"
+  ]);
+  const audioOf = id => !!id && !pendingNarration.has(audioKey(id)) && !(supersededAudio.has(id) && (sceneBand(builtStories) || sceneBand(storyBand(S)))) && !["monkey-r12", "monkey-r16", "sabiq-r9", "book-human-adult-c5", "book-monkey-adult-c1", "book-sabiq-adult-c2"].includes(id) && STORY_AUDIO.has(audioKey(id));
+  // Invalidate only the edited narration and its matching word timings.
+  const retimedAudio = new Set(["ar/ap-r7", "ar/book-human-c2", "ar/book-monkey-c4", "en/book-human-c2"]);
+  function audioFile(id, n, ext) {
+    const key = audioKey(id), i = key.indexOf("/");
+    return "assets/audio/" + key.slice(0, i) + "/" + encodeURIComponent(key.slice(i + 1)) + "/" + n + ext + (retimedAudio.has(key) ? "?v=2" : "");
+  }
   let NAR = null; // the recording now playing
   const setPlaying = on => { speaking = on; try { window.TZ_AUDIO_PLAYING = on; } catch (e) {} // fx.js lowers the background sound by it
     // iPhone: "playback" while the narrator reads, so the silent switch does not mute it; "ambient" again after (owner's decision, 1 Dec 2026)
@@ -4134,7 +4262,7 @@
     if (!verseAt(id, n)) return clip(id, n, String(n), ws, done, seq);
     setPlaying(true);
     const fail = () => { if (seq !== bkSeq) return; setPlaying(false); if (done) done(false); };
-    fetch(audioSrc(id, n) + ".json").then(r => (r.ok ? r.json() : null)).then(j => {
+    fetch(audioFile(id, n, ".json")).then(r => (r.ok ? r.json() : null)).then(j => {
       if (seq !== bkSeq) return;
       const ps = j && Array.isArray(j.parts) ? j.parts.filter(p => p && ((typeof p.say === "string" && /^\d+\.\d+$/.test(p.say)) || (Array.isArray(p.verse) && p.verse.every(Number.isInteger)))) : [];
       if (!ps.length && Array.isArray(j)) return clip(id, n, String(n), ws, done, seq); // this language reads the paragraph whole
@@ -4153,8 +4281,8 @@
   }
   // one recording: file <name> of the narration (the whole page n, or a clip of it before or after a verse)
   function clip(id, n, name, ws, done, seq) {
-    const a = new Audio(audioSrc(id, name) + ".mp3"); NAR = a; let tm = [];
-    fetch(audioSrc(id, name) + ".json").then(r => (r.ok ? r.json() : [])).then(j => { if (seq === bkSeq && Array.isArray(j)) tm = j.filter(x => x && typeof x.t === "number" && Number.isInteger(x.w)).sort((p, q) => p.t - q.t); }).catch(() => {});
+    const a = new Audio(audioFile(id, name, ".mp3")); NAR = a; let tm = [];
+    fetch(audioFile(id, name, ".json")).then(r => (r.ok ? r.json() : [])).then(j => { if (seq === bkSeq && Array.isArray(j)) tm = j.filter(x => x && typeof x.t === "number" && Number.isInteger(x.w)).sort((p, q) => p.t - q.t); }).catch(() => {});
     let lit = null;
     const mark = i => {
       if (i >= 0 && !ws?.[0]?.isConnected) {
@@ -5963,7 +6091,8 @@
           S.answered[q.id] = ok; (S.ansT = S.ansT || {})[q.id] = Date.now(); ev({ k: "q", s: r.id, ok }); QZ.moves = scoreQuiz(r.id, ok, q.id); QZ.again = false;
           QZ.moves.forEach(m => log(Object.assign({ why: u("quizWord") }, m))); save();
         } else { QZ.moves = null; QZ.again = true; }
-        render(true); if (ok && QZ.moves) climb(QZ.moves); break;
+        render(true); if (ok && QZ.moves) climb(QZ.moves);
+        view.querySelector(".fb")?.scrollIntoView({block:"nearest"}); break;
       }
       case "qnext": if (QZ.picked == null) return; FX("tick"); QZ.i++; QZ.picked = null; QZ.moves = null; render(); window.scrollTo(0, 0); break;
       case "qagain": QZ = null; render(); break;
@@ -6119,10 +6248,11 @@
     const ub = document.getElementById("updBar"); if (ub) { ub.remove(); updateBar(); }
   });
   window.addEventListener("hashchange", () => {
+    document.querySelector(".climb")?.remove();
     if (COACH) coachEnd(true);
     if (!sheet.hidden) { sheetState = null; sheet.hidden = true; scrim.hidden = true; setInert(false); document.body.classList.remove("sheet-open", "intro-open"); }
     if (route().name !== "tadwin" && BURN) { clearTimeout(BURN_T); BURN = null; }
-    ttsStop(); homeSel = null; homeDeg = -1; signIx = 0; aloudOn = false; aloudAuto = null; render(); window.scrollTo(0, 0); view.focus({ preventScroll: true });
+    ttsStop(); homeSel = null; homeDeg = -1; signIx = 0; aloudOn = false; aloudIx = 0; aloudAuto = null; render(); window.scrollTo(0, 0); view.focus({ preventScroll: true });
     { const rs = route().sec, el = rs && document.getElementById(rs); if (el) el.scrollIntoView({ block: "start" }); if (el && rs === "tw-seen") seenSheet(); }
     if (pendingSummit) { pendingSummit = false; summitSheet(); }
     if (pendingDeg) { const pd = pendingDeg; pendingDeg = null; openDegOnHand(pd.id, pd.i); }

@@ -12,7 +12,7 @@
  * Release: bump CACHE, and keep the ?v= numbers below equal to those in index.html (the smoke test checks this). */
 const CACHE = "tazkiya-2026-12-25b";
 const CORE = [
-  "./", "manifest.json", "mirror/", "mirror/mirror.js?v=2", "privacy/", "parents/", "age.js?v=3", "boot.js?v=1", "styles.css?v=122", "app.js?v=154", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=46",
+  "./", "manifest.json", "mirror/", "mirror/mirror.js?v=2", "privacy/", "parents/", "age.js?v=3", "boot.js?v=1", "styles.css?v=122", "app.js?v=154", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=47",
   "content/content-adult.js", "content/books.js", "feedback.js?v=2",
   "assets/hand.webp", "assets/right-hand-virtues.webp", "intro.js?v=2",
   "assets/intro/s1-fitra.webp", "assets/intro/s2-toddler.webp", "assets/intro/s3-child.webp", "assets/intro/s4-guide.webp",
