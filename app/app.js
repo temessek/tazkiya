@@ -426,6 +426,39 @@
     for(const k of legacyKeys)if(Object.hasOwn(prev||{},k))out[k]=prev[k];
     return JSON.stringify(out);
   }
+  /* What was written in the first journal (until 24 Dec 2026) stays inside its profile's stored record, out of S and out of
+     sync. These read it, clean it as stored data, and join it with a restored copy: nothing written is dropped or replaced. */
+  const OLD_KEYS = ["notes", "bless", "chal", "khabia"], OLD_MAX = 5000;
+  function cleanOld(o) {
+    if (!isObj(o)) return null;
+    const w = { twV: 2 }, seen = {}, first = o.twV !== 2; // before version 2 the lines were in two lists, good and bad
+    const line = (x, long, bare) => { if (!isObj(x)) return null; const t0 = ts(x.t), tx = long ? noteTx(x.tx) : txt(x.tx, TW_LEN); if (!t0 || (!tx && !bare)) return null;
+      const e = { id: typeof x.id === "string" && TWID_RE.test(x.id) ? x.id : Math.round(t0).toString(36), t: t0 }, u0 = ts(x.u); if (tx) e.tx = tx; if (u0 && u0 > t0) e.u = u0;
+      if (!long) { if (STAGE_IDS.includes(x.f)) e.f = x.f; if (["hand", "ai", "deed", "eve", "over"].includes(x.src)) e.src = x.src; }
+      else if (typeof x.d === "string" && DAY_RE.test(x.d)) e.d = x.d;
+      return e; };
+    const put = (k, e) => { if (!e || w[k].length >= OLD_MAX) return; const id0 = e.id.slice(0, 18); for (let n = 2; seen[k].has(e.id); n++) e.id = id0 + "-" + n; seen[k].add(e.id); w[k].push(e); };
+    const arr = k => (Array.isArray(o[k]) ? o[k] : []);
+    OLD_KEYS.forEach(k => { w[k] = []; seen[k] = new Set(); arr(k).forEach(x => { const e = line(x, k === "notes", k === "khabia"); if (e && k === "chal" && x.done === true) e.done = true; put(k, e); }); });
+    if (first) {
+      arr("good").forEach(x => { const kh = isObj(x) && x.k === "kh", e = line(x, false, kh); if (e && !kh) e.src = x.k === "ni" ? "eve" : "deed"; put(kh ? "khabia" : "bless", e); });
+      arr("bad").forEach(x => { const e = line(x, false); if (e && x.fx === true) e.done = true; put("chal", e); });
+    }
+    const dr = noteTx(o.twDraft); if (dr) w.twDraft = dr;
+    return oldN(w) ? w : null;
+  }
+  const oldN = w => (w ? OLD_KEYS.reduce((n, k) => n + w[k].length, 0) + (w.twDraft ? 1 : 0) : 0);
+  function oldOf(id) { try { return cleanOld(JSON.parse(localStorage.getItem(keyOf(id)) || "null")); } catch (e) { return null; } }
+  // a restored copy joins what the device already holds: the same line comes once, and a differing line keeps its own place
+  function joinOld(raw, add) {
+    if (!add) return raw;
+    const o = JSON.parse(raw), w = cleanOld(o) || { twV: 2, notes: [], bless: [], chal: [], khabia: [] };
+    OLD_KEYS.forEach(k => { const has = new Set(w[k].map(e => e.t + "|" + (e.tx || ""))); w[k] = w[k].concat(add[k].filter(e => !has.has(e.t + "|" + (e.tx || "")))); });
+    if (add.twDraft && !w.twDraft) w.twDraft = add.twDraft;
+    else if (add.twDraft && add.twDraft !== w.twDraft && !w.notes.some(e => e.tx === add.twDraft)) w.notes.push({ id: "draft", t: Date.now(), tx: add.twDraft });
+    delete o.good; delete o.bad;
+    return JSON.stringify(Object.assign(o, cleanOld(w)));
+  }
   function cleanState(o) {
     if(isObj(o))o=publicProfile(o);
     if (!isObj(o) || !isObj(o.mix)) return null;
@@ -539,7 +572,7 @@
   function switchProfile(id, after) {
     if (!P.list.includes(id) || id === P.active) return;
     save(); const par = S.parent, lang = S.lang; P.active = id; saveProfiles();
-    S = loadOf(id); S.parent = par; S.lang = lang; RS = null; WDRAFT = null; QZ = null; homeSel = null; homeDeg = -1; TWD = null; TWE = null; TWX = null; TW_LAST = ""; aiStopRequests(); clearTimeout(BURN_T); BURN = null; save();
+    S = loadOf(id); S.parent = par; S.lang = lang; RS = null; WDRAFT = null; QZ = null; homeSel = null; homeDeg = -1; TWD = null; TWE = null; TWX = null; TW_LAST = ""; OLD_ALL = false; aiStopRequests(); clearTimeout(BURN_T); BURN = null; save();
     applyEdition(() => { render(true); if (after) after(); else if (sheetState && sheetState.kind === "settings") settingsSheet(); setTimeout(sawCheck, 450); });
   }
   let S = load();
@@ -919,6 +952,9 @@
     shareQr: ["يمسحه هاتف آخر بالكاميرا", "Scan it with another phone's camera"], shareQrAlt: ["رمز QR للرابط {v}", "QR code for {v}"],
     parT: ["صفحة للوالدين", "A page for parents"], trLink: ["التدريب على منهج سلّم اليد", "Training in the Tazkiya Hand Method"], trLinkK: ["للكبار: التدريب على المنهج", "For adults: training in the method"], parSub: ["ما التطبيق، والخصوصية، والتثبيت، والنسخة الاحتياطية", "What it is, privacy, installing, and backups"],
     bkFileT: ["نسخة تزكية الاحتياطية", "Tazkiya backup"],
+    oldT: ["كتاباتي السابقة", "My earlier writing"], oldSub: ["ما كُتب في الدفتر الأول قبل 24 ديسمبر 2026.", "What was written in the first journal, before 24 December 2026."],
+    oldWhere: ["محفوظ على هذا الجهاز دون عبارة سر، ويقرؤه من يفتح هذا الملف. ويدخل في النسخة الاحتياطية.", "Kept on this device without a passphrase, so anyone who opens this profile can read it. Backups include it."],
+    oldSave: ["احفظ نسخة نصّية", "Save a text copy"], oldSaved: ["حُفظت النسخة", "Copy saved"], oldPages: ["الصفحات", "Pages"], oldDraft: ["مسودة لم تُحفظ", "A draft that was not saved"],
     itpT: ["ثبّت تزكية حتى يبقى تقدّمك", "Install Tazkiya so your progress stays"],
     itpSub: ["سفاري يمسح بيانات المواقع التي لم تُفتح أسبوعًا. على الشاشة الرئيسية يبقى تقدّمك محفوظًا.", "Safari clears the data of sites not opened for a week. On the Home Screen your progress stays saved."],
     itpTMac: ["احفظ تقدّمك", "Keep your progress"],
@@ -1438,7 +1474,7 @@
         <input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <h3 class="sg-h">${esc(u("moreT"))}</h3>
       <div class="sgroup list">
-        ${link("#/library", IC.book, "libT")}${link("#/record", SI.rec, "recT")}${row("sharesheet", SI.share, "shareT")}${inst}
+        ${oldMine() ? link("#/old", SI.pen, "oldT") : ""}${link("#/library", IC.book, "libT")}${link("#/record", SI.rec, "recT")}${row("sharesheet", SI.share, "shareT")}${inst}
         ${row("mapsheet", SI.map, "mapT")}${row("filmplay", SI.film, "filmAgain")}${row("tourstart", SI.tour, "tourAgain")}${link("#/about", SI.info, "abT")}
       </div>
       <p class="sdanger"><button class="linkbtn" data-act="resetask">${esc(u("reset"))}</button>${P.list.length > 1 && P.active !== "p1" ? `<button class="linkbtn" data-act="profdel">${esc(u("famDel"))}</button>` : ""}</p>`, { kind: "settings" });
@@ -1554,6 +1590,7 @@
     share: svgI('<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5v9h14v-9h-1"/>'),
     inst: svgI('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/>'),
     map: svgI('<path d="M8 21v-9.5a1.5 1.5 0 0 1 3 0V12V5.5a1.5 1.5 0 0 1 3 0V12v-1.5a1.5 1.5 0 0 1 3 0V13v-.5a1.5 1.5 0 0 1 3 0V16a5 5 0 0 1-5 5z"/><path d="M8 14.5 6.2 12.7a1.6 1.6 0 0 0-2.3 2.2L8 19.5"/>'),
+    pen: svgI('<path d="M4 20l1.1-4.6L15.6 4.9a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.6 18.9z"/><path d="M13.6 6.9l3.5 3.5"/><path d="M13 20h7"/>'),
     film: svgI('<circle cx="12" cy="12" r="8.5"/><path d="M10 8.8v6.4l5.2-3.2z"/>'),
     tour: svgI('<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'),
     info: svgI('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/>')
@@ -2848,6 +2885,29 @@
     const items = twList("chal").slice().sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0) || b.t - a.t), shown = CH_ALL ? items : items.slice(0, 12);
     return `<section class="tw-paper chal" id="tw-chal"><div class="tw-ph"><h2 class="h">${esc(u("twChT"))}</h2><button class="tw-q q-ch" data-act="twadd" data-k="chal" type="button" aria-label="${esc(u("twAddCh"))}"><span class="qc">${Q_I.bless}</span><span class="ql">${esc(u("twQCh"))}</span></button></div><p class="sub">${esc(u("twChSub"))}</p>
       ${items.length ? `<ul class="tw-list">${shown.map(e => twLine(e, "chal")).join("")}</ul>${CH_ALL ? "" : more(items.length, shown.length, "chal")}` : `<p class="tw-none">${esc(u("twChNone"))}</p>`}</section>`;
+  }
+  /* «كتاباتي السابقة» (#/old): the first journal's writing in the profile it was written in, to read and to save as text. Not in the parent view. */
+  let OLD_ALL = false;
+  const oldMine = () => (S.parent ? null : oldOf(P.active));
+  const oldTag = (e, k) => (k === "khabia" ? u("twKh") : e.done ? u("twOverDone") : BL_TAG[e.src] ? u(BL_TAG[e.src]) : "");
+  const oldParts = w => [["notes", "oldPages", w.notes], ["bless", "twBlT", w.bless.map(e => [e, "bless"]).concat(w.khabia.map(e => [e, "khabia"]))], ["chal", "twChT", w.chal]]
+    .map(([k, l, v]) => [k, l, v.map(x => (Array.isArray(x) ? x : [x, k])).sort((a, b) => b[0].t - a[0].t)]).filter(x => x[2].length);
+  function vOld() {
+    const w = oldMine(); if (!w) return vMissing();
+    const parts = oldParts(w), cut = 30, li = ([e, k]) => { const g = oldTag(e, k); return `<li class="tw-e${k === "notes" ? " nb-e" : ""}"><div class="tw-e-top"><span class="tw-d">${esc(fmtDate(e.t))}</span>${g ? `<span class="tw-tag ${k === "khabia" ? "kh" : e.done ? "over" : e.src}">${esc(g)}</span>` : ""}${e.f && G[e.f] ? `<span class="tw-f"><i class="dotc" style="background:${G[e.f].color}"></i> ${esc(fing(e.f))}</span>` : ""}</div><p class="nb-tx full" dir="auto">${esc(e.tx || u("twKhOld"))}</p></li>`; };
+    const total = oldN(w), long = !OLD_ALL && parts.some(x => x[2].length > cut);
+    return `<div class="wrap tw nbp oldp"><div class="st-back"><a class="back" href="${journalDoor() ? "#/tadwin" : "#/"}">${BK()} ${esc(u(journalDoor() ? "twTab" : "meTab"))}</a></div>
+      <header class="tw-head"><h1 class="h tw-h">${esc(u("oldT"))}</h1><p class="sub center">${esc(u("oldSub"))}</p></header>
+      <p class="sub">${esc(u("oldWhere"))}</p><button class="btn block" data-act="oldsave">${esc(u("oldSave"))}</button>
+      ${w.twDraft ? `<h2 class="nb-month">${esc(u("oldDraft"))}</h2><ul class="tw-list nb-list"><li class="tw-e nb-e"><p class="nb-tx full" dir="auto">${esc(w.twDraft)}</p></li></ul>` : ""}
+      ${parts.map(([, l, v]) => `<h2 class="nb-month">${esc(u(l))} (${v.length})</h2><ul class="tw-list nb-list">${(OLD_ALL ? v : v.slice(0, cut)).map(li).join("")}</ul>`).join("")}
+      ${long ? `<button class="btn ghost block tw-more" data-act="oldall">${esc(fmt(u("twMoreN"), { c: total }))}</button>` : ""}</div>`;
+  }
+  function oldText(w) {
+    const out = [u("oldT") + " · " + u("brand"), nameOf(P.active, S)];
+    if (w.twDraft) out.push("", "== " + u("oldDraft") + " ==", "", w.twDraft);
+    oldParts(w).forEach(([, l, v]) => { out.push("", "== " + u(l) + " (" + v.length + ") =="); v.forEach(([e, k]) => { const g = oldTag(e, k); out.push("", fmtDate(e.t) + (g ? " · " + g : "") + (e.f && G[e.f] ? " · " + fing(e.f) : ""), e.tx || u("twKhOld")); }); });
+    return "\ufeff" + out.join("\n").replace(/\n/g, "\r\n") + "\r\n";
   }
   // Only the primary adult experience offers the door. Authorization lives on the server.
   function journalDoor() { return ADU() && P.active==="p1" && !S.parent; }
@@ -4451,7 +4511,8 @@
   function backupData() {
     save(); const states = {}; P.list.forEach(id => { states[id] = publicProfile(id === P.active ? S : loadOf(id)); });
     const fx = window.TZFX && window.TZFX.prefs ? window.TZFX.prefs() : null;
-    return Object.assign({ app: "tazkiya", v: 1, at: new Date().toISOString(), profiles: P, states, family: F }, fx ? { fx } : {});
+    const old = {}; P.list.forEach(id => { const w = oldOf(id); if (w) old[id] = w; }); // the first journal's writing, beside the states
+    return Object.assign({ app: "tazkiya", v: 1, at: new Date().toISOString(), profiles: P, states, family: F }, Object.keys(old).length ? { old } : {}, fx ? { fx } : {});
   }
   const FXKEY = "tazkiya-fx";
   function cleanFx(o) {
@@ -4477,10 +4538,11 @@
     let d = null; try { d = JSON.parse(text); } catch (e) { return null; }
     if (!isObj(d) || d.app !== "tazkiya" || !isObj(d.states)) return null;
     const prof = cleanProfiles(d.profiles); if (!prof) return null;
-    const states = {};
-    for (const id of prof.list) { const st = cleanState(d.states[id]); if (!st) return null; states[id] = st; }
+    const states = {}, old = {};
+    // copies saved before 24 Dec 2026 hold the first journal inside the states; later ones hold it beside them
+    for (const id of prof.list) { const st = cleanState(d.states[id]); if (!st) return null; states[id] = st; const w = cleanOld(isObj(d.old) && d.old[id]) || cleanOld(d.states[id]); if (w) old[id] = w; }
     const at = typeof d.at === "string" && !isNaN(Date.parse(d.at)) ? Date.parse(d.at) : 0;
-    return { profiles: prof, states, at, family: d.family !== undefined ? cleanFamily(d.family) : null, fx: cleanFx(d.fx) };
+    return { profiles: prof, states, old, at, family: d.family !== undefined ? cleanFamily(d.family) : null, fx: cleanFx(d.fx) };
   }
   function importFile(f) {
     if (!f) return;
@@ -4532,7 +4594,7 @@
   }
   async function moveIn(s) {
     // security review و1 (24 Nov 2026): anyone can send a #move= link, so it is taken only on a device with nothing to lose
-    if (SYNC || syncLoad() || P.list.some(id => hasProgress(id === P.active ? S : loadOf(id)))) { toast(u("moveHere"), 9000); return; }
+    if (SYNC || syncLoad() || P.list.some(id => oldOf(id) || hasProgress(id === P.active ? S : loadOf(id)))) { toast(u("moveHere"), 9000); return; }
     const d = await moveDecode(s);
     if (!d) { toast(u("moveBad"), 7000); return; }
     bkAskSheet(d, true);
@@ -4557,7 +4619,7 @@
     try { keys.forEach(k => { prev[k] = localStorage.getItem(k); }); } catch (e) { return false; }
     try {
       P.list.filter(id => !d.profiles.list.includes(id)).forEach(id => localStorage.removeItem(keyOf(id)));
-      d.profiles.list.forEach(id => localStorage.setItem(keyOf(id), profileRaw(id,Object.assign(fresh(), d.states[id]))));
+      d.profiles.list.forEach(id => localStorage.setItem(keyOf(id), joinOld(profileRaw(id,Object.assign(fresh(), d.states[id])), d.old[id])));
       localStorage.setItem(PKEY, JSON.stringify(d.profiles));
       if (d.family) localStorage.setItem(FKEY, JSON.stringify(d.family));
       if (d.fx) localStorage.setItem(FXKEY, JSON.stringify(Object.assign(window.TZFX && window.TZFX.prefs ? window.TZFX.prefs() : {}, d.fx)));
@@ -5605,6 +5667,7 @@
     if ((p[0]==="seen" || p[0]==="tadwin") && !journalDoor()) return {name:"home"};
     if (p[0] === "seen") return { name: "tadwin", sc: "", sec: "tw-seen" }; // the former page of what the family saw: now among the blessings
     if (p[0] === "tadwin") return p[1] === "bad" ? { name: "tadwin", sc: "", sec: "tw-chal" } : { name: "tadwin", sc: p[1] === "why" ? "why" : p[1] === "nb" ? "nb" : "" }; // /bad: the first journal's second scroll, now the challenges
+    if (p[0] === "old") return { name: oldMine() ? "old" : "home" };
     if (p[0] === "choice") return { name: "choice", id: p[1] };
     if (p[0] === "book") return p[2] ? { name: "chapter", id: p[1], n: p[2] } : { name: "book", id: p[1] };
     if (p[0] === "sources") return { name: "sources" };
@@ -5810,7 +5873,7 @@
     const shb = document.getElementById("shareBtn"); if (shb) { shb.setAttribute("aria-label", u("shareT")); shb.title = u("shareT"); }
     document.getElementById("langBtn").setAttribute("lang", L() === "ar" ? "en" : "ar");
     { const ab = document.getElementById("ageBtn"); if (ab) { const w = u(GRPK[GRP(S)]); ab.innerHTML = `<span>${esc(w)}</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`; ab.setAttribute("aria-label", u("agT") + ": " + w); ab.title = u("agT"); } }
-    const tab = r.name === "tasks" || (r.name === "stage" && r.door === "work") || (ADU() && (r.name === "home" || r.name === "today")) ? "tasks" : r.name === "tadwin" ? "tadwin" : "hand";
+    const tab = r.name === "tasks" || (r.name === "stage" && r.door === "work") || (ADU() && (r.name === "home" || r.name === "today")) ? "tasks" : r.name === "tadwin" || (r.name === "old" && journalDoor()) ? "tadwin" : "hand";
     document.getElementById("tabs").setAttribute("aria-label", u("navMain"));
     document.getElementById("tabs").innerHTML = (ADU() ? [["hand", "#/me", "meTab"], ["tasks", "#/", "tasksTab"]] : [["hand", "#/", "meTab"], ["tasks", "#/tasks", "tasksTab"]]).concat(journalDoor()?[["tadwin", "#/tadwin", "twTab"]]:[])
       .map(([k, h, l]) => `<a href="${h}" class="${tab === k ? "on" : ""}" ${tab === k ? 'aria-current="page"' : ""}>${ICON[k]}<span>${esc(u(l))}</span></a>`).join("");
@@ -5836,7 +5899,8 @@
       case "library": h = vLibrary(); break;
       case "record": h = vRecord(); break;
       case "evening": h = vEvening(); break;
-      case "tadwin": h = '<section class="wrap private-book"><h1 class="h">'+esc(u("twTab"))+'</h1><div id="journal-root"></div>'+(S.parent?"":'<a class="mirror-link" href="/mirror/?lang='+L()+'">'+(L()==="ar"?"مرآتي: موقف أراجعه":"My mirror: a moment to revisit")+'</a>')+'</section>'; break;
+      case "tadwin": h = '<section class="wrap private-book"><h1 class="h">'+esc(u("twTab"))+'</h1><div id="journal-root"></div>'+(S.parent?"":'<a class="mirror-link" href="/mirror/?lang='+L()+'">'+(L()==="ar"?"مرآتي: موقف أراجعه":"My mirror: a moment to revisit")+'</a>')+(oldMine()?'<a class="mirror-link" href="#/old">'+esc(u("oldT"))+'</a>':'')+'</section>'; break;
+      case "old": h = vOld(); break;
       case "choice": h = vChoice(r.id); break;
       case "book": h = vBook(r.id); break;
       case "chapter": h = vChapter(r.id, r.n); break;
@@ -6190,6 +6254,8 @@
         if (!(mv[0] && climb(mv))) toast(msg); break;
       }
       case "bkexport": exportData(); break;
+      case "oldall": OLD_ALL = true; FX("tick"); render(true); break;
+      case "oldsave": { const w = oldMine(); if (w) saveFile(new Blob([oldText(w)], { type: "text/plain;charset=utf-8" }), "tazkiya-writing-" + today() + ".txt", u("oldT")).then(ok => { if (ok) toast(u("oldSaved")); }); break; }
       case "movego": el.disabled = true; moveGo().finally(() => { el.disabled = false; }); break;
       case "evegcal": { const el2 = document.getElementById("eveTime"); window.open(eveGcalUrl(el2 && el2.value), "_blank", "noopener"); FX("ok"); closeSheet(); break; }
       case "bkimport": { const f = document.getElementById("bkFile"); if (f) f.click(); break; }
