@@ -172,7 +172,7 @@
     principle: ["قيمة الإنسان من قيمة أخلاقه وقيمه وسلوكياته، وكل إصبع يمثّل درجة من درجات الوعي.", "A person's worth is the worth of their character, values and behaviour, and each finger stands for a degree of awareness."],
     ph: ["عنصر مؤقت", "placeholder"],
     open: ["افتح المرحلة", "Open this stage"],
-    yourShare: ["نصيبك منها الآن", "Your share now"],
+    jLit: ["أضاء {a} من {b} مفاصل", "{a} of {b} joints lit"], jNone: ["لم يضئ مفصل بعد", "No joints lit yet"], jSome: ["أول مفصل يقترب من ضوئه", "Your first joint is on its way"], jHow: ["يضيء المفصل حين تنهي قصصه وأسئلته ومهامه.", "A joint lights up when you finish its stories, questions and tasks."],
     degNote: ["الأولى عند الكف، والأخيرة عند طرف الإصبع. لكل سمة سيئة علاجها، ثم ما تصير إليه حين تتحول إلى خير.", "The first sits by the palm, the last at the fingertip. Each bad trait has its cure, and then what it becomes once it turns to good."], dgCure: ["كيف نتخلّص منها", "How to leave it behind"], dgTurn: ["حين تتحول إلى خير", "When it turns to good"], turnTo: ["تتحول إلى: {x}", "Turns into: {x}"],
     degrees: ["العُقَل وسماتها", "The joints and their traits"],
     signsOf: ["سمات ", ""], signsSuffix: ["", " signs"],
@@ -201,8 +201,8 @@
     fsDown: ["A−، خط أصغر", "A−, smaller text"], fsUp: ["A+، خط أكبر", "A+, larger text"],
     next: ["التالي", "Next"], finish: ["النتيجة", "See result"],
     result: ["النتيجة", "Result"], again: ["أعد الاختبار", "Try again"],
-    already: ["أجبت عنه من قبل، فلا يتغير المزيج.", "Answered before, so the mix doesn't change."],
-    moved: ["انتقل {n}% من {a} إلى {b}", "{n}% moved from {a} to {b}"],
+    already: ["أجبت عنه من قبل.", "You answered this one before."],
+    moved: ["خطوة جديدة في طريقك", "A new step on your way"],
     noQuiz: ["لا أسئلة هنا بعد.", "No questions here yet."],
     did: ["فعلتها", "I did it"], waiting: ["تنتظر تأكيد الوالد", "Waiting for a parent"], confirmed: ["أنجزتها", "Done"],
     confirm: ["تأكيد", "Confirm"], notYet: ["ليس بعد", "Not yet"],
@@ -212,14 +212,12 @@
     myT: ["مهامي اليومية", "My daily tasks"], mySub: ["مهامك الشخصية لكل يوم، تبدأ من جديد كل صباح.", "Your own tasks for each day. They start fresh every morning."],
     myEmpty: ["لا مهام بعد. اكتب مهمة، أو اختر من الاقتراحات.", "No tasks yet. Write one, or pick a suggestion."], myPh: ["مهمة جديدة، مثل: أرتّب سريري", "A new task, e.g. make my bed"],
     myAdd: ["أضف", "Add"], mySug: ["اقتراحات", "Suggestions"], myLink: ["صِلها بإصبع:", "Link to a finger:"], myDel: ["احذف", "Remove"], myNone: ["بلا", "None"],
-    myToday: ["تمّ {a} من {b} اليوم", "{a} of {b} done today"], stageTasksT: ["مهام المراحل", "Stage tasks"], stageTasksSub: ["مهام لكل إصبع، وكل مهمة تنجزها ترفع المزيج.", "Tasks for each finger; each one you finish lifts the mix."],
+    myToday: ["تمّ {a} من {b} اليوم", "{a} of {b} done today"], stageTasksT: ["مهام المراحل", "Stage tasks"], stageTasksSub: ["مهام لكل إصبع، وكل مهمة تنجزها تقرّب مفصلًا من ضوئه.", "Tasks for each finger. Each one you finish brings a joint closer to lighting up."],
     dashToday: ["يومي", "My day"], dashWeek: ["آخر سبعة أيام", "The last seven days"], dashStreak: ["أيامك على الطريق هذا الشهر: {n}", "Your days on the path this month: {n}"],
     dashMission: ["مهمة مرحلتك", "Your stage's task"], dashReads: ["قراءات اليوم", "Readings today"], dashAns: ["إجابات اليوم", "Answers today"], dashGo: ["إلى المهام", "To tasks"],
     statMy: ["مهمة يومية تمّت", "daily tasks done"], statDays: ["يوم نشاط", "active days"],
-    meT: ["يدي", "My hand"], meSub: ["هذه نسب للتقدّم داخل التطبيق. تبدأ بالقيم نفسها للجميع، وتتغيّر مع الإجابات والمهام.", "These percentages track progress in the app. Everyone starts with the same values. Answers and tasks change them."], toWork: ["إلى العمل: أنجز مهام هذه المرحلة", "To work: do this stage's tasks"], learnStage: ["افهم وتعلّم: كيف تزكّي نفسك في هذه المرحلة", "Understand and learn: purifying yourself at this stage"], tLearn: ["تعلّم", "Learn"], readStage: ["اقرأ عن المرحلة", "Read about this stage"], tToday: ["اليوم", "Today"], tTodayT: ["مهام اليوم", "Today's tasks"], tMission: ["مهمة مرحلتك", "Your stage's task"], tStages: ["مهام المراحل", "Tasks by stage"], tMore: ["اقتراحات وربط بإصبع", "Suggestions and linking to a finger"], tSteps: ["مهام لكل سمة", "Tasks for each trait"], readOk: ["✓ سُجّلت قراءتك", "✓ Your reading is recorded"], readWait: ["تُسجَّل القراءة حين تصل إلى آخرها وتقرؤها على مهل.", "The reading is recorded once you reach the end, reading at a steady pace."], readSaved: ["سُجّلت القراءة", "Reading recorded"], recT: ["سجلّ التقدم", "Progress record"], recSub: ["ما قرأته وما أجبت عنه وما أنجزته، بتاريخه، محفوظًا على هذا الجهاز.", "What you read, answered and did, with dates, saved on this device."], recSubShort: ["ما قُرئ وما أُجيب وما أُنجز، بتاريخه", "What was read, answered and done, with dates"], recDays: ["أيام الحضور", "Days present"], recStreak: ["أيامك على الطريق هذا الشهر", "Your days on the path this month"], recSince: ["البداية", "Started"], recReads: ["قصص قُرئت", "Stories read"], recChaps: ["فصول كتب قُرئت", "Book chapters read"], recAns: ["أسئلة أُجيب عنها", "Questions answered"], recRight: ["صحيحة من أول مرة", "Right first time"], recTasks: ["مهام منجزة", "Tasks done"], recNotRead: ["لم تُقرأ بعد", "Not read yet"], recMin: ["{n} د", "{n} min"], recSec: ["أقل من دقيقة", "under a minute"], recQuiz: ["الاختبار: أُجيب عن {a} من {b}، منها {c} صحيحة من أول مرة.", "Quiz: {a} of {b} answered, {c} right first time."], recLast14: ["آخر أسبوعين", "Last two weeks"], recOpen: ["سجلّ التقدم المفصّل", "Detailed progress record"], recNone: ["لا شيء بعد", "Nothing yet"], bkT: ["حفظ البيانات", "Keeping your data"], bkPersistOk: ["محفوظة على هذا الجهاز، والمتصفح لن يحذفها من تلقاء نفسه.", "Saved on this device; the browser will not clear it on its own."], bkPersistNo: ["محفوظة على هذا الجهاز، لكن المتصفح قد يحذفها إن امتلأت ذاكرته أو مُسحت بيانات المواقع. ثبّت التطبيق، واحفظ نسخة احتياطية من حين لآخر.", "Saved on this device, but the browser may clear it if storage fills up or site data is cleared. Install the app and save a backup now and then."], bkExport: ["احفظ نسخة احتياطية", "Save a backup"], bkImport: ["استعد من نسخة", "Restore a backup"], bkLast: ["آخر نسخة احتياطية: {d}", "Last backup: {d}"], bkNever: ["لم تُحفظ نسخة احتياطية بعد.", "No backup saved yet."], bkAsk: ["ستحلّ النسخة المختارة محل كل البيانات الحالية على هذا الجهاز. أنكمل؟", "The chosen backup will replace all current data on this device. Continue?"], bkYes: ["نعم، استعد النسخة", "Yes, restore it"], bkBad: ["هذا الملف ليس نسخة احتياطية من تزكية", "This file is not a Tazkiya backup"], bkSaved: ["حُفظ ملف النسخة الاحتياطية", "Backup file saved"], presT: ["حضورك اليوم", "Your presence today"], presOk: ["✓ حضرت اليوم", "✓ You showed up today"], presNo: ["ما زال اليوم أمامك: قصة قصيرة، أو مهمة صغيرة.", "Today is still ahead of you: a short story, or a small task."], presStart: ["ابدأ تحديًا من مهام المراحل", "Start a challenge from the stage tasks"], trToday: ["أنجزتها اليوم", "Done today"], trDoneToday: ["✓ اليوم", "✓ Today"], trOf: ["{n} من 7 أيام", "{n} of 7 days"], trDayN: ["اليوم {n} من 7. أحسنت", "Day {n} of 7. Well done"], trWeekDone: ["أتممت سبعة أيام، وفُتحت العادة الثابتة", "Seven days done: the lasting habit is open"], trHabitMeta: ["متتالية: {s} · كل الأيام: {a}", "In a row: {s} · All days: {a}"], trHabitDay: ["فعلتها اليوم. متتالية: {s}", "Done today. In a row: {s}"], trActive: ["تحدياتي الجارية", "My running challenges"], trActiveSub: ["تحدي الأيام السبعة والعادات الثابتة. علّم ما فعلته اليوم.", "Seven-day challenges and lasting habits. Mark what you did today."], trNone: ["حين تنجز «الخطوة الأولى» لسمة في مهام المراحل، يظهر تحديها هنا كل يوم.", "When you finish a trait's first step in the stage tasks, its challenge shows up here every day."], stepLearn: ["افهم السمات", "Understand the traits"], stepRead: ["اقرأ القصص", "Read the stories"], stepQuiz: ["اختبر فهمك", "Check your understanding"], stepWork: ["إلى العمل", "To work"], secLearn: ["افهم: سمات هذه المرحلة", "Understand: this stage's traits"], secRead: ["اقرأ: قصص هذه المرحلة", "Read: this stage's stories"], readSub: ["كتب بفصول تُقرأ على أيام، وقصص قصيرة تُقرأ في دقائق. في آخر كل قصة أسئلة عنها.", "Chapter books to read over several days, and short stories that take a few minutes. Each story ends with questions about it."], booksH: ["كتب بفصول", "Chapter books"], storiesH: ["قصص قصيرة", "Short stories"], allBooks: ["كل كتب المكتبة ({n})", "The whole library ({n})"], quizSub: ["أسئلة من قصص هذه المرحلة وسماتها، تراجع بها ما فهمت.", "Questions from this stage's stories and traits, to review what you understood."], nTraits: ["{n} سمات", "{n} traits"], nTraits2: ["سمتان", "2 traits"], oneBook: ["كتاب واحد", "1 book"], nBooks: ["{n} كتب", "{n} books"], toTrait: ["إلى مهام هذه السمة", "To this trait's tasks"], obsT: ["علامات لاحظتها اليوم", "Signs I noticed today"], tiersSub: ["لكل سمة ثلاث درجات: خطوة أولى، ثم سبعة أيام، ثم عادة ثابتة. تُفتح كل درجة بعد إنجاز التي قبلها.", "Each trait has three levels: a first step, then seven days, then a lasting habit. Each level opens once the one before it is done."], tierStep: ["خطوة أولى", "First step"], tierWeek: ["سبعة أيام", "Seven days"], tierHabit: ["عادة ثابتة", "Lasting habit"], signsOfNm: ["سمات {s}", "Signs of {s}"], tQuiz: ["اختبر فهمك", "Check your understanding"], tStageTasks: ["مهام عامة", "General tasks"], tDone: ["{a} من {b}", "{a} of {b}"], pwaInstall: ["ثبّت التطبيق على جهازك", "Install the app on this device"], pwaHow: ["للتثبيت: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", "To install: open the browser menu and choose \"Install app\" or \"Add to Home Screen\"."], pwaT: ["التطبيق على جهازك", "The app on your device"],
+    meT: ["يدي", "My hand"], toWork: ["إلى العمل: أنجز مهام هذه المرحلة", "To work: do this stage's tasks"], learnStage: ["افهم وتعلّم: كيف تزكّي نفسك في هذه المرحلة", "Understand and learn: purifying yourself at this stage"], tLearn: ["تعلّم", "Learn"], readStage: ["اقرأ عن المرحلة", "Read about this stage"], tToday: ["اليوم", "Today"], tTodayT: ["مهام اليوم", "Today's tasks"], tMission: ["مهمة مرحلتك", "Your stage's task"], tStages: ["مهام المراحل", "Tasks by stage"], tMore: ["اقتراحات وربط بإصبع", "Suggestions and linking to a finger"], tSteps: ["مهام لكل سمة", "Tasks for each trait"], readOk: ["✓ سُجّلت قراءتك", "✓ Your reading is recorded"], readWait: ["تُسجَّل القراءة حين تصل إلى آخرها وتقرؤها على مهل.", "The reading is recorded once you reach the end, reading at a steady pace."], readSaved: ["سُجّلت القراءة", "Reading recorded"], recT: ["سجلّ التقدم", "Progress record"], recSub: ["ما قرأته وما أجبت عنه وما أنجزته، بتاريخه، محفوظًا على هذا الجهاز.", "What you read, answered and did, with dates, saved on this device."], recSubShort: ["ما قُرئ وما أُجيب وما أُنجز، بتاريخه", "What was read, answered and done, with dates"], recDays: ["أيام الحضور", "Days present"], recStreak: ["أيامك على الطريق هذا الشهر", "Your days on the path this month"], recSince: ["البداية", "Started"], recReads: ["قصص قُرئت", "Stories read"], recChaps: ["فصول كتب قُرئت", "Book chapters read"], recAns: ["أسئلة أُجيب عنها", "Questions answered"], recRight: ["صحيحة من أول مرة", "Right first time"], recTasks: ["مهام منجزة", "Tasks done"], recNotRead: ["لم تُقرأ بعد", "Not read yet"], recMin: ["{n} د", "{n} min"], recSec: ["أقل من دقيقة", "under a minute"], recQuiz: ["الاختبار: أُجيب عن {a} من {b}، منها {c} صحيحة من أول مرة.", "Quiz: {a} of {b} answered, {c} right first time."], recLast14: ["آخر أسبوعين", "Last two weeks"], recOpen: ["سجلّ التقدم المفصّل", "Detailed progress record"], recNone: ["لا شيء بعد", "Nothing yet"], bkT: ["حفظ البيانات", "Keeping your data"], bkPersistOk: ["محفوظة على هذا الجهاز، والمتصفح لن يحذفها من تلقاء نفسه.", "Saved on this device; the browser will not clear it on its own."], bkPersistNo: ["محفوظة على هذا الجهاز، لكن المتصفح قد يحذفها إن امتلأت ذاكرته أو مُسحت بيانات المواقع. ثبّت التطبيق، واحفظ نسخة احتياطية من حين لآخر.", "Saved on this device, but the browser may clear it if storage fills up or site data is cleared. Install the app and save a backup now and then."], bkExport: ["احفظ نسخة احتياطية", "Save a backup"], bkImport: ["استعد من نسخة", "Restore a backup"], bkLast: ["آخر نسخة احتياطية: {d}", "Last backup: {d}"], bkNever: ["لم تُحفظ نسخة احتياطية بعد.", "No backup saved yet."], bkAsk: ["ستحلّ النسخة المختارة محل كل البيانات الحالية على هذا الجهاز. أنكمل؟", "The chosen backup will replace all current data on this device. Continue?"], bkYes: ["نعم، استعد النسخة", "Yes, restore it"], bkBad: ["هذا الملف ليس نسخة احتياطية من تزكية", "This file is not a Tazkiya backup"], bkSaved: ["حُفظ ملف النسخة الاحتياطية", "Backup file saved"], presT: ["حضورك اليوم", "Your presence today"], presOk: ["✓ حضرت اليوم", "✓ You showed up today"], presNo: ["ما زال اليوم أمامك: قصة قصيرة، أو مهمة صغيرة.", "Today is still ahead of you: a short story, or a small task."], presStart: ["ابدأ تحديًا من مهام المراحل", "Start a challenge from the stage tasks"], trToday: ["أنجزتها اليوم", "Done today"], trDoneToday: ["✓ اليوم", "✓ Today"], trOf: ["{n} من 7 أيام", "{n} of 7 days"], trDayN: ["اليوم {n} من 7. أحسنت", "Day {n} of 7. Well done"], trWeekDone: ["أتممت سبعة أيام، وفُتحت العادة الثابتة", "Seven days done: the lasting habit is open"], trHabitMeta: ["متتالية: {s} · كل الأيام: {a}", "In a row: {s} · All days: {a}"], trHabitDay: ["فعلتها اليوم. متتالية: {s}", "Done today. In a row: {s}"], trActive: ["تحدياتي الجارية", "My running challenges"], trActiveSub: ["تحدي الأيام السبعة والعادات الثابتة. علّم ما فعلته اليوم.", "Seven-day challenges and lasting habits. Mark what you did today."], trNone: ["حين تنجز «الخطوة الأولى» لسمة في مهام المراحل، يظهر تحديها هنا كل يوم.", "When you finish a trait's first step in the stage tasks, its challenge shows up here every day."], stepLearn: ["افهم السمات", "Understand the traits"], stepRead: ["اقرأ القصص", "Read the stories"], stepQuiz: ["اختبر فهمك", "Check your understanding"], stepWork: ["إلى العمل", "To work"], secLearn: ["افهم: سمات هذه المرحلة", "Understand: this stage's traits"], secRead: ["اقرأ: قصص هذه المرحلة", "Read: this stage's stories"], readSub: ["كتب بفصول تُقرأ على أيام، وقصص قصيرة تُقرأ في دقائق. في آخر كل قصة أسئلة عنها.", "Chapter books to read over several days, and short stories that take a few minutes. Each story ends with questions about it."], booksH: ["كتب بفصول", "Chapter books"], storiesH: ["قصص قصيرة", "Short stories"], allBooks: ["كل كتب المكتبة ({n})", "The whole library ({n})"], quizSub: ["أسئلة من قصص هذه المرحلة وسماتها، تراجع بها ما فهمت.", "Questions from this stage's stories and traits, to review what you understood."], nTraits: ["{n} سمات", "{n} traits"], nTraits2: ["سمتان", "2 traits"], oneBook: ["كتاب واحد", "1 book"], nBooks: ["{n} كتب", "{n} books"], toTrait: ["إلى مهام هذه السمة", "To this trait's tasks"], obsT: ["علامات لاحظتها اليوم", "Signs I noticed today"], tiersSub: ["لكل سمة ثلاث درجات: خطوة أولى، ثم سبعة أيام، ثم عادة ثابتة. تُفتح كل درجة بعد إنجاز التي قبلها.", "Each trait has three levels: a first step, then seven days, then a lasting habit. Each level opens once the one before it is done."], tierStep: ["خطوة أولى", "First step"], tierWeek: ["سبعة أيام", "Seven days"], tierHabit: ["عادة ثابتة", "Lasting habit"], signsOfNm: ["سمات {s}", "Signs of {s}"], tQuiz: ["اختبر فهمك", "Check your understanding"], tStageTasks: ["مهام عامة", "General tasks"], tDone: ["{a} من {b}", "{a} of {b}"], pwaInstall: ["ثبّت التطبيق على جهازك", "Install the app on this device"], pwaHow: ["للتثبيت: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", "To install: open the browser menu and choose \"Install app\" or \"Add to Home Screen\"."], pwaT: ["التطبيق على جهازك", "The app on your device"],
     statRead: ["قراءة", "readings"], statRight: ["إجابة صحيحة", "right answers"], statTasks: ["مهمة مؤكدة", "tasks confirmed"],
-    hist: ["آخر التغييرات", "Recent changes"], histEmpty: ["لا تغييرات بعد.", "No changes yet."],
-    rulesT: ["كيف يتغير المزيج", "How the mix changes"],
     rules: ["مهمة منجزة: +2 نحو المرتبة الأعلى. إجابة صحيحة: +1. إجابة خاطئة: −1. والغياب عن التطبيق لا يغيّر شيئًا.", "Completed task: +2 toward the higher stage. Right answer: +1. Wrong answer: −1. Being away from the app changes nothing."],
     reset: ["ابدأ هذا الملف من جديد", "Start this profile over"], resetDone: ["بدأ الملف من جديد", "The profile starts afresh"],
     demo: ["مستخدم تجريبي: {n}", "Demo user: {n}"],
@@ -230,7 +228,7 @@
     parentCard: ["يفعل الطفل المهمة، ثم يؤكدها الوالد.", "The child does the task, then a parent confirms it."],
     perFinger: ["التقدم في كل إصبع", "Progress on each finger"], rShort: ["قراءة", "read"], qShort: ["سؤال", "answered"], tShort: ["مهمة", "tasks"],
     next2: ["التالي", "Next"], prev2: ["السابق", "Back"],
-    scT: ["تقييم ذاتي", "Self-check"], scSub: ["أجب بصدق، فهذا لك وحدك ولا يغيّر المزيج.", "Answer honestly. It's just for you and doesn't change the mix."],
+    scT: ["تقييم ذاتي", "Self-check"], scSub: ["أجب بصدق، فهذا لك وحدك.", "Answer honestly. It's just for you."],
     often: ["غالبًا", "Often"], sometimes: ["أحيانًا", "Sometimes"], rarely: ["نادرًا", "Rarely"],
     scTally: ["«غالبًا» في {a} من {b}", "\u201cOften\u201d on {a} of {b}"], pickFinger: ["اختر إصبعًا", "Pick a finger"],
     forParents: ["للوالدين", "For parents"],
@@ -250,7 +248,6 @@
     slotT: ["خانة مفتوحة", "An open slot"], slotB: ["مرتبة حيوانية ثالثة محتملة لم تُحسم بعد، وتبقى السبابة فارغة إلى أن تُحسم.", "A possible third animal stage, not decided yet. The index stays empty until it is decided."],
     prophetsT: ["الاقتداء بالأنبياء عليهم السلام", "Following the Prophets, peace be upon them"],
     readVirtue: ["اقرأ عنها", "Read about it"], practice: ["تمرين", "Practice"],
-    sabiqShare: ["نصيبك من السبق بالخيرات", "Your share of racing to good"],
     faqT: ["أسئلة الوالدين", "Parents' questions"],
     audioOffline: ["يحتاج الاستماع إلى اتصال بالإنترنت. يمكنك متابعة القراءة هنا.", "Listening needs an internet connection. You can keep reading here."],
     audioRetry: ["تعذّر تشغيل التسجيل. اضغط على زر الاستماع للمحاولة مرة أخرى.", "The recording could not play. Use the listen button to try again."],
@@ -271,7 +268,7 @@
     filmAgain: ["شاهد قصة اليد من جديد", "Watch the story of the hand again"], tourNext: ["التالي", "Next"], tourGo: ["لنبدأ", "Let's begin"], tourSkip: ["تخطَّ الجولة", "Skip the tour"], tourAgain: ["أعد الجولة الأولى", "Replay the first tour"],
     wkT: ["ملخص الأسبوع", "This week"], wkSub: ["لكل طفل وحده، بلا مقارنة بين الإخوة. الأيام السبعة الأخيرة.", "Each child on their own, with no comparison between siblings. The last seven days."],
     wkReads: ["قراءات وفصول", "readings and chapters"], wkAns: ["إجابات", "answers"], wkRight: ["صحيحة", "right"], wkTasks: ["مهام أكّدتموها", "tasks you confirmed"], wkCircle: ["حلقة العائلة", "family circle"],
-    wkMoved: ["أكثر ما تحرّك: {f} ({s})", "Moved most: {f} ({s})"], wkMore: ["زاد نصيبه", "its share grew"], wkLess: ["خفّ نصيبه", "its share eased"],
+    wkMoved: ["أكثر ما عملتم عليه: {f} ({s})", "Worked on most: {f} ({s})"],
     wkFocus: ["اقتراح للأسبوع القادم", "A focus for next week"], wkFocusWhy: ["من {s}", "from {s}"],
     wkQuiet: ["لم يُسجَّل شيء هذا الأسبوع بعد. قصة واحدة قبل النوم تكفي لتبدأوا.", "Nothing recorded this week yet. One story at bedtime is enough to get going."], bookProgP: ["قرأت {a} من {b} صفحات", "{a} of {b} pages read"], yourAge: ["عمرك", "your age"], bookPg: ["{c} صفحات", "{c} pages"], pgOf: ["الصفحة {a} من {b}", "Page {a} of {b}"],
     pgQ: ["سؤال عن الصفحة", "A question about this page"], pgNext: ["الصفحة التالية", "Next page"], chQ1: ["سؤال عن الفصل", "A question on this chapter"],
@@ -286,7 +283,7 @@
     abRule: ["«الروح هي الكلمة هي الهداية، وبقدر ما تتبعها تصعد»", "“The spirit is the word is the guidance, and the more you follow it, the higher you climb.”"],
     abRule2: ["قد يجمع الطفل نقاطًا كثيرة، ويبقى حين يغضب كما كان. ما نفرح به حقًّا أن نراه يسكت قبل أن يرد، أو يعطي أخاه من غير أن يُطلب منه. والنقاط والأختام تذكّره بما فعل.", "A child can pile up points and still flare up just as before. What truly gladdens us is seeing them go quiet before answering back, or share with a brother or sister unasked. The points and stamps are there to remind them of what they did."],
     abMixT: ["أيام الغياب", "Days away"],
-    abMix: ["إن مرض الطفل أسبوعًا أو سافرتم، وجد يده كما تركها. المزيج يتحرك بما يفعله هو: إجابة صحيحة، أو مهمة أنجزها.", "If your child is ill for a week, or you travel, the hand is waiting just as they left it. The mix moves only with what they do: a right answer, or a task finished."],
+    abMix: ["إن مرض الطفل أسبوعًا أو سافرتم، وجد يده كما تركها. تضيء المفاصل بما يفعله هو: قصة قرأها، أو سؤال أجاب عنه، أو مهمة أنجزها.", "If your child is ill for a week, or you travel, the hand is waiting just as they left it. Joints light up with what they do: a story read, a question answered or a task finished."],
     libContinue: ["متابعة القراءة", "Continue reading"], libQuery: ["بحث في القصص والكتب", "Search stories and books"],
     libResults: ["النتائج", "Results"], libNone: ["لم نجد نتيجة. جرّب كلمة أخرى.", "No matches. Try another word."],
     libBook: ["كتاب", "Book"], libStory: ["قراءة قصيرة", "Short read"], libStories: ["القراءات القصيرة فقط", "Short reads only"],
@@ -303,7 +300,7 @@
     dgDoor: ["افتح {f}", "Open the {f}"], dgBack: ["إلى صفحة المرحلة", "To the stage page"], summitSec: ["القمة التي نقتدي بها", "The summit we follow"], summitSecSub: ["هدي النبي صلى الله عليه وآله وسلم قمة يُهتدى بها، ومعه آل بيته عليهم السلام وأصحابه أمثلة حيّة في هذا الباب.", "The Prophet (peace and blessings be upon him and his family) and his guidance are a summit that guides the way; his family (peace be upon them) and Companions are living examples on this theme."], famT: ["العائلة", "Family"], famPh: ["حتى أربعة ملفات على هذا الجهاز، ولكل ملف طبعته وسجلّه", "Up to four profiles on this device, each with its own edition and record"],
     famAdd: ["إضافة ملف", "Add profile"], famDel: ["حذف هذا الملف", "Delete this profile"], famDelQ: ["حذف ملف {n} وكل تقدّمه من هذا الجهاز؟", "Delete {n}'s profile and all its progress from this device?"],
     famGlance: ["العائلة في لمحة", "The family at a glance"], famOpen: ["افتح", "Open"], badgesT: ["أختام الطريق", "Stamps on the way"], badgesSub: ["يُطبع ختم كلما فعلت شيئًا بنفسك، مثل أول مهمة، أو أول مرة رآك أحد أهلك تفعل خيرًا. وتحت كل ختم ما فعلته ومتى.", "A stamp is inked each time you do something yourself, like a first task, or the first time someone in your family saw you do good. Under each stamp: what you did, and when."],
-    rankSub: ["{p}% في الأعلى", "{p}% on the upper side"], rankNext: ["التالي: {r} عند {p}%", "next: {r} at {p}%"], circleDone: ["قمنا بها هذا الأسبوع", "We did it this week"], circleDid: ["تمّت حلقة هذا الأسبوع", "This week's circle is done"], climbDeg: ["صعدتَ في {f}", "You climbed on the {f}"], climbStep: ["خطوة إلى أعلى، نحو {s}", "A step up, toward {s}"], ageT: ["الفئة العمرية (اختياري)", "Age band (optional)"], ageNote: ["تُقدَّم القراءات المناسبة لها أولًا.", "Readings for this age come first."],
+    circleDone: ["قمنا بها هذا الأسبوع", "We did it this week"], circleDid: ["تمّت حلقة هذا الأسبوع", "This week's circle is done"], climbDeg: ["صعدتَ في {f}", "You climbed on the {f}"], climbStep: ["خطوة إلى أعلى، نحو {s}", "A step up, toward {s}"], ageT: ["الفئة العمرية (اختياري)", "Age band (optional)"], ageNote: ["تُقدَّم القراءات المناسبة لها أولًا.", "Readings for this age come first."],
     circleT: ["حلقة العائلة", "Family circle"], circleWeek: ["الأسبوع {w} من {n} · عشر دقائق", "Week {w} of {n} · ten minutes"], circleUses: ["القراءة", "Reading"],
     revT: ["مراجعة المساء", "Evening review"], revSub: ["دقائق هادئة قبل النوم. لا يُحفظ شيء هنا، ولا يغيّر شيئًا في اليد.", "A few quiet minutes before sleep. Nothing you think here is saved, and it changes nothing on the hand."],
     revLink: ["مراجعة المساء", "Evening review"], revDone: ["انتهيت", "Done"], revThanks: ["تقبّل الله منّا. ليلة هادئة.", "May Allah accept it from us. Sleep well."],
@@ -368,14 +365,16 @@
     tasksSub: ["ابدأ بمهام اليوم، ثم ادخل مرحلة من بابيها.", "Start with today's tasks, then enter a stage through one of its two doors."],
     tStagesT: ["مراحلك", "Your stages"], tStagesSub: ["لكل مرحلة بابان: افهم وتعلّم، ثم إلى العمل.", "Each stage has two doors: understand and learn, then to work."],
     // one clear step (redesign direction 1, 26 Nov 2026): the home's next step, the finger's path and the page of everything else
-    hgT: ["ماذا تعني يدك؟", "What your hand means"], hgNow: ["نعمل عليه الآن", "Working on it now"],
+    hgT: ["ماذا تعني يدك؟", "What your hand means"], hgFive: ["الأصابع الخمسة", "The five fingers"],
+    mhLead: ["قال النبي صلى الله عليه وآله وسلم:", "The Prophet, peace and blessings be upon him and his family, said:"], mhEn: ["", "The Muslim is the one from whose tongue and hand the Muslims are safe."], mhRef: ["البخاري 10، ومسلم 41", "al-Bukhari 10, Muslim 41"],
+    mhWhy: ["من هنا جاء اسم هذه الإصبع. يأمن الناس كلامك ويدك، ثم تؤدي ما عليك وترجع عن خطئك.", "This is where the finger gets its name. People are safe from what you say and do. Then you do what you owe, and turn back from your mistakes."], hgNow: ["نعمل عليه الآن", "Working on it now"],
     nxT: ["خطوتك التالية", "Your next step"],fWeek: ["إصبعك هذا الأسبوع:", "This week's finger:"],
     lpRead: ["قصة", "Story"], lpAsk: ["سؤال", "Question"], lpTask: ["مهمة", "Task"],
     nxGoRead: ["اقرأ القصة", "Read the story"], nxGoAsk: ["أجب عن السؤال", "Answer the question"], nxGoTask: ["اعرف مهمتك", "See your task"],
     nxAskOn: ["سؤال عن القصة", "A question on the story"], nxHomeTask: ["مهمة في البيت", "A task at home"],
     nxAllDone: ["قطعت طرق يدك كلها", "You have walked every path on your hand"], nxAllDoneSub: ["في المكتبة كتب بفصول لكل إصبع، وفي المهام تحديات الأيام السبعة.", "The library has chapter books for every finger, and the tasks hold the seven-day challenges."],
     nxToLib: ["إلى المكتبة", "To the library"],
-    moreLink: ["النسب والحضور والأختام وكل تقدّمي", "My shares, presence, stamps and all my progress"], meAllT: ["كل تقدّمي", "All my progress"],
+    moreLink: ["الحضور والأختام وكل تقدّمي", "Presence, stamps and all my progress"], meAllT: ["كل تقدّمي", "All my progress"],
     pathH: ["طريقك في {f}", "Your path on the {f}"], pathSub: ["قصة، ثم سؤالها، ثم مهمة في البيت. ما قطعته عليه علامة، والمضيئة خطوتك الآن.", "A story, then its question, then a task at home. What you have done is ticked, and the glowing stop is where you are now."],
     pathDeg: ["الدرجة {d}", "Degree {d}"], pathAll: ["كل ما في هذه المرحلة", "Everything in this stage"],
     stDone: ["قطعتها", "done"], stNow: ["أنت هنا", "you are here"], stLater: ["لاحقًا", "later"],
@@ -391,7 +390,7 @@
     // the platform as it presents itself (23 Nov 2026): personal help in character and values, through learning, practice and training
     platLine: ["منصة تزكية: عون شخصي في الأخلاق والقيم، للتربية والتعليم والتدريب والتطوير.", "The Tazkiya platform: personal help in character and values, for upbringing, learning, training and growth."],
     abPlatT: ["منصة تزكية", "The Tazkiya platform"],
-    abPlat1: ["تزكية منصة عون شخصي في الأخلاق والقيم. تقرأ فيها قصة عن الصبر مثلًا، أو آية أو حديثًا فيه، ثم تجرّبه في يومك بمهمة صغيرة، فيتحرك المزيج على يدك إصبعًا بعد إصبع.", "Tazkiya is a platform of personal help in character and values. You might read a story about patience, or a verse or hadith on it, then try it out in your day with a small task, and watch the mix on your hand move finger by finger."],
+    abPlat1: ["تزكية منصة عون شخصي في الأخلاق والقيم. تقرأ فيها قصة عن الصبر مثلًا، أو آية أو حديثًا فيه، ثم تجرّبه في يومك بمهمة صغيرة، فتضيء مفاصل يدك إصبعًا بعد إصبع.", "Tazkiya is a platform of personal help in character and values. You might read a story about patience, or a verse or hadith on it, then try it out in your day with a small task, and watch the joints of your hand light up, finger by finger."],
     abPlat2: ["وللكبار تدريب على المنهج، حضوريًّا أو عن بُعد: للوالدين والمعلّمين والمرشدين ومسؤولي الطفولة والمؤسسات، تقدّمه مؤسسة تمسك للبحوث والنشر والتدريب.", "For adults there is training in the method, in person or online: for parents, teachers, counsellors, early-childhood staff and institutions, offered by the Temessek Foundation for Research, Publishing and Training."],
     abPlat2A: ["ومن أراد أن يتعمّق في المنهج، أو يحمله إلى بيته ومدرسته ومؤسسته، فله تدريب حضوري أو عن بُعد تقدّمه مؤسسة تمسك للبحوث والنشر والتدريب، للوالدين والمعلّمين والمرشدين ومسؤولي الطفولة.", "To go deeper into the method, or to carry it into your home, school or institution, the Temessek Foundation for Research, Publishing and Training offers training in person or online, for parents, teachers, counsellors and early-childhood staff."]
   };
@@ -636,7 +635,7 @@
 
   /* ---------- helpers ---------- */
   const L = () => S.lang;
-  const UF = { "signLeadTeen": "انظري إلى إصبعك، واقرئي:", "agNote": "اختاري الفئة، فيتغير المحتوى لهذا الملف ويبقى سجلّه محفوظًا.", "chGate": "هذا الفصل يُفتح بعد أن تقرئي الفصل {n}. القصة تُقرأ من أولها بالترتيب.", "pgGate": "هذه الصفحة تُفتح بعد أن تقرئي الصفحة {n}. القصة تُقرأ من أولها بالترتيب.", "readWait": "تُسجَّل القراءة حين تصلين إلى آخرها وتقرئينها على مهل.", "recSub": "ما قرأتِه وما أجبتِ عنه وما أنجزتِه، بتاريخه، محفوظًا على هذا الجهاز.", "bkPersistNo": "محفوظة على هذا الجهاز، لكن المتصفح قد يحذفها إن امتلأت ذاكرته أو مُسحت بيانات المواقع. ثبّتي التطبيق، واحفظي نسخة احتياطية من حين لآخر.", "bkExport": "احفظي نسخة احتياطية", "bkImport": "استعيدي من نسخة", "bkYes": "نعم، استعيدي النسخة", "presOk": "✓ حضرتِ اليوم", "presNo": "ما زال اليوم أمامكِ: قصة قصيرة، أو مهمة صغيرة.", "presStart": "ابدئي تحديًا من مهام المراحل", "trWeekDone": "أتممتِ سبعة أيام، وفُتحت العادة الثابتة", "trActiveSub": "تحدي الأيام السبعة والعادات الثابتة. علّمي ما فعلتِه اليوم.", "trNone": "حين تنجزين «الخطوة الأولى» لسمة في مهام المراحل، يظهر تحديها هنا كل يوم.", "quizSub": "أسئلة من قصص هذه المرحلة وسماتها، تراجعين بها ما فهمتِ.", "signsSub": "علامات تظهر في اليوم. اضغطي «لاحظتها اليوم» على ما رأيتِه في نفسك.", "badgesSub": "يُطبع ختم كلما فعلتِ شيئًا بنفسكِ، مثل أول مهمة، أو أول مرة رآكِ أحد أهلكِ تفعلين خيرًا. وتحت كل ختم ما فعلتِه ومتى.", "helloSub": "تبدئين من الخنصر وتصعدين إلى الإبهام، وفي كل عُقلة سمة تتعرّفين عليها.", "tourEndSub": "ابدئي من الإصبع الذي تجدين نفسكِ عنده اليوم، واصعدي منه خطوة.", "abPlat1": "تزكية منصة عون شخصي في الأخلاق والقيم. تقرئين فيها قصة عن الصبر مثلًا، أو آية أو حديثًا فيه، ثم تجرّبينه في يومكِ بمهمة صغيرة، فيتحرك المزيج على يدكِ إصبعًا بعد إصبع.", "stageTasksSub": "مهام لكل إصبع، وكل مهمة تنجزينها ترفع المزيج.", "wkBook": "أنهت كتاب «{b}»", "storyQ": "إلى الخطوة والسؤال على يدكِ", "readFirst": "اقرئي", "tourTouch": "المسي {f}", "tourTry": "جرّبي: {f}", "tourLight": "وفوق الإبهام نور. المسيه", "tourSkip": "تخطَّي الجولة", "tourAgain": "أعيدي الجولة الأولى", "bookProgP": "قرأتِ {a} من {b} صفحات", "bookProg": "قرأتِ {a} من {b} فصول", "bookStart": "ابدئي القراءة", "bookCont": "تابعي القراءة", "bookAgain": "اقرئي من جديد", "climbDeg": "صعدتِ في {f}", "climbStep": "خطوة إلى أعلى، نحو {s}", "hint": "اضغطي على كل إصبع لتعرفي رمزيته وأين أنتِ منه", "yourShare": "نصيبكِ منها الآن", "startQuiz": "ابدئي الاختبار", "continue": "تابعي من هنا", "toQuiz": "اختبري فهمكِ", "sit": "ماذا تفعلين؟", "right": "أحسنتِ", "again": "أعيدي الاختبار", "already": "أجبتِ عنه من قبل، فلا يتغير المزيج.", "selfQ": "أي إصبع ظهر فيكِ أكثر اليوم؟", "selfSaved": "سُجّل تقييمكِ لليوم", "toWork": "إلى العمل: أنجزي مهام هذه المرحلة", "learnStage": "افهمي وتعلّمي: كيف تزكّين نفسك في هذه المرحلة", "tQuiz": "اختبري فهمكِ", "pwaHow": "للتثبيت: افتحي قائمة المتصفح واختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", "confirmed": "أنجزتِها", "welcomeBack": "أهلًا بعودتكِ يا {n}", "scSub": "أجيبي بصدق، فهذا لكِ وحدكِ ولا يغيّر المزيج.", "pickFinger": "اختاري إصبعًا", "aloud": "اقرئيها بصوت عالٍ", "rightSub": "اضغطي على إصبع لتقرئي عن درجته.", "readVirtue": "اقرئي عنها", "sabiqShare": "نصيبكِ من السبق بالخيرات", "introT": "يدكِ سلّم", "intro3": "تصعدين بالقراءة والاختبار والمهام.", "ttsPlay": "استمعي", "ttsGo": "تابعي الاستماع", "ttsVerse": "اقرئي الآية بنفسكِ، ثم تابعي الاستماع", "instT": "ثبّتي تزكية على شاشتك", "ios1": "اضغطي زر المشاركة {i} في سفاري: أسفل الشاشة على آيفون، وأعلاها على آيباد.", "ios2": "مرّري القائمة واختاري «إضافة إلى الشاشة الرئيسية». إن لم تجديه فاضغطي «عرض المزيد».", "ios3": "اضغطي «إضافة»، ثم افتحي تزكية من أيقونتها.", "iosNote": "على آيفون للتطبيق المثبّت تخزين منفصل عن سفاري. إن كان لكِ تقدّم في سفاري فاحفظي نسخة احتياطية هنا، ثم استعيديها داخل التطبيق المثبّت.", "iosOther": "إن لم يظهر الخيار في متصفح آخر، فافتحي الرابط في سفاري.", "storeFull": "ذاكرة المتصفح ممتلئة، فلم يُحفظ آخر تغيير. احفظي نسخة احتياطية الآن، ثم أفرغي مساحة على الجهاز.", "linkFull": "على هذا الجهاز أربعة ملفات، وهي الحد. احذفي ملفًا من الإعدادات، ثم افتحي الرابط من جديد.", "helloA": "أهلًا بكِ", "welcomeBackA": "أهلًا بعودتكِ", "doorLearn": "افهمي وتعلّمي", "doorLearnSub": "كيف تزكّين نفسك في هذه المرحلة", "doorWorkSub": "أنجزي مهام هذه المرحلة", "startHere": "ابدئي هنا", "wReview": "راجعي نفسك اليوم", "tasksSub": "ابدئي بمهام اليوم، ثم ادخلي مرحلة من بابيها.", "todayAll": "✓ أتممتِ مهام اليوم. تابعي في المرحلة المقترحة لكِ.", "nxGoRead": "اقرئي القصة", "nxGoAsk": "أجيبي عن السؤال", "nxGoTask": "اعرفي مهمتكِ", "nxAllDone": "قطعتِ طرق يدكِ كلها", "pathH": "طريقكِ في {f}", "pathSub": "قصة، ثم سؤالها، ثم مهمة في البيت. ما قطعتِه عليه علامة، والمضيئة خطوتكِ الآن.", "stDone": "قطعتِها", "stNow": "أنتِ هنا", "tkT": "مهمتكِ في البيت", "tkNote": "افعليها في يومكِ، ثم ارجعي إليها واضغطي «فعلتها».", "nxT": "خطوتكِ التالية", "fWeek": "إصبعكِ هذا الأسبوع:", "toNext": "إلى خطوتكِ التالية", "bkListen": "استمعي إلى القصة", "bkListenQ": "استمعي إلى السؤال", "bkPause": "أوقفي", "bkRetry": "ارجعي إلى القصة، ثم جرّبي مرة أخرى.", "bkFromStart": "اقرئيها من أولها" };
+  const UF = { "mhWhy": "من هنا جاء اسم هذه الإصبع. يأمن الناس كلامكِ ويدكِ، ثم تؤدين ما عليكِ وترجعين عن خطئكِ.", "jHow": "يضيء المفصل حين تنهين قصصه وأسئلته ومهامه.", "signLeadTeen": "انظري إلى إصبعك، واقرئي:", "agNote": "اختاري الفئة، فيتغير المحتوى لهذا الملف ويبقى سجلّه محفوظًا.", "chGate": "هذا الفصل يُفتح بعد أن تقرئي الفصل {n}. القصة تُقرأ من أولها بالترتيب.", "pgGate": "هذه الصفحة تُفتح بعد أن تقرئي الصفحة {n}. القصة تُقرأ من أولها بالترتيب.", "readWait": "تُسجَّل القراءة حين تصلين إلى آخرها وتقرئينها على مهل.", "recSub": "ما قرأتِه وما أجبتِ عنه وما أنجزتِه، بتاريخه، محفوظًا على هذا الجهاز.", "bkPersistNo": "محفوظة على هذا الجهاز، لكن المتصفح قد يحذفها إن امتلأت ذاكرته أو مُسحت بيانات المواقع. ثبّتي التطبيق، واحفظي نسخة احتياطية من حين لآخر.", "bkExport": "احفظي نسخة احتياطية", "bkImport": "استعيدي من نسخة", "bkYes": "نعم، استعيدي النسخة", "presOk": "✓ حضرتِ اليوم", "presNo": "ما زال اليوم أمامكِ: قصة قصيرة، أو مهمة صغيرة.", "presStart": "ابدئي تحديًا من مهام المراحل", "trWeekDone": "أتممتِ سبعة أيام، وفُتحت العادة الثابتة", "trActiveSub": "تحدي الأيام السبعة والعادات الثابتة. علّمي ما فعلتِه اليوم.", "trNone": "حين تنجزين «الخطوة الأولى» لسمة في مهام المراحل، يظهر تحديها هنا كل يوم.", "quizSub": "أسئلة من قصص هذه المرحلة وسماتها، تراجعين بها ما فهمتِ.", "signsSub": "علامات تظهر في اليوم. اضغطي «لاحظتها اليوم» على ما رأيتِه في نفسك.", "badgesSub": "يُطبع ختم كلما فعلتِ شيئًا بنفسكِ، مثل أول مهمة، أو أول مرة رآكِ أحد أهلكِ تفعلين خيرًا. وتحت كل ختم ما فعلتِه ومتى.", "helloSub": "تبدئين من الخنصر وتصعدين إلى الإبهام، وفي كل عُقلة سمة تتعرّفين عليها.", "tourEndSub": "ابدئي من الإصبع الذي تجدين نفسكِ عنده اليوم، واصعدي منه خطوة.", "abPlat1": "تزكية منصة عون شخصي في الأخلاق والقيم. تقرئين فيها قصة عن الصبر مثلًا، أو آية أو حديثًا فيه، ثم تجرّبينه في يومكِ بمهمة صغيرة، فتضيء مفاصل يدكِ إصبعًا بعد إصبع.", "stageTasksSub": "مهام لكل إصبع، وكل مهمة تنجزينها تقرّب مفصلًا من ضوئه.", "wkBook": "أنهت كتاب «{b}»", "storyQ": "إلى الخطوة والسؤال على يدكِ", "readFirst": "اقرئي", "tourTouch": "المسي {f}", "tourTry": "جرّبي: {f}", "tourLight": "وفوق الإبهام نور. المسيه", "tourSkip": "تخطَّي الجولة", "tourAgain": "أعيدي الجولة الأولى", "bookProgP": "قرأتِ {a} من {b} صفحات", "bookProg": "قرأتِ {a} من {b} فصول", "bookStart": "ابدئي القراءة", "bookCont": "تابعي القراءة", "bookAgain": "اقرئي من جديد", "climbDeg": "صعدتِ في {f}", "climbStep": "خطوة إلى أعلى، نحو {s}", "hint": "اضغطي على كل إصبع لتعرفي رمزيته وأين أنتِ منه", "yourShare": "نصيبكِ منها الآن", "startQuiz": "ابدئي الاختبار", "continue": "تابعي من هنا", "toQuiz": "اختبري فهمكِ", "sit": "ماذا تفعلين؟", "right": "أحسنتِ", "again": "أعيدي الاختبار", "already": "أجبتِ عنه من قبل.", "selfQ": "أي إصبع ظهر فيكِ أكثر اليوم؟", "selfSaved": "سُجّل تقييمكِ لليوم", "toWork": "إلى العمل: أنجزي مهام هذه المرحلة", "learnStage": "افهمي وتعلّمي: كيف تزكّين نفسك في هذه المرحلة", "tQuiz": "اختبري فهمكِ", "pwaHow": "للتثبيت: افتحي قائمة المتصفح واختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", "confirmed": "أنجزتِها", "welcomeBack": "أهلًا بعودتكِ يا {n}", "scSub": "أجيبي بصدق، فهذا لكِ وحدكِ.", "pickFinger": "اختاري إصبعًا", "aloud": "اقرئيها بصوت عالٍ", "rightSub": "اضغطي على إصبع لتقرئي عن درجته.", "readVirtue": "اقرئي عنها", "sabiqShare": "نصيبكِ من السبق بالخيرات", "introT": "يدكِ سلّم", "intro3": "تصعدين بالقراءة والاختبار والمهام.", "ttsPlay": "استمعي", "ttsGo": "تابعي الاستماع", "ttsVerse": "اقرئي الآية بنفسكِ، ثم تابعي الاستماع", "instT": "ثبّتي تزكية على شاشتك", "ios1": "اضغطي زر المشاركة {i} في سفاري: أسفل الشاشة على آيفون، وأعلاها على آيباد.", "ios2": "مرّري القائمة واختاري «إضافة إلى الشاشة الرئيسية». إن لم تجديه فاضغطي «عرض المزيد».", "ios3": "اضغطي «إضافة»، ثم افتحي تزكية من أيقونتها.", "iosNote": "على آيفون للتطبيق المثبّت تخزين منفصل عن سفاري. إن كان لكِ تقدّم في سفاري فاحفظي نسخة احتياطية هنا، ثم استعيديها داخل التطبيق المثبّت.", "iosOther": "إن لم يظهر الخيار في متصفح آخر، فافتحي الرابط في سفاري.", "storeFull": "ذاكرة المتصفح ممتلئة، فلم يُحفظ آخر تغيير. احفظي نسخة احتياطية الآن، ثم أفرغي مساحة على الجهاز.", "linkFull": "على هذا الجهاز أربعة ملفات، وهي الحد. احذفي ملفًا من الإعدادات، ثم افتحي الرابط من جديد.", "helloA": "أهلًا بكِ", "welcomeBackA": "أهلًا بعودتكِ", "doorLearn": "افهمي وتعلّمي", "doorLearnSub": "كيف تزكّين نفسك في هذه المرحلة", "doorWorkSub": "أنجزي مهام هذه المرحلة", "startHere": "ابدئي هنا", "wReview": "راجعي نفسك اليوم", "tasksSub": "ابدئي بمهام اليوم، ثم ادخلي مرحلة من بابيها.", "todayAll": "✓ أتممتِ مهام اليوم. تابعي في المرحلة المقترحة لكِ.", "nxGoRead": "اقرئي القصة", "nxGoAsk": "أجيبي عن السؤال", "nxGoTask": "اعرفي مهمتكِ", "nxAllDone": "قطعتِ طرق يدكِ كلها", "pathH": "طريقكِ في {f}", "pathSub": "قصة، ثم سؤالها، ثم مهمة في البيت. ما قطعتِه عليه علامة، والمضيئة خطوتكِ الآن.", "stDone": "قطعتِها", "stNow": "أنتِ هنا", "tkT": "مهمتكِ في البيت", "tkNote": "افعليها في يومكِ، ثم ارجعي إليها واضغطي «فعلتها».", "nxT": "خطوتكِ التالية", "fWeek": "إصبعكِ هذا الأسبوع:", "toNext": "إلى خطوتكِ التالية", "bkListen": "استمعي إلى القصة", "bkListenQ": "استمعي إلى السؤال", "bkPause": "أوقفي", "bkRetry": "ارجعي إلى القصة، ثم جرّبي مرة أخرى.", "bkFromStart": "اقرئيها من أولها" };
   const GEN = () => (S.parent && route().name === "review" ? (S.parentG === "f" ? "f" : "") : S.gender);
   // adult edition: the same interface in an adult register (UA), with feminine Arabic where it differs (UAF)
   const UA = {
@@ -653,13 +652,13 @@
     libSub: ["كتب للكبار بفصول تُقرأ على أيام. بعد كل فصل سؤال أو سؤالان.", "Chapter books for adults, read over several days. One or two questions after each chapter."],
     abShort: ["الإطار والمبادئ", "The frame and the principles"], abSub: ["صفحة قصيرة: ما منصة تزكية، ومن أين جاءت فكرة اليد، وكيف تُقرأ.", "A short page: what the Tazkiya platform is, where the hand comes from, and how to read it."],
     abFrame2: ["على كل عُقلة من الإصبع سمة. ولكل سمة سيئة علاجها، ثم ما تصير إليه حين تتحول إلى خير. والصعود خطوة بعد خطوة، بسلوك تراه في يومك وتستطيع فعله اليوم.", "Each joint of a finger holds a trait. Each bad trait has its cure, and then what it becomes once it turns to good. The climb is step by step, through behaviour you can see in your own day and do today."],
-    abMix: ["إن انشغلت أسبوعًا أو سافرت، وجدت يدك كما تركتها. المزيج يتحرك بما تفعله أنت: إجابة صحيحة، أو مهمة أنجزتها.", "If you are busy for a week, or travelling, your hand is waiting just as you left it. The mix moves only with what you do: a right answer, or a task finished."],
+    abMix: ["إن انشغلت أسبوعًا أو سافرت، وجدت يدك كما تركتها. تضيء المفاصل بما تفعله أنت: قراءة، أو سؤال أجبت عنه، أو مهمة أنجزتها.", "If you are busy for a week, or travelling, your hand is waiting just as you left it. Joints light up with what you do: a reading, a question answered or a task finished."],
     wkSub: ["الأيام السبعة الأخيرة، لك وحدك.", "The last seven days, for you alone."],
     wkQuiet: ["لم يُسجَّل شيء هذا الأسبوع بعد. قراءة واحدة الليلة تكفي لتبدأ.", "Nothing recorded this week yet. One reading tonight is enough to start."],
     abRule2: ["قد تجمع نقاطًا كثيرة، وتبقى حين تغضب كما كنت. ما يفرحك حقًّا أن تجد نفسك تسكت قبل أن ترد، أو تعطي قبل أن يُطلب منك. والنقاط والأختام تذكّرك بما فعلت.", "You can pile up points and still flare up just as before. What truly gladdens you is catching yourself going quiet before you answer, or giving before anyone asks. The points and stamps are there to remind you of what you did."],
     signLead: ["انظر إلى الإصبع، واقرأ:", "Look at the finger, and read:"], posterPhrase: ["تذكير للبيت: كل إصبع سلوك نرتقي منه.", "A reminder for home: each finger is a behaviour we rise from."]
   };
-  const UAF = { edAskB: "اختاري الفئة لتبدئي على هذا الجهاز.", readSub: "كتب بفصول تُقرأ على أيام، وقصص ومقالات قصيرة تُقرأ في دقائق. في آخر كل واحدة أسئلة عنها.", abFrame2: "على كل عُقلة من الإصبع سمة. ولكل سمة سيئة علاجها، ثم ما تصير إليه حين تتحول إلى خير. والصعود خطوة بعد خطوة، بسلوك ترينه في يومك وتستطيعين فعله اليوم.", abMix: "إن انشغلتِ أسبوعًا أو سافرتِ، وجدتِ يدكِ كما تركتِها. المزيج يتحرك بما تفعلينه أنتِ: إجابة صحيحة، أو مهمة أنجزتِها.", wkSub: "الأيام السبعة الأخيرة، لكِ وحدكِ.", wkQuiet: "لم يُسجَّل شيء هذا الأسبوع بعد. قراءة واحدة الليلة تكفي لتبدئي.", abRule2: "قد تجمعين نقاطًا كثيرة، وتبقين حين تغضبين كما كنتِ. ما يفرحكِ حقًّا أن تجدي نفسكِ تسكتين قبل أن تردي، أو تعطين قبل أن يُطلب منكِ. والنقاط والأختام تذكّركِ بما فعلتِ.", signLead: "انظري إلى الإصبع، واقرئي:" };
+  const UAF = { edAskB: "اختاري الفئة لتبدئي على هذا الجهاز.", readSub: "كتب بفصول تُقرأ على أيام، وقصص ومقالات قصيرة تُقرأ في دقائق. في آخر كل واحدة أسئلة عنها.", abFrame2: "على كل عُقلة من الإصبع سمة. ولكل سمة سيئة علاجها، ثم ما تصير إليه حين تتحول إلى خير. والصعود خطوة بعد خطوة، بسلوك ترينه في يومك وتستطيعين فعله اليوم.", abMix: "إن انشغلتِ أسبوعًا أو سافرتِ، وجدتِ يدكِ كما تركتِها. تضيء المفاصل بما تفعلينه أنتِ: قراءة، أو سؤال أجبتِ عنه، أو مهمة أنجزتِها.", wkSub: "الأيام السبعة الأخيرة، لكِ وحدكِ.", wkQuiet: "لم يُسجَّل شيء هذا الأسبوع بعد. قراءة واحدة الليلة تكفي لتبدئي.", abRule2: "قد تجمعين نقاطًا كثيرة، وتبقين حين تغضبين كما كنتِ. ما يفرحكِ حقًّا أن تجدي نفسكِ تسكتين قبل أن تردي، أو تعطين قبل أن يُطلب منكِ. والنقاط والأختام تذكّركِ بما فعلتِ.", signLead: "انظري إلى الإصبع، واقرئي:" };
   const ADU = () => S.edition === "adult";
   /* strings for the five improvements of 22 Nov 2026 (docs/FIVE-IDEAS.md): U children, UF children feminine, UA adults, UAF adult feminine */
   Object.assign(U, {
@@ -974,18 +973,18 @@
     kChoice: ["ماذا تفعل لو كنت في القصة؟", "What would you do in the story?"],
     kChoiceD: ["تقرأ موقفًا قصيرًا، ثم تختار ما يفعله البطل، وترى ما يحدث بعد اختيارك.", "Read a short situation, choose what the hero does, and see what happens next."],
     chGo: ["اقرأ واختر", "Read and choose"], chAgainGo: ["اختر من جديد", "Choose again"],
-    quizWhy: ["بعد أن تقرأ قصة، أجب عن أسئلتها لتعرف ما فهمت منها. وكل إجابة صحيحة ترفع نصيبك نحو الأصابع العليا.", "After you read a story, answer its questions to see what you understood. Each right answer lifts your share toward the higher fingers."],
+    quizWhy: ["بعد أن تقرأ قصة، أجب عن أسئلتها لتعرف ما فهمت منها. والقصة وأسئلتها ومهمتها تضيء مفصلًا في يدك.", "After you read a story, answer its questions to see what you understood. A story, its questions and its task light up a joint of your hand."],
     quizOn: ["أسئلة عن", "Questions on"], qDone: ["أجبت {a} من {b}", "{a} of {b} answered"], quizAll: ["كل أسئلة المرحلة معًا", "All of this stage's questions together"],
     qSrc: ["السؤال عن", "This question is about"]
   });
   Object.assign(UF, { readKinds: "ثلاثة ألوان من القراءة، تختارين منها ما يناسب وقتك.", kChoice: "ماذا تفعلين لو كنتِ في القصة؟", kChoiceD: "تقرئين موقفًا قصيرًا، ثم تختارين ما يفعله البطل، وترين ما يحدث بعد اختيارك.",
-    chGo: "اقرئي واختاري", chAgainGo: "اختاري من جديد", quizWhy: "بعد أن تقرئي قصة، أجيبي عن أسئلتها لتعرفي ما فهمتِ منها. وكل إجابة صحيحة ترفع نصيبك نحو الأصابع العليا.", qDone: "أجبتِ {a} من {b}" });
+    chGo: "اقرئي واختاري", chAgainGo: "اختاري من جديد", quizWhy: "بعد أن تقرئي قصة، أجيبي عن أسئلتها لتعرفي ما فهمتِ منها. والقصة وأسئلتها ومهمتها تضيء مفصلًا في يدك.", qDone: "أجبتِ {a} من {b}" });
   Object.assign(UA, {
     kBooksD: ["كتاب يُقرأ فصلًا فصلًا على أيام.", "A book read a chapter at a time over several days."],
     kShort: ["مقالات وقصص قصيرة", "Short articles and stories"], kShortD: ["كل واحدة تُقرأ في دقائق، وفي آخرها أسئلة عنها.", "Each one takes a few minutes and ends with questions about it."],
-    quizWhy: ["بعد كل قراءة أسئلة قصيرة عنها، تعرف بها ما فهمت منها. وكل إجابة صحيحة ترفع نصيبك نحو الأصابع العليا.", "Each reading has a few questions about it, to see what you took from it. Each right answer lifts your share toward the higher fingers."]
+    quizWhy: ["بعد كل قراءة أسئلة قصيرة عنها، تعرف بها ما فهمت منها. والقصة وأسئلتها ومهمتها تضيء مفصلًا في يدك.", "Each reading has a few questions about it, to see what you took from it. A story, its questions and its task light up a joint of your hand."]
   });
-  Object.assign(UAF, { quizWhy: "بعد كل قراءة أسئلة قصيرة عنها، تعرفين بها ما فهمتِ منها. وكل إجابة صحيحة ترفع نصيبك نحو الأصابع العليا." });
+  Object.assign(UAF, { quizWhy: "بعد كل قراءة أسئلة قصيرة عنها، تعرفين بها ما فهمتِ منها. والقصة وأسئلتها ومهمتها تضيء مفصلًا في يدك." });
   /* sign-in, the language toggle and the settings (same notes) */
   Object.assign(U, {
     setT: ["الحساب والإعدادات", "Account and settings"], accHomeT: ["احفظ تقدّم أسرتك", "Keep your family's progress safe"],
@@ -1073,7 +1072,7 @@
     if (need > 0) mv("human", "sabiq", need);
     return moves;
   }
-  const moveText = m => fmt(U.moved, { n: m.n, a: nm(m.a), b: nm(m.b) });
+  const moveText = () => u("moved");
 
   // climbing feedback: a quiet ink bloom on the finger that rose, with one warm line
   function climb(moves) {
@@ -1100,7 +1099,7 @@
     d.innerHTML = `<div class="mini"><img src="${src}" alt=""><svg viewBox="0 0 1448 1086" aria-hidden="true">
       <circle class="bloom" cx="${g.chip[0]}" cy="${g.chip[1]}" r="120" fill="${G[b].color}"/>
       <circle class="bloom b2" cx="${g.chip[0]}" cy="${g.chip[1]}" r="120" fill="none" stroke="#24364b" stroke-width="10"/></svg></div>
-      <p>${esc(line)}${route().name === "quiz" || route().name === "read" || kidsBook ? "" : `<span>${esc(moveText(up))}</span>`}</p>`;
+      <p>${esc(line)}</p>`;
     document.body.appendChild(d); say(d.textContent.trim().replace(/\s+/g, " "));
     let reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
     const bye = () => { d.classList.add("out"); setTimeout(() => d.remove(), 450); document.removeEventListener("pointerdown", bye, true); };
@@ -1189,9 +1188,8 @@
             <text x="${p[0]}" y="${p[1] + 9}" text-anchor="middle" direction="ltr" style="fill:${act ? "#fcf6ee" : "#24364b"}">${i + 1}</text></g>`;
         });
       } else if (o.chips && G[tg] && o.selF !== f) {
-        const [x, y] = mpt(g.chip, false), label = (o.mix || S.mix)[tg] + "%", w = 30 + label.length * 21;
-        s += `<g class="chip" pointer-events="none"><rect x="${x - w / 2}" y="${y - 26}" width="${w}" height="52" rx="26"/>
-          <text x="${x}" y="${y + 12}" text-anchor="middle" direction="ltr">${label}</text></g>`;
+        const fill = jointFill(tg);
+        g.degs.forEach((p0, i) => { if (i >= fill.length) return; const p = mpt(p0, false); s += `<g class="jnt${fill[i] === 1 ? " lit" : ""}" pointer-events="none">${jointMark(p[0], p[1], fill[i], targetColor(tg, f))}</g>`; });
       }
     });
     s += `</svg>`;
@@ -1300,7 +1298,7 @@
   function doors(id, cur) { return `<nav class="doors${cur ? " here" : ""}" aria-label="${esc(nm(id) + ": " + u("navDoors"))}">${door(id, "learn", cur)}${door(id, "work", cur)}</nav>`; }
   function stageSheet(id, i) {
     const st = C.stages[id];
-    openSheet(`<div class="meta"><span>${esc(fing(id))}</span><span>·</span><span>${esc(u("yourShare"))}: <b dir="ltr">${S.mix[id]}%</b></span></div>
+    openSheet(`<div class="meta"><span>${esc(fing(id))}</span><span>·</span><span>${esc(jointText(id))}</span></div>
       <h2 class="h" style="color:${G[id].color === "#e6af3f" ? "#a8770f" : G[id].color === "#8f8f8a" ? "#5f5f5a" : G[id].color}">${esc(nm(id))}</h2>
       <p class="short${i >= 0 && st.degrees[i] && st.degrees[i].looks ? " degmode" : ""}">${esc(t(st.short))}</p>
       <ul class="dchips">${st.degrees.map((d, k) => `<li class="${k === i ? "sel" : ""}"><span class="num">${k + 1}</span>${esc(t(d.name))}</li>`).join("")}</ul>
@@ -1435,7 +1433,7 @@
       ${ADU() ? "" : `<h3 class="sg-h">${esc(u("hmSetH"))}</h3><div class="sgroup"><div class="srow"><span class="sl">${esc(u("hmSet"))}</span><button class="sw${hmPref() ? " on" : ""}" role="switch" aria-checked="${hmPref()}" aria-label="${esc(u("hmSet"))}" data-act="hmset"><i></i></button></div>
         <p class="sg-note">${esc(u("hmSetSub"))}</p></div>`}
       <h3 class="sg-h">${esc(u("bkT"))}</h3>
-      <div class="sgroup"><p class="sg-note">${esc(at ? fmt(U.bkLast, { d: fmtDate(at) }) : u("bkNever"))}${ACC.me ? "" : " " + esc(u(PERSIST || STANDALONE() ? "bkPersistOk" : "bkPersistNo"))}</p>
+      <div class="sgroup" id="setKeep">${keepWhy && keepWhy !== "bkRemNever" ? `<p class="sg-note keepwhy">${esc(u(keepWhy))}</p>` : ""}<p class="sg-note${keepWhy === "bkRemNever" ? " keepwhy" : ""}">${esc(at ? fmt(U.bkLast, { d: fmtDate(at) }) : u("bkNever"))}${ACC.me ? "" : " " + esc(u(PERSIST || STANDALONE() ? "bkPersistOk" : "bkPersistNo"))}</p>
         <div class="bkrow"><button class="btn ghost sm" data-act="bkexport">${esc(u("bkExport"))}</button><button class="btn ghost sm" data-act="bkimport">${esc(u("bkImport"))}</button></div>
         <input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <h3 class="sg-h">${esc(u("moreT"))}</h3>
@@ -1691,13 +1689,13 @@
     if (m === "one") return `${L("L")}<p class="hint">${esc(u("hint"))}</p>`;
     let h = "";
     if (MAPS[m].L) h += `<h2 class="h hand-h">${esc(u("leftT"))}</h2>${L("L")}`;
-    if (MAPS[m].R) h += `<h2 class="h hand-h">${esc(u("rightT"))}</h2><p class="hint" style="margin-top:-4px">${esc(u("rightSub"))} · ${esc(u("sabiqShare"))}: <b dir="ltr">${S.mix.sabiq}%</b></p>${L("R")}`;
+    if (MAPS[m].R) h += `<h2 class="h hand-h">${esc(u("rightT"))}</h2><p class="hint" style="margin-top:-4px">${esc(u("rightSub"))}</p>${L("R")}`;
     return `<div class="hands ${m}">${h}</div>`;
   }
   /* ---------- the hand as a map (redesign direction 3, approved 26 Nov 2026 as a trial; the default since 27 Nov 2026, with a settings switch to turn it off) ----------
      Children's and teens' edition, one-hand map only. Each finger's joints sit at its degrees (G.degs). A joint is lit when every
      stop that the finger's path (stations, direction 1) groups under that degree is done. A tap on a finger zooms the picture onto it
-     (the SVG viewBox), the percentage chips give way to the degree names on its joints, and a joint opens its panel: the degree's
+     (the SVG viewBox), the degree names appear on its joints, and a joint opens its panel: the degree's
      name, description, what it looks like, its story and how to climb from it. The rule is in the project's decision notes. */
   const HMKEY = "tazkiya-handmap";
   // on unless the person turned it off (owner decision 27 Nov 2026: the map is the default); an explicit stored "0" keeps it off
@@ -1705,8 +1703,6 @@
   const hmOn = () => hmPref() && !ADU() && MODE() === "one";
   const HM = { f: null, d: -1, story: false, from: null, anim: false };
   const HM_HOME = [10, 100, 1010, 880];
-  // the percentage chips sit at the fingertips here, clear of the tip joints (the hand page's own chip points overlap them)
-  const HM_CHIP = { zombie: [204, 882], pig: [100, 746], monkey: [90, 602], human: [150, 440], sabiq: [546, 160] };
   Object.assign(U, {
     hmSet: ["اليد الخريطة", "Hand as a map"], hmSetH: ["شكل اليد", "The hand's look"],
     hmSetSub: ["مفاصل تضيء بما قطعته من طريق كل إصبع، ولمسة على الإصبع تقرّبه.", "Joints light up as you walk each finger's path, and a tap on a finger brings it close."],
@@ -1721,9 +1717,21 @@
   });
   Object.assign(UF, { hmSetSub: "مفاصل تضيء بما قطعتِه من طريق كل إصبع، ولمسة على الإصبع تقرّبه.", hmHint: "كل مفصل مضيء خطوة قطعتِها. اضغطي إصبعًا لتقتربي منه.",
     hmHintZ: "اضغطي مفصلًا لتعرفي درجته", hmLitS: "مضيء: قطعتِ محطاته في طريق الإصبع.", hmDimS: "يضيء حين تقطعين محطاته في طريق الإصبع.", hmTell: "اقرئي قصة هذا المفصل" });
-  function hmLit(id) {
-    const st = C.stages[id], sts = stations(id), all = sts.length > 0 && sts.every(s => s.done);
-    return st.degrees.map((_, i) => { const mine = sts.filter(s => s.deg === i); return mine.length ? mine.every(s => s.done) : all; });
+  // How far each joint of a finger is walked, 0 to 1. Lit joints took the place of the percentages (owner's decision,
+  // 25 Dec 2026): everyone begins with unlit joints, and a wrong answer takes nothing away.
+  function jointFill(id) {
+    const st = C.stages[id], sts = stations(id), part = a => a.length ? a.filter(s => s.done).length / a.length : 0;
+    return st.degrees.map((_, i) => { const mine = sts.filter(s => s.deg === i); return part(mine.length ? mine : sts); });
+  }
+  const hmLit = id => jointFill(id).map(f => f === 1);
+  const jointText = id => { const l = hmLit(id); const n = l.filter(Boolean).length; return n ? fmt(u("jLit"), { a: n, b: l.length }) : u(jointFill(id).some(Boolean) ? "jSome" : "jNone"); };
+  const jointDots = id => `<span class="jdots" role="img" aria-label="${esc(jointText(id))}" title="${esc(jointText(id))}" style="--c:${MC(id)}">${jointFill(id).map(f =>
+    `<i class="${f === 1 ? "on" : f ? "part" : ""}"${f && f < 1 ? ` style="--f:${Math.max(12, Math.round(f * 100))}%"` : ""}></i>`).join("")}</span>`;
+  // one joint on a picture of the hand: a dotted ring, an arc for the part already walked, or the lit joint
+  function jointMark(x, y, f, color, glow) {
+    return f === 1
+      ? `<circle cx="${x}" cy="${y}" r="34" fill="#fff" opacity="${glow ? .75 : .45}"${glow ? ` filter="url(#${glow})"` : ""}/><circle class="jr" cx="${x}" cy="${y}" r="21" fill="#fffaf3" stroke="#24364b" stroke-width="3"/><circle cx="${x}" cy="${y}" r="12" fill="${color}" stroke="#24364b" stroke-width="2"/>`
+      : `<circle class="jr" cx="${x}" cy="${y}" r="14" fill="rgba(255,250,243,${f ? .85 : .45})" stroke="rgba(36,54,75,.55)" stroke-width="3.5" stroke-dasharray="6 5"/>${f ? `<circle class="jarc" cx="${x}" cy="${y}" r="21" fill="none" stroke="#24364b" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(12, Math.round(f * 100))} 100" transform="rotate(-90 ${x} ${y})"/>` : ""}`;
   }
   function hmView(id, ar) {
     const p = G[id].poly.split(" ").map(s => s.split(",").map(Number)), xs = p.map(a => a[0]), ys = p.map(a => a[1]);
@@ -1747,20 +1755,14 @@
     if (z) s += `<rect class="hm-veil" x="-200" y="-200" width="1848" height="1486" fill="#fbe9d6" opacity=".66" mask="url(#${uid}v)" pointer-events="none"/>`;
     else s += `<circle class="summit" cx="470" cy="80" r="95" data-act="summit" role="button" tabindex="0" aria-label="${esc(u("summitT"))}"/>`;
     ORDER.forEach(id => {
-      const g = G[id], on = z === id, lit = hmLit(id), dg = C.stages[id].degrees;
-      s += `<g class="hmf${on ? " on" : z ? " off" : ""}" data-s="${id}"><polygon class="hit" points="${g.poly}" data-act="hmf" data-s="${id}" role="button" tabindex="${on ? -1 : 0}" aria-label="${esc(t(FINGER[g.finger]) + ": " + nm(id) + " · " + S.mix[id] + "%")}"/>`;
+      const g = G[id], on = z === id, fill = jointFill(id), lit = fill.map(f => f === 1), dg = C.stages[id].degrees;
+      s += `<g class="hmf${on ? " on" : z ? " off" : ""}" data-s="${id}"><polygon class="hit" points="${g.poly}" data-act="hmf" data-s="${id}" role="button" tabindex="${on ? -1 : 0}" aria-label="${esc(t(FINGER[g.finger]) + ": " + nm(id) + " · " + jointText(id))}"/>`;
       g.degs.forEach((p, i) => {
         if (!dg[i]) return;
         const [x, y] = p, lt = lit[i];
         s += `<g class="hmj${lt ? " lit" : ""}${on && HM.d === i ? " sel" : ""}" data-act="hmj" data-s="${id}" data-i="${i}"${on ? ` role="button" tabindex="0" aria-label="${esc(fmt(u("hmOf"), { a: i + 1, b: dg.length }) + ": " + t(dg[i].name) + (lt ? " · " + u("hmLitW") : ""))}"` : ' aria-hidden="true"'}>
-          ${on ? `<circle cx="${x}" cy="${y}" r="46" fill="transparent"/>` : ""}${lt
-            ? `<circle cx="${x}" cy="${y}" r="34" fill="#fff" opacity=".75" filter="url(#${uid}w)"/><circle class="jr" cx="${x}" cy="${y}" r="21" fill="#fffaf3" stroke="#24364b" stroke-width="3"/><circle cx="${x}" cy="${y}" r="12" fill="${g.color}" stroke="#24364b" stroke-width="2"/>`
-            : `<circle class="jr" cx="${x}" cy="${y}" r="14" fill="rgba(255,250,243,.45)" stroke="rgba(36,54,75,.55)" stroke-width="3.5" stroke-dasharray="6 5"/>`}</g>`;
+          ${on ? `<circle cx="${x}" cy="${y}" r="46" fill="transparent"/>` : ""}${jointMark(x, y, fill[i], g.color, uid + "w")}</g>`;
       });
-      if (!z) {
-        const [x, y] = HM_CHIP[id], label = S.mix[id] + "%", w = 30 + label.length * 21;
-        s += `<g class="chip" pointer-events="none"><rect x="${x - w / 2}" y="${y - 26}" width="${w}" height="52" rx="26"/><text x="${x}" y="${y + 12}" text-anchor="middle" direction="ltr">${label}</text></g>`;
-      }
       s += `</g>`;
     });
     if (z) {
@@ -1786,7 +1788,7 @@
       ${z ? `<div class="hm-top"><button class="pill hm-back" type="button" data-act="hmout">${BK()} ${esc(u("hmWhole"))}</button><span class="hm-n"><i class="dotc" style="background:${G[z].color}"></i><b>${esc(fing(z))}</b> · ${esc(nm(z))}</span></div>` : ""}
       <div class="hm-stage">${hmSvg(vb)}</div>
       <p class="hint hm-hint">${esc(u(z ? "hmHintZ" : "hmHint"))}</p>
-      ${z ? `<p class="hm-pct">${esc(u("yourShare"))}: <b dir="ltr">${S.mix[z]}%</b></p>` : ""}</div>`;
+      ${z ? `<p class="hm-pct">${jointDots(z)} ${esc(jointText(z))}</p>` : ""}</div>`;
   }
   // after each render: fit the zoomed view to the stage's real shape, and animate from where the picture was (or jump there)
   function hmAfter() {
@@ -1852,7 +1854,7 @@
     hand5: ["السبابة للآدمية: يسلم الناس من لسانه ويده، ويؤدي ما عليه، ويرجع عن خطئه إذا أخطأ.", "The index finger is for true humanity: people are safe from your tongue and your hand, you do what is due, and you turn back when you make a mistake."],
     hand6: ["والإبهام للسابق بالخيرات: يسارع إلى الخير قبل أن يُطلب منه، ويعين غيره على الصعود.", "And the thumb is for racing to good: hurrying to do good before anyone asks, and helping others climb."],
     hand7: ["وفوق الإبهام نور: نور الهداية الذي جاء به الأنبياء عليهم السلام. نحو هذا النور نصعد.", "Above the thumb there is a light: the light of guidance that the prophets brought, peace be upon them. That light is where we are climbing."],
-    hand8: ["الأرقام على الأصابع تقول: كم من سلوكك اليوم في كل إصبع. حين تجيب إجابة صحيحة أو تنجز مهمة، يصعد شيء منه إلى إصبع أعلى.", "The numbers on the fingers tell you how much of your behaviour sits on each finger today. When you answer correctly or finish a task, some of it climbs to a higher finger."],
+    hand8: ["كل مفصل في يدك ينتظر أن يضيء. اقرأ قصته، وأجب عن أسئلتها، وجرّب مهمتها، فيضيء.", "Every joint of your hand is waiting to light up. Read its story, answer the questions, try the task, and it lights."],
     hand9: ["والدوائر الصغيرة على الأصابع سمات تتعرف عليها. كل دائرة تضيء حين تقطع خطوتها.", "The small circles on the fingers are traits to get to know. Each one lights up when you take its step."],
     hand10: ["ابدأ من الإصبع المكتوب عليه «نعمل عليه الآن». اضغطه، وستجد هناك سماته وقصصه وأسئلته.", "Start with the finger marked “Working on it now”. Tap it, and you will find its traits, its stories and its questions."],
     hand11: ["وفي أسفل الشاشة: «المهام» فيها ما تفعله اليوم. ولتسمع هذا الشرح مرة أخرى، اضغط علامة السؤال أعلى الصفحة.", "At the bottom of the screen, “Tasks” holds what to do today. To hear this again, tap the question mark at the top of the page."],
@@ -1865,7 +1867,7 @@
   Object.assign(UF, {
     coSkip: "تخطَّي الشرح", coListen: "المسي هنا لتسمعي الشرح", coTap: "المسي أي مكان للمتابعة", coHelp: "اشرحي لي هذه الصفحة", coHandGo: "ابدئي من هنا", coRouteGo: "ابدئي بالخطوة الأولى",
     hand1: "هذه يدكِ. فيها خمس أصابع، وكل إصبع مرحلة من مراحل الأخلاق. نبدأ من الخنصر في الأسفل، ونصعد إلى الإبهام في الأعلى.",
-    hand8: "الأرقام على الأصابع تقول: كم من سلوككِ اليوم في كل إصبع. حين تجيبين إجابة صحيحة أو تنجزين مهمة، يصعد شيء منه إلى إصبع أعلى.",
+    hand8: "كل مفصل في يدكِ ينتظر أن يضيء. اقرئي قصته، وأجيبي عن أسئلتها، وجرّبي مهمتها، فيضيء.",
     hand9: "والدوائر الصغيرة على الأصابع سمات تتعرفين عليها. كل دائرة تضيء حين تقطعين خطوتها.",
     hand10: "ابدئي من الإصبع المكتوب عليه «نعمل عليه الآن». اضغطيه، وستجدين هناك سماته وقصصه وأسئلته.",
     hand11: "وفي أسفل الشاشة: «المهام» فيها ما تفعلينه اليوم. ولتسمعي هذا الشرح مرة أخرى، اضغطي علامة السؤال أعلى الصفحة.",
@@ -1883,7 +1885,7 @@
     hand5: ["السبابة للآدمية: يسلم الناس من لسانه ويده، ويؤدي ما عليه، ويرجع عن خطئه إذا أخطأ.", "The index finger is true humanity: people are safe from one’s tongue and hand, one does what is owed, and turns back from a mistake."],
     hand6: ["والإبهام للسبق إلى الخير: يبادر بالخير قبل أن يُطلب منه، ويخفي عمله، ويأخذ بيد غيره.", "The thumb is racing to good: doing good before being asked, hiding one’s deeds, and taking others by the hand."],
     hand7: ["وفوق الإبهام نور الهداية الذي جاء به الأنبياء عليهم السلام. إليه يكون الصعود.", "Above the thumb is the light of guidance the prophets brought, peace be upon them. That is where the climb leads."],
-    hand8: ["النسب على الأصابع تقدير لسلوكك الآن: كم منه في كل مرحلة. تبدأ بتقدير عام، وتتغير بما تفعله: إجابة صحيحة، أو مهمة أنجزتها.", "The percentages on the fingers estimate your behaviour now: how much of it sits at each stage. They start as a general estimate, and change with what you do: a right answer, or a task finished."],
+    hand8: ["المفاصل على الأصابع تبيّن ما قطعته من الطريق. يضيء المفصل حين تنهي قراءاته وأسئلته ومهامه.", "The joints on the fingers show how far you have walked. A joint lights up when you finish its readings, questions and tasks."],
     hand9: ["ابدأ من المرحلة المكتوب عليها «نعمل عليه الآن». اضغطها، وستجد سماتها وقصصها وأسئلتها.", "Start with the stage marked “Working on it now”. Tap it, and you will find its traits, its stories and its questions."],
     hand10: ["وفي أسفل الشاشة: «المهام» فيها قراءة اليوم ومهمته. ولتسمع هذا الشرح مرة أخرى، اضغط علامة السؤال أعلى الصفحة.", "At the bottom of the screen, “Tasks” holds today’s reading and today’s task. To hear this again, tap the question mark at the top of the page."],
     route1: ["هذه صفحة مرحلة من مراحل يدك. ستبدأ فيها الآن، خطوة بعد خطوة.", "This is the page of one stage of your hand. You are about to start it, one step at a time."],
@@ -1894,7 +1896,7 @@
   });
   Object.assign(UAF, {
     hand1: "هذه يدكِ. كل إصبع فيها مرحلة من مراحل الأخلاق، من الخنصر في الأسفل إلى الإبهام في الأعلى.",
-    hand8: "النسب على الأصابع تقدير لسلوككِ الآن: كم منه في كل مرحلة. تبدأ بتقدير عام، وتتغير بما تفعلينه: إجابة صحيحة، أو مهمة أنجزتِها.",
+    hand8: "المفاصل على الأصابع تبيّن ما قطعتِه من الطريق. يضيء المفصل حين تنهين قراءاته وأسئلته ومهامه.",
     hand9: "ابدئي من المرحلة المكتوب عليها «نعمل عليه الآن». اضغطيها، وستجدين سماتها وقصصها وأسئلتها.",
     hand10: "وفي أسفل الشاشة: «المهام» فيها قراءة اليوم ومهمته. ولتسمعي هذا الشرح مرة أخرى، اضغطي علامة السؤال أعلى الصفحة.",
     route1: "هذه صفحة مرحلة من مراحل يدكِ. ستبدئين فيها الآن، خطوة بعد خطوة.",
@@ -3354,27 +3356,20 @@
   const SHARE_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5v9h14v-9h-1"/></svg>';
   const IOS_SHARE = '<svg class="ios-share" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1a73e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="share"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6v10h12V10h-2"/></svg>';
   const canInstall = () => !STANDALONE() && (IOS || !!installEv);
-  function installCard() {
-    const itp = (IOS || MAC_SAFARI) && !STANDALONE() && hasProgress(S); // Safari clears a site's data after 7 days without a visit, unless installed
-    if (!S.intro || !(canInstall() || itp)) return "";
-    let later = 0; try { later = +localStorage.getItem(INSTKEY) || 0; } catch (e) {}
-    if (later && Date.now() - later < (itp ? 7 : 14) * 864e5) return "";
-    if (itp) return `<section class="sec card inst itp"><div class="inst-h"><img src="assets/icon-192.png" alt="" width="44" height="44"><div><h2 class="h">${esc(u(MAC_SAFARI ? "itpTMac" : "itpT"))}</h2><p class="sub">${esc(u(MAC_SAFARI ? "itpSubMac" : "itpSub"))}</p></div></div>
-      <div class="row">${MAC_SAFARI ? `<button class="btn" type="button" data-act="bkexport">${esc(u("bkExport"))}</button>` : `<button class="btn" type="button" data-act="ioshow">${esc(u("instHow"))}</button><button class="btn ghost" type="button" data-act="bkexport">${esc(u("bkExport"))}</button>`}
-      <button class="btn ghost" type="button" data-act="instlater">${esc(u("instLater"))}</button></div></section>`;
-    return `<section class="sec card inst"><div class="inst-h"><img src="assets/icon-192.png" alt="" width="44" height="44"><div><h2 class="h">${esc(u("instT"))}</h2><p class="sub">${esc(u("instSub"))}</p></div></div>
-      <div class="row">${installEv ? `<button class="btn" type="button" data-act="install">${esc(u("instNow"))}</button>` : `<button class="btn" type="button" data-act="ioshow">${esc(u("instHow"))}</button>`}
-      <button class="btn ghost" type="button" data-act="instlater">${esc(u("instLater"))}</button></div></section>`;
-  }
-  // a backup reminder: progress, and 14 days since the last backup (or since the first activity, when there is none)
-  function bkCard() {
-    if (!S.intro || !hasProgress(S) || ((IOS || MAC_SAFARI) && !STANDALONE())) return ""; // Safari's card above already says it
+  // Installing and backing up live in the settings (owner's decision, 25 Dec 2026). When one of them is due, a dot shows on the
+  // settings button and a line inside says why; opening the settings puts the reminder off for two weeks (one in Safari).
+  const SAFARI_TAB = () => (IOS || MAC_SAFARI) && !STANDALONE(); // Safari clears a site's data after 7 days without a visit, unless installed
+  function keepDue() {
+    if (!S.intro || !hasProgress(S)) return "";
     let at = 0, later = 0; try { at = +localStorage.getItem(BKKEY) || 0; later = +localStorage.getItem(BKLATER) || 0; } catch (e) {}
-    const first = (S.ev || []).reduce((m, e) => (e && e.t && e.t < m ? e.t : m), Date.now()), since = at || first, now = Date.now();
-    if (now - since < 14 * 864e5 || (later && now - later < 14 * 864e5)) return "";
-    return `<section class="sec card bkcard"><h2 class="h">${esc(u("bkRemT"))}</h2><p class="sub">${esc(u(at ? "bkRemSub" : "bkRemNever"))}</p>
-      <div class="row"><button class="btn" type="button" data-act="bkexport">${esc(u("bkExport"))}</button><button class="btn ghost" type="button" data-act="bklater">${esc(u("instLater"))}</button></div></section>`;
+    const now = Date.now(), days = SAFARI_TAB() ? 7 : 14;
+    if (later && now - later < days * 864e5) return "";
+    if (SAFARI_TAB()) return now - at < days * 864e5 ? "" : MAC_SAFARI ? "itpSubMac" : "itpSub";
+    const first = (S.ev || []).reduce((m, e) => (e && e.t && e.t < m ? e.t : m), now);
+    return now - (at || first) < days * 864e5 ? "" : at ? "bkRemSub" : "bkRemNever";
   }
+  let keepWhy = ""; // the reason shown while this settings sheet stays open
+  function keepSeen() { keepWhy = keepDue(); if (keepWhy) try { localStorage.setItem(BKLATER, String(Date.now())); } catch (e) {} setBtnFace(); }
   function iosSteps() {
     return `<ol class="ios-steps"><li>${esc(u("ios1")).replace("{i}", IOS_SHARE)}</li><li>${esc(u("ios2"))}</li><li>${esc(u("ios3"))}</li></ol>
       <p class="sub">${esc(u("iosNote"))}</p><p class="sub">${esc(u("iosOther"))}</p>`;
@@ -3540,11 +3535,31 @@
   }
   // what the hand means, finger by finger, thumb on top as in the picture (owner's decision, 30 Nov 2026): the hand page explains
   // the whole hand, each row opens its finger's page; the next step moved to the tasks page
+  // the three questions of the philosophy guide (docs/TAZKIYA-PHILOSOPHY.md, section 4; owner's decision, 25 Dec 2026):
+  // a drive that took over is held, one that lost its way is turned, one that went quiet is woken
+  const THREE = {
+    young: { lead: ["في داخلك أشياء تحرّكك: الجوع، وحب اللعب، والغضب. خلقها الله لتنفعك. حين يتعبك شيء منها، اسأل:", "Some things inside you get you moving: hunger, love of play, anger. Allah made them to help you. When one of them gives you trouble, ask:", "في داخلكِ أشياء تحرّككِ: الجوع، وحب اللعب، والغضب. خلقها الله لتنفعكِ. حين يتعبكِ شيء منها، اسألي:"],
+      q: [["هل غلبني؟", "Has it taken over?", "", "تريد حلوى أكثر وأكثر؟ ضع قطعتك في صحن وأغلق العلبة.", "Do you keep wanting more sweets? Put yours on a plate and close the box.", "تريدين حلوى أكثر وأكثر؟ ضعي قطعتكِ في صحن وأغلقي العلبة."],
+        ["هل ضلّ طريقه؟", "Has it lost its way?", "", "تحب أن تفوز؟ سابق إخوتك إلى مساعدة جدتك.", "Do you love to win? Race your brothers and sisters to help Grandma.", "تحبين أن تفوزي؟ سابقي إخوتكِ إلى مساعدة جدتكِ."],
+        ["هل نام؟", "Has it gone to sleep?", "", "لا تريد أن تفعل شيئًا؟ اسقِ نبتة صغيرة وانظر كيف تكبر.", "Don’t feel like doing anything? Water a little plant and watch it grow.", "لا تريدين أن تفعلي شيئًا؟ اسقي نبتة صغيرة وانظري كيف تكبر."]] },
+    grown: { lead: ["وراء كل سلوك دافع فيه خير: الجوع، والراحة، والغضب، وحب الناس. حين ترى من نفسك ما لا يعجبك، اسأل:", "Behind every behaviour is a drive with some good in it: hunger, rest, anger, love of people. When you see something in yourself you don’t like, ask:", "وراء كل سلوك دافع فيه خير: الجوع، والراحة، والغضب، وحب الناس. حين ترين من نفسكِ ما لا يعجبكِ، اسألي:"],
+      q: [["هل غلب الدافع؟", "Has the drive taken over?", "", "الأكل خير، فإذا غلب صار شرهًا. ضع له حدًّا: صحن واحد، وعشر دقائق قبل الثاني.", "Eating is good until it turns into greed. Set it a limit: one plate, and ten minutes before a second.", "الأكل خير، فإذا غلب صار شرهًا. ضعي له حدًّا: صحن واحد، وعشر دقائق قبل الثاني."],
+        ["هل ضلّ طريقه؟", "Has it lost its way?", "", "تحب أن تسبق غيرك؟ نافسهم على عمل ينفع الناس.", "Do you like to come first? Compete at something that helps people.", "تحبين أن تسبقي غيركِ؟ نافسيهم على عمل ينفع الناس."],
+        ["هل خمد؟", "Has it gone quiet?", "", "رأيت ظلمًا ولم يتحرك فيك شيء؟ ابدأ بكلمة واحدة تنصر بها صاحب الحق.", "Did you see someone wronged and feel nothing? Start with one word in their defence.", "رأيتِ ظلمًا ولم يتحرك فيكِ شيء؟ ابدئي بكلمة واحدة تنصرين بها صاحب الحق."]] } };
+  function threeQ() {
+    const x = GRP(S) === "child" ? THREE.young : THREE.grown, say = (a, e, f) => esc(L() !== "ar" ? e : GEN() === "f" && f ? f : a);
+    return `<div class="threeq"><p>${say(...x.lead)}</p><ol>${x.q.map(q => `<li><b>${say(q[0], q[1])}</b><span>${say(q[3], q[4], q[5])}</span></li>`).join("")}</ol></div>`;
+  }
+  // why the index finger is called «the Muslim» (owner's decision, 25 Dec 2026)
+  function muslimHadith() {
+    return `<figure class="sthadith"><figcaption>${esc(u("mhLead"))}</figcaption><blockquote lang="ar" dir="rtl">«الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ»</blockquote>
+      ${L() === "en" ? `<p>${esc(u("mhEn"))}</p>` : ""}<small>${esc(u("mhRef"))}</small><p>${esc(u("mhWhy"))}</p></figure>`;
+  }
   function handGuide(k) {
-    return `<section class="card hguide"><h2 class="h">${esc(u("hgT"))}</h2><p class="hg-p">${esc(u("principle"))}</p><p class="sub">${esc(u("meSub"))}</p>
+    return `<section class="card hguide"><h2 class="h">${esc(u("hgT"))}</h2><p class="hg-p">${esc(u("principle"))}</p>${threeQ()}<h3 class="h hg-h">${esc(u("hgFive"))}</h3>
       <ol class="hg-list">${ORDER.slice().reverse().map(id => `<li><a class="hg-row${id === k ? " now" : ""}" href="#/stage/${id}" style="--c:${G[id].color}">${symImg(id, "hg-sym")}
         <span class="hg-tx"><span class="hg-f">${esc(fing(id))}${id === k ? ` <em class="hg-now"${id === "zombie" ? ' style="background:#c1c1bf"' : ""}>${esc(u("hgNow"))}</em>` : ""}</span><b style="color:${darker(id)}">${esc(nm(id))}</b><span class="hg-s">${esc(t(C.stages[id].short))}</span></span>
-        <b class="hg-pc" dir="ltr">${S.mix[id]}%</b></a></li>`).join("")}</ol></section>`;
+        ${jointDots(id)}</a></li>`).join("")}</ol></section>`;
   }
   function familyTrail() {
     const r = promiseStory();
@@ -3574,15 +3589,10 @@
   function meBody() {
     const eve = new Date().getHours() >= 17 && !eveDone();
     return `${!ACC.me && !SYNC && ACC.google && !signLater() ? accCard("home") : ""}
-        <p class="sub center" style="margin:18px 0 6px">${esc(u("meSub"))}</p>
-        <div class="mix memix" aria-hidden="true">${ORDER.map(k => `<i style="flex-basis:${S.mix[k]}%;background:${MC(k)}"></i>`).join("")}</div>
-        <div class="legend melegend">${ORDER.map(k => `<a href="${workUrl(k)}"><i style="background:${MC(k)}"></i><em>${esc(nm(k))}</em><b>${S.mix[k]}%</b></a>`).join("")}</div>
         ${eve ? (S.age === "4-8" && !ADU() ? bedCard() : eveCard()) : ""}
         ${presenceBlock()}
         ${recallCard()}
         ${pactCard()}
-        ${installCard()}
-        ${bkCard()}
         ${dashBlock()}
         ${badgeBlock()}
         ${perFingerBlock()}
@@ -3635,13 +3645,8 @@
       <div class="wrap">
         ${!ACC.me && !SYNC && ACC.google && !signLater() ? accCard("home") : ""}
         ${eveCard()}
-        <p class="sub center" style="margin:18px 0 6px">${esc(u("meSub"))}</p>
-        <div class="mix memix" aria-hidden="true">${ORDER.map(k => `<i style="flex-basis:${S.mix[k]}%;background:${MC(k)}"></i>`).join("")}</div>
-        <div class="legend melegend">${ORDER.map(k => `<a href="${workUrl(k)}"><i style="background:${MC(k)}"></i><em>${esc(nm(k))}</em><b>${S.mix[k]}%</b></a>`).join("")}</div>
         ${presenceBlock()}
         ${recallCard()}
-        ${installCard()}
-        ${bkCard()}
         ${dashBlock()}
         ${badgeBlock()}
         <section class="sec"><h2 class="h">${esc(u("perFinger"))}</h2><div class="pf">${ORDER.slice().reverse().map(id => { const st = C.stages[id];
@@ -3674,7 +3679,7 @@
     wirdNote: ["تُحفظ في «دفتري» في التدوين، على هذا الجهاز.", "It is kept in “My notebook” in the Journal, on this device."],
     wirdNb: ["افتح دفتري", "Open my notebook"], wirdEve: ["محاسبة المساء كاملة", "The full evening reckoning"],
     wirdNext: ["بعده", "Next"], wirdOr: ["أو اقرأ قصة أخرى", "Or read another story"], wirdBackT: ["إلى مهام اليوم: الخطوة التالية", "To today's tasks: your next step"], wirdStage: ["كل ما في هذه المرحلة", "Everything on this stage"],
-    kidProgress: ["النسب تبيّن التقدّم في التطبيق ولا تحكم على الطفل. تكفي كلمة طيّبة عن فعل رأيته.", "These numbers track activity in the app. They don’t rate your child. Try naming one kind thing you noticed."],
+    kidProgress: ["تضيء المفاصل بما قرأه طفلك وأنجزه. تكفي كلمة طيّبة عن فعل رأيته.", "Joints light up with what your child reads and does. Try naming one kind thing you noticed."],
     kidsT: ["مع أولادي", "With my children"],
     kidsSub: ["من ملفات أبنائك على هذا الجهاز: ما قرأه كل واحد منهم هذا الأسبوع، وما تشهد عليه، وحديث لمائدة العشاء.", "From your children's profiles on this device: what each read this week, what you can witness, and a talk for dinner."],
     kFinN: ["إصبع الأسبوع", "Finger this week"], kReadN: ["قراءات الأسبوع", "This week’s reading"],
@@ -3844,8 +3849,7 @@
           <p>${d.all ? esc(kidG(st, "kAll")) : `${esc(kidG(st, "kFin"))} <b>${esc(fing(f))}</b>`}</p>
           <button class="linkbtn" type="button" data-act="prof" data-p="${id}">${esc(kidG(st, "kOpen"))}</button></div>
         <div class="kid-hand" aria-hidden="true"><div class="famhand">${mini}</div></div></div>
-      <div class="mix kmix" aria-hidden="true">${ORDER.map(k => `<i style="flex-basis:${st.mix[k]}%;background:${G[k].color}"></i>`).join("")}</div>
-      <p class="kempty">${esc(u("kidProgress"))}</p><p class="kpct">${ORDER.map(k => `<span><i style="background:${G[k].color}"></i>${esc(fing(k))} <b dir="ltr">${st.mix[k]}%</b></span>`).join("")}</p>
+      <p class="kpct">${asKid(st, () => ORDER.map(k => `<span>${esc(fing(k))} ${jointDots(k)}</span>`).join(""))}</p><p class="kempty">${esc(u("kidProgress"))}</p>
       ${promise ? talk : ""}
       <h4 class="ksec">${esc(kidG(st, "kRead"))}</h4>
       ${d.read.length ? d.read.slice(0, 4).map(x => item(x.art, t(x.r.title), wday(x.t) + (x.ans === null ? "" : " · " + kidG(st, x.ans ? "kAns" : "kNoAns")))).join("") : `<p class="kempty">${esc(kidG(st, "kReadNone"))}</p>`}
@@ -3935,6 +3939,7 @@
       <div class="stage-title">${helpBtn("route")}${stageHead(id)}${doors(id, "learn")}
         ${kp ? "" : stepStrip(id)}</div></div>
       <div class="wrap">
+      ${id === "human" ? muslimHadith() : ""}
       ${kp ? stepStrip(id) : ""}
       <section class="sec" id="sec-learn"><h2 class="h">${esc(u("secLearn"))}</h2><p class="sub">${esc(u("degNote"))}</p>${degList(id, -1)}
         ${st.climb.length ? `<h3 class="h tr-h">${esc(u("climb"))}</h3><ul class="list">${st.climb.map(c => `<li><span class="bullet" style="background:var(--viridian)"></span><span class="grow">${esc(t(c))}</span></li>`).join("")}</ul>` : ""}</section>`;
@@ -3984,8 +3989,7 @@
     return `${symImg(id, "st-sym")}<div class="finger">${esc(fing(id))}</div>
         <h1 class="h" style="color:${darker(id)}">${esc(nm(id))}</h1>
         <p style="margin:4px 0 0">${esc(t(C.stages[id].short))}</p>
-        <div class="mix" aria-hidden="true">${ORDER.map(k => `<i style="flex-basis:${S.mix[k]}%;background:${G[k].color};opacity:${k === id ? 1 : .28}"></i>`).join("")}</div>
-        <div class="meta" style="color:var(--muted);font-size:13px">${esc(u("yourShare"))}: <b dir="ltr">${S.mix[id]}%</b></div>`;
+        <div class="meta jline">${jointDots(id)} ${esc(jointText(id))}</div>`;
   }
   // the work door: the same head and the same two doors, then the stage's tasks in order
   function vWork(id) {
@@ -4926,8 +4930,8 @@
       return `<div class="wrap"><a class="back" href="#/stage/${id}">${BK()} ${esc(nm(id))}</a>
         <h1 class="h" style="font-size:30px;margin:10px 0 4px">${esc(u("result"))}</h1>
         <p style="font-size:20px;margin:0" dir="ltr" class="${L() === "ar" ? "" : ""}">${QZ.right} / ${list.length}</p>
-        <div class="mix" aria-hidden="true">${ORDER.map(k => `<i style="flex-basis:${S.mix[k]}%;background:${G[k].color}"></i>`).join("")}</div>
-        <div class="legend">${ORDER.map(k => `<span><i style="background:${G[k].color}"></i><em>${esc(nm(k))}</em><b>${S.mix[k]}%</b></span>`).join("")}</div>
+        <p class="jline"><b>${esc(fing(id))}</b> ${jointDots(id)} ${esc(jointText(id))}</p>
+        <p class="sub">${esc(u("jHow"))}</p>
         ${(() => { const nr = nextReading(id, rid); return nr ? `<a class="btn block" style="margin-top:18px" href="#/read/${id}/${encodeURIComponent(nr.id)}">${esc(u("nextRead"))}: ${esc(t(nr.title))}</a>` : `<a class="btn block" style="margin-top:18px" href="#/tasks">${esc(u("toMission"))}</a>`; })()}
         <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="qagain">${esc(u("again"))}</button><a class="btn ghost" href="${HANDH()}">${esc(u("meTab"))}</a></div></div>`;
     }
@@ -4952,7 +4956,7 @@
         return `<button class="opt ${c}" data-act="pick" data-i="${i}" ${ans ? "disabled" : ""}><span class="l">${(L() === "ar" ? "أبجده" : "ABCDE")[i]}</span><span>${esc(t(op))}</span></button>`;
       }).join("")}</div>
       ${ans ? `<div class="fb ${ok ? "ok" : "no"}" role="status"><b>${esc(u(ok ? "right" : "wrong"))}</b><p>${esc(t(q.why))}</p>
-        <div class="delta">${QZ.moves && QZ.moves.length ? QZ.moves.map(moveText).map(esc).join("<br>") : (QZ.again ? esc(u("already")) : "")}</div></div>
+        <div class="delta">${QZ.again ? esc(u("already")) : ""}</div></div>
         <button class="btn block" style="margin-top:14px" data-act="qnext">${esc(u(QZ.i + 1 < list.length ? "next" : "finish"))}</button>` : ""}
     </div>`;
   }
@@ -5185,11 +5189,10 @@
   function famGlance() {
     if (!S.parent || P.list.length < 2) return "";
     return `<section class="sec card"><h2 class="h" style="font-size:21px;margin:0 0 8px">${esc(u("famGlance"))}</h2>
-      <div class="famgrid">${P.list.map(id => { const st = id === P.active ? S : loadOf(id), up = st.mix.human + st.mix.sabiq;
+      <div class="famgrid">${P.list.map(id => { const st = id === P.active ? S : loadOf(id);
         return `<button class="famcell ${id === P.active ? "on" : ""}" data-act="prof" data-p="${id}">
           <span class="famhand">${handX({ side: "L", chips: false, interactive: false })}</span>
-          <span class="mix famix" aria-hidden="true">${ORDER.map(k => `<i style="flex-basis:${st.mix[k]}%;background:${G[k].color}"></i>`).join("")}</span>
-          <b>${esc(nameOf(id, st))}</b><span class="m">${esc(fmt(U.rankSub, { p: up }))}</span></button>`; }).join("")}</div></section>`;
+          <b>${esc(nameOf(id, st))}</b></button>`; }).join("")}</div></section>`;
   }
   let circleOff = 0;
   function circleNow() {
@@ -5254,14 +5257,6 @@
       { id: "chal1", g: "seal", c: "#987bc1", ok: !!chalDone().length, n: ["أول تحدٍّ أتممته", "The first challenge you completed", "أول تحدٍّ أتممتِه"] }
     ];
   }
-  const RANKS = [[0, ["أول الطريق", "Setting out"]], [45, ["على الدرج", "On the stairs"]], [55, ["منتصف السلّم", "Halfway up"]], [70, ["قرب القمة", "Near the top"]], [85, ["في ضوء القمة", "In the light of the summit"]]];
-  function rankBlock() {
-    const up = S.mix.human + S.mix.sabiq; let i = 0; RANKS.forEach((r, k) => { if (up >= r[0]) i = k; });
-    const nx = RANKS[i + 1];
-    return `<div class="rank"><div class="rank-steps" aria-hidden="true">${RANKS.map((r, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</div>
-      <div><b>${esc(RANKS[i][1][L() === "ar" ? 0 : 1])}</b>
-      <span class="m">${esc(fmt(U.rankSub, { p: up }))}${nx ? " · " + esc(fmt(U.rankNext, { r: nx[1][L() === "ar" ? 0 : 1], p: nx[0] })) : ""}</span></div></div>`;
-  }
   function stamp(b, i, what) {
     const rot = [-7, 4, -3, 6, -5, 3, -6, 5, -2][i % 9];
     return `<li class="stamp ${b.ok ? "on" : ""}" style="--c:${b.c};--r:${rot}deg">
@@ -5323,7 +5318,7 @@
     const reads = Object.values(readStage).reduce((a, b) => a + b, 0) + chapters;
     const qs = evs.filter(e => e.k === "q"), tasks = evs.filter(e => e.k === "task").length;
     const circle = Object.values(st.circles || {}).some(inW);
-    const net = {}; evs.filter(e => e.k === "mv").forEach(e => { net[e.a] = (net[e.a] || 0) - e.n; net[e.b] = (net[e.b] || 0) + e.n; });
+    const net = {}; evs.filter(e => (e.k === "q" || e.k === "task") && isStage(e.s)).forEach(e => { net[e.s] = (net[e.s] || 0) + 1; });
     const most = Object.keys(net).filter(k => net[k]).sort((a, b) => Math.abs(net[b]) - Math.abs(net[a]))[0] || null;
     const active = new Set(qs.map(e => e.s).concat(evs.filter(e => e.k === "task").map(e => e.s), Object.keys(readStage), Object.keys(chStage)));
     const low = ORDER.find(id => active.has(id)) || ORDER.find(id => (st.mix[id] || 0) > 0) || ORDER[0];
@@ -5336,7 +5331,7 @@
     const cell = (n, k) => `<span><b dir="ltr">${n}</b> ${esc(u(k))}</span>`;
     return `<section class="sec card week"><h2 class="h" style="font-size:22px;margin:0 0 2px">${esc(u("wkT"))}</h2><p class="sub" style="margin:0 0 10px">${esc(u("wkSub"))}</p>
       ${P.list.map(id => { const st = id === P.active ? S : loadOf(id), w = weekOf(st);
-        const moved = w.most ? `<p class="wk-line"><span class="dotc" style="background:${G[w.most].color}"></span>${esc(fmt(U.wkMoved, { f: fing(w.most), s: nm(w.most) }))} · ${esc(u(w.mostN > 0 ? "wkMore" : "wkLess"))}</p>` : "";
+        const moved = w.most ? `<p class="wk-line"><span class="dotc" style="background:${G[w.most].color}"></span>${esc(fmt(U.wkMoved, { f: fing(w.most), s: nm(w.most) }))}</p>` : "";
         return `<details class="wk" ${id === P.active ? "open" : ""}><summary><b>${esc(nameOf(id, st))}</b></summary>
           ${w.any ? `<div class="wk-nums">${cell(w.reads, "wkReads")}${cell(w.qn, "wkAns")}${cell(w.right, "wkRight")}${cell(w.tasks, "wkTasks")}<span>${w.circle ? "✓" : "–"} ${esc(u("wkCircle"))}</span></div>${moved}` : `<p class="sub">${esc(u("wkQuiet"))}</p>`}
           ${w.doneBooks.map(b => `<p class="wk-line wk-book">📖 ${esc(fmt(st.gender === "f" && L() === "ar" ? UF.wkBook : U.wkBook, { b: t(b.title) }))}${b.family && b.family.q && b.family.q[0] ? ` <a href="#/book/${encodeURIComponent(b.id)}">${esc(u("famTalk"))}</a>` : ""}</p>`).join("")}
@@ -5835,7 +5830,7 @@
         const side = el.dataset.side || "L", id = el.dataset.s, f = (function () { const m = (MAPS[MODE()][side]) || MAPS.one.L; return FINGERS.find(k => m[k] === id); })();
         homeSel = side + ":" + f; homeDeg = +el.dataset.i; FX("step", Math.max(0, ORDER.indexOf(id))); if (handRoute()) render(true); stageSheet(id, homeDeg); break;
       }
-      case "settings": settingsSheet(); break;
+      case "settings": keepSeen(); settingsSheet(); break;
       case "hmf": if (G[el.dataset.s] && HM.f !== el.dataset.s) hmGo(el.dataset.s); break;
       case "hmj": { const id = el.dataset.s, i = +el.dataset.i; if (!G[id] || !C.stages[id].degrees[i]) break;
         if (HM.f !== id) { hmGo(id); break; }
@@ -5925,7 +5920,6 @@
       case "sharego": shareApp(el.dataset.e === "adult" ? "adult" : "kids"); break;
       case "sharecopy": copyText(shareUrl(el.dataset.e === "adult" ? "adult" : "kids")).then(ok => toast(ok ? u("shareCopied") : shareUrl(el.dataset.e === "adult" ? "adult" : "kids"))); break;
       case "ioshow": iosSheet(); break;
-      case "instlater": try { localStorage.setItem(INSTKEY, String(Date.now())); } catch (e) {} render(true); break;
       case "swupdate": if (swWaiting) { swReload = true; try { swWaiting.postMessage({ type: "SKIP_WAITING" }); } catch (e) { location.reload(); } const b = document.getElementById("updBar"); if (b) b.remove(); } break;
       case "profdel": {
         if (P.active === "p1" || P.list.length < 2) break;
@@ -6130,7 +6124,6 @@
       }
       case "bkexport": exportData(); break;
       case "movego": el.disabled = true; moveGo().finally(() => { el.disabled = false; }); break;
-      case "bklater": try { localStorage.setItem(BKLATER, String(Date.now())); } catch (e) {} render(true); break;
       case "evegcal": { const el2 = document.getElementById("eveTime"); window.open(eveGcalUrl(el2 && el2.value), "_blank", "noopener"); FX("ok"); closeSheet(); break; }
       case "bkimport": { const f = document.getElementById("bkFile"); if (f) f.click(); break; }
       case "bkyes": { const d = pendingImport; if (!d) break; pendingImport = null;
@@ -6211,9 +6204,9 @@
   const NARROW = window.matchMedia ? matchMedia("(max-width: 340px)") : null;
   function setBtnFace() {
     const sb = document.getElementById("setBtn"); if (!sb) return;
-    const dot = !ACC.me && !SYNC && ACC.google, k = canon([P.active, S.edition, S.gender, S.av || "", avUsesG(S, P.active) ? gpic() : "", dot]);
+    const due = !!keepDue(), dot = due || (!ACC.me && !SYNC && ACC.google), k = canon([P.active, S.edition, S.gender, S.av || "", avUsesG(S, P.active) ? gpic() : "", dot]);
     if (sb.dataset.k !== k) { sb.dataset.k = k; sb.innerHTML = `<span class="av">${avatarHtml(S, P.active)}</span>${dot ? '<i class="sdot" aria-hidden="true"></i>' : ""}`; }
-    sb.setAttribute("aria-label", u("setT")); sb.title = u("setT");
+    sb.setAttribute("aria-label", u("setT") + (due ? (L() === "ar" ? "، " : ", ") + u("bkRemT") : "")); sb.title = u("setT");
   }
   function langLabel() {
     const b = document.getElementById("langBtn"); if (!b) return;

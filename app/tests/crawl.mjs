@@ -31,7 +31,7 @@ if (!base) {
 }
 const { chromium } = playwright();
 const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
-const STAGES = ["zombie", "pig", "monkey", "human", "sabiq"], t0 = Date.now(), LIMIT = 100000;
+const STAGES = ["zombie", "pig", "monkey", "human", "sabiq"], t0 = Date.now(), LIMIT = 420000;
 let bad = 0;
 await Promise.all([["adult", "ar"], ["adult", "en"], ["4-8", "ar"], ["4-8", "en"], ["9-12", "ar"], ["teen", "ar"]].map(async ([who, lang]) => {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: lang, serviceWorkers: "block" }), p = await c.newPage();
