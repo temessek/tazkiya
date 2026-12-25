@@ -1663,7 +1663,7 @@
   }
   function todaysMission() {
     const r = promiseStory(), tk = r && C.stages.human.tasks.find(x => x.id === "human-t2");
-    if (tk && (!S.tasks[tk.id] && (S.start === today() || isToday(S.read[r.id])) || isToday(S.taskT?.[tk.id]))) return { ...tk, stage: "human" };
+    if (tk && (!S.tasks[tk.id] && isToday(S.read[r.id]) || isToday(S.taskT?.[tk.id]))) return { ...tk, stage: "human" };
     if (!C.daily.length) return null;
     const n = Math.floor(Date.parse(today()) / 864e5);
     // first-visit audit (3 Dec 2026): «مهمة مرحلتك» comes from the finger being worked on, so it agrees with the hand; once
@@ -1945,13 +1945,14 @@
 
   let COACH = null, coachPending = null;
   // the steps of each guide: k is the script line (string hand<k> or route<k>, clip <k>.mp3), at the parts it lights:
-  // a list of alternatives, the first that finds something wins, and every match of it is lit together
+  // a list of alternatives, the first that finds something wins, and every match of it is lit together;
+  // mute: the words changed after the recording was made, so the line shows for its reading time with no voice
   const COACH_STEPS = {
     hand() {
       const h = "#view .h1-hero ", A = ADU(), fq = id => [`${h}polygon.hit[data-s="${id}"], ${h}polygon.hit[data-f="${fingerOf(id)}"]`];
       return [{ k: 1, at: [h + ".hm-stage", h + ".handbox", h] }]
         .concat(ORDER.map((id, j) => ({ k: 2 + j, at: fq(id) })))
-        .concat([{ k: 7, at: [h + "circle.summit"], pad: 18 }, { k: 8, at: [h + "g.chip"] }],
+        .concat([{ k: 7, at: [h + "circle.summit"], pad: 18 }, { k: 8, at: [h + "g.jnt", h + "g.hmj"], mute: true }],
           A ? [] : [{ k: 9, at: [h + "g.hmj"], need: true }],
           [{ k: A ? 9 : 10, at: ["#view .hg-row.now", "#view .hguide"] }, { k: A ? 10 : 11, at: ["#tabs"], go: "hand" }]);
     },
@@ -1996,6 +1997,11 @@
     const i = c.i, snd = c.root.querySelector(".coach-snd");
     clearTimeout(c.t);
     if (!c.key || !gvOn()) { c.vs = ""; c.root.classList.remove("need", "speaking"); gvStop(); return; }
+    if (c.steps[i].mute) {
+      c.vs = ""; c.root.classList.remove("need", "speaking"); gvStop();
+      if (i < c.steps.length - 1) c.t = setTimeout(() => { if (COACH === c && c.i === i) coachGo(i + 1); }, 7500);
+      return;
+    }
     c.vs = "play"; c.root.classList.add("speaking"); c.root.classList.remove("need");
     gvPlay(c.key, c.steps[i].k).then(r => {
       if (COACH !== c || c.i !== i) return;
