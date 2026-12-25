@@ -1922,21 +1922,15 @@ body.coach-open { overflow: hidden; }
 .private-book blockquote{white-space:pre-wrap;margin:.75rem 0;padding-inline-start:1rem;border-inline-start:3px solid #759280}
 #j-reflect:not(:empty){padding:1rem;background:rgba(94,154,145,.09);border-radius:1rem;margin-block:1rem}
 /* One story and its home practice */
-.family-trail,.mirror-link,.family-talk,.week-progress{border:1px solid #c0dcd2;border-radius:22px;padding:14px;color:#153d39;background:linear-gradient(125deg,#edf8f3,#fff8e6)}
-.family-trail{display:flex;gap:14px;align-items:center;margin:10px auto 16px;width:min(100%,520px);text-decoration:none;line-height:1.55;text-align:start;box-shadow:0 6px 20px #164d4010}
-.family-trail img{width:26%;max-width:104px;aspect-ratio:1;object-fit:cover;border-radius:16px}
-.family-trail strong,.family-trail small,.mirror-link{display:block}
-.family-trail strong{font-size:1.22rem}
-.family-trail small{color:#8a4516;font-weight:700}
-.family-trail b{margin-inline-start:auto;font-size:24px}
-.family-trail:focus-visible,.mirror-link:focus-visible{outline:3px solid #09665b}
-.mirror-link{font-weight:700;margin-block:12px;grid-column:1/-1}
+.mirror-link,.family-talk,.week-progress{border:1px solid #c0dcd2;border-radius:22px;padding:14px;color:#153d39;background:linear-gradient(125deg,#edf8f3,#fff8e6)}
+.mirror-link:focus-visible{outline:3px solid #09665b}
+.mirror-link{display:block;font-weight:700;margin-block:12px;grid-column:1/-1}
 .week-progress progress{width:100%;accent-color:#116b5f}
 .week-progress p{margin:4px auto}
 .taskcard button:disabled{opacity:.65}
 .sheet .grpseg button{min-height:64px;border-radius:18px}
 .sheet .grpseg button:focus-visible{outline:3px solid #09665b}
-@media(max-width:480px){.family-trail{padding:10px;gap:10px;font-size:14px}.family-trail strong{font-size:17px}.taskcard .tk-act,.kid .kitem{flex-wrap:wrap}.kid .kitem .tx{min-width:130px}.kid .ksaw{min-height:44px}}
+@media(max-width:480px){.taskcard .tk-act,.kid .kitem{flex-wrap:wrap}.kid .kitem .tx{min-width:130px}.kid .ksaw{min-height:44px}}
 .climb-note { display: block; margin-top: 6px; font-size: .9em; font-weight: 600; color: #135843; }
 .fb { scroll-margin-bottom: calc(var(--tabs) + 24px); }
 .climb { pointer-events: none; }
@@ -1960,4 +1954,45 @@ body.coach-open { overflow: hidden; }
 .sthadith p { margin: 8px 0 0; }
 .keepwhy { font-weight: 600; color: #7a4a12; }
 
-@media (max-width: 760px) { .family-trail { width: min(calc(100% - 28px), 520px); } }
+/* the new layout (25 Dec 2026): one page for each finger, tasks for deeds only, one page of progress */
+.gorow { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; padding: 12px 14px; text-decoration: none; min-height: 60px; }
+.gorow .tx { flex: 1; min-width: 0; }
+.gorow b { display: block; font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+.gorow .m { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+.gorow img { flex: none; width: 46px; height: 46px; object-fit: cover; border-radius: 12px; }
+.go { flex: none; font-size: 20px; color: #a8770f; }
+.gorow.dark { background: #26364a; color: #fbe9d6; border-color: transparent; }
+.gorow.dark .m { color: rgba(251,233,214,.86); }
+.gorow.dark .go { color: #f2d06a; }
+.h1-side .hguide { margin: 10px 0 0; }
+.hguide:has(> .slim) { padding: 4px 10px; }
+.hg-list.slim { gap: 0; }
+.slim .hg-row { grid-template-columns: 36px minmax(0, 1fr) auto; min-height: 52px; padding: 5px 4px; border: 0; border-radius: 0; background: none; }
+.slim li + li .hg-row { border-top: 1px dashed var(--line); }
+.slim .hg-row.now { background: none; box-shadow: none; }
+.slim .hg-sym { width: 36px; height: 36px; }
+.slim .hg-tx > b { font-size: 16px; }
+.slim .hg-now { background: #f2d06a; margin: 0; display: inline-block; font-weight: 600; line-height: 1.6; vertical-align: 1px; white-space: nowrap; }
+.hm-open { width: fit-content; min-width: 220px; margin: 10px auto 0; }
+.st-back { display: flex; align-items: center; justify-content: space-between; }
+.st-back .helpq { position: static; }
+.stage-hero.crop { --ch: 215px; height: var(--ch); }
+.stage-hero.crop .handbox { transform: translateY(clamp(calc(var(--ch) - 100%), calc(var(--ch) / 2 - var(--fy) * 100%), 0px)); }
+.fseg { margin: 14px 0 6px; scroll-margin-top: calc(var(--top) + 8px); }
+.fold { margin: 12px 0 0; }
+.fold > summary { cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; font-weight: 600; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary .m { margin-inline-start: auto; font-weight: 400; font-size: 13.5px; color: var(--muted); }
+.fold > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.fold[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+.fold > :not(summary) { margin-top: 12px; }
+.rc-n { white-space: nowrap; }
+.my .dash-h .h, .work-top + .wrap .dash-h .h { font-size: 20px; margin: 0; }
+.h1-hero .hello { padding-top: 10px; }
+.kind { align-items: center; }
+.rec-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.rec-top div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 4px; text-align: center; }
+.rec-top b { display: block; font-size: 24px; line-height: 1.25; }
+.rec-top span { font-size: 13px; color: var(--muted); }
+@media (min-width: 700px) { .stage-hero.crop { --ch: 300px; } }
+@media (min-width: 960px) { .stage-hero.crop { height: auto; } .stage-hero.crop .handbox { transform: none; } .st-back .helpq { margin-inline-start: auto; } }

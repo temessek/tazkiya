@@ -25,6 +25,9 @@ const QUICK = ARGS.has("--quick");
 const PART = (process.argv.find(a => a.startsWith("--part=")) || "").slice(7);
 const wants = p => !PART || PART.split(",").includes(p);
 const IDEAS = /^ideas(\d+)of(\d+)$/.exec(PART);
+// --only=text: of the five ideas and the intro, only the steps whose name contains the text (with | between several)
+const ONLY = (process.argv.find(a => a.startsWith("--only=")) || "").slice(7).split("|").filter(Boolean);
+const named = label => !ONLY.length || ONLY.some(x => label.includes(x));
 const SHOTS = !ARGS.has("--no-shots");
 
 /* ---------------- content contract ---------------- */
@@ -421,16 +424,17 @@ async function whoGo(page) { if (await wHas(page, '#sheet [data-act="whogo"]')) 
 async function editionFlows(browser, base, content, AV) {
   const fails = []; let total = 0;
   const ok = (cond, label) => { total++; if (!cond) fails.push(label); };
-  const kidsR1 = content.C.stages.zombie.readings[0].title.ar, adultR1 = AV.C.stages.zombie.readings[0].title.ar;
+  const kidsR1 = content.C.stages.zombie.readings.find(r => r.ages === "all").title.ar, adultR1 = AV.C.stages.zombie.readings[0].title.ar;
   const adultOnb = "قال رسول الله صلى الله عليه وآله وسلم: «ما من مولود", filmText = page => page.evaluate(() => { const f = document.querySelector(".film"); return f ? f.innerText : ""; }), adultBook = AV.books[0].title.ar, kidBook = content.books.find(b => b.ages !== "15+").title.ar;
   const fresh = async () => { const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } }); const page = await ctx.newPage(); return { ctx, page }; };
   const viewText = page => page.evaluate(() => document.getElementById("view").innerText);
+  const allText = page => page.evaluate(() => document.getElementById("view").textContent); // with the stories in the fold
   const go = async (page, h) => { await page.evaluate(x => { location.hash = x; }, h); await page.waitForTimeout(350); };
   const state = page => page.evaluate(() => { const p = JSON.parse(localStorage.getItem("akhlaq-app-v1:profiles") || "null") || { active: "p1", list: ["p1"] }; const k = id => id === "p1" ? "akhlaq-app-v1" : "akhlaq-app-v1:" + id; return { p, states: p.list.map(id => JSON.parse(localStorage.getItem(k(id)) || "{}")) }; });
   const step = async (label, fn) => { try { await fn(); } catch (e) { total++; fails.push(label + ": " + e.message.split("\n")[0]); } };
   // 1-2. children's edition by default; settings switch to adults and back
-  await step("settings switch", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?intro=0&reset=1#/`); await page.waitForTimeout(400); await go(page, "#/stage/zombie");
-    const tx = await viewText(page); ok(tx.includes(kidsR1) && !tx.includes(adultR1), "children's content by default");
+  await step("settings switch", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?intro=0&reset=1#/`); await page.waitForTimeout(400); await go(page, "#/stage/zombie/read");
+    const tx = await allText(page); ok(tx.includes(kidsR1) && !tx.includes(adultR1), "children's content by default");
     await page.click("#setBtn"); await page.waitForTimeout(250);
     ok(await page.locator('#sheet [data-act="setgrp"]').count() === 3, "settings shows the three age groups");
     ok(await page.locator('#sheet [data-act="fxset"]').count() >= 5 && await page.locator('#sheet .sw[role="switch"]').count() >= 1, "settings shows the sound and vibration controls, on/off as switches");
@@ -442,8 +446,8 @@ async function editionFlows(browser, base, content, AV) {
     await page.click('#sheet [data-act="setgrp"][data-g="adult"]'); await page.waitForTimeout(800);
     ok(await page.locator('[data-act="setage"]').count() === 0, "age band hidden in the adult edition");
     ok((await page.locator("#ageBtn").innerText()).trim() === "كبار", "the top bar shows the adult group");
-    await page.keyboard.press("Escape"); await go(page, "#/stage/zombie");
-    const tx2 = await viewText(page); ok(tx2.includes(adultR1) && !tx2.includes(kidsR1), "settings switch loads adult content");
+    await page.keyboard.press("Escape"); await go(page, "#/stage/zombie/read");
+    const tx2 = await allText(page); ok(tx2.includes(adultR1) && !tx2.includes(kidsR1), "settings switch loads adult content");
     await go(page, "#/library"); await page.waitForTimeout(300); const lib = await viewText(page); ok(lib.includes(adultBook) && !lib.includes(kidBook), "adult library shows the adult shelf only");
     await page.fill("#libQuery", adultBook);
     ok(await has(page, '#libMatches a[href^="#/book/"]'), "library search finds the adult book");
@@ -453,7 +457,7 @@ async function editionFlows(browser, base, content, AV) {
     await page.click("#libStories");
     ok(await has(page, '#libMatches a[href^="#/read/"]') && !(await has(page, '#libMatches a[href^="#/book/"]')), "short reads filter excludes books");
     await page.click("#setBtn"); await page.waitForTimeout(250); await page.click('#sheet [data-act="setgrp"][data-g="child"]'); await page.waitForTimeout(400); await page.keyboard.press("Escape");
-    await go(page, "#/stage/zombie"); const tx3 = await viewText(page); ok(tx3.includes(kidsR1) && !tx3.includes(adultR1), "switch back to children's content");
+    await go(page, "#/stage/zombie/read"); const tx3 = await allText(page); ok(tx3.includes(kidsR1) && !tx3.includes(adultR1), "switch back to children's content");
     // the top-bar age button: teens keep the children's content with the 15+ shelf first; adults switch content
     await page.click("#ageBtn"); await page.waitForTimeout(300);
     ok(await page.locator('#sheet [data-act="setgrp"]').count() === 3, "the age button opens the three groups");
@@ -461,7 +465,7 @@ async function editionFlows(browser, base, content, AV) {
     let s1 = (await state(page)).states[0]; ok(s1.edition === "kids" && s1.age === "15+", "teen group = children's content, 15+ books first");
     ok((await page.locator("#ageBtn").innerText()).trim() === "مراهقون", "the top bar shows the teen group");
     await page.click("#ageBtn"); await page.waitForTimeout(300); await page.click('#sheet [data-act="setgrp"][data-g="adult"]'); await page.waitForTimeout(1300);
-    await go(page, "#/stage/zombie"); ok((await viewText(page)).includes(adultR1), "the age button switches to adult content");
+    await go(page, "#/stage/zombie/read"); ok((await allText(page)).includes(adultR1), "the age button switches to adult content");
     ok(!(await page.evaluate(() => document.body.innerText)).includes("تغيير"), "no unexplained «تغيير» button left");
     const fxOk = await page.evaluate(() => !!window.TZFX && typeof window.TZFX.play === "function"); ok(fxOk, "sound module loaded");
     await page.click("#setBtn"); await page.waitForTimeout(250); await page.click('#sheet [data-act="fxset"][data-k="amb"][data-v="rain"]'); await page.waitForTimeout(250);
@@ -594,7 +598,7 @@ async function ideaFlows(browser, base, content, AV) {
   const fails = [], names = [], notesOut = []; let total = 0;
   const ok = (cond, label) => { total++; if (!cond) fails.push(label); };
   let stepN = 0;
-  const step = async (label, fn) => { if (IDEAS && stepN++ % +IDEAS[2] !== +IDEAS[1] - 1) return; names.push(label); try { await fn(); } catch (e) { total++; fails.push(label + ": " + e.message.split("\n")[0]); } };
+  const step = async (label, fn) => { if (!named(label)) return; if (IDEAS && stepN++ % +IDEAS[2] !== +IDEAS[1] - 1) return; names.push(label); try { await fn(); } catch (e) { total++; fails.push(label + ": " + e.message.split("\n")[0]); } };
   // the hand map is the default since 27 Nov 2026; these flows exercise the usual hand, which stays one switch away, so they start with the map off.
   // The "hand as a map" step opens with fresh(true) and checks the default itself.
   const fresh = async (map) => { const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
@@ -624,17 +628,18 @@ async function ideaFlows(browser, base, content, AV) {
   await step("one clear step", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1", 900);
     // the hand page explains the whole hand (owner's decision, 30 Nov 2026); the next step moved to the tasks page
     const h = await page.evaluate(() => { const v = document.getElementById("view"), rows = [...v.querySelectorAll(".hguide .hg-row")];
-      return { rows: rows.map(a => a.getAttribute("href")), now: (v.querySelector(".hg-row.now") || {}).textContent || "", more: v.querySelectorAll('[data-act="toprog"]').length,
-        under: [".pres", ".pact", ".stamps", ".pf"].every(q => v.querySelector("#h1-prog " + q)), pct: /\d%/.test(v.innerText + v.querySelector("svg").textContent), dots: v.querySelectorAll(".hguide .jdots").length, three: v.querySelectorAll(".hguide .threeq li").length, cards: v.querySelectorAll(".inst, .bkcard, .nextstep").length, sub: (v.querySelector(".h1-sub") || {}).textContent || "" }; });
+      return { rows: rows.map(a => a.getAttribute("href")), now: (v.querySelector(".hg-row.now") || {}).textContent || "", more: v.querySelectorAll('a.gorow[href="#/record"]').length,
+        under: [".pres", ".pact", ".stamps", ".pf", ".recall"].filter(q => v.querySelector(q)).length, cont: v.querySelectorAll(".cont").length, pct: /\d%/.test(v.innerText + v.querySelector("svg").textContent), dots: v.querySelectorAll(".hguide .jdots").length, three: v.querySelectorAll(".threeq").length, cards: v.querySelectorAll(".inst, .bkcard, .nextstep").length, sub: (v.querySelector(".h1-sub") || {}).textContent || "" }; });
     ok(h.cards === 0 && h.rows.join() === ["sabiq", "human", "monkey", "pig", "zombie"].map(k => "#/stage/" + k).join() && /الخنصر/.test(h.now), `1: the hand page explains the five fingers, thumb on top, the little finger marked as now, and holds no next-step card (${h.rows.length})`);
-    ok(h.more === 1 && h.under && /الخنصر/.test(h.sub), "1: a line on how to climb the hand; all my progress (presence, pact, stamps, per finger) sits under the hand on the same page, with one link down to it (owner's decision, 30 Nov 2026)");
-    ok(!h.pct && h.dots === 5 && h.three === 3, "25 Dec: no percentages on the hand page; each finger shows its joints, and the three questions explain the theory");
-    await go(page, "#/tasks"); const tf = await page.evaluate(() => { const c = document.querySelector("#view .tfocus"); return { n: document.querySelectorAll("#view .tfocus").length, go: c ? c.querySelectorAll(".tf-go").length : -1, act: c && c.querySelector(".tf-go") ? c.querySelector(".tf-go").dataset.act : "", fold: !!document.querySelector("#view details.tf-all .mylist") }; });
-    ok(tf.n === 1 && tf.go === 1 && ["dailydid", "", undefined].includes(tf.act) && tf.fold, `2 Dec: the tasks page opens on one task with one action (since 3 Dec the child's story of the day, else the mission), the whole list folded under it (${JSON.stringify(tf)})`);
+    ok(h.more === 1 && !h.under && h.cont === 1, "25 Dec: under the hand, the next step, the fingers and one way to the progress; the rest has pages of its own (owner's choice)");
+    ok(!h.pct && h.dots === 5 && !h.three, "25 Dec: no percentages on the hand page; each finger shows its joints; what the hand means opens from its ?");
+    await go(page, "#/tasks"); const tf = await page.evaluate(() => { const c = document.querySelector("#view .tfocus"); return { n: document.querySelectorAll("#view .tfocus").length, go: c ? c.querySelectorAll(".tf-go").length : -1, act: c && c.querySelector(".tf-go") ? c.querySelector(".tf-go").dataset.act : "", fold: !!document.querySelector("#view .tf-rest .myadd") }; });
+    ok(tf.n === 1 && tf.go === 1 && ["dailydid", "", undefined].includes(tf.act) && tf.fold, `2 Dec: the tasks page opens on one task with one action (since 3 Dec the child's story of the day, else the mission), the rest of the day under it (${JSON.stringify(tf)})`);
     await go(page, "#/");
-    await go(page, "#/me"); ok(await has(page, "#view .pres") && await has(page, "#view .pact") && await has(page, "#view .stamps") && await has(page, "#view .pf") && await has(page, '#view a[href="#/record"]'), "1: #/me holds all of it");
+    await go(page, "#/record"); ok(await has(page, "#view .rec-top") && await has(page, "#view .rec14") && await has(page, "#view .stamps") && (await page.locator("#view .hg-row").count()) === 5, "25 Dec: the progress has one page");
+    await go(page, "#/tasks"); ok(await has(page, "#view .pact"), "25 Dec: the family pact is with the tasks");
     await go(page, "#/"); ok(!(await has(page, "#view .fpath")), "1: no path of stops under the hand: the hand is the way in (owner's decision, 27 Nov 2026)");
-    await go(page, "#/stage/pig"); const p = await page.evaluate(() => { const v = document.getElementById("view"); return { path: !!v.querySelector("#sec-path"), quiz: !!v.querySelector("#sec-quiz"), read: !!v.querySelector("#sec-read") }; });
+    await go(page, "#/stage/pig/read"); const p = await page.evaluate(() => { const v = document.getElementById("view"); return { path: !!v.querySelector("#sec-path"), quiz: !!v.querySelector("#sec-quiz"), read: !!v.querySelector("#sec-read") }; });
     ok(!p.path && p.quiz && p.read, "1: the finger page has no path of stops, and keeps its full content");
     // the loop: the story's last page leads to its question, the question to its home task
     const sid = await page.evaluate(() => document.querySelector('#view a[href^="#/read/pig/"]').getAttribute("href"));
@@ -845,23 +850,23 @@ async function ideaFlows(browser, base, content, AV) {
   await step("adult tasks home and with my children", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1&ed=adult", 1000);
     const { C: KC, A: KA } = loadContent(), az = KA.stages.zombie.readings, ap = KA.stages.pig.readings;
     const wt = () => page.evaluate(() => { const h = document.querySelector("#view .wird h1"); return h ? h.textContent : ""; });
-    const rowT = () => page.evaluate(() => { const r = document.querySelector("#view .my li.wread"); return r ? { on: r.classList.contains("on"), t: r.innerText, href: r.querySelector("a").getAttribute("href") } : null; });
+    const rowT = () => page.evaluate(() => { const c = document.querySelector("#view .tfocus a.tf-go[href='#/today']"); if (c) return { on: false, t: c.closest(".tfocus").innerText, href: "#/today" }; const r = document.querySelector("#view .my li.wread"); return r ? { on: r.classList.contains("on"), t: r.innerText, href: r.querySelector("a").getAttribute("href") } : null; });
     const cnt = () => page.evaluate(() => (document.querySelector("#view .my .dash-h .m") || {}).textContent || "");
     const h = await page.evaluate(() => { const v = document.getElementById("view"), tabs = [...document.querySelectorAll("#tabs a")], my = v.querySelector(".my");
       const at = sel => { const e = my && my.querySelector(sel); return e ? [...my.querySelectorAll("*")].indexOf(e) : -1; };
-      return { my: !!my, head: ((my && my.querySelector(".dash-h .h")) || {}).textContent || "", order: [at("li.wread"), at("li.mis"), at(".myadd"), at(".tr-h:not(.weve-h)"), at(".weve-h"), at(".wrev textarea")],
-        wird: !!v.querySelector(".wird"), hand: !!v.querySelector(".handbox"), stages: !!v.querySelector(".stcards"), mis: ((my && my.querySelector("li.mis .ttag")) || {}).textContent || "",
+      return { my: !!my, head: ((my && my.querySelector(".dash-h .h")) || {}).textContent || "", order: [at("li.mis"), at("li.weve"), at(".myadd")], card: ((v.querySelector(".tfocus .tf-t")) || {}).textContent || "",
+        wird: !!v.querySelector(".wird"), hand: !!v.querySelector(".handbox"), stages: v.querySelectorAll('.hg-row[href$="/work"]').length === 5, mis: ((my && my.querySelector("li.mis .ttag")) || {}).textContent || "",
         tabs: tabs.map(a => a.getAttribute("href")).join(" "), on: (document.querySelector("#tabs a.on") || {}).textContent || "", word: /ورد|قائمة اليوم|مهمة اليوم/.test(document.body.innerText) }; });
-    ok(h.my && /مهام اليوم/.test(h.head) && !h.wird && !h.hand && h.stages && h.order.every((x, i, a) => x > -1 && (i === 0 || x > a[i - 1])),
-      `4: the adult home is the tasks page; «مهام اليوم» runs reading, stage task, own items, challenges, evening question, then the stages (${h.order.join(",")})`);
+    ok(h.my && h.card.includes(az[0].title.ar) && /بقية مهام اليوم/.test(h.head) && !h.wird && !h.hand && h.stages && h.order.every((x, i, a) => x > -1 && (i === 0 || x > a[i - 1])),
+      `4: the adult home is the tasks page; today's reading is on the card, then the stage task, the evening question and one's own items, then the fingers (${h.order.join(",")})`);
     ok(/مهمة مرحلتك/.test(h.mis) && !h.word, "4: the stage task is «مهمة مرحلتك», and no «ورد» or old «اليوم» label shows");
     ok(h.tabs === "#/me #/ #/tadwin" && /المهام/.test(h.on), `4: tabs my hand / tasks / journal, the hand first, tasks current here (${h.tabs})`);
     let rt = await rowT(); ok(rt && rt.href === "#/today" && rt.t.includes(az[0].title.ar) && /قراءة اليوم/.test(rt.t) && !rt.on && /^0\/3$/.test(await cnt()), `4: today's reading opens the list, not done yet, one counter for all (${await cnt()})`);
-    await page.click("#view .my li.wread a"); await page.waitForTimeout(600);
+    await page.click("#view .tfocus a.tf-go"); await page.waitForTimeout(600);
     const r1 = await page.evaluate(() => { const v = document.getElementById("view"); return { chips: v.querySelectorAll(".wird .wfing button").length, opts: v.querySelectorAll(".wird .wq .opt").length, ta: !!v.querySelector(".wird textarea"), back: (v.querySelector(".wird .wbar .back") || {}).getAttribute?.("href"), on: (document.querySelector("#tabs a.on") || {}).getAttribute?.("href") }; });
     ok(await page.evaluate(() => location.hash) === "#/today" && r1.chips === 5 && r1.opts >= 2 && !r1.ta && r1.back === "#/" && r1.on === "#/", "4: the row opens the reading in its column, with five finger chips and its question; back to the tasks");
     ok(await wt() === az[0].title.ar, `4: today's reading is the first unread one on the current finger (${await wt()})`);
-    await go(page, "#/me", 500); ok(await has(page, "#view .handbox") && (await page.locator("#view .handbox .jnt").count()) >= 13 && !(await has(page, "#view .handbox .chip")) && await has(page, "#view .pres") && !(await has(page, "#view .pact")) && await has(page, '#view .adseg a.on[href="#/me"]') && await has(page, '#view .adseg a[href="#/kids"]'), "4: the hand keeps its tab (#/me) with its joints, and the switch to «مع أولادي» at the top");
+    await go(page, "#/me", 500); ok(await has(page, "#view .handbox") && (await page.locator("#view .handbox .jnt").count()) >= 13 && !(await has(page, "#view .handbox .chip")) && await has(page, "#view .cont") && !(await has(page, "#view .pact")) && await has(page, '#view .adseg a.on[href="#/me"]') && await has(page, '#view .adseg a[href="#/kids"]'), "4: the hand keeps its tab (#/me) with its joints, and the switch to «مع أولادي» at the top");
     await go(page, "#/kids", 500); ok(await has(page, '#view .knone [data-act="profadd"]') && await has(page, "#view .pact") && await has(page, '#tabs a.on[href="#/me"]'), "4: with no child's profile, «مع أولادي» invites to add one, and holds the family pact (under «يدي»)");
     // the rule: a reading read today stays today's; otherwise the first unread on the finger
     await setS(page, `s.read = { '${az[0].id}': Date.now() - 2 * 864e5 };`); await open(page, "", 800); await go(page, "#/today", 500);
@@ -874,12 +879,10 @@ async function ideaFlows(browser, base, content, AV) {
     const q1 = KA.stages.zombie.quiz.find(q => q.readingId === az[1].id);
     ok((await getS(page)).answered[q1.id] !== undefined && await has(page, "#view .wq .fb") && await has(page, "#view .wq .opt[disabled]"), "4: the question is answered with the existing scoring, then shows its explanation");
     await go(page, "#/", 500);
-    await page.fill("#wirdTx", "مسودة لم تُحفظ"); await page.fill("#myNew", "مهمة للاختبار"); await page.click('#view [data-act="myadd"]'); await page.waitForTimeout(400);
-    ok(await page.inputValue("#wirdTx") === "مسودة لم تُحفظ" && /^1\/4$/.test(await cnt()), `4: an unsaved evening answer survives a re-render, and one's own item joins the count (${await cnt()})`);
-    await page.fill("#wirdTx", "سطر للاختبار في المساء"); await page.click('#view [data-act="wsave"]'); await page.waitForTimeout(400);
-    const nt = ((await getS(page)).notes || []).find(n => /^wd-\d{8}-zombie$/.test(n.id));
-    ok(nt && /سطر للاختبار في المساء/.test(nt.tx) && KC.muhasaba.some(m => m.stage === "zombie" && nt.tx.startsWith(m.q.ar)) && /^2\/4$/.test(await cnt()), `4: the evening answer is kept in «دفتري» with its question, and counts (${await cnt()})`);
-    await go(page, "#/tadwin/nb", 500); ok(/سطر للاختبار في المساء/.test(await txt(page, "#view")), "4: it shows in the notebook");
+    await page.fill("#myNew", "مهمة للاختبار"); await page.click('#view [data-act="myadd"]'); await page.waitForTimeout(400);
+    ok(/^1\/4$/.test(await cnt()), `4: one's own item joins the count (${await cnt()})`);
+    await page.locator('#view li.weve [data-act="reviewed"], #view .tfocus [data-act="reviewed"]').first().click(); await page.waitForTimeout(400);
+    ok(/^2\/4$/.test(await cnt()), `4: the evening question counts (${await cnt()})`);
     await go(page, "#/today", 500); await page.click("#view .wpicker summary"); await page.click('#view .wfing [data-s="pig"]'); await page.waitForTimeout(400);
     ok(await wt() === ap[0].title.ar, "4: a finger chip shows that finger's reading");
     await go(page, "#/", 500); rt = await rowT(); ok(rt && rt.t.includes(ap[0].title.ar), "4: and the list follows the chosen finger");
@@ -1017,10 +1020,10 @@ ok(on0.chips.length === 0, "3: no percentages on the fingers (owner's decision, 
   // 2. evening reckoning
   const at = async (page, h) => { if (page.clock && page.clock.setFixedTime) { const d = new Date(); d.setHours(h, 30, 0, 0); await page.clock.setFixedTime(d); return true; } return false; };
   await step("evening reckoning", async () => { const { ctx, page } = await fresh();
-    if (await at(page, 10)) { await openMe(page, "&reset=1"); ok(!(await has(page, ".evecard")) && await has(page, '.evelink[href="#/evening"]'), "2: in the morning, a fixed link to the reckoning on #/me and no evening card"); }
-    if (await at(page, 18)) { await openMe(page, "&reset=1"); ok(await has(page, '.evecard[href="#/evening"]') && (await page.locator('#view a[href="#/evening"]').count()) === 1, "2: after five in the evening the evening card shows, once (the duplicate link is gone)"); }
+    if (await at(page, 10)) { await open(page, "&reset=1"); await go(page, "#/tasks"); ok(!(await has(page, ".evecard")) && await has(page, '.evelink[href="#/evening"]'), "2: in the morning, a fixed link to the reckoning on the tasks page and no evening card"); }
+    if (await at(page, 18)) { await open(page, "&reset=1"); await go(page, "#/tasks"); ok(await has(page, '.evecard[href="#/evening"]') && (await page.locator('#view a[href="#/evening"]').count()) === 1, "2: after five in the evening the evening card shows, once (the duplicate link is gone)"); }
     else { await openMe(page, "&reset=1"); notesOut.push("2: Playwright has no page.clock; the 17:00 window was not tested"); }
-    await go(page, "#/"); ok((await page.locator('#view a[href="#/evening"]').count()) <= 1 && await has(page, '#view [data-act="toprog"]'), "2: the hand page holds the evening entry once, in the progress under the hand");
+    await go(page, "#/"); ok(!(await has(page, '#view a[href="#/evening"]')), "25 Dec: the hand page leaves the evening to the tasks page");
     await go(page, "#/evening"); ok(/ما أجمل شيء فعلته اليوم/.test(await txt(page, "#view")), "2: step 1 asks for a moment liked today (1 Dec 2026)");
     await page.fill("#eveM", "ساعدت أخي"); await page.click('[data-act="evenext"]'); await page.waitForTimeout(250);
     ok(/الموقف الذي تريد أن تفعله غدًا بطريقة أحسن/.test(await txt(page, "#view")), "2: step 2 asks, if you like, for a moment to do differently tomorrow");
@@ -1036,9 +1039,10 @@ ok(on0.chips.length === 0, "3: no percentages on the fingers (owner's decision, 
     const e = await getS(page), dk = Object.keys(e.eve || {})[0], ev = dk && e.eve[dk];
     ok(ev && ev.f === "pig" && ev.m === "ساعدت أخي" && ev.w === "رفعت صوتي" && ev.g && ev.g.length <= 120 && !/[<>]/.test(ev.g), "2: the night is saved with its moments, the finger and a cleaned line of thanks");
     ok(!(await page.evaluate(() => !!window.__pwn || !!document.querySelector("#view img[src='x']"))), "2: the line of thanks never runs as markup");
-    await go(page, "#/me"); ok(!(await has(page, ".evecard")) && await has(page, ".evelink"), "2: the card disappears once done (the fixed link stays)");
-    ok((await page.evaluate(() => document.querySelector(".pres .m.ok") !== null)), "2: the night counts as presence for the day");
-    await go(page, "#/record"); ok(/ليالي المحاسبة/.test(await txt(page, "#view")) && await has(page, ".eve-mix"), "2: the record shows the nights and the finger spread");
+    await go(page, "#/tasks"); ok(!(await has(page, ".evecard")) && await has(page, ".evelink"), "2: the card disappears once done (the fixed link stays)");
+    await go(page, "#/record"); await page.evaluate(() => document.querySelectorAll("#view details.fold").forEach(d => { d.open = true; }));
+    ok(await page.evaluate(() => +(document.querySelector("#view .rec-top b") || {}).textContent.replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c)) >= 1), "2: the night counts as presence for the day");
+    ok(/ليالي المحاسبة/.test(await txt(page, "#view")) && await has(page, ".eve-mix"), "2: the record shows the nights and the finger spread");
     await go(page, "#/evening");
     const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 5000 }), (async () => { await page.click('[data-act="everemind"]'); await page.waitForTimeout(250); await page.click('[data-act="eveics"]'); })()]);
     const ics = fs.readFileSync(await dl.path(), "utf8");
@@ -1054,8 +1058,10 @@ ok(on0.chips.length === 0, "3: no percentages on the fingers (owner's decision, 
   // owner's decisions of 1 Dec 2026: a question that comes back without points, the morning's plan, stamps that name a deed
   await step("recall, plan and stamps", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1");
     ok((await page.locator("#view .stamps .stamp").count()) === 0, "1dec: stamps not yet earned are not shown");
-    const KC = content.C, pr = KC.stages.pig.readings[0], tk = KC.stages.pig.tasks[0];
-    await setS(page, `s.read = { "${pr.id}": Date.now() - 3 * 864e5 };`); await open(page);
+    await setS(page, "s.age = '9-14';"); await open(page); await go(page, "#/stage/pig/read");
+    const pid = await page.evaluate(() => decodeURIComponent(document.querySelector("#sec-read .rcard:has(.rc-n)").getAttribute("href").split("/").pop()));
+    const KC = content.C, pr = KC.stages.pig.readings.find(r => r.id === pid), tk = KC.stages.pig.tasks[0];
+    await setS(page, `s.read = { "${pr.id}": Date.now() - 3 * 864e5 };`); await open(page); await go(page, "#/tasks");
     const m0 = (await getS(page)).mix;
     const rq = await page.evaluate(() => { const b = document.querySelector('#view .recall [data-act="recall"]'); return b ? b.dataset.q : ""; }), pq = KC.stages.pig.quiz.find(q => q.id === rq);
     ok(pq && pq.readingId === pr.id, `1dec: a story read three days ago brings back one of its questions (${rq})`);
@@ -1657,7 +1663,7 @@ ok(on0.chips.length === 0, "3: no percentages on the fingers (owner's decision, 
     await ctx.close();
   });
   await step("family pact", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1");
-    await page.evaluate(() => localStorage.removeItem("tazkiya-family")); await openMe(page);
+    await page.evaluate(() => localStorage.removeItem("tazkiya-family")); await open(page); await go(page, "#/tasks");
     ok(await has(page, '#view .pact [data-act="pactpick"]'), "4: the pact card invites a choice");
     await page.click('#view [data-act="pactpick"]'); await page.waitForTimeout(300);
     await page.click('#sheet [data-act="pactset"][data-v="monkey:1"]'); await page.waitForTimeout(350);
@@ -1686,7 +1692,7 @@ ok(on0.chips.length === 0, "3: no percentages on the fingers (owner's decision, 
     ok(/حمل الأكياس معي/.test(await txt(page, "#sheet")) && await has(page, "#tw-bless #tw-seen b"), "4: it stays in «ما رآه أهلي فيّ», a badge on the blessings that opens it");
     await open(page, "", 1200); ok(!(await has(page, "#sheet:not([hidden]) .saw-list")), "4: it is shown once");
     // end of the week: how was it, then a new pact; the old one is kept
-    await page.evaluate(() => { const f = JSON.parse(localStorage.getItem("tazkiya-family")); f.pact.to = "2020-01-03"; localStorage.setItem("tazkiya-family", JSON.stringify(f)); }); await openMe(page);
+    await page.evaluate(() => { const f = JSON.parse(localStorage.getItem("tazkiya-family")); f.pact.to = "2020-01-03"; localStorage.setItem("tazkiya-family", JSON.stringify(f)); }); await open(page); await go(page, "#/tasks");
     ok(/كيف كان أسبوعكم/.test(await txt(page, ".pact")), "4: on Friday or after, the card asks how the week was");
     await page.click('#view [data-act="pacthow"][data-h="good"]'); await page.waitForTimeout(350);
     ok(await has(page, '#sheet [data-act="pactset"]'), "4: then offers a new pact");
@@ -1717,21 +1723,24 @@ ok(on0.chips.length === 0, "3: no percentages on the fingers (owner's decision, 
     ok(out.family && out.family.pact && out.family.pact.v === "human:0", "4: the backup file carries the family record");
     await ctx.close(); });
   // the stage page as cards (owner notes after trying it on a phone, 23 Nov 2026)
-  await step("stage page cards", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1"); await go(page, "#/stage/zombie", 700);
-    const st = content.C.stages.zombie, norm = st.readings.filter(r => r.summit !== true && r.companions !== true), withQ = st.readings.filter(r => st.quiz.some(q => q.readingId === r.id));
-    const o = await page.evaluate(() => { const ids = [...document.querySelectorAll("#view section.sec")].map(s => s.id); return { ids, rc: document.querySelectorAll("#sec-read .rcard").length, rl: document.querySelectorAll("#sec-read .reading").length, ch: document.querySelectorAll("#sec-read .chcard .chgo").length, qc: document.querySelectorAll("#sec-quiz .qcard").length, kinds: document.querySelectorAll("#sec-read .kind").length, roles: document.querySelectorAll("#sec-roles .rolecard").length }; });
-    ok(o.ids.indexOf("sec-roles") === o.ids.indexOf("sec-learn") + 1 && o.ids.indexOf("sec-read") === o.ids.indexOf("sec-roles") + 1 && o.roles >= 1, "A4: the role models follow the traits, before the reading (" + o.ids.join(",") + ")");
-    ok(o.rc === norm.length && o.rl === 0, `A2: every short story is a card (${o.rc}/${norm.length}), no plain lines`);
+  await step("stage page cards", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1"); await setS(page, "s.age = '9-14';"); await open(page); await go(page, "#/stage/zombie/read", 700);
+    // the stories shown are those of the reader's age
+    const shown = await page.evaluate(() => [...document.querySelectorAll("#sec-read .rcard")].map(a => decodeURIComponent(a.getAttribute("href").split("/").pop())));
+    const st = content.C.stages.zombie, norm = st.readings.filter(r => shown.includes(r.id)), withQ = norm.filter(r => st.quiz.some(q => q.readingId === r.id));
+    const o = await page.evaluate(() => { const ids = [...document.querySelectorAll("#view section.sec, #view #sec-quiz")].map(s => s.id); return { ids, rc: document.querySelectorAll("#sec-read .rcard").length, rl: document.querySelectorAll("#sec-read .reading").length, ch: document.querySelectorAll("#sec-read .chcard .chgo").length, qc: document.querySelectorAll("#sec-quiz a").length, qn: document.querySelectorAll("#sec-read .rc-n").length, first: document.querySelectorAll("#sec-read > .rgrid .rcard").length, kinds: document.querySelectorAll("#sec-read .kind").length, roles: document.querySelectorAll("#sec-roles .rolecard").length }; });
+    ok(o.ids.at(-1) === "sec-quiz" && o.ids.indexOf("sec-read") === (o.roles ? 1 : 0), "A4: the role models open the reading tab, the questions close it (" + o.ids.join(",") + ")");
+    ok(o.rc >= 6 && o.rc === norm.length && o.rl === 0, `A2: every short story is a card (${o.rc}/${norm.length}), no plain lines`);
+    ok(o.first === Math.min(6, o.rc), `25 Dec: six stories are in view, the others in a fold (${o.first})`);
     ok(o.kinds === 3 && o.ch >= 1, "A3: three named kinds; the choice stories are cards with their own button");
-    ok(o.qc === withQ.length, `A5: one quiz card per story (${o.qc}/${withQ.length})`);
+    ok(o.qc === 1 && o.qn >= Math.min(o.rc, withQ.length) - 2, `A5: each story says how many questions it has (${o.qn}), and one row opens them all (${o.qc})`);
     const sh = await page.evaluate(() => { const b = [...document.querySelectorAll("#sec-read .shelf.row .book")].map(e => e.getBoundingClientRect()); return { n: b.length, peek: b.length > 1 && b[1].right > 8 && b[1].left < 0 }; });
     ok(sh.n > 1 && sh.peek, "A1: on a phone the second book peeks beside the first");
-    await page.click("#sec-quiz .qcard"); await page.waitForTimeout(400);
+    await go(page, `#/quiz/zombie/${encodeURIComponent(withQ[0].id)}`, 400);
     ok(await has(page, `#view .qsrc[href="#/read/zombie/${encodeURIComponent(withQ[0].id)}"]`) && (await txt(page, ".qsrc")).includes(withQ[0].title.ar), "A5: the quiz names its story and links back to it");
     await ctx.close(); });
   // 5. choice stories
-  await step("choice stories", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1"); await go(page, "#/stage/zombie");
-    ok(/ماذا تفعل لو كنت في القصة؟/.test(await txt(page, "#sec-read")) && await has(page, '#sec-read a.chcard[href="#/choice/ch-zombie-1"] .chgo'), "5: the stage's Read step lists «ماذا تفعل لو كنت في القصة؟» as cards");
+  await step("choice stories", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1"); await go(page, "#/stage/zombie/read");
+    ok(/ماذا تفعل لو كنت في القصة؟/.test(await txt(page, "#sec-choices")) && await has(page, '#sec-choices a.chcard[href="#/choice/ch-zombie-1"]'), "5: the stage's Read step lists «ماذا تفعل لو كنت في القصة؟» as cards");
     await go(page, "#/choice/ch-zombie-1"); ok(/ماذا تفعل؟/.test(await txt(page, ".ch-q")), "5: the story asks «ماذا تفعل؟»");
     await page.click('[data-act="chpick"][data-i="1"]'); await page.waitForTimeout(300);
     ok(await has(page, ".ch-fb.weak") && await has(page, '[data-act="chagain"]') && /جرّب الاختيار الآخر/.test(await txt(page, "#view")), "5: the weaker choice shows its effect and «جرّب الاختيار الآخر»");
@@ -1743,52 +1752,39 @@ ok(on0.chips.length === 0, "3: no percentages on the fingers (owner's decision, 
     st = await getS(page); ok(st.chs["ch-zombie-1"].c === 1 && st.chs["ch-zombie-1"].t > 0 && (st.ev || []).some(e => e.k === "read"), "5: reaching the ending records the reading; the first choice stays");
     ok(await has(page, '#view a[href="#/stage/zombie/work/t0"]'), "5: the ending leads to the tasks of the story's trait (the work door)");
     await go(page, "#/record"); ok(/الأذان والحلقة الأخيرة/.test(await page.evaluate(() => document.getElementById("view").textContent)), "5: the record lists it");
-    await setS(page, "s.gender = 'f'; s.chs = { 'ch-pig-1': { c: '<b>' }, '<x>': { c: 1 }, 'ch-monkey-1': { c: 9, t: 'x' } };"); await open(page); await go(page, "#/choice/ch-pig-1");
+    await setS(page, "s.gender = 'f'; s.age = '9-14'; s.chs = { 'ch-pig-1': { c: '<b>' }, '<x>': { c: 1 }, 'ch-monkey-1': { c: 9, t: 'x' } };"); await open(page); await go(page, "#/choice/ch-pig-1");
     ok(/ماذا تفعلين؟/.test(await txt(page, ".ch-q")), "5: feminine question");
     const c2 = (await getS(page)).chs; ok(Object.keys(c2).join() === "ch-monkey-1" && c2["ch-monkey-1"].c === 3 && !c2["ch-monkey-1"].t, "5: stored choices are checked");
     ok(!page.errs.length, "5: no script errors (" + page.errs.slice(0, 1).join("") + ")");
     await ctx.close(); });
-  await step("choice stories (adults)", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1&ed=adult&lang=en", 900); await go(page, "#/stage/human");
+  await step("choice stories (adults)", async () => { const { ctx, page } = await fresh(); await open(page, "&reset=1&ed=adult&lang=en", 900); await go(page, "#/stage/human/read");
     const a1 = AV.C.choices.find(x => x.stage === "human");
-    ok(await has(page, `#sec-read a[href="#/choice/${a1.id}"]`) && !(await has(page, '#sec-read a[href="#/choice/ch-human-1"]')), "5a: the adult edition shows its own story");
+    ok(await has(page, `#sec-choices a[href="#/choice/${a1.id}"]`) && !(await has(page, '#sec-choices a[href="#/choice/ch-human-1"]')), "5a: the adult edition shows its own story");
     await go(page, `#/choice/${a1.id}`); ok((await txt(page, "#view")).includes(a1.title.en) && /what would you do\?/.test(await txt(page, ".ch-q")), "5a: English adult story");
     ok(!page.errs.length, "5a: no script errors (" + page.errs.slice(0, 1).join("") + ")");
     await ctx.close(); });
-  // the two doors of every stage (23 Nov 2026): the same doors, words and colours in the finger sheet, the Tasks list and atop both stage pages
-  await step("two doors", async () => {
-    for (const [q, learnW, workW] of [["", "افهم وتعلّم", "إلى العمل"], ["&lang=en", "Understand and learn", "To work"], ["&ed=adult", "افهم وتعلّم", "إلى العمل"], ["&ed=adult&lang=en", "Understand and learn", "To work"]]) {
-      const tag = q || "kids ar"; const { ctx, page } = await fresh(); await open(page, "&reset=1" + q, 800);
-      if (/ed=adult/.test(q)) await go(page, "#/me", 500); // direction 4: the adult edition's hand is on its own tab
-      const doorsAt = sel => page.evaluate(sl => [...document.querySelectorAll(sl + " .door")].map(a => [a.classList.contains("learn") ? "L" : a.classList.contains("work") ? "W" : "?", a.getAttribute("href"), a.querySelector("b").innerText.trim(), getComputedStyle(a).backgroundColor, a.getAttribute("aria-current")]), sel);
-      await page.click('#view [data-act="finger"][data-f="ring"]'); await page.waitForTimeout(300);
-      const sh = await doorsAt("#sheet .doors");
-      ok(sh.length === 2 && sh[0][0] === "L" && sh[0][1] === "#/stage/pig" && sh[1][0] === "W" && sh[1][1] === "#/stage/pig/work" && sh[0][2] === learnW && sh[1][2] === workW, `doors (${tag}): the finger sheet has the blue «${learnW}» and the green «${workW}» doors (${JSON.stringify(sh)})`);
-      await page.keyboard.press("Escape"); await go(page, "#/tasks", 450);
-      const cards = await page.locator("#view .stcard").count(), td = await doorsAt("#view .stcard .doors");
-      const pigT = td.filter(d => /pig/.test(d[1]));
-      ok(cards === 5 && td.length === 10 && pigT.length === 2 && pigT[0][1] === sh[0][1] && pigT[1][1] === sh[1][1] && pigT[0][2] === sh[0][2] && pigT[1][2] === sh[1][2] && pigT[0][3] === sh[0][3] && pigT[1][3] === sh[1][3], `doors (${tag}): the Tasks tab lists the five stages, each with the same two doors, words and colours as the sheet`);
-      ok(!(await has(page, "#view .tseg")) && (await page.locator("#view .h.wn").count()) === 1 && await has(page, "#view .stcard.sug"), `doors (${tag}): Tasks is in order (today's card first, then «مراحلك» without a lone «٢», one stage suggested), without the former chips`);
-      ok((await page.locator("#view .mylist li.next").count()) === 1 && /ابدأ هنا|Start here/.test(await txt(page, "#view .mylist li.next")), `doors (${tag}): one «start here» mark in today's list`);
-      await page.click('#view .stcard .door.learn[href="#/stage/pig"]'); await page.waitForTimeout(450);
-      const ln = await doorsAt("#view .stage-title .doors");
-      ok(await page.evaluate(() => location.hash) === "#/stage/pig" && ln.length === 2 && ln[0][4] === "page" && ln[1][4] === null && ln[1][1] === "#/stage/pig/work", `doors (${tag}): the learn door marks itself as the open one and offers the work door`);
-      ok((await page.locator("#view .steps4 a").count()) === 3 && !(await has(page, '#view a[href^="#/tasks/"]')) && await has(page, '#view .doors.end .door.work[href="#/stage/pig/work"]'), `doors (${tag}): learning shows its three steps and ends at the work door`);
-      await page.click('#view .stage-title .door.work'); await page.waitForTimeout(450);
-      const wk = await doorsAt("#view .stage-title .doors");
+  // one page for each finger (25 Dec 2026): a finger opens its page; learning and tasks each lead to the other (tests/layout.mjs has the rest)
+  await step("a finger and its tasks", async () => {
+    for (const q of ["", "&lang=en", "&ed=adult", "&ed=adult&lang=en"]) {
+      const tag = q || "kids ar"; const { ctx, page } = await fresh(); await open(page, "&reset=1" + q, 800); const ad = /ed=adult/.test(q);
+      if (ad) await go(page, "#/me", 500); // direction 4: the adult edition's hand is on its own tab
+      await page.click('#view [data-act="finger"][data-f="ring"]'); await page.waitForTimeout(400);
+      ok(await page.evaluate(() => location.hash) === "#/stage/pig", `finger (${tag}): a tap on the hand opens the finger's page`);
+      await page.click('#view a.towork[href="#/stage/pig/work"]'); await page.waitForTimeout(450);
       const tabOn = await page.evaluate(() => { const a = document.querySelector("#tabs a.on"); return a ? a.getAttribute("href") : ""; });
-      ok(await page.evaluate(() => location.hash) === "#/stage/pig/work" && wk[1][4] === "page" && wk[0][4] === null && wk[0][1] === "#/stage/pig" && tabOn === (/ed=adult/.test(q) ? "#/" : "#/tasks"), `doors (${tag}): the work door marks itself, offers the learn door, and lights the Tasks tab (${tabOn})`);
-      ok(!(await has(page, "#view .learnbox")) && (await page.locator("#view .mylist li.next").count()) === 1 && (await page.locator("#view .h.wn").count()) >= 2, `doors (${tag}): the work door has numbered sections and one «start here» task, with no second learn box`);
-      ok(!page.errs.length, `doors (${tag}): no script errors (${page.errs.slice(0, 1).join("")})`);
+      ok(await page.evaluate(() => location.hash) === "#/stage/pig/work" && tabOn === (ad ? "#/" : "#/tasks") && await has(page, '#view a[href="#/stage/pig"]'), `finger (${tag}): its tasks light the Tasks tab (${tabOn}) and lead back to the finger`);
+      ok((await page.locator("#view .mylist li.next").count()) === 1 && /ابدأ هنا|Start here/.test(await txt(page, "#view .mylist li.next")), `finger (${tag}): one «start here» task`);
+      ok(!page.errs.length, `finger (${tag}): no script errors (${page.errs.slice(0, 1).join("")})`);
       await ctx.close();
     }
     // the former addresses still work
     const { ctx, page } = await fresh(); await open(page, "&reset=1");
     for (const [from, to] of [["#/tasks/pig", "#/stage/pig/work"], ["#/tasks/zombie/t0", "#/stage/zombie/work/t0"]]) {
       await go(page, from, 500); const h = await page.evaluate(() => location.hash);
-      ok(h === to && await has(page, "#view .doors.here .door.work.on"), `doors: ${from} opens ${to} (${h})`);
+      ok(h === to && await has(page, "#view .work-top"), `doors: ${from} opens ${to} (${h})`);
     }
     ok(await page.evaluate(() => { const e = document.getElementById("tr-t0"); return !!e && e.getBoundingClientRect().top < 200; }), "doors: a trait address scrolls to that trait's tasks");
-    await go(page, "#/tasks/no-such", 400); ok(await page.evaluate(() => location.hash) === "#/tasks/no-such" && await has(page, "#view .stcard"), "doors: an unknown stage under #/tasks shows the Tasks tab");
+    await go(page, "#/tasks/no-such", 400); ok(await page.evaluate(() => location.hash) === "#/tasks/no-such" && await has(page, "#view .tfocus"), "doors: an unknown stage under #/tasks shows the Tasks tab");
     await ctx.close();
   });
   // references only (23 Nov 2026): a verse or hadith shows its reference, never a checking label
@@ -2029,7 +2025,7 @@ ok(on0.chips.length === 0, "3: no percentages on the fingers (owner's decision, 
 async function introFlows(browser, base) {
   const fails = [], notes = []; let total = 0;
   const ok = (cond, label) => { total++; if (!cond) fails.push(label); };
-  const step = async (label, fn) => { try { await fn(); } catch (e) { total++; fails.push(label + ": " + e.message.split("\n")[0]); } };
+  const step = async (label, fn) => { if (!named(label)) return; try { await fn(); } catch (e) { total++; fails.push(label + ": " + e.message.split("\n")[0]); } };
   const fresh = async (vp, opt) => { const ctx = await browser.newContext(Object.assign({ viewport: vp || { width: 375, height: 812 } }, opt || {})); const page = await ctx.newPage();
     // the app asks GET api/health at start (whether to offer Google sign-in); this static server answers 404, which is excused
     const probe = u => /^https?:\/\/[^/]+\/api\/health$/.test(u || "");
@@ -2112,7 +2108,7 @@ async function introFlows(browser, base) {
     await page.click("#ageBtn"); await page.waitForTimeout(400); await page.click('#sheet [data-g="child"]'); await page.waitForTimeout(1500);
     ok(/#\/$/.test(page.url()) && await page.locator("#view .hguide").count() === 1 && !(await page.locator("#view .adseg").count()), `adults to children from the hand lands on the children's hand (${page.url().replace(/^.*#/, "#")})`);
     await page.goto(`${base}?intro=0&n=m#/me`); await page.waitForTimeout(1000);
-    ok(/#\/$/.test(page.url()) && await page.locator("#view #h1-prog").count() === 1, "children: #/me is the progress under the hand, never a page of its own");
+    ok(/#\/$/.test(page.url()) && await page.locator("#view .cont").count() === 1, "children: #/me is the hand itself, never a page of its own");
     await ctx.close(); });
   // 4. replay from Settings and from About; a replay never restarts the tour or touches progress
   await step("intro: replay", async () => { const { ctx, page } = await fresh(); await page.goto(`${base}?intro=0&reset=1#/`); await page.waitForTimeout(500);
@@ -2172,8 +2168,8 @@ async function introFlows(browser, base) {
     ok(!(await has(page, ".coach")) && /#\/stage\/zombie$/.test(page.url()) && (await getS(page)).guide === true, `guide: «ابدأ من هنا» opens the finger to start on and is remembered (${page.url().replace(/^.*#/, "#")})`);
     await page.goto(`${base}?n=g2#/`); await page.waitForTimeout(900); if (await film(page)) { await page.click(".film-skip"); await page.waitForTimeout(700); }
     ok(!(await has(page, ".coach")), "guide: once only");
-    await page.click("#view .hello .helpq"); await page.waitForTimeout(400);
-    ok(await has(page, ".coach"), "guide: the ? beside the greeting replays it");
+    await page.click("#view .hello .helpq"); await page.waitForTimeout(400); await page.click("#sheet [data-act=coachgo]"); await page.waitForTimeout(500);
+    ok(await has(page, ".coach"), "guide: the ? beside the greeting opens what the hand means, and replays it from there");
     await page.keyboard.press("Escape"); await page.waitForTimeout(300);
     ok(!(await has(page, ".coach")), "guide: Escape closes it");
     ok(!page.errs.length, "guide: no script errors (" + page.errs.slice(0, 1).join("") + ")");
@@ -2182,7 +2178,7 @@ async function introFlows(browser, base) {
       const { ctx, page } = await fresh(); await page.goto(`${base}?intro=0&reset=1${q}#/`); await page.waitForTimeout(500);
       await setS(page, "s.routeTour = false;"); await page.goto(`${base}?tour=1&n=r${ed}${q}#/stage/pig`); await page.waitForTimeout(1000);
       const n = await page.locator(".coach .coach-dots i").count(), tx = await txt(page, ".coach .coach-tx");
-      ok(n === 5 && await has(page, "#view .stage-title .helpq"), `guide (${ed}): a stage's first open explains its route in five parts (${n})`);
+      ok(n === 5 && await has(page, "#view .st-back .helpq"), `guide (${ed}): a stage's first open explains its route in five parts (${n})`);
       const all = [tx]; for (let k = 1; k < n; k++) { await page.mouse.click(30, 30); await page.waitForTimeout(300); all.push(await txt(page, ".coach .coach-tx")); }
       const words = ed === "kids" ? ["افهم", "اقرأ", "اختبر", "إلى العمل"] : ["Understand the traits", "Read the stories", "Check your understanding", "To work"];
       ok(words.every(w => all.join(" ").includes(w)), `guide (${ed}): it names the real doors (${all.join(" | ").slice(0, 160)})`);
@@ -2195,8 +2191,8 @@ async function introFlows(browser, base) {
     await ctx.addInitScript(() => { try { sessionStorage.setItem("tazkiya-tf-open", "0"); } catch (e) {} });
     for (const q of ["", "&ed=adult"]) {
       await open(page, "&reset=1" + q, 700); await go(page, "#/tasks", 500);
-      const st = await page.evaluate(() => ({ card: document.querySelectorAll("#view .tfocus").length, go: document.querySelectorAll("#view .tfocus .tf-go").length, open: !!(document.querySelector("#view details.tf-all") || {}).open }));
-      ok(st.card === 1 && st.go === 1 && !st.open, `tasks (${q || "kids"}): one card, one action; the whole list folded (${JSON.stringify(st)})`);
+      const st = await page.evaluate(() => ({ card: document.querySelectorAll("#view .tfocus").length, go: document.querySelectorAll("#view .tfocus .tf-go").length, rest: document.querySelectorAll("#view .tf-rest").length }));
+      ok(st.card === 1 && st.go === 1 && st.rest === 1, `tasks (${q || "kids"}): one card, one action; the rest of the day under it (${JSON.stringify(st)})`);
       if (await has(page, "#view .tfocus .tf-later")) { const a = await txt(page, "#view .tfocus .tf-t"); await page.click("#view .tfocus .tf-later"); await page.waitForTimeout(300);
         ok(a !== await txt(page, "#view .tfocus .tf-t"), `tasks (${q || "kids"}): «later» brings the next task`); }
       for (let k = 0; k < 12 && await has(page, "#view .tfocus .tf-go"); k++) {
@@ -2208,8 +2204,7 @@ async function introFlows(browser, base) {
         await page.click("#view .tfocus .tf-go"); await page.waitForTimeout(500);
         if (!(await page.evaluate(() => document.getElementById("sheet").hidden))) { await page.keyboard.press("Escape"); await page.waitForTimeout(300); } }
       if (!q) ok(await has(page, "#view .tfocus.tf-alldone") && /^#\/(read|quiz|task)\/zombie\//.test(await page.evaluate(() => (document.querySelector("#view .tfocus a.nextstep") || { getAttribute: () => "" }).getAttribute("href"))), "tasks (kids): when today's tasks are done, the card says so and offers the next step on the finger worked on (after the story of the day, its question)");
-      await page.click("#view details.tf-all summary"); await page.waitForTimeout(250);
-      ok(await page.evaluate(() => document.querySelector("#view details.tf-all").open) && await has(page, "#view details.tf-all #myNew"), `tasks (${q || "kids"}): the full list opens under the card`);
+      ok(await has(page, "#view .tf-rest #myNew"), `tasks (${q || "kids"}): a task of one's own can still be added`);
     }
     ok(!page.errs.length, "tasks: no script errors (" + page.errs.slice(0, 1).join("") + ")");
     await ctx.close(); });
@@ -2220,9 +2215,9 @@ async function introFlows(browser, base) {
     ok(!/نور/.test(await txt(page, "#view .hello h1")), "first visit: a new child's hand greets without a made-up name");
     const now = await page.evaluate(() => { const r = document.querySelector("#view .hg-row.now"); return r ? r.getAttribute("href") : ""; });
     await go(page, "#/tasks", 600);
-    const c = await page.evaluate(() => ({ href: (document.querySelector("#view .tfocus .tf-go") || { getAttribute: () => "" }).getAttribute("href") || "", sug: (document.querySelector("#view .stcard.sug .stc-h b") || {}).textContent || "" }));
+    const c = await page.evaluate(() => ({ href: (document.querySelector("#view .tfocus .tf-go") || { getAttribute: () => "" }).getAttribute("href") || "", sug: (document.querySelector('#view .hg-row.now[href$="/work"]') || {}).textContent || "" }));
     ok(now === "#/stage/zombie" && /^#\/read\/zombie\//.test(c.href), `first visit: «مهام اليوم» opens on a story of the finger the hand marks «نعمل عليه الآن» (${now} · ${c.href})`);
-    ok(/الزومبي/.test(c.sug), "first visit: «مراحلك» suggests the same finger as the hand (" + c.sug + ")");
+    ok(/الزومبي/.test(c.sug), "first visit: «مهام كل إصبع» marks the same finger as the hand (" + c.sug + ")");
     const rid = decodeURIComponent(c.href.replace(/^#\/read\/zombie\//, "")), ages = await page.evaluate(id => { const C = window.AKHLAQ_CONTENT; const r = C && C.stages && C.stages.zombie.readings.find(x => x.id === id); return r ? r.ages || "all" : "?"; }, rid);
     ok(["4-8", "all"].includes(ages), `first visit: a 4-8 child's story of the day is for that age (${rid}: ${ages})`);
     await page.click("#view .tfocus .tf-later"); await page.waitForTimeout(300);
@@ -2230,7 +2225,7 @@ async function introFlows(browser, base) {
     const tk = await page.evaluate(() => { const C = window.AKHLAQ_CONTENT; return C.stages.zombie.tasks[0].id; });
     await go(page, "#/task/zombie/" + encodeURIComponent(tk), 600); await page.click('#view [data-act="tklater"]'); await page.waitForTimeout(800);
     const pl = (await getS(page)).plan || {};
-    ok(/#\/tasks$/.test(page.url()) && pl.t === tk && pl.w === "" && await page.evaluate(id => [...document.querySelectorAll("#view .tfocus [data-act=tdid], #view details.tf-all [data-act=tdid]")].some(b => b.dataset.t === id), tk), "first visit: «سأفعلها اليوم» keeps the story's home task on «مهام اليوم»");
+    ok(/#\/tasks$/.test(page.url()) && pl.t === tk && pl.w === "" && await page.evaluate(id => [...document.querySelectorAll("#view .tfocus [data-act=tdid], #view .tf-rest [data-act=tdid]")].some(b => b.dataset.t === id), tk), "first visit: «سأفعلها اليوم» keeps the story's home task on «مهام اليوم»");
     await open(page, "&reset=1&ed=adult", 700); await go(page, "#/", 600);
     await page.click("#view .tfocus .tf-later"); await page.waitForTimeout(300);
     ok(/الخنصر/.test(await txt(page, "#view .tfocus .tf-h")), "first visit (adult): «مهمة مرحلتك» is on the finger of today's reading");

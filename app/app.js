@@ -216,7 +216,7 @@
     dashToday: ["يومي", "My day"], dashWeek: ["آخر سبعة أيام", "The last seven days"], dashStreak: ["أيامك على الطريق هذا الشهر: {n}", "Your days on the path this month: {n}"],
     dashMission: ["مهمة مرحلتك", "Your stage's task"], dashReads: ["قراءات اليوم", "Readings today"], dashAns: ["إجابات اليوم", "Answers today"], dashGo: ["إلى المهام", "To tasks"],
     statMy: ["مهمة يومية تمّت", "daily tasks done"], statDays: ["يوم نشاط", "active days"],
-    meT: ["يدي", "My hand"], toWork: ["إلى العمل: أنجز مهام هذه المرحلة", "To work: do this stage's tasks"], learnStage: ["افهم وتعلّم: كيف تزكّي نفسك في هذه المرحلة", "Understand and learn: purifying yourself at this stage"], tLearn: ["تعلّم", "Learn"], readStage: ["اقرأ عن المرحلة", "Read about this stage"], tToday: ["اليوم", "Today"], tTodayT: ["مهام اليوم", "Today's tasks"], tMission: ["مهمة مرحلتك", "Your stage's task"], tStages: ["مهام المراحل", "Tasks by stage"], tMore: ["اقتراحات وربط بإصبع", "Suggestions and linking to a finger"], tSteps: ["مهام لكل سمة", "Tasks for each trait"], readOk: ["✓ سُجّلت قراءتك", "✓ Your reading is recorded"], readWait: ["تُسجَّل القراءة حين تصل إلى آخرها وتقرؤها على مهل.", "The reading is recorded once you reach the end, reading at a steady pace."], readSaved: ["سُجّلت القراءة", "Reading recorded"], recT: ["سجلّ التقدم", "Progress record"], recSub: ["ما قرأته وما أجبت عنه وما أنجزته، بتاريخه، محفوظًا على هذا الجهاز.", "What you read, answered and did, with dates, saved on this device."], recSubShort: ["ما قُرئ وما أُجيب وما أُنجز، بتاريخه", "What was read, answered and done, with dates"], recDays: ["أيام الحضور", "Days present"], recStreak: ["أيامك على الطريق هذا الشهر", "Your days on the path this month"], recSince: ["البداية", "Started"], recReads: ["قصص قُرئت", "Stories read"], recChaps: ["فصول كتب قُرئت", "Book chapters read"], recAns: ["أسئلة أُجيب عنها", "Questions answered"], recRight: ["صحيحة من أول مرة", "Right first time"], recTasks: ["مهام منجزة", "Tasks done"], recNotRead: ["لم تُقرأ بعد", "Not read yet"], recMin: ["{n} د", "{n} min"], recSec: ["أقل من دقيقة", "under a minute"], recQuiz: ["الاختبار: أُجيب عن {a} من {b}، منها {c} صحيحة من أول مرة.", "Quiz: {a} of {b} answered, {c} right first time."], recLast14: ["آخر أسبوعين", "Last two weeks"], recOpen: ["سجلّ التقدم المفصّل", "Detailed progress record"], recNone: ["لا شيء بعد", "Nothing yet"], bkT: ["حفظ البيانات", "Keeping your data"], bkPersistOk: ["محفوظة على هذا الجهاز، والمتصفح لن يحذفها من تلقاء نفسه.", "Saved on this device; the browser will not clear it on its own."], bkPersistNo: ["محفوظة على هذا الجهاز، لكن المتصفح قد يحذفها إن امتلأت ذاكرته أو مُسحت بيانات المواقع. ثبّت التطبيق، واحفظ نسخة احتياطية من حين لآخر.", "Saved on this device, but the browser may clear it if storage fills up or site data is cleared. Install the app and save a backup now and then."], bkExport: ["احفظ نسخة احتياطية", "Save a backup"], bkImport: ["استعد من نسخة", "Restore a backup"], bkLast: ["آخر نسخة احتياطية: {d}", "Last backup: {d}"], bkNever: ["لم تُحفظ نسخة احتياطية بعد.", "No backup saved yet."], bkAsk: ["ستحلّ النسخة المختارة محل كل البيانات الحالية على هذا الجهاز. أنكمل؟", "The chosen backup will replace all current data on this device. Continue?"], bkYes: ["نعم، استعد النسخة", "Yes, restore it"], bkBad: ["هذا الملف ليس نسخة احتياطية من تزكية", "This file is not a Tazkiya backup"], bkSaved: ["حُفظ ملف النسخة الاحتياطية", "Backup file saved"], presT: ["حضورك اليوم", "Your presence today"], presOk: ["✓ حضرت اليوم", "✓ You showed up today"], presNo: ["ما زال اليوم أمامك: قصة قصيرة، أو مهمة صغيرة.", "Today is still ahead of you: a short story, or a small task."], presStart: ["ابدأ تحديًا من مهام المراحل", "Start a challenge from the stage tasks"], trToday: ["أنجزتها اليوم", "Done today"], trDoneToday: ["✓ اليوم", "✓ Today"], trOf: ["{n} من 7 أيام", "{n} of 7 days"], trDayN: ["اليوم {n} من 7. أحسنت", "Day {n} of 7. Well done"], trWeekDone: ["أتممت سبعة أيام، وفُتحت العادة الثابتة", "Seven days done: the lasting habit is open"], trHabitMeta: ["متتالية: {s} · كل الأيام: {a}", "In a row: {s} · All days: {a}"], trHabitDay: ["فعلتها اليوم. متتالية: {s}", "Done today. In a row: {s}"], trActive: ["تحدياتي الجارية", "My running challenges"], trActiveSub: ["تحدي الأيام السبعة والعادات الثابتة. علّم ما فعلته اليوم.", "Seven-day challenges and lasting habits. Mark what you did today."], trNone: ["حين تنجز «الخطوة الأولى» لسمة في مهام المراحل، يظهر تحديها هنا كل يوم.", "When you finish a trait's first step in the stage tasks, its challenge shows up here every day."], stepLearn: ["افهم السمات", "Understand the traits"], stepRead: ["اقرأ القصص", "Read the stories"], stepQuiz: ["اختبر فهمك", "Check your understanding"], stepWork: ["إلى العمل", "To work"], secLearn: ["افهم: سمات هذه المرحلة", "Understand: this stage's traits"], secRead: ["اقرأ: قصص هذه المرحلة", "Read: this stage's stories"], readSub: ["كتب بفصول تُقرأ على أيام، وقصص قصيرة تُقرأ في دقائق. في آخر كل قصة أسئلة عنها.", "Chapter books to read over several days, and short stories that take a few minutes. Each story ends with questions about it."], booksH: ["كتب بفصول", "Chapter books"], storiesH: ["قصص قصيرة", "Short stories"], allBooks: ["كل كتب المكتبة ({n})", "The whole library ({n})"], quizSub: ["أسئلة من قصص هذه المرحلة وسماتها، تراجع بها ما فهمت.", "Questions from this stage's stories and traits, to review what you understood."], nTraits: ["{n} سمات", "{n} traits"], nTraits2: ["سمتان", "2 traits"], oneBook: ["كتاب واحد", "1 book"], nBooks: ["{n} كتب", "{n} books"], toTrait: ["إلى مهام هذه السمة", "To this trait's tasks"], obsT: ["علامات لاحظتها اليوم", "Signs I noticed today"], tiersSub: ["لكل سمة ثلاث درجات: خطوة أولى، ثم سبعة أيام، ثم عادة ثابتة. تُفتح كل درجة بعد إنجاز التي قبلها.", "Each trait has three levels: a first step, then seven days, then a lasting habit. Each level opens once the one before it is done."], tierStep: ["خطوة أولى", "First step"], tierWeek: ["سبعة أيام", "Seven days"], tierHabit: ["عادة ثابتة", "Lasting habit"], signsOfNm: ["سمات {s}", "Signs of {s}"], tQuiz: ["اختبر فهمك", "Check your understanding"], tStageTasks: ["مهام عامة", "General tasks"], tDone: ["{a} من {b}", "{a} of {b}"], pwaInstall: ["ثبّت التطبيق على جهازك", "Install the app on this device"], pwaHow: ["للتثبيت: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", "To install: open the browser menu and choose \"Install app\" or \"Add to Home Screen\"."], pwaT: ["التطبيق على جهازك", "The app on your device"],
+    meT: ["يدي", "My hand"], toWork: ["إلى العمل: أنجز مهام هذه المرحلة", "To work: do this stage's tasks"], learnStage: ["افهم وتعلّم: كيف تزكّي نفسك في هذه المرحلة", "Understand and learn: purifying yourself at this stage"], tLearn: ["تعلّم", "Learn"], readStage: ["اقرأ عن المرحلة", "Read about this stage"], tToday: ["اليوم", "Today"], tTodayT: ["مهام اليوم", "Today's tasks"], tMission: ["مهمة مرحلتك", "Your stage's task"], tStages: ["مهام المراحل", "Tasks by stage"], tMore: ["اقتراحات وربط بإصبع", "Suggestions and linking to a finger"], tSteps: ["مهام لكل سمة", "Tasks for each trait"], readOk: ["✓ سُجّلت قراءتك", "✓ Your reading is recorded"], readWait: ["تُسجَّل القراءة حين تصل إلى آخرها وتقرؤها على مهل.", "The reading is recorded once you reach the end, reading at a steady pace."], readSaved: ["سُجّلت القراءة", "Reading recorded"], recT: ["تقدّمي", "My progress"], recSub: ["ما قرأته وما أجبت عنه وما أنجزته، بتاريخه، محفوظًا على هذا الجهاز.", "What you read, answered and did, with dates, saved on this device."], recSubShort: ["ما قُرئ وما أُجيب وما أُنجز، بتاريخه", "What was read, answered and done, with dates"], recDays: ["أيام الحضور", "Days present"], recStreak: ["أيامك على الطريق هذا الشهر", "Your days on the path this month"], recSince: ["البداية", "Started"], recReads: ["قصص قُرئت", "Stories read"], recChaps: ["فصول كتب قُرئت", "Book chapters read"], recAns: ["أسئلة أُجيب عنها", "Questions answered"], recRight: ["صحيحة من أول مرة", "Right first time"], recTasks: ["مهام منجزة", "Tasks done"], recNotRead: ["لم تُقرأ بعد", "Not read yet"], recMin: ["{n} د", "{n} min"], recSec: ["أقل من دقيقة", "under a minute"], recQuiz: ["الاختبار: أُجيب عن {a} من {b}، منها {c} صحيحة من أول مرة.", "Quiz: {a} of {b} answered, {c} right first time."], recLast14: ["آخر أسبوعين", "Last two weeks"], recOpen: ["سجلّ التقدم المفصّل", "Detailed progress record"], recNone: ["لا شيء بعد", "Nothing yet"], bkT: ["حفظ البيانات", "Keeping your data"], bkPersistOk: ["محفوظة على هذا الجهاز، والمتصفح لن يحذفها من تلقاء نفسه.", "Saved on this device; the browser will not clear it on its own."], bkPersistNo: ["محفوظة على هذا الجهاز، لكن المتصفح قد يحذفها إن امتلأت ذاكرته أو مُسحت بيانات المواقع. ثبّت التطبيق، واحفظ نسخة احتياطية من حين لآخر.", "Saved on this device, but the browser may clear it if storage fills up or site data is cleared. Install the app and save a backup now and then."], bkExport: ["احفظ نسخة احتياطية", "Save a backup"], bkImport: ["استعد من نسخة", "Restore a backup"], bkLast: ["آخر نسخة احتياطية: {d}", "Last backup: {d}"], bkNever: ["لم تُحفظ نسخة احتياطية بعد.", "No backup saved yet."], bkAsk: ["ستحلّ النسخة المختارة محل كل البيانات الحالية على هذا الجهاز. أنكمل؟", "The chosen backup will replace all current data on this device. Continue?"], bkYes: ["نعم، استعد النسخة", "Yes, restore it"], bkBad: ["هذا الملف ليس نسخة احتياطية من تزكية", "This file is not a Tazkiya backup"], bkSaved: ["حُفظ ملف النسخة الاحتياطية", "Backup file saved"], presT: ["حضورك اليوم", "Your presence today"], presOk: ["✓ حضرت اليوم", "✓ You showed up today"], presNo: ["ما زال اليوم أمامك: قصة قصيرة، أو مهمة صغيرة.", "Today is still ahead of you: a short story, or a small task."], presStart: ["ابدأ تحديًا من مهام المراحل", "Start a challenge from the stage tasks"], trToday: ["أنجزتها اليوم", "Done today"], trDoneToday: ["✓ اليوم", "✓ Today"], trOf: ["{n} من 7 أيام", "{n} of 7 days"], trDayN: ["اليوم {n} من 7. أحسنت", "Day {n} of 7. Well done"], trWeekDone: ["أتممت سبعة أيام، وفُتحت العادة الثابتة", "Seven days done: the lasting habit is open"], trHabitMeta: ["متتالية: {s} · كل الأيام: {a}", "In a row: {s} · All days: {a}"], trHabitDay: ["فعلتها اليوم. متتالية: {s}", "Done today. In a row: {s}"], trActive: ["تحدياتي الجارية", "My running challenges"], trActiveSub: ["تحدي الأيام السبعة والعادات الثابتة. علّم ما فعلته اليوم.", "Seven-day challenges and lasting habits. Mark what you did today."], trNone: ["حين تنجز «الخطوة الأولى» لسمة في مهام المراحل، يظهر تحديها هنا كل يوم.", "When you finish a trait's first step in the stage tasks, its challenge shows up here every day."], stepLearn: ["افهم السمات", "Understand the traits"], stepRead: ["اقرأ القصص", "Read the stories"], stepQuiz: ["اختبر فهمك", "Check your understanding"], stepWork: ["إلى العمل", "To work"], secLearn: ["افهم: سمات هذه المرحلة", "Understand: this stage's traits"], secRead: ["اقرأ: قصص هذه المرحلة", "Read: this stage's stories"], readSub: ["كتب بفصول تُقرأ على أيام، وقصص قصيرة تُقرأ في دقائق. في آخر كل قصة أسئلة عنها.", "Chapter books to read over several days, and short stories that take a few minutes. Each story ends with questions about it."], booksH: ["كتب بفصول", "Chapter books"], storiesH: ["قصص قصيرة", "Short stories"], allBooks: ["كل كتب المكتبة ({n})", "The whole library ({n})"], quizSub: ["أسئلة من قصص هذه المرحلة وسماتها، تراجع بها ما فهمت.", "Questions from this stage's stories and traits, to review what you understood."], nTraits: ["{n} سمات", "{n} traits"], nTraits2: ["سمتان", "2 traits"], oneBook: ["كتاب واحد", "1 book"], nBooks: ["{n} كتب", "{n} books"], toTrait: ["إلى مهام هذه السمة", "To this trait's tasks"], obsT: ["علامات لاحظتها اليوم", "Signs I noticed today"], tiersSub: ["لكل سمة ثلاث درجات: خطوة أولى، ثم سبعة أيام، ثم عادة ثابتة. تُفتح كل درجة بعد إنجاز التي قبلها.", "Each trait has three levels: a first step, then seven days, then a lasting habit. Each level opens once the one before it is done."], tierStep: ["خطوة أولى", "First step"], tierWeek: ["سبعة أيام", "Seven days"], tierHabit: ["عادة ثابتة", "Lasting habit"], signsOfNm: ["سمات {s}", "Signs of {s}"], tQuiz: ["اختبر فهمك", "Check your understanding"], tStageTasks: ["مهام عامة", "General tasks"], tDone: ["{a} من {b}", "{a} of {b}"], pwaInstall: ["ثبّت التطبيق على جهازك", "Install the app on this device"], pwaHow: ["للتثبيت: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", "To install: open the browser menu and choose \"Install app\" or \"Add to Home Screen\"."], pwaT: ["التطبيق على جهازك", "The app on your device"],
     statRead: ["قراءة", "readings"], statRight: ["إجابة صحيحة", "right answers"], statTasks: ["مهمة مؤكدة", "tasks confirmed"],
     rules: ["مهمة منجزة: +2 نحو المرتبة الأعلى. إجابة صحيحة: +1. إجابة خاطئة: −1. والغياب عن التطبيق لا يغيّر شيئًا.", "Completed task: +2 toward the higher stage. Right answer: +1. Wrong answer: −1. Being away from the app changes nothing."],
     reset: ["ابدأ هذا الملف من جديد", "Start this profile over"], resetDone: ["بدأ الملف من جديد", "The profile starts afresh"],
@@ -1318,20 +1318,7 @@
   function degList(id, sel) {
     return `<ol class="degs">${C.stages[id].degrees.map((d, i) => `<li class="${i === sel ? "sel" : ""}"><span class="num">${i + 1}</span><div><b>${esc(t(d.name))}</b><span>${esc(t(d.desc))}</span>${d.turnName ? `<span class="turn">${esc(fmt(U.turnTo, { x: t(d.turnName) }))}</span>` : ""}</div></li>`).join("")}</ol>`;
   }
-  /* the two doors of a stage (23 Nov 2026): blue «افهم وتعلّم» → #/stage/<id>, green «إلى العمل» → #/stage/<id>/work.
-     The same component, words and colours in the finger sheet, the Tasks list and at the top of both stage pages;
-     on a stage page the open door is marked (aria-current) and the other one switches. */
   function workUrl(id, i) { return "#/stage/" + id + "/work" + (i != null ? "/t" + i : ""); }
-  const DOOR_IC = {
-    learn: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></svg>',
-    work: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.7 2.7L16.2 9.4"/></svg>'
-  };
-  function door(id, k, cur, full) {
-    const on = cur === k, L1 = k === "learn" ? "doorLearn" : "doorWork";
-    return `<a class="door ${k}${on ? " on" : ""}${full ? " full" : ""}" href="${k === "learn" ? "#/stage/" + id : workUrl(id)}" data-act="go"${on ? ' aria-current="page"' : ""}>
-      <span class="dic">${DOOR_IC[k]}</span><span class="dtx"><b>${esc(u(L1))}</b><span>${esc(u(L1 + "Sub"))}</span></span></a>`;
-  }
-  function doors(id, cur) { return `<nav class="doors${cur ? " here" : ""}" aria-label="${esc(nm(id) + ": " + u("navDoors"))}">${door(id, "learn", cur)}${door(id, "work", cur)}</nav>`; }
   function stageSheet(id, i) {
     const st = C.stages[id];
     openSheet(`<div class="meta"><span>${esc(fing(id))}</span><span>·</span><span>${esc(jointText(id))}</span></div>
@@ -1339,7 +1326,7 @@
       <p class="short${i >= 0 && st.degrees[i] && st.degrees[i].looks ? " degmode" : ""}">${esc(t(st.short))}</p>
       <ul class="dchips">${st.degrees.map((d, k) => `<li class="${k === i ? "sel" : ""}"><span class="num">${k + 1}</span>${esc(t(d.name))}</li>`).join("")}</ul>
       ${i >= 0 && st.degrees[i] ? `<p class="desc">${esc(t(st.degrees[i].desc))}</p>${degDetail(id, i)}` : ""}
-      ${i >= 0 && st.degrees[i] && st.degrees[i].looks ? "" : doors(id)}`, { kind: "stage", s: id, i, expanded: sheetExpandNext });
+      ${i >= 0 && st.degrees[i] && st.degrees[i].looks ? "" : `<a class="btn block" style="margin-top:14px" href="#/stage/${id}" data-act="go">${esc(u("fOpen"))}</a>`}`, { kind: "stage", s: id, i, expanded: sheetExpandNext });
     sheetExpandNext = false; sheet.classList.toggle("degsheet", i >= 0 && !!(st.degrees[i] && st.degrees[i].looks));
   }
   let DQ = null; // degree question state {id, sq, picked}
@@ -1723,7 +1710,7 @@
     const rv = revealPending && !homeSel; let first = true;
     if (revealPending) { revealPending = false; S.revealDay = today(); save(); }
     const L = side => { const r = rv && first; first = false; return handX({ side, selF: selSide === side ? selF : null, deg: selSide === side ? homeDeg : -1, reveal: r }); };
-    if (m === "one") return `${L("L")}<p class="hint">${esc(u("hint"))}</p>`;
+    if (m === "one") return L("L");
     let h = "";
     if (MAPS[m].L) h += `<h2 class="h hand-h">${esc(u("leftT"))}</h2>${L("L")}`;
     if (MAPS[m].R) h += `<h2 class="h hand-h">${esc(u("rightT"))}</h2><p class="hint" style="margin-top:-4px">${esc(u("rightSub"))}</p>${L("R")}`;
@@ -1824,8 +1811,7 @@
     return `<div class="hmap${z ? " zoomed" : ""}${HM.anim && !RMO() ? " hm-in" : ""}"${z ? ` style="--c:${G[z].color}"` : ""}>
       ${z ? `<div class="hm-top"><button class="pill hm-back" type="button" data-act="hmout">${BK()} ${esc(u("hmWhole"))}</button><span class="hm-n"><i class="dotc" style="background:${G[z].color}"></i><b>${esc(fing(z))}</b> · ${esc(nm(z))}</span></div>` : ""}
       <div class="hm-stage">${hmSvg(vb)}</div>
-      <p class="hint hm-hint">${esc(u(z ? "hmHintZ" : "hmHint"))}</p>
-      ${z ? `<p class="hm-pct">${jointDots(z)} ${esc(jointText(z))}</p>` : ""}</div>`;
+      ${z ? `<p class="hint hm-hint">${esc(u("hmHintZ"))}</p><p class="hm-pct">${jointDots(z)} ${esc(jointText(z))}</p><a class="btn block hm-open" href="#/stage/${z}">${esc(u("fOpen"))}</a>` : ""}</div>`;
   }
   // after each render: fit the zoomed view to the stage's real shape, and animate from where the picture was (or jump there)
   function hmAfter() {
@@ -1995,8 +1981,8 @@
     },
     route() {
       return [{ k: 1, at: ["#view .stage-title .st-sym, #view .stage-title .finger, #view .stage-title h1"] },
-        { k: 2, at: ["#view .steps4 a:nth-child(1)"] }, { k: 3, at: ["#view .steps4 a:nth-child(2)"] }, { k: 4, at: ["#view .steps4 a:nth-child(3)"] },
-        { k: 5, at: ["#view .stage-title .door.work", "#view .door.work"], go: "route" }];
+        { k: 2, at: ["#fseg a:nth-child(1)"] }, { k: 3, at: ["#fseg a:nth-child(2)"] }, { k: 4, at: ["#sec-quiz", "#fseg a:nth-child(2)"] },
+        { k: 5, at: ["#view .towork"], go: "route" }];
     }
   };
   const coEls = st => { for (const s of st.at) { const l = [...document.querySelectorAll(s)].filter(e => { const r = e.getBoundingClientRect(); return r.width || r.height; }); if (l.length) return l; } return []; };
@@ -2093,7 +2079,7 @@
     if (k !== "next") return;
     const go = c.steps[c.i].go; coachEnd();
     if (go === "hand") { const f = curFinger() || ORDER[0]; location.hash = "#/stage/" + f; }
-    else if (go === "route") { const a = document.querySelector("#view .steps4 a"); if (a) location.hash = a.getAttribute("href"); }
+    else if (go === "route") { const a = document.querySelector("#fseg a"); if (a) location.hash = a.getAttribute("href"); }
   }
   function coachKey(e) {
     if (!COACH) return;
@@ -2127,12 +2113,6 @@
   // the hand's guide again (Settings, the ? button, ?tour=1): on the hand page
   function startTour() { if (handRoute()) coachStart("hand"); else { coachPending = "hand"; location.hash = HANDH(); } }
   const helpBtn = set => `<button class="helpq" type="button" data-act="coach" data-set="${set}" aria-label="${esc(u("coHelp"))}" title="${esc(u("coHelp"))}"><span aria-hidden="true">${L() === "ar" ? "؟" : "?"}</span></button>`;
-  function presenceBlock() {
-    const act = activeTiers(), here = actDays().has(today());
-    return `<section class="sec card pres"><div class="dash-h"><h2 class="h" style="font-size:20px;margin:0">${esc(u("presT"))}</h2>${here ? `<span class="m ok">${esc(u("presOk"))}</span>` : ""}</div>
-      ${here ? "" : `<p class="sub" style="margin:6px 0 0">${esc(u("presNo"))}</p>`}
-      ${act.length ? `<ul class="mylist">${act.map(a => tierRow(a.s, a.x, true, u(a.x.k) + " · " + t(a.d.name))).join("")}</ul>` : `<a class="btn block work" style="margin-top:10px" href="#/tasks">${esc(u("presStart"))}</a>`}</section>`;
-  }
 
   /* ---------- choice stories (FIVE-IDEAS 5): #/choice/<id>; read = the ending reached; the first choice is kept ---------- */
   let CHQ = null; // {id, pick}
@@ -3659,8 +3639,6 @@
     return `<a class="card next nextstep" href="${stHref(id, s)}" style="--c:${G[id].color}">${art ? `<img class="nx-art" src="${art}" alt="" loading="lazy" decoding="async">` : `<i class="dotc" style="background:${G[id].color}"></i>`}
       <span class="tx"><span class="nx-k">${esc(u("nxT"))}</span><b>${esc(title)}</b><span class="m">${esc(meta)}</span></span><span class="arrow">→</span></a>`;
   }
-  // what the hand means, finger by finger, thumb on top as in the picture (owner's decision, 30 Nov 2026): the hand page explains
-  // the whole hand, each row opens its finger's page; the next step moved to the tasks page
   // the three questions of the philosophy guide (docs/TAZKIYA-PHILOSOPHY.md, section 4; owner's decision, 25 Dec 2026):
   // a drive that took over is held, one that lost its way is turned, one that went quiet is woken
   const THREE = {
@@ -3681,11 +3659,49 @@
     return `<figure class="sthadith"><figcaption>${esc(u("mhLead"))}</figcaption><blockquote lang="ar" dir="rtl">«الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ»</blockquote>
       ${L() === "en" ? `<p>${esc(u("mhEn"))}</p>` : ""}<small>${esc(u("mhRef"))}</small><p>${esc(u("mhWhy"))}</p></figure>`;
   }
-  function handGuide(k) {
-    return `<section class="card hguide"><h2 class="h">${esc(u("hgT"))}</h2><p class="hg-p">${esc(u("principle"))}</p>${threeQ()}<h3 class="h hg-h">${esc(u("hgFive"))}</h3>
-      <ol class="hg-list">${ORDER.slice().reverse().map(id => `<li><a class="hg-row${id === k ? " now" : ""}" href="#/stage/${id}" style="--c:${G[id].color}">${symImg(id, "hg-sym")}
-        <span class="hg-tx"><span class="hg-f">${esc(fing(id))}${id === k ? ` <em class="hg-now"${id === "zombie" ? ' style="background:#c1c1bf"' : ""}>${esc(u("hgNow"))}</em>` : ""}</span><b style="color:${darker(id)}">${esc(nm(id))}</b><span class="hg-s">${esc(t(C.stages[id].short))}</span></span>
-        ${jointDots(id)}</a></li>`).join("")}</ol></section>`;
+  // the new layout (owner's decision, 25 Dec 2026: «الاقتراح الأول»): the hand page is the hand, the next step and the five fingers;
+  // a finger has one page (understand, read); tasks hold deeds only; all progress is on one page
+  Object.assign(U, {
+    contGo: ["تابع من حيث وقفت", "Carry on where you stopped"], contNew: ["ابدأ من هنا", "Start here"], contQ: ["أسئلة القصة", "The story's questions"], contT: ["مهمة صغيرة", "A small task"],
+    contDone: ["قطعت طرق يدك كلها", "You have walked every path on your hand"], contLib: ["اختر من المكتبة", "Choose from the library"],
+    progSub: ["ما قرأته وما أنجزته، وأيام حضورك", "What you have read and done, and the days you came"],
+    hgListen: ["اسمع شرح الصفحة", "Hear this page explained"], fOpen: ["افتح هذا الإصبع", "Open this finger"],
+    toWorkT: ["إلى العمل: مهام هذا الإصبع", "To work: this finger's tasks"], toWorkS: ["تفتح في «المهام»", "Opens in Tasks"],
+    toLearnT: ["افهم هذا الإصبع", "Understand this finger"], toLearnS: ["سماته وقصصه، في «يدي»", "Its traits and stories, in My hand"],
+    moreReads: ["بقية القصص", "More stories"], quizAllS: ["كل أسئلة هذا الإصبع معًا", "All of this finger's questions together"],
+    tfRest: ["بقية مهام اليوم", "The rest of today"], tfEveQ: ["سؤال المساء", "Tonight's question"], tFingersT: ["مهام كل إصبع", "Tasks on each finger"],
+    nOfTasks: ["{a} من {b} مهمة", "{a} of {b} tasks"], nTasks: ["{b} مهمة", "{b} tasks"], nReadTasks: ["{a} من {b} قراءة، {c} من {d} مهمة", "{a} of {b} read, {c} of {d} tasks"],
+    tierOne: ["خطوة واحدة لكل سمة. حين تنجزها تظهر التي بعدها.", "One step for each trait. Do it, and the next one appears."],
+    prDays: ["يوم حضور", "days present"], prReads: ["قصة قرأتها", "stories read"], prTasks: ["مهمة أنجزتها", "tasks done"], prFingers: ["أصابعك", "Your fingers"],
+    prMore: ["السجلّ المفصّل", "Detailed record"], prMoreS: ["بالتاريخ", "With dates"]
+  });
+  Object.assign(UF, { contGo: "تابعي من حيث وقفتِ", contNew: "ابدئي من هنا", contDone: "قطعتِ طرق يدكِ كلها", contLib: "اختاري من المكتبة", progSub: "ما قرأتِه وما أنجزتِه، وأيام حضوركِ",
+    hgListen: "اسمعي شرح الصفحة", fOpen: "افتحي هذا الإصبع", toLearnT: "افهمي هذا الإصبع", tierOne: "خطوة واحدة لكل سمة. حين تنجزينها تظهر التي بعدها.", prReads: "قصة قرأتِها", prTasks: "مهمة أنجزتِها", prFingers: "أصابعكِ" });
+  const OPENED = new Set(), kept = k => (OPENED.has(k) ? " open" : ""); // folds stay open when the page is drawn again
+  const FWD = () => (L() === "ar" ? "←" : "→");
+  const nowFinger = () => (ADU() ? wirdFinger() : curFinger()); // the finger marked «نعمل عليه الآن», the same on the hand, the tasks and the progress page
+  // one quiet row that leads somewhere
+  const goRow = (href, title, sub, cls, art) => `<a class="card gorow ${cls || ""}" href="${href}">${art || ""}<span class="tx">${title}${sub ? `<span class="m">${esc(sub)}</span>` : ""}</span><span class="go" aria-hidden="true">${FWD()}</span></a>`;
+  // the next stop on the finger's path; the adult edition goes by its readings first
+  function contRow(k) {
+    const all = k ? stations(k).filter(x => !x.done) : [], x = (ADU() && all.find(y => y.kind === "read")) || all[0];
+    if (!x) return goRow("#/library", `<span class="m">${esc(u("contDone"))}</span><b>${esc(u("contLib"))}</b>`, "", "dark cont");
+    const begun = ORDER.some(id => C.stages[id].readings.some(r => S.read[r.id])) || Object.keys(S.tasks || {}).length;
+    const kind = x.kind === "read" ? "" : " · " + u(x.kind === "ask" ? "contQ" : "contT");
+    return goRow(stHref(k, x), `<span class="m">${esc(u(begun ? "contGo" : "contNew") + kind)}</span><b>${esc(x.kind === "task" ? t(x.tk) : t(x.r.title))}</b>`, "", "dark cont");
+  }
+  // the five fingers, thumb on top as in the picture: hand, tasks and progress show the same rows with their own line and link
+  function fingerRows(o) {
+    const k = nowFinger();
+    return `<ol class="hg-list slim">${ORDER.slice().reverse().map(id => `<li><a class="hg-row${id === k ? " now" : ""}" href="${o.href(id)}" style="--c:${G[id].color}">${symImg(id, "hg-sym")}
+        <span class="hg-tx"><b style="color:${darker(id)}">${esc(nm(id))}${id === k ? ` <em class="hg-now">${esc(u("hgNow"))}</em>` : ""}</b><span class="hg-f">${esc(o.sub(id))}</span></span>
+        ${o.end ? o.end(id) : jointDots(id)}</a></li>`).join("")}</ol>`;
+  }
+  // «ماذا تعني يدك؟», behind the ? of the hand page; the spoken guide starts from here
+  function meaningSheet() {
+    openSheet(`<h2 class="h">${esc(u("hgT"))}</h2><p class="hg-p">${esc(u("principle"))} ${esc(u("helloSub"))}</p>${threeQ()}
+      <button class="btn block ghost" type="button" data-act="coachgo">${esc(u("hgListen"))}</button>`, { kind: "meaning" });
+    sheet.classList.add("tall");
   }
   function familyTrail() {
     const r = promiseStory();
@@ -3694,44 +3710,21 @@
     const quiz = C.stages.human.quiz.some(q => q.readingId === r.id && S.answered[q.id] === undefined);
     const url = done ? "#/tasks" : !read ? "#/read/human/" + r.id : quiz ? "#/quiz/human/" + r.id : "#/task/human/human-t2";
     const labels = L() === "ar" ? ["قصة الأسرة","ماذا ستفعل؟","جرّب في البيت","✓ وفيت بوعدي"] : ["Family story","What would you do?","Try at home","✓ Promise kept"];
-    return `<a class="family-trail" href="${url}"><img src="${esc(storyArt("human", r))}" alt=""><span><small>${labels[done ? 3 : !read ? 0 : quiz ? 1 : 2]}</small><strong>${esc(t(r.title))}</strong><span>${L() === "ar" ? "قصة وموقف ووعد صغير" : "A story, a choice and a small promise"}</span></span><b aria-hidden="true">${L() === "ar" ? "←" : "→"}</b></a>`;
+    return goRow(url, `<span class="m">${labels[done ? 3 : !read ? 0 : quiz ? 1 : 2]}</span><b>${esc(t(r.title))}</b>`, "", "family-trail", `<img src="${esc(storyArt("human", r))}" alt="">`);
   }
-  function vHomeKids() {
-    const k = curFinger();
-    return `<div class="home1"><div class="h1-hero">${familyTrail()}<section class="hello">${helpBtn("hand")}<h1 class="h">${esc(u((S.name || "").trim() ? (WELCOME_BACK ? "welcomeBack" : "hello") : (WELCOME_BACK ? "welcomeBackA" : "helloA")))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
-        ${hmOn() ? hmBlock() : homeHands()}</div>
-      <div class="h1-side">${handGuide(k)}
-        <button class="morelink linkbtn" type="button" data-act="toprog">${esc(u("moreLink"))}</button>
-        </div></div>
+  function vHand() {
+    const k = nowFinger(), kid = !ADU(), named = (S.name || "").trim(), g = (WELCOME_BACK ? "welcomeBack" : "hello") + (named ? "" : "A");
+    return `${kid ? "" : adSeg("me")}<div class="home1"><div class="h1-hero"><section class="hello">${helpBtn("hand")}<h1 class="h">${esc(u(g))}</h1></section>
+        ${kid && hmOn() ? hmBlock() : homeHands()}</div>
+      <div class="h1-side">${contRow(k)}
+        <section class="card hguide" aria-label="${esc(u("hgFive"))}">${fingerRows({ href: id => "#/stage/" + id, sub: id => fing(id) })}</section>
+        ${kid ? familyTrail() : ""}
+        ${goRow("#/record", `<b>${esc(u("recT"))}</b>`, u("progSub"))}</div></div>
       <div class="wrap">
-        <section class="sec h1-prog" id="h1-prog"><h2 class="h">${esc(u("meAllT"))}</h2>${meBody()}</section>
         ${USING_FALLBACK ? `<p class="center meta" style="margin-top:14px"><span class="ph">${esc(u("fallbackNote"))}</span></p>` : ""}
         ${homeFoot()}
         ${P.list.length > 1 ? `<p class="center profline">${esc(profPhrase(P.active, S))} · <button class="linkbtn" type="button" data-act="settings">${esc(u("famOpen"))}</button></p>` : ""}
       </div>`;
-  }
-  // all my progress, under the hand on the same page (owner's decision, 30 Nov 2026: never a page of its own); the evening
-  // reckoning appears once
-  function meBody() {
-    const eve = new Date().getHours() >= 17 && !eveDone();
-    return `${!ACC.me && !SYNC && ACC.google && !signLater() ? accCard("home") : ""}
-        ${eve ? (S.age === "4-8" && !ADU() ? bedCard() : eveCard()) : ""}
-        ${presenceBlock()}
-        ${recallCard()}
-        ${pactCard()}
-        ${dashBlock()}
-        ${badgeBlock()}
-        ${perFingerBlock()}
-        ${eve ? "" : eveLink()}
-        <a class="card next" href="#/record" style="margin-top:14px"><span class="tx"><b>${esc(u("recOpen"))}</b><span class="m">${esc(u("recSubShort"))}</span></span><span class="arrow">→</span></a>`;
-  }
-  function perFingerBlock() {
-    return `<section class="sec"><h2 class="h">${esc(u("perFinger"))}</h2><div class="pf">${ORDER.slice().reverse().map(id => { const st = C.stages[id];
-          const r = st.readings.filter(x => S.read[x.id]).length, q = st.quiz.filter(x => S.answered[x.id] !== undefined).length, tk = st.tasks.filter(x => S.tasks[x.id] === "ok").length;
-          const tot = st.readings.length + st.quiz.length + st.tasks.length, done = r + q + tk;
-          return `<a class="pfrow" href="${workUrl(id)}"><span class="pfn"><b style="color:${darker(id)}">${esc(nm(id))}</b></span>
-            <span class="pfbar"><i style="width:${tot ? done / tot * 100 : 0}%;background:${MC(id)}"></i></span>
-            <span class="m pfc"><bdi>${r}/${st.readings.length}</bdi> ${esc(u("rShort"))} · <bdi>${q}/${st.quiz.length}</bdi> ${esc(u("qShort"))} · <bdi>${tk}/${st.tasks.length}</bdi> ${esc(u("tShort"))}</span><span class="pfgo" aria-hidden="true">${L() === "ar" ? "←" : "→"}</span></a>`; }).join("")}</div></section>`;
   }
   /* the morning's intention (al-Ghazali's musharata; if-then plans, Duckworth et al. 2013), owner's decision, 1 Dec 2026:
      one tap for when, and for teens and adults a line «if..., then I...»; the evening asks whether it was done */
@@ -3757,36 +3750,7 @@
       ${S.tasks[tk.id] === "ok" ? `<a class="btn block" style="margin-top:16px" href="#/">${esc(u("toNext"))}</a>` : ""}</div>`;
   }
   function vHome() {
-    if (!ADU()) return vHomeKids();
-    return vTasks();
-  }
-  // the adult edition's hand page (#/me): everything the adult home held before direction 4, except the family pact,
-  // which moved to «مع أولادي»
-  function vHandA() {
-    const anon = ADU() && !(S.name || "").trim();
-    // the hand with what it means beside it, as in the children's edition (owner's decision, 30 Nov 2026)
-    return `${adSeg("me")}<div class="home1"><div class="h1-hero"><section class="hello">${helpBtn("hand")}<h1 class="h">${esc(u(anon ? (WELCOME_BACK ? "welcomeBackA" : "helloA") : (WELCOME_BACK ? "welcomeBack" : "hello")))}</h1><p class="h1-sub">${esc(u("helloSub"))}</p></section>
-        ${homeHands()}</div>
-      <div class="h1-side">${handGuide(curFinger())}</div></div>
-      <div class="wrap">
-        ${!ACC.me && !SYNC && ACC.google && !signLater() ? accCard("home") : ""}
-        ${eveCard()}
-        ${presenceBlock()}
-        ${recallCard()}
-        ${dashBlock()}
-        ${badgeBlock()}
-        <section class="sec"><h2 class="h">${esc(u("perFinger"))}</h2><div class="pf">${ORDER.slice().reverse().map(id => { const st = C.stages[id];
-          const r = st.readings.filter(x => S.read[x.id]).length, q = st.quiz.filter(x => S.answered[x.id] !== undefined).length, tk = st.tasks.filter(x => S.tasks[x.id] === "ok").length;
-          const tot = st.readings.length + st.quiz.length + st.tasks.length, done = r + q + tk;
-          return `<a class="pfrow" href="${workUrl(id)}"><span class="pfn"><b style="color:${darker(id)}">${esc(nm(id))}</b></span>
-            <span class="pfbar"><i style="width:${tot ? done / tot * 100 : 0}%;background:${MC(id)}"></i></span>
-            <span class="m pfc"><bdi>${r}/${st.readings.length}</bdi> ${esc(u("rShort"))} · <bdi>${q}/${st.quiz.length}</bdi> ${esc(u("qShort"))} · <bdi>${tk}/${st.tasks.length}</bdi> ${esc(u("tShort"))}</span><span class="pfgo" aria-hidden="true">${L() === "ar" ? "←" : "→"}</span></a>`; }).join("")}</div></section>
-        ${eveLink()}
-        <a class="card next" href="#/record" style="margin-top:14px"><span class="tx"><b>${esc(u("recOpen"))}</b><span class="m">${esc(u("recSubShort"))}</span></span><span class="arrow">→</span></a>
-        ${USING_FALLBACK ? `<p class="center meta" style="margin-top:14px"><span class="ph">${esc(u("fallbackNote"))}</span></p>` : ""}
-        ${homeFoot()}
-        ${P.list.length > 1 ? `<p class="center profline">${esc(profPhrase(P.active, S))} · <button class="linkbtn" type="button" data-act="settings">${esc(u("famOpen"))}</button></p>` : ""}
-      </div>`;
+    return ADU() ? vTasks() : vHand();
   }
   /* ---------- the adult edition and the parents' companion (redesign direction 4, approved 26 Nov 2026) ----------
      Since 27 Nov 2026 (owner's decision) the adult home (#/) is the tasks page: «مهام اليوم» opens with today's reading, whose
@@ -4058,28 +4022,36 @@
   function agesLabel(a) { return a === "all" || !a ? u("agesAll") : a; }
   function vStage(id) {
     const st = C.stages[id]; if (!st) return vMissing();
-    // children's and teens' edition (direction 1): the page opens on the finger's path; everything it held before follows it
-    const kp = !ADU() && fingerOf(id);
-    let h = `<div class="stage-top${kp ? " kpath" : ""}"><div class="st-back"><a class="back" href="${HANDH()}">${BK()} ${esc(u("meTab"))}</a></div>
-      <div class="stage-hero">${hand({ chips: false, focus: id, interactive: false })}</div>
-      <div class="stage-title">${helpBtn("route")}${stageHead(id)}${doors(id, "learn")}
-        ${kp ? "" : stepStrip(id)}</div></div>
+    // one page of knowledge (owner's decision, 25 Dec 2026): «افهم السمات» and «اقرأ القصص»; its deeds are on the tasks side
+    const sec = route().sec, reading = ["sec-read", "sec-roles", "sec-choices", "sec-quiz"].includes(sec);
+    const seg = (on, h, k) => `<a href="#/stage/${id}/${h}" class="${on ? "on" : ""}"${on ? ' aria-current="page"' : ""}>${esc(u(k))}</a>`;
+    const ys = G[id].poly.split(" ").map(q => +q.split(",")[1]), fy = (Math.min(...ys) + Math.max(...ys)) / 2 / 1086;
+    let h = `<div class="stage-top"><div class="st-back"><a class="back" href="${HANDH()}">${BK()} ${esc(u("meTab"))}</a>${helpBtn("route")}</div>
+      <div class="stage-hero crop" style="--fy:${fy.toFixed(3)}">${hand({ chips: false, focus: id, interactive: false })}</div>
+      <div class="stage-title">${stageHead(id)}</div></div>
       <div class="wrap">
       ${id === "human" ? muslimHadith() : ""}
-      ${kp ? stepStrip(id) : ""}
-      <section class="sec" id="sec-learn"><h2 class="h">${esc(u("secLearn"))}</h2><p class="sub">${esc(u("degNote"))}</p>${degList(id, -1)}
-        ${st.climb.length ? `<h3 class="h tr-h">${esc(u("climb"))}</h3><ul class="list">${st.climb.map(c => `<li><span class="bullet" style="background:var(--viridian)"></span><span class="grow">${esc(t(c))}</span></li>`).join("")}</ul>` : ""}</section>`;
-    if (st.parent && (S.parent || !ADU())) h = h.replace(/<\/section>$/, parentBlock(id, S.parent) + "</section>"); // a closed fold for parents at the end of «learn» (owner's decision, 1 Dec 2026)
+      <nav class="adseg fseg" id="fseg" aria-label="${esc(nm(id) + ": " + u("navSteps"))}">${seg(!reading, "learn", "stepLearn")}${seg(reading, "read", "stepRead")}</nav>`;
+    const ix = ORDER.indexOf(id), pv = ORDER[ix - 1], nx = ORDER[ix + 1];
+    const tail = `${goRow(workUrl(id), `<b>${esc(u("toWorkT"))}</b>`, u("toWorkS"), "towork")}
+      <nav class="snav">${pv ? `<a href="#/stage/${pv}"><span class="m">${esc(u("lower"))}</span><b>${esc(nm(pv))}</b></a>` : "<span></span>"}
+      ${nx ? `<a href="#/stage/${nx}" class="up"><span class="m">${esc(u("higher"))}</span><b>${esc(nm(nx))}</b></a>` : `<a href="#/" class="up" data-act="summitgo"><span class="m">${esc(u("higher"))}</span><b>${esc(u("summitT"))}</b></a>`}</nav></div>`;
+    if (!reading) return h + `<section class="sec" id="sec-learn"><h2 class="vh">${esc(u("secLearn"))}</h2>${degList(id, -1)}
+        ${st.climb.length ? `<h3 class="h tr-h">${esc(u("climb"))}</h3><ul class="list">${st.climb.map(c => `<li><span class="bullet" style="background:var(--viridian)"></span><span class="grow">${esc(t(c))}</span></li>`).join("")}</ul>` : ""}
+        ${st.parent && (S.parent || !ADU()) ? parentBlock(id, S.parent) : ""}</section>${id === "sabiq" ? vVirtues() : ""}` + tail;
     // the reading kinds as cards (owner notes, 23 Nov 2026): each kind named, explained in one line and drawn differently,
-    // the role models right after the traits, and every quiz tied to the story it asks about
+    // the role models first, and every story carries the number of its questions
     const href = r => `#/read/${id}/${encodeURIComponent(r.id)}`;
     const mins = r => r.minutes ? `<span class="rc-min">${IC.clock}<bdi>${r.minutes}</bdi> ${esc(u("minutes"))}</span>` : "";
     const doneB = on => on ? `<span class="rc-done" aria-label="${esc(u("read"))}">✓</span>` : "";
+    const qs = r => { const l = st.quiz.filter(q => q.readingId === r.id), n = l.filter(q => S.answered[q.id] !== undefined).length;
+      return l.length ? `<span class="rc-n">${n === l.length ? "✓ " : ""}${esc(qN(l.length))}</span>` : ""; };
     const card = r => `<a class="rcard" lang="${L()}" dir="${L() === "ar" ? "rtl" : "ltr"}" href="${href(r)}"><span class="rc-art" aria-hidden="true">${STORY_ART.has(r.id) ? `<img class="scene-thumb" src="${esc(storyArt(id,r))}" alt="" loading="lazy" decoding="async">` : symImg(id, "rc-sym")}</span>
-        <b class="rc-t">${esc(t(r.title))}</b>${shelfNote(r)}<span class="rc-m">${r.world ? `<span class="rtag w">${esc(u(r.world === "wisdom" ? "tagWisdom" : "tagWorld"))}</span>` : ""}${mins(r)}${ADU() ? "" : `<span>${agesHtml(storyLabel(r.ages))}</span>`}</span>${doneB(S.read[r.id])}</a>`;
+        <b class="rc-t">${esc(t(r.title))}</b>${shelfHints[r.id] ? `<span class="shelf-note">${esc(shelfHints[r.id][L() === "ar" ? 0 : 1])}</span>` : ""}<span class="rc-m">${r.world ? `<span class="rtag w">${esc(u(r.world === "wisdom" ? "tagWisdom" : "tagWorld"))}</span>` : ""}${mins(r)}${ADU() ? "" : `<span>${agesHtml(storyLabel(r.ages))}</span>`}${qs(r)}</span>${doneB(S.read[r.id])}</a>`;
+    const mixed = st.readings.some(r => !r.summit && !r.companions && r.ages === "all") && st.readings.some(r => !r.summit && !r.companions && r.ages !== "all"); // the age headings only where there are two groups
     const groupCard = (r, i, list) => {
       const shared = r.ages === "all";
-      if (i && (list[i - 1].ages === "all") === shared) return card(r);
+      if (!mixed || (i && (list[i - 1].ages === "all") === shared)) return card(r);
       const label = shared ? (L() === "ar" ? "قراءات مشتركة بين الصغار والمراهقين" : "Shared by children and teens")
         : ADU() ? (L() === "ar" ? "قراءات البالغين" : "Adult reads")
         : (L() === "ar" ? "قراءات الفئة" : "Reads for ages") + " " + agesHtml(storyLabel(r.ages));
@@ -4087,29 +4059,21 @@
     };
     const roleCard = (r, k) => `<a class="rolecard" href="${href(r)}"><span class="rtag ${k}">${esc(u(k === "s" ? "tagSummit" : "tagComp"))}</span>
         <b>${esc(t(r.title))}</b><span class="rc-m">${mins(r)}${ADU() ? "" : `<span>${agesHtml(storyLabel(r.ages))}</span>`}</span><span class="rc-go" aria-hidden="true">${IC.chev}</span>${doneB(S.read[r.id])}</a>`;
-    const kind = (k, ic, title, sub) => `<div class="kind ${k}"><span class="kic" aria-hidden="true">${ic}</span><div><h3 class="h">${esc(u(title))}</h3><p>${esc(u(sub))}</p></div></div>`;
+    const kind = (k, ic, title) => `<div class="kind ${k}"><span class="kic" aria-hidden="true">${ic}</span><div><h3 class="h">${esc(u(title))}</h3></div></div>`;
     const summ = st.readings.filter(r => r.summit === true), comp = st.readings.filter(r => r.companions === true && r.summit !== true);
     const norm = st.readings.filter(r => r.summit !== true && r.companions !== true);
+    // what is not read yet comes first, inside each age group; six show, and the rest open under them
+    const order = byAge(norm).slice().sort((a, b) => (a.ages === "all") - (b.ages === "all") || !!S.read[a.id] - !!S.read[b.id]);
+    const grid = l => `<div class="rgrid" style="--c:${G[id].color}">${l.map(groupCard).join("")}</div>`, qa = st.quiz.filter(q => S.answered[q.id] !== undefined).length;
     if (summ.length || comp.length) h += `<section class="sec summit-sec" id="sec-roles"><h2 class="h">${esc(u("rolesH"))}</h2><p class="sub">${esc(u("summitSecSub"))}</p>
       <div class="roles">${summ.map(r => roleCard(r, "s")).join("")}${byAge(comp).map(r => roleCard(r, "c")).join("")}</div></section>`;
     const bks = shelfFor(id), chs = choicesFor(id);
-    h += `<section class="sec" id="sec-read"><h2 class="h">${esc(u("secRead"))}</h2><p class="sub">${esc(u("readKinds"))}</p>
-      ${bks.length ? `${kind("k-book", IC.book, "kBooks", "kBooksD")}<div class="shelf row">${bks.map(b => bookCover(b)).join("")}</div><a class="linkbtn more" href="#/library">${esc(fmt(U.allBooks, { n: BOOKS().length }))} ${BK() === "→" ? "←" : "→"}</a>` : ""}
-      ${norm.length ? `${kind("k-short", IC.story, "kShort", "kShortD")}<div class="rgrid" style="--c:${G[id].color}">${byAge(norm).map(groupCard).join("")}</div>` : ""}
-      ${chs.length ? `<div id="sec-choices">${kind("k-choice", IC.fork, "kChoice", "kChoiceD")}<div class="chgrid">${chs.map(chRow).join("")}</div></div>` : ""}</section>`;
-    const qby = st.readings.map(r => ({ r, qs: st.quiz.filter(q => q.readingId === r.id) })).filter(x => x.qs.length);
-    h += `
-      <section class="sec" id="sec-quiz"><h2 class="h">${esc(u("stepQuiz"))}</h2>
-        ${st.quiz.length ? `<p class="sub">${esc(u("quizWhy"))}</p><div class="qlist">${qby.map(({ r, qs }) => { const n = qs.filter(q => S.answered[q.id] !== undefined).length;
-          return `<a class="qcard${n === qs.length ? " done" : ""}" href="#/quiz/${id}/${encodeURIComponent(r.id)}"><span class="qic" aria-hidden="true">${n === qs.length ? "✓" : "?"}</span>
-            <span class="tx"><b><span class="vh">${esc(u("quizOn"))} </span>${esc(t(r.title))}</b><span class="m">${esc(qN(qs.length))}${n && n < qs.length ? ` · ${esc(fmt(u("qDone"), { a: n, b: qs.length }))}` : ""}</span></span><span class="rc-go" aria-hidden="true">${IC.chev}</span></a>`; }).join("")}</div>
-          <a class="btn block ghost qall" href="#/quiz/${id}">${esc(u("quizAll"))} · ${esc(qN(teenQuiz(id, st.quiz).length))}</a>` : `<p class="sub">${esc(u("noQuiz"))}</p>`}</section>
-      <div class="doors end">${door(id, "work", "learn", true)}</div>`;
-    if (id === "sabiq") h += vVirtues();
-    const ix = ORDER.indexOf(id), pv = ORDER[ix - 1], nx = ORDER[ix + 1];
-    h += `<nav class="snav">${pv ? `<a href="#/stage/${pv}"><span class="m">${esc(u("lower"))}</span><b>${esc(nm(pv))}</b></a>` : "<span></span>"}
-      ${nx ? `<a href="#/stage/${nx}" class="up"><span class="m">${esc(u("higher"))}</span><b>${esc(nm(nx))}</b></a>` : `<a href="#/" class="up" data-act="summitgo"><span class="m">${esc(u("higher"))}</span><b>${esc(u("summitT"))}</b></a>`}</nav>`;
-    return h + `</div>`;
+    return h + `<section class="sec" id="sec-read"><h2 class="vh">${esc(u("secRead"))}</h2>
+      ${norm.length ? `${kind("k-short", IC.story, "kShort")}${grid(order.slice(0, 6))}
+        ${order.length > 6 ? `<details class="fold" data-keep="reads-${id}"${kept("reads-" + id)}><summary><span>${esc(u("moreReads"))}</span><span class="m">${order.length - 6}</span></summary>${grid(order.slice(6))}</details>` : ""}` : ""}
+      ${bks.length ? `${kind("k-book", IC.book, "kBooks")}<div class="shelf row">${bks.map(b => bookCover(b)).join("")}</div><a class="linkbtn more" href="#/library">${esc(fmt(U.allBooks, { n: BOOKS().length }))} ${FWD()}</a>` : ""}
+      ${chs.length ? `<div id="sec-choices">${kind("k-choice", IC.fork, "kChoice")}<div class="chgrid">${chs.map(chRow).join("")}</div></div>` : ""}</section>
+      ${st.quiz.length ? `<div id="sec-quiz">${goRow("#/quiz/" + id, `<b>${esc(u("stepQuiz"))}</b><span class="m">${esc(u("quizAllS"))} · <bdi dir="ltr">${qa}/${st.quiz.length}</bdi></span>`)}</div>` : ""}` + tail;
   }
   function stageHead(id) {
     return `${symImg(id, "st-sym")}<div class="finger">${esc(fing(id))}</div>
@@ -4117,11 +4081,11 @@
         <p style="margin:4px 0 0">${esc(t(C.stages[id].short))}</p>
         <div class="meta jline">${jointDots(id)} ${esc(jointText(id))}</div>`;
   }
-  // the work door: the same head and the same two doors, then the stage's tasks in order
+  // a finger's tasks: general ones, one open step for each trait, then the daily look at oneself
   function vWork(id) {
     if (!C.stages[id]) return vMissing();
     return `<div class="stage-top work-top"><div class="st-back"><a class="back" href="#/tasks">${BK()} ${esc(u("tasksTab"))}</a></div>
-      <div class="stage-title">${stageHead(id)}${doors(id, "work")}</div></div>
+      <div class="stage-title">${symImg(id, "st-sym")}<div class="finger">${esc(fing(id))}</div><h1 class="h" style="color:${darker(id)}">${esc(nm(id))}</h1></div></div>
       <div class="wrap">${stageWork(id)}</div>`;
   }
   function darker(id) { return { zombie: "#5f5f5a", pig: "#a34a22", monkey: "#82590a", human: "#17687a", sabiq: "#82590a" }[id]; }
@@ -4498,15 +4462,6 @@
     if (!RS.end) { const e = view.querySelector(".read-end"); if (e && e.getBoundingClientRect().top < window.innerHeight) RS.end = true; }
     if (RS.end && RS.secs >= minRead(RS.words)) creditRead();
   }, 1000);
-  function dataBlock(noRec) {
-    let at = 0; try { at = +localStorage.getItem(BKKEY) || 0; } catch (e) {}
-    return `<p style="margin:16px 0 6px;font-weight:600;font-size:14px">${esc(u("bkT"))}</p>
-      <p class="sub" style="margin:0 0 6px">${esc(u(PERSIST || STANDALONE() ? "bkPersistOk" : "bkPersistNo"))}</p>
-      <p class="sub" style="margin:0 0 8px">${esc(at ? fmt(U.bkLast, { d: fmtDate(at) }) : u("bkNever"))}</p>
-      <div class="bkrow"><button class="btn ghost" data-act="bkexport">${esc(u("bkExport"))}</button><button class="btn ghost" data-act="bkimport">${esc(u("bkImport"))}</button></div>
-      <input type="file" id="bkFile" accept=".json,application/json" hidden>
-      ${noRec ? "" : `<a class="card next" href="#/record" data-act="go" style="margin-top:10px"><span class="tx"><b>${esc(u("recT"))}</b><span class="m">${esc(u("recSubShort"))}</span></span><span class="arrow">→</span></a>`}`;
-  }
   // the backup payload: every profile, the family record and the sound preferences (also what the move to the new address carries)
   function backupData() {
     save(); const states = {}; P.list.forEach(id => { states[id] = publicProfile(id === P.active ? S : loadOf(id)); });
@@ -4855,12 +4810,17 @@
         <h3 class="h tr-h">${esc(u("recTasks"))}</h3><ul class="rec-list">${done.length ? done.map(x => `<li><span>${esc(x.tx)}</span><span class="ok">✓${TT[x.id] ? " " + esc(fmtShort(TT[x.id])) : ""}</span></li>`).join("") : `<li><span class="no">${esc(u("recNone"))}</span></li>`}</ul></details>`;
     };
     return `<div class="wrap"><div class="st-back"><a class="back" href="#/" data-act="histback">${BK()} ${esc(u("back"))}</a></div>
-      <h1 class="h" style="font-size:30px;margin:6px 0 2px">${esc(u("recT"))}</h1><p class="sub">${esc(u("recSub"))}</p>
-      <section class="sec"><div class="rec-grid">${cell(actDays().size, "recDays")}${cell(monthDays(), "recStreak")}${cell(rDone + "/" + rTot, "recReads")}${cell(chDone, "recChaps")}${cell(qAll, "recAns")}${cell(qOk + (qAll ? " · " + Math.round(qOk / qAll * 100) + "%" : ""), "recRight")}${cell(tkDone, "recTasks")}${cell(fmtShort(Date.parse(S.start) || Date.now()), "recSince")}</div></section>
+      <h1 class="h" style="font-size:30px;margin:6px 0 2px">${esc(u("recT"))}</h1><p class="sub">${esc(u(actDays().has(today()) ? "presOk" : "presNo"))}</p>
+      <div class="rec-top">${cell(actDays().size, "prDays")}${cell(rDone, "prReads")}${cell(tkDone, "prTasks")}</div>
+      ${!ACC.me && !SYNC && ACC.google && !signLater() ? accCard("home") : ""}
+      <section class="sec"><h2 class="h">${esc(u("prFingers"))}</h2><div class="card hguide">${fingerRows({ href: id => "#/stage/" + id, sub: id => { const st = C.stages[id], c = stageCount(id);
+        return fmt(u("nReadTasks"), { a: st.readings.filter(r => S.read[r.id]).length, b: st.readings.length, c: c.ok, d: c.all }); } })}</div></section>
       <section class="sec"><h2 class="h">${esc(u("recLast14"))}</h2><div class="rec14" dir="ltr">${cnt.map((n, i) => `<i class="${n ? "" : "z"}" style="height:${Math.max(6, Math.round(n / mx * 100))}%" title="${last[i]}: ${n}"></i>`).join("")}</div></section>
-      ${eveRecord()}
-      <section class="sec">${ORDER.map(stageRec).join("")}</section>
-      <section class="sec card">${dataBlock(true)}</section></div>`;
+      ${badgeBlock()}
+      <details class="fold" data-keep="rec"${kept("rec")}><summary><span>${esc(u("prMore"))}</span><span class="m">${esc(u("prMoreS"))}</span></summary>
+        <p class="sub">${esc(u("recSub"))}</p>
+        <div class="rec-grid">${cell(monthDays(), "recStreak")}${cell(rDone + "/" + rTot, "recReads")}${cell(chDone, "recChaps")}${cell(qAll, "recAns")}${cell(qOk + (qAll ? " · " + Math.round(qOk / qAll * 100) + "%" : ""), "recRight")}${cell(fmtShort(Date.parse(S.start) || Date.now()), "recSince")}</div>
+        ${ORDER.map(stageRec).join("")}${eveRecord()}</details></div>`;
   }
   // Only published text in this edition. Keep the query out of storage, URLs and sync.
   const foldLibrary = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670]/g, "").trim();
@@ -5106,7 +5066,6 @@
   const dayKey = ts => ymd(new Date(ts));
   const myList = () => (Array.isArray(S.my) ? S.my : []);
   const myDoneOn = d => (S.myDone && S.myDone[d]) || {};
-  function myCounts(d) { const l = myList(), dn = myDoneOn(d); return { a: l.filter(x => dn[x.id]).length, b: l.length }; }
   function myAdd(tx, st) {
     tx = String(tx || "").replace(/[<>{}\u0000-\u001f]/g, "").trim().slice(0, 60); if (!tx) return false;
     S.my = myList().concat([{ id: "m" + Date.now().toString(36), tx, s: C.stages[st] ? st : "" }]).slice(0, 20); return true;
@@ -5116,37 +5075,34 @@
   function chkRow(o) {
     return `<li class="${o.on ? "on" : ""}${o.cls ? " " + o.cls : ""}"><button class="mychk" data-act="${o.act}" ${o.data} aria-pressed="${!!o.on}" ${o.lock ? "disabled" : ""}><span class="box">${o.on ? "✓" : ""}</span><span class="grow">${o.tag ? `<span class="ttag">${esc(o.tag)}</span>` : ""}${esc(o.tx)}</span>${o.s ? `<span class="bullet" style="background:${G[o.s].color};margin:0" title="${esc(sNm(o.s))}"></span>` : ""}</button>${o.del ? `<button class="mydel" data-act="mydel" data-i="${esc(o.del)}" aria-label="${esc(u("myDel"))}">×</button>` : ""}</li>`;
   }
-  function todayList() {
+  // everything of today except the one on the card above (skip: its id in focusItems)
+  function todayList(skip) {
     const l = myList(), dn = myDoneOn(today()), m = todaysMission(), used = new Set(l.map(x => x.tx));
     const sugs = SUGS().filter(x => !used.has(t(x))).slice(0, 6);
-    const rows = [], here = u("startHere"); let nextSet = false;
-    const nx = pending => { if (!pending || nextSet) return false; nextSet = true; return true; }; // the first thing not done yet is marked «ابدأ هنا»
+    const rows = [];
     // adult edition (owner's decision, 27 Nov 2026): today's reading, the stage's task, one's own items (with the field to add
     // them), the running challenges, and the evening question last. Today's reading counts once the reading is recorded
     const wf = ADU() ? wirdFinger() : null, wr = wf ? wirdOf(wf) : null, wrOk = !!(wr && isToday(S.read[wr.id]));
-    if (wr) { const n1 = nx(!wrOk);
-      rows.push(`<li class="${wrOk ? "on" : ""} wread${n1 ? " next" : ""}"><a class="mychk" href="#/today"><span class="box">${wrOk ? "✓" : ""}</span><span class="grow"><span class="ttag">${esc((n1 ? here + " · " : "") + u("wirdK") + " · " + fing(wf))}</span>${esc(t(wr.title))}</span><span class="bullet" style="background:${G[wf].color};margin:0" title="${esc(sNm(wf))}"></span></a></li>`); }
+    if (wr) { if (skip !== "r:" + wr.id) rows.push(`<li class="${wrOk ? "on" : ""} wread"><a class="mychk" href="#/today"><span class="box">${wrOk ? "✓" : ""}</span><span class="grow"><span class="ttag">${esc(u("wirdK") + " · " + fing(wf))}</span>${esc(t(wr.title))}</span><span class="bullet" style="background:${G[wf].color};margin:0" title="${esc(sNm(wf))}"></span></a></li>`); }
     else if (wf) rows.push(`<li class="wread"><a class="mychk" href="#/today"><span class="box"></span><span class="grow"><span class="ttag">${esc(u("wirdK"))}</span>${esc(u("wirdAll"))}</span></a></li>`);
     // children and teens: the story of the day and the story's home task, as on the card above (first-visit audit, 3 Dec 2026)
     const trail = m?.id === "human-t2", kf = trail ? "human" : ADU() ? null : curFinger(), kr = trail ? promiseStory() : kf ? kidStory(kf) : null, krOk = !!(kr && isToday(S.read[kr.id])), pt = planTask(m), ptOk = !!(pt && S.tasks[pt.tk.id] === "ok");
-    if (kr) { const n1 = nx(!krOk); rows.push(`<li class="${krOk ? "on" : ""} kread${n1 ? " next" : ""}"><a class="mychk" href="#/read/${kf}/${encodeURIComponent(kr.id)}"><span class="box">${krOk ? "✓" : ""}</span><span class="grow"><span class="ttag">${esc((n1 ? here + " · " : "") + u("kidStoryK") + " · " + fing(kf))}</span>${esc(t(kr.title))}</span><span class="bullet" style="background:${G[kf].color};margin:0" title="${esc(sNm(kf))}"></span></a></li>`); }
-    if (pt) { const n1 = nx(!ptOk); rows.push(chkRow({ act: "tdid", data: `data-s="${pt.s}" data-t="${esc(pt.tk.id)}"`, on: ptOk, lock: ptOk, tx: t(pt.tk) + (weekTask(pt.tk.id) && !ptOk ? " · " + weekStatus(pt.tk.id) : ""), tag: (n1 ? here + " · " : "") + u("tkT"), s: pt.s, cls: n1 ? "next" : "" })); }
-    if (m && C.stages[m.stage]) { const nm1 = nx(!S.tasks[m.id]); rows.push(chkRow({ act: "dailydid", data: `data-s="${m.stage}" data-t="${esc(m.id)}"`, on: S.tasks[m.id] === "ok", lock: S.tasks[m.id] === "ok", tx: t(m), tag: (nm1 ? here + " · " : "") + u("tMission"), s: m.stage, cls: "mis" + (nm1 ? " next" : "") })); }
-    l.forEach(x => { const n1 = nx(!dn[x.id]); rows.push(chkRow({ act: "mytog", data: `data-i="${esc(x.id)}"`, on: dn[x.id], tx: x.tx, s: x.s || "", del: x.id, tag: n1 ? here : "", cls: n1 ? "next" : "" })); });
-    const eve = wf && wirdRevQ(wf) ? 1 : 0, eOk = eve && wirdEveDone() ? 1 : 0;
-    const act = activeTiers(), c = myCounts(today()), mOk = m && S.tasks[m.id] === "ok" ? 1 : 0;
-    const tot = c.b + (m ? 1 : 0) + act.length + (wr ? 1 : 0) + eve + (kr ? 1 : 0) + (pt ? 1 : 0), done = c.a + mOk + act.filter(a => trHas(a.x.id)).length + (wrOk ? 1 : 0) + eOk + (krOk ? 1 : 0) + (ptOk ? 1 : 0);
-    const actNext = nextSet ? null : (act.find(a => !trHas(a.x.id)) || null);
-    const allDone = tot && done >= tot ? `<p class="alldone">${esc(u("todayAll"))}</p>` : "";
-    return `<section class="sec card my"><div class="dash-h">${wnH(1, "tTodayT")}<b class="m" dir="ltr">${done}/${tot}</b></div>
-      <ul class="mylist">${rows.join("")}</ul>
-      ${ADU() ? "" : activeBlock(act, actNext) + allDone}
+    if (kr && skip !== "r:" + kr.id) rows.push(`<li class="${krOk ? "on" : ""} kread"><a class="mychk" href="#/read/${kf}/${encodeURIComponent(kr.id)}"><span class="box">${krOk ? "✓" : ""}</span><span class="grow"><span class="ttag">${esc(u("kidStoryK") + " · " + fing(kf))}</span>${esc(t(kr.title))}</span><span class="bullet" style="background:${G[kf].color};margin:0" title="${esc(sNm(kf))}"></span></a></li>`);
+    if (pt && skip !== "p:" + pt.tk.id) rows.push(chkRow({ act: "tdid", data: `data-s="${pt.s}" data-t="${esc(pt.tk.id)}"`, on: ptOk, lock: ptOk, tx: t(pt.tk) + (weekTask(pt.tk.id) && !ptOk ? " · " + weekStatus(pt.tk.id) : ""), tag: u("tkT"), s: pt.s }));
+    if (m && C.stages[m.stage] && skip !== "m:" + m.id) rows.push(chkRow({ act: "dailydid", data: `data-s="${m.stage}" data-t="${esc(m.id)}"`, on: S.tasks[m.id] === "ok", lock: S.tasks[m.id] === "ok", tx: t(m), tag: u("tMission"), s: m.stage, cls: "mis" }));
+    l.forEach(x => { if (skip !== "y:" + x.id) rows.push(chkRow({ act: "mytog", data: `data-i="${esc(x.id)}"`, on: dn[x.id], tx: x.tx, s: x.s || "", del: x.id })); });
+    const eq = wf && wirdRevQ(wf);
+    if (eq && skip !== "e:" + wf) rows.push(chkRow({ act: "reviewed", data: "", on: wirdEveDone(), lock: wirdEveDone(), tx: t(eq.q), tag: u("tfEveQ"), s: wf, cls: "weve" }));
+    const act = activeTiers().filter(a => skip !== "t:" + a.x.id), it = focusItems();
+    return `<section class="sec card my tf-rest"><div class="dash-h"><h2 class="h">${esc(u("tfRest"))}</h2><b class="m" dir="ltr">${it.filter(x => x.done).length}/${it.length}</b></div>
+      ${rows.length ? `<ul class="mylist">${rows.join("")}</ul>` : ""}
+      ${act.length ? `<h3 class="h tr-h">${esc(u("trActive"))}</h3><ul class="mylist">${act.map(a => tierRow(a.s, a.x, true, u(a.x.k) + " · " + t(a.d.name))).join("")}</ul>` : ""}
       <div class="myadd"><input id="myNew" type="text" maxlength="60" autocomplete="off" placeholder="${esc(u("myPh"))}" aria-label="${esc(u("myPh"))}"><button class="small-btn dark" data-act="myadd">${esc(u("myAdd"))}</button></div>
       <details class="myopts"><summary>${esc(u("tMore"))}</summary>
         <div class="fpick mylink"><span class="m">${esc(u("myLink"))}</span><button class="tog ${!myStage ? "on" : ""}" data-act="mystage" data-s="" aria-pressed="${!myStage}">${esc(u("myNone"))}</button>${ORDER.map(k => `<button class="tog ${myStage === k ? "on" : ""}" data-act="mystage" data-s="${k}" aria-pressed="${myStage === k}"><i class="dotc" style="background:${G[k].color}"></i>${esc(sNm(k))}</button>`).join("")}</div>
         ${sugs.length ? `<div class="mysug">${sugs.map(x => `<button class="tog" data-act="mysug" data-i="${SUGS().indexOf(x)}">+ ${esc(t(x))}</button>`).join("")}</div>` : ""}
       </details>
-      ${ADU() ? activeBlock(act, actNext) + (eve ? `<h3 class="h tr-h weve-h">${eOk ? "✓ " : ""}${esc(u("wirdRevH"))}</h3>${TF_EVE ? `<p class="sub">${esc(t(wirdRevQ(wf).q))}</p>` : wirdRevBox(wf, true)}` : "") + allDone : ""}</section>`;
+      </section>`;
   }
   const tiersOf = (id, d) => { const b = (C.stages[id].adult ? "a-" : "") + id + "-d" + (C.stages[id].degrees.indexOf(d) + 1); return [["s", d.step, "tierStep"], ["w", d.week, "tierWeek"], ["h", d.habit, "tierHabit"]].filter(x => x[1]).map(x => ({ id: b + x[0], tx: x[1], k: x[2] })); };
   const trDays = id => (S.tr && S.tr[id]) || [];
@@ -5176,19 +5132,7 @@
     }));
     return out;
   }
-  function activeBlock(act, nx) {
-    return `<h3 class="h tr-h">${esc(u("trActive"))}</h3>${act.length ? `<p class="sub tiers-sub">${esc(u("trActiveSub"))}</p><ul class="mylist">${act.map(a => tierRow(a.s, a.x, true, (a === nx ? u("startHere") + " · " : "") + u(a.x.k) + " · " + t(a.d.name), a === nx)).join("")}</ul>` : `<p class="sub tiers-sub">${esc(u("trNone"))}</p>`}`;
-  }
-  function stepStrip(id) {
-    const st = C.stages[id], ar = L() === "ar", num = n => ar ? "٠١٢٣٤٥٦٧٨٩"[n] : String(n);
-    const nd = st.degrees.length, rd = st.readings.filter(r => S.read[r.id]).length, qa = st.quiz.filter(q => S.answered[q.id] !== undefined).length, nb = booksFor(id).length;
-    const it = [[`#/stage/${id}/learn`, "stepLearn", nd === 2 ? u("nTraits2") : fmt(U.nTraits, { n: nd }), ""],
-      [`#/stage/${id}/read`, "stepRead", (nb ? (nb === 1 ? u("oneBook") : fmt(U.nBooks, { n: nb })) + " · " : "") + `${rd}/${st.readings.length}`, ""],
-      [`#/stage/${id}/quiz`, "stepQuiz", `${qa}/${st.quiz.length}`, ""]];
-    return `<nav class="steps4 three" aria-label="${esc(u("navSteps"))}">${it.map(([h, k, m, c], i) => `<a class="${c}" href="${h}"><i>${num(i + 1)}</i><b>${esc(u(k))}</b><span dir="auto">${esc(m)}</span></a>`).join("")}</nav>`;
-  }
   const numL = n => (L() === "ar" ? String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : String(n));
-  const wnH = (n, key, tag) => `<${tag || "h2"} class="h wn"><i aria-hidden="true">${numL(n)}</i>${esc(u(key))}</${tag || "h2"}>`;
   function stageCount(id) {
     const st = C.stages[id], ids = st.tasks.map(x => x.id).concat(...st.degrees.filter(d => d.step).map(d => tiersOf(id, d).map(x => x.id)));
     return { ok: ids.filter(x => S.tasks[x] === "ok").length, all: ids.length };
@@ -5201,27 +5145,18 @@
   }
   function stageWork(id) {
     const st = C.stages[id], tk = st.tasks, ok = tk.filter(x => S.tasks[x.id] === "ok").length;
-    const ix = ORDER.indexOf(id), pv = ORDER[ix - 1], nx = ORDER[ix + 1], nt = nextTask(id), here = u("startHere");
+    const nt = nextTask(id), here = u("startHere");
     const steps = st.degrees.filter(d => d.step);
     const tierAll = [].concat(...steps.map(d => tiersOf(id, d).map(x => x.id)));
     const review = selfcheckBlock(id, false) + signsBlock(id);
-    let n = 0;
-    return `<section class="sec card"><div class="dash-h">${wnH(++n, "tStageTasks")}<b class="m" dir="ltr">${ok}/${tk.length}</b></div>
+    return `<section class="sec card"><div class="dash-h"><h2 class="h">${esc(u("tStageTasks"))}</h2><b class="m" dir="ltr">${ok}/${tk.length}</b></div>
         <ul class="mylist">${tk.map(x => chkRow({ act: "tdid", data: `data-s="${id}" data-t="${esc(x.id)}"`, on: S.tasks[x.id] === "ok", lock: S.tasks[x.id] === "ok", tx: t(x), tag: x.id === nt ? here : "", cls: x.id === nt ? "next" : "" })).join("")}</ul></section>
-      ${steps.length ? `<section class="sec card tiers"><div class="dash-h">${wnH(++n, "tSteps")}<b class="m" dir="ltr">${tierAll.filter(x => S.tasks[x] === "ok").length}/${tierAll.length}</b></div>
-        <p class="sub tiers-sub">${esc(u("tiersSub"))}</p>
+      ${steps.length ? `<section class="sec card tiers"><div class="dash-h"><h2 class="h">${esc(u("tSteps"))}</h2><b class="m" dir="ltr">${tierAll.filter(x => S.tasks[x] === "ok").length}/${tierAll.length}</b></div>
+        <p class="sub tiers-sub">${esc(u("tierOne"))}</p>
         ${steps.map(d => `<div class="trait-t" id="tr-t${st.degrees.indexOf(d)}"><b>${esc(t(d.name))}</b>${d.turnName ? `<span class="turn">${esc(fmt(U.turnTo, { x: t(d.turnName) }))}</span>` : ""}</div>
-        <ul class="mylist">${tiersOf(id, d).map((x, j, a) => tierRow(id, x, j === 0 || S.tasks[a[j - 1].id] === "ok", (x.id === nt ? here + " · " : "") + u(x.k), x.id === nt)).join("")}</ul>`).join("")}</section>` : ""}
-      ${review ? `<section class="sec card">${wnH(++n, "wReview")}${review}</section>` : ""}
-      <nav class="snav">${pv ? `<a href="${workUrl(pv)}"><span class="m">${esc(u("lower"))}</span><b>${esc(nm(pv))}</b></a>` : "<span></span>"}${nx ? `<a href="${workUrl(nx)}" class="up"><span class="m">${esc(u("higher"))}</span><b>${esc(nm(nx))}</b></a>` : "<span></span>"}</nav>`;
-  }
-  function stageList() {
-    const sg = (ADU() ? wirdFinger() : curFinger()) || suggest().id; // the same finger as the hand's «نعمل عليه الآن»
-    return `<section class="sec"><h2 class="h">${esc(u("tStagesT"))}</h2><p class="sub">${esc(u("tStagesSub"))}</p>
-      <div class="stcards">${ORDER.map(k => { const c = stageCount(k);
-        return `<div class="stcard${k === sg ? " sug" : ""}" style="--c:${G[k].color}"><div class="stc-h">${symImg(k, "stc-sym")}<div class="grow"><b style="color:${darker(k)}">${esc(nm(k))}</b>${k === sg ? `<span class="ttag">${esc(u("tSuggest"))}</span>` : ""}
-          <span class="pfbar"><i style="width:${c.all ? c.ok / c.all * 100 : 0}%;background:${MC(k)}"></i></span></div><span class="m pfc" dir="ltr">${c.ok}/${c.all}</span></div>
-          ${doors(k)}</div>`; }).join("")}</div></section>`;
+        <ul class="mylist">${tiersOf(id, d).filter((x, j, a) => j === 0 || S.tasks[a[j - 1].id] === "ok").map(x => tierRow(id, x, true, (x.id === nt ? here + " · " : "") + u(x.k), x.id === nt)).join("")}</ul>`).join("")}</section>` : ""}
+      ${review ? `<details class="fold" data-keep="self-${id}"${kept("self-" + id)}><summary><span>${esc(u("wReview"))}</span><span class="m">${(st.selfcheck || []).length ? esc(qN(st.selfcheck.length)) : ""}</span></summary><div class="card">${review}</div></details>` : ""}
+      ${goRow("#/stage/" + id, `<b>${esc(u("toLearnT"))}</b>`, u("toLearnS"))}`;
   }
   /* «مهام اليوم», one thing at a time (owner's feedback, 2 Dec 2026: «غير مفهومة نهائيًا»): the first thing not done yet,
      large, with one button; when it is done the next one takes its place. The same items and the same records as the list
@@ -5248,7 +5183,6 @@
     tfDoneL: "أحسنتِ. تابعي طريقك من هنا:", tasksSub2: "شيء واحد في كل مرة. أنجزيه، ويظهر لك ما بعده.", evePlanQ0: "قلتِ إنك ستفعلين مهمتك اليوم. هل فعلتِها؟", tfReadGo: "اقرئيها الآن", whoGo: "تابعي", whoTA: "كيف نخاطبكِ؟", whoNoteA: "حتى يخاطبكِ التطبيق بصيغتكِ. يمكن تغييره من الإعدادات.", wirdOr: "أو اقرئي قصة أخرى" });
   ["tfOf", "tfLater", "tfAll", "tfReadGo", "tfReadL", "tfMisL", "tfMyK", "tfMyL", "tfTierL", "tfDone", "tfDoneL", "tfNone", "tfHand", "tasksSub2", "evePlanQ0"].forEach(k => { UA[k] = U[k]; if (UF[k]) UAF[k] = UF[k]; });
   let TF_LATER = [], TF_LAST = "", TF_EVE = false; // TF_EVE: the card shows the evening question, so the list below only names it
-  const TFOK = "tazkiya-tf-open", tfOpen = () => { try { return sessionStorage.getItem(TFOK) === "1"; } catch (e) { return false; } };
   function focusItems() {
     const out = [], wf = ADU() ? wirdFinger() : null, wr = wf ? wirdOf(wf) : null, m = todaysMission(), dn = myDoneOn(today());
     if (wr) out.push({ id: "r:" + wr.id, k: "read", done: isToday(S.read[wr.id]), s: wf, r: wr });
@@ -5296,11 +5230,15 @@
     return wrap("tf-eve", `${head(u("wirdRevH"), x.s)}${wirdRevBox(x.s, true)}${later}`);
   }
   function vTasks() {
-    const it = focusItems(), dn = it.filter(x => x.done).length;
-    return `<div class="wrap"><h1 class="h" style="font-size:30px;margin:6px 0 2px">${esc(u("tTodayT"))}</h1><p class="sub" style="margin-top:0">${esc(u("tasksSub2"))}</p>
+    const open = focusItems().filter(x => !x.done).sort((a, b) => TF_LATER.indexOf(a.id) - TF_LATER.indexOf(b.id))[0];
+    const eve = new Date().getHours() >= 17 && !eveDone();
+    return `<div class="wrap"><h1 class="h" style="font-size:30px;margin:6px 0 8px">${esc(u("tTodayT"))}</h1>
       ${focusCard()}
-      <details class="tf-all"${tfOpen() ? " open" : ""}><summary><span>${esc(u("tfAll"))}</span><b class="m" dir="ltr">${dn}/${it.length}</b></summary>${todayList()}</details>
-      ${stageList()}
+      ${todayList(open && open.id)}
+      ${recallCard()}
+      ${eve ? (S.age === "4-8" && !ADU() ? bedCard() : eveCard()) : eveLink()}
+      ${ADU() ? "" : pactCard()}
+      <section class="sec"><h2 class="h">${esc(u("tFingersT"))}</h2><div class="card hguide">${fingerRows({ href: id => workUrl(id), sub: id => { const c = stageCount(id); return fmt(u(c.ok ? "nOfTasks" : "nTasks"), { a: c.ok, b: c.all }); }, end: () => `<span class="go" aria-hidden="true">${FWD()}</span>` })}</div></section>
       ${ADU() ? `${!ACC.me && !SYNC && ACC.google && !signLater() ? accCard("home") : ""}
         ${USING_FALLBACK ? `<p class="center meta" style="margin-top:14px"><span class="ph">${esc(u("fallbackNote"))}</span></p>` : ""}
         ${homeFoot()}
@@ -5481,16 +5419,6 @@
   // days with any activity in the current month (owner's decision, 1 Dec 2026: a missed day takes nothing away, so no run of days)
   function monthDays() { const m = today().slice(0, 7); return [...actDays()].filter(d => d.slice(0, 7) === m).length; }
   const myTotal = () => Object.values(S.myDone || {}).reduce((a, o) => a + Object.values(o).filter(Boolean).length, 0);
-  function dashBlock() {
-    const d0 = today(), c = myCounts(d0), m = todaysMission(), ms = m ? S.tasks[m.id] : null;
-    const readsT = Object.values(S.read || {}).filter(v => typeof v === "number" && dayKey(v) === d0).length;
-    const ansT = (S.ev || []).filter(e => e.k === "q" && e.t && dayKey(e.t) === d0).length;
-    const days = [...Array(7)].map((_, i) => new Date(Date.parse(d0) - (6 - i) * 864e5).toISOString().slice(0, 10));
-    const cnt = days.map(dayCount), mx = Math.max(1, ...cnt);
-    return `<section class="sec card dash compact"><div class="dash-h"><h2 class="h" style="font-size:20px;margin:0">${esc(u("dashToday"))}</h2><span class="m">${esc(fmt(U.dashStreak, { n: monthDays() }))}</span></div>
-      <div class="dash-row"><a href="#/tasks"><b dir="ltr">${c.a + (ms === "ok" ? 1 : 0)}/${c.b + (m ? 1 : 0)}</b><span>${esc(u("myT"))}</span></a><span><b>${readsT}</b><span>${esc(u("dashReads"))}</span></span><span><b>${ansT}</b><span>${esc(u("dashAns"))}</span></span>
-        <span class="dash-mini" role="img" aria-label="${esc(u("dashWeek"))}">${days.map((d, i) => `<i class="${d === d0 ? "now" : ""}" style="height:${Math.max(12, Math.round(cnt[i] / mx * 100))}%"></i>`).join("")}</span></div></section>`;
-  }
   const MC = k => ({ monkey: "#c47f17", sabiq: "#f2d06a" }[k] || G[k].color);
   let scStage = null;
   function selfcheckBlock(id, withTitle) {
@@ -5751,8 +5679,6 @@
   }
   // switching editions from the hand (or from either home) lands on the other edition's hand (owner's decision, 30 Nov 2026)
   function edRemap() { if (BOOTED && ["home", "me"].includes(route().name)) { try { history.replaceState(history.state, "", location.pathname + location.search + HANDH()); } catch (e) {} } }
-  let progPending = false;
-  const toProg = () => { const e = document.getElementById("h1-prog"); if (e) e.scrollIntoView({ block: "start" }); };
   const storyAccount = () => syncLoad()?.email || "";
   const sessionAccount = storyAccount();
   // The reader namespace is fixed at boot. Only an opaque tab token enters history.
@@ -5880,9 +5806,9 @@
     let h;
     switch (r.name) {
       case "home": h = vHome(); break;
-      // children's edition: #/me is the progress under the hand, on the hand page itself (owner's decision, 30 Nov 2026)
-      case "me": if (!ADU()) { try { history.replaceState(history.state, "", location.pathname + location.search + "#/"); } catch (e) {} progPending = true; }
-        h = !ADU() ? vHome() : vHandA(); break;
+      // the children's hand is the home: #/me leads to it
+      case "me": if (!ADU()) { try { history.replaceState(history.state, "", location.pathname + location.search + "#/"); } catch (e) {} }
+        h = vHand(); break;
       case "kids": h = ADU() ? vKids() : vHome(); break;
       case "today": h = ADU() ? vWird() : vHome(); break;
       case "task": h = vTask(r.id, r.tid); break;
@@ -5921,7 +5847,6 @@
     a11yAfter(view, fk);
     { const h1 = view.querySelector("h1"); if (r.name !== "home" && h1 && h1.textContent.trim()) document.title = h1.textContent.trim().replace(/\s+/g, " ") + " · " + u("brand"); }
     hmAfter();
-    if (progPending) { progPending = false; setTimeout(toProg, 0); }
     if (!keepScroll) { view.classList.remove("fade"); void view.offsetWidth; view.classList.add("fade"); }
     if (keepScroll) window.scrollTo(0, y);
     if (COACH) setTimeout(coachPlace, 30); else setTimeout(coachAuto, 350);
@@ -5947,14 +5872,15 @@
         EVE.f = el.dataset.f; FX("step", ORDER.indexOf(MAPS.one.L[EVE.f])); render(true); break;
       } else {
         const side = el.dataset.side || "L", f = el.dataset.f, tg = ((MAPS[MODE()][side]) || MAPS.one.L)[f];
-        if (route().name === "me" && !ADU() && G[tg]) { location.hash = workUrl(tg); return; }
-        homeSel = side + ":" + f; homeDeg = -1; FX("step", G[tg] ? ORDER.indexOf(tg) : 4);
+        if (G[tg]) { FX("step", ORDER.indexOf(tg)); location.hash = "#/stage/" + tg; return; }
+        homeSel = side + ":" + f; homeDeg = -1; FX("step", 4);
         if (handRoute()) render(true); // the adult edition's hand is on #/me (direction 4)
-        if (G[tg]) stageSheet(tg, -1); else if (tg === "slot") slotSheet(); else if (tg === "prophets") prophetsSheet(); else virtueSheet(String(tg).slice(2), f);
+        if (tg === "slot") slotSheet(); else if (tg === "prophets") prophetsSheet(); else virtueSheet(String(tg).slice(2), f);
         break;
       }
       case "tflater": TF_LATER = TF_LATER.filter(x => x !== el.dataset.i).concat([el.dataset.i]); FX("tick"); render(true); break;
-      case "coach": coachStart(el.dataset.set === "route" ? "route" : "hand"); break;
+      case "coach": if (el.dataset.set === "route") coachStart("route"); else meaningSheet(); break;
+      case "coachgo": closeSheet(); startTour(); break;
       case "tourstart": closeSheet(); startTour(); break;
       case "filmplay": closeSheet(); playFilm(false); break;
       case "deg": {
@@ -6089,7 +6015,6 @@
       case "sc": { const d = today(); S.sc = S.sc || {}; S.sc[d] = S.sc[d] || {}; S.sc[d][el.dataset.q] = el.dataset.v; save(); render(true); break; }
       case "scstage": scStage = el.dataset.s; render(true); break;
       case "print": window.print(); break;
-      case "toprog": toProg(); break;
       case "share": shareCard(el.dataset.s); break;
       case "aloud": aloudIx = 0; aloudOn = !aloudOn; render(); window.scrollTo(0, 0); break;
       case "aloudnext": if (view.querySelector(".sbook")) { bookTurn(1); break; } ttsStop(); aloudIx++; render(true); break;
@@ -6284,7 +6209,7 @@
       S.name = String(e.target.value || "").replace(/[<>{}\u0000-\u001f]/g, "").trim().slice(0, 20); save(); render(true);
     }
   });
-  document.addEventListener("toggle", e => { if (e.target && e.target.classList && e.target.classList.contains("tf-all")) { try { sessionStorage.setItem(TFOK, e.target.open ? "1" : "0"); } catch (er) {} } }, true);
+  document.addEventListener("toggle", e => { const k = e.target && e.target.dataset && e.target.dataset.keep; if (k) OPENED[e.target.open ? "add" : "delete"](k); }, true);
   document.addEventListener("click", e => {
     if (e.target && e.target.closest && e.target.closest(".tz-hap")) return;
     const el = e.target.closest("[data-act]");
@@ -6379,7 +6304,7 @@
     if (!sheet.hidden) { sheetState = null; sheet.hidden = true; scrim.hidden = true; setInert(false); document.body.classList.remove("sheet-open", "intro-open"); }
     if (route().name !== "tadwin" && BURN) { clearTimeout(BURN_T); BURN = null; }
     ttsStop(); homeSel = null; homeDeg = -1; signIx = 0; aloudOn = false; aloudIx = 0; aloudAuto = null; render(); window.scrollTo(0, 0); view.focus({ preventScroll: true });
-    { const rs = route().sec, el = rs && document.getElementById(rs); if (el) el.scrollIntoView({ block: "start" }); if (el && rs === "tw-seen") seenSheet(); }
+    { const rs = route().sec, el = rs && document.getElementById(rs === "sec-learn" || rs === "sec-read" ? "fseg" : rs); if (el) el.scrollIntoView({ block: "start" }); if (el && rs === "tw-seen") seenSheet(); }
     if (pendingSummit) { pendingSummit = false; summitSheet(); }
     if (pendingDeg) { const pd = pendingDeg; pendingDeg = null; openDegOnHand(pd.id, pd.i); }
     if (pendingIntro) { pendingIntro = false; introSheet(); }
