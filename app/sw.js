@@ -10,9 +10,9 @@
  * content-adult.js and books.js are listed without ?v= here; build_public.py writes each one's content hash into the
  * published copy (and app.js asks for the same address), so a changed file gets a new address and an unchanged one is kept.
  * Release: bump CACHE, and keep the ?v= numbers below equal to those in index.html (the smoke test checks this). */
-const CACHE = "tazkiya-2026-12-25d";
+const CACHE = "tazkiya-2026-12-25e";
 const CORE = [
-  "./", "manifest.json", "mirror/", "mirror/mirror.js?v=2", "privacy/", "parents/", "age.js?v=3", "boot.js?v=1", "styles.css?v=124", "app.js?v=155", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=48",
+  "./", "manifest.json", "mirror/", "mirror/mirror.js?v=2", "privacy/", "parents/", "age.js?v=3", "boot.js?v=1", "styles.css?v=124", "app.js?v=156", "fx.js?v=3", "fallback.js?v=5", "content/content.js?v=48",
   "content/content-adult.js", "content/books.js", "feedback.js?v=2",
   "assets/hand.webp", "assets/right-hand-virtues.webp", "intro.js?v=2",
   "assets/intro/s1-fitra.webp", "assets/intro/s2-toddler.webp", "assets/intro/s3-child.webp", "assets/intro/s4-guide.webp",
@@ -25,7 +25,8 @@ const CORE = [
   "assets/vignettes/book-monkey.webp?v=5", "assets/vignettes/book-monkey-2.webp?v=5", "assets/vignettes/book-human.webp?v=5", "assets/vignettes/book-human-2.webp?v=5",
   "assets/vignettes/book-sabiq.webp?v=5", "assets/vignettes/book-sabiq-2.webp?v=5", "assets/vignettes/book-monkey-adult.webp?v=1", "assets/vignettes/book-human-adult.webp?v=1",
   "assets/vignettes/sym-zombie.webp?v=5", "assets/vignettes/sym-pig.webp?v=6", "assets/vignettes/sym-monkey.webp?v=5", "assets/vignettes/sym-human.webp?v=5",
-  "assets/vignettes/sym-sabiq.webp?v=5"
+  "assets/vignettes/sym-sabiq.webp?v=5",
+  "assets/temessek-foundation.svg?v=1"
 ];
 // An exact versioned shell URL names immutable bytes for this release.
 const VERSIONED = new Set(CORE.filter(p => p.includes("?v=")).map(p => new URL(p, self.registration.scope).href));

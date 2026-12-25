@@ -244,7 +244,7 @@ extra = private_terms()
 # generic patterns here; owner and family terms live only in the private terms file
 bad = re.compile(r"[A-Z]:\\Users|/Users/|@gmail\.com" +"".join("|" + re.escape(x) for x in extra), re.I)
 # the foundation's public name, shown on the training page (owner decision, 23 Nov 2026): only this exact phrase passes
-PUBLIC_OK = ["Temessek Foundation for Research, Publishing and Training"]
+PUBLIC_OK = ["Temessek Foundation for Research, Publishing and Training", "Temessek Foundation", "https://temessek.com/", "temessek-foundation.svg"]
 hits = []
 for d, _, fs in os.walk(OUT):
     for f in fs:

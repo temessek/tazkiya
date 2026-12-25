@@ -2712,10 +2712,14 @@
       aiStopRequests(); ACC.me = null; syncForget(); toast(u("accOutDone"), 4000); accRefresh();
     });
   }
-  function accDelete() {
+  async function accDelete() {
     hideDiary();
+    // this account's unsaved diary text, if any waits on this device, goes with the account
+    const drafts = draftSlots(DRAFT).length ? await apiJson("/api/journal/status", { method: "POST", headers: API_H, body: "{}" }, 10000).catch(() => null) : null;
     apiJson("/api/account", { method: "DELETE", headers: API_H, body: JSON.stringify({ confirm: "delete" }) }, 10000).catch(() => null).then(r => {
       if (!r || (r.status !== 200 && r.status !== 401)) { toast(u("accFail"), 4000); return; }
+      const salt = drafts && drafts.body && drafts.body.salt;
+      if (salt) try { draftSlots(DRAFT + salt + ":").forEach(k => localStorage.removeItem(k)); } catch (e) {}
       aiStopRequests(); ACC.me = null; syncForget(); sheetState = null; closeSheet(); toast(u("accDeleted"), 5000); render(true);
     });
   }
@@ -2848,12 +2852,16 @@
   // Only the primary adult experience offers the door. Authorization lives on the server.
   function journalDoor() { return ADU() && P.active==="p1" && !S.parent; }
   let diary = null;
+  // Unsaved diary text waits on this device, encrypted with the diary's own key: a slot per open diary, removed once the server confirms.
+  const DRAFT="tazkiya-diary-draft:";
+  const draftSlots=pre=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(pre));}catch{return[];}};
   function hideDiary() { if(diary) diary.stop(); }
   function mountDiary(root) {
     if (!root || !journalDoor() || document.hidden) return;
     const lang=L(), tr=(ar,en)=>lang==="ar"?ar:en;
     let closeReading=()=>{},resumeReading=()=>{};
     const ctx=diary={lang,owner:storyAccount(),stop};
+    let slot="", old=[], dirty=new Set(), held=null, sent="", kept=0, restored=false;
     let active=true, info, token, key, pages, revision, expire, poll, timer, pause, pending, running, failed=false, count=0, saved=0;
     const here=()=>active && root.isConnected && journalDoor() && !document.hidden && ctx.owner===storyAccount() && route().name==="tadwin";
     const $=id=>root.querySelector("#j-"+id);
@@ -2871,7 +2879,7 @@
       closeReading();active=false;diary=null;
       clearTimeout(expire);clearTimeout(pause);clearTimeout(timer);clearInterval(poll);
       root.querySelectorAll("input,textarea").forEach(el=>el.value="");
-      root.replaceChildren();window.removeEventListener("beforeunload",warn);
+      root.replaceChildren();window.removeEventListener("beforeunload",warn);window.removeEventListener("online",flush);
       const ticket=token && grant();
       token=key=pages=pending=info=null;
       if(ticket)return api(withdraw?"withdraw":"lock",ticket,true).catch(()=>null);
@@ -2887,10 +2895,10 @@
       });
     }
     function warn(e){if(count!==saved){e.preventDefault();e.returnValue="";}}
-    async function seal(data) {
+    async function seal(data,local=false) {
       const iv=crypto.getRandomValues(new Uint8Array(12)),enc=new TextEncoder();
       const raw=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:enc.encode(info.salt)},key,enc.encode(JSON.stringify(data)));
-      if(raw.byteLength>269980)throw "size";
+      if(!local && raw.byteLength>269980)throw "size";
       return btoa(Array.from([...iv,...new Uint8Array(raw)],c=>String.fromCharCode(c)).join("")).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");
     }
     async function unseal(box){
@@ -2899,6 +2907,47 @@
       const data=JSON.parse(new TextDecoder().decode(raw));
       if(!Array.isArray(data)||!data.every(p=>typeof p.text==="string" && typeof p.day==="string" && typeof p.step==="string")) throw Error();
       return data;
+    }
+    // "sent" marks our own save in flight, so a revision made by it is not mistaken for another device's.
+    function hold(){
+      if(!held)return false;
+      try{localStorage.setItem(slot,JSON.stringify({rev:revision,sent,mine:held.mine,box:held.box}));return true;}catch{return false;}
+    }
+    async function shade(){
+      const v=count,mine=pages.flatMap((p,k)=>dirty.has(p)?[k]:[]);
+      try{
+        const box=await seal(pages,true);
+        if(v<=kept||v<=saved)return; // a newer copy, or the server, already has it
+        held={box,mine};
+        if(hold()){kept=v;forget();} // the new copy already contains whatever was restored
+      }catch{}
+    }
+    function forget(){
+      try{old.forEach(([k,raw])=>{if(localStorage.getItem(k)===raw)localStorage.removeItem(k);});}catch{}
+      old=[];
+    }
+    function settle(){
+      held=null;dirty.clear();forget();
+      try{localStorage.removeItem(slot);}catch{}
+    }
+    async function restore(box,data){
+      const same=JSON.stringify;
+      let list=data;
+      for(const k of draftSlots(DRAFT+info.salt+":")){
+        let raw,rec,mine;
+        try{raw=localStorage.getItem(k);rec=JSON.parse(raw);mine=await unseal(rec.box);}catch{continue;}
+        if(!active)return data;
+        const marked=(rec.mine||[]).map(n=>mine[n]).filter(Boolean);
+        if(list===data && (rec.rev===box.revision || rec.sent && rec.rev+1===box.revision && box.cipher.startsWith(rec.sent))){
+          if(same(mine)!==same(data)){list=mine;marked.forEach(p=>dirty.add(p));}
+        }else{
+          // Another device saved meanwhile: keep its pages, and add ours beside them.
+          const extra=marked.filter(p=>(p.text||p.step||p.clarify)&&!list.some(q=>same(q)===same(p)));
+          if(extra.length){list=[...extra,...list];extra.forEach(p=>dirty.add(p));}
+        }
+        old.push([k,raw]);
+      }
+      return list;
     }
     function gate(){
       const setup=!info.exists;
@@ -2935,15 +2984,20 @@
           if(!here())return;
           const data=await unseal(box.cipher);
           if(!here())return;
-          pages=data;revision=box.revision;
+          slot=DRAFT+info.salt+":"+crypto.randomUUID();
+          const list=await restore(box,data);
+          if(!here())return;
+          pages=list;revision=box.revision;restored=list!==data;
           poll=setInterval(async()=>{try{await api("check",grant());}catch(e){if(active&&(e===401||e===403))end();}},30000);
-          window.addEventListener("beforeunload",warn);
+          window.addEventListener("beforeunload",warn);window.addEventListener("online",flush);
           edit(0);
+          if(restored)changed();else settle();
         }catch(e){
           if(here())end(e===429?tr("محاولات كثيرة. انتظر قليلًا.","Too many attempts. Wait a few minutes."):tr("تعذّر الفتح. راجع العبارة والاتصال وتسجيل الدخول.","Could not unlock. Check your passphrase, connection and sign-in."));
         }
       };
     }
+    const waitHere=tr("آخر تعديل محفوظ مشفّرًا على هذا الجهاز، ولم يصل إلى الخادم بعد.","Your last edit is kept encrypted on this device. It has not reached the server yet.");
     const waitSave=tr("لم يُحفظ آخر تعديل بعد. أبقِ الصفحة مفتوحة.","Last edit not saved yet. Keep this page open.");
     function status(s,again=false){
       if(!$("save"))return;
@@ -2959,25 +3013,31 @@
           const cipher=await seal(pages);
           if(!here())return;
           pending={version,wire:{...grant(),write:crypto.randomUUID(),revision,cipher}};
+          sent=cipher.slice(0,64);hold();
         }
         const ack=await api("save",pending.wire);
         if(!here())return;
         if(ack.write!==pending.wire.write||ack.revision!==revision+1)throw 409;
-        revision=ack.revision;saved=pending.version;pending=null;
-        if(saved===count){status(tr("حُفظت التعديلات مشفّرة","Changes saved encrypted"));resumeReading();}
+        revision=ack.revision;saved=pending.version;pending=null;sent="";
+        if(saved===count){
+          settle();
+          status(restored?tr("استعدنا آخر ما كتبته قبل إغلاق الصفحة، وحُفظ الآن.","We restored what you last wrote before the page closed. It is saved now."):tr("حُفظت التعديلات مشفّرة","Changes saved encrypted"));
+          restored=false;resumeReading();
+        }else hold();
       } catch(e) {
         failed=true;
         if(!active)return;
         if(e===401||e===403){end(tr("انتهى الإذن. لم يتأكد حفظ آخر تعديل.","Locked. Your last edit was not confirmed."));return;}
-        status(e===409?tr("توجد نسخة أحدث. احتفظ بتعديلك قبل إعادة الفتح.","A newer version exists. Keep your edit before reopening."):
-          e==="size"?tr("امتلأ الدفتر. اختصر النص ليُحفظ.","Journal full. Shorten the text to save."):waitSave,e!==409);
+        status(e===409?kept===count?tr("حُفظت نسخة أحدث من جهاز آخر. أقفل الدفتر ثم افتحه، وستجد تعديلك معها.","Another device saved a newer version. Lock and reopen the journal to find your edit beside it."):tr("توجد نسخة أحدث. احتفظ بتعديلك قبل إعادة الفتح.","A newer version exists. Keep your edit before reopening."):
+          e==="size"?tr("امتلأ الدفتر. اختصر النص ليُحفظ.","Journal full. Shorten the text to save."):kept===count?waitHere:waitSave,e!==409);
       } finally {
         running=false;
         if(!failed && here() && count!==saved)flush();
       }
     }
-    function changed(){
-      ++count;status(waitSave);
+    function changed(p){
+      if(p)dirty.add(p);
+      ++count;status(waitSave);shade();
       clearTimeout(timer);timer=setTimeout(flush,300);
     }
     function edit(i){
@@ -2991,13 +3051,13 @@
         '<div class="jrow"><small id="j-save" role="status"></small>'+btn("retry",retry)+'</div><div id="j-reflect"></div>'+
         '<label id="j-meaning">'+tr("ما قصدته بكلماتي","What I meant")+'<textarea dir="auto" id="j-clarify" rows="2" autocomplete="off" spellcheck="false" maxlength="500"></textarea></label>'+
         '<label id="j-action">'+tr("خطوتي التالية بكلماتي","My next step in my words")+'<textarea dir="auto" id="j-step" rows="2" autocomplete="off" spellcheck="false" maxlength="500"></textarea></label>'+
-        '<details><summary>'+tr("خصوصية الدفتر","Journal privacy")+'</summary><p>'+tr("يُقفل عند مغادرة الصفحة أو بعد ١٥ دقيقة. انتظر تأكيد الحفظ قبل المغادرة. لا يشمل النسخ الاحتياطي العائلي صفحاتك. سحب الإقرار يقفل الدفتر دون محو الصفحات.","Locks on leaving this page or after 15 minutes. Wait for save confirmation. Family backups exclude this journal. Withdrawing consent locks it without erasing pages.")+'</p>'+
+        '<details><summary>'+tr("خصوصية الدفتر","Journal privacy")+'</summary><p>'+tr("يُقفل عند مغادرة الصفحة أو بعد ١٥ دقيقة. إن أُغلقت الصفحة أو انقطع الاتصال قبل الحفظ، بقي آخر ما كتبته مشفّرًا على هذا الجهاز حتى تفتح الدفتر هنا. لا يشمل النسخ الاحتياطي العائلي صفحاتك. سحب الإقرار يقفل الدفتر دون محو الصفحات.","Locks on leaving this page or after 15 minutes. If the page closes or the connection drops before saving, your last writing stays encrypted on this device until you unlock the journal here. Family backups exclude this journal. Withdrawing consent locks it without erasing pages.")+'</p>'+
         btn("withdraw",tr("سحب الإقرار","Withdraw consent"))+btn("delete",tr("حذف هذه الصفحة","Delete this entry"))+'</details>';
       $("clarify").value=p.clarify||"";$("meaning").hidden=!p.clarify;
 
       $("text").value=p.text;$("step").value=p.step;$("action").hidden=!p.step;
       status(count!==saved?waitSave:p.text||p.step?tr("نسخة محفوظة","Saved copy"):"",failed);
-      const leave=()=>count===saved || confirm(tr("لم يتأكد الحفظ. قد تفقد آخر تعديل. هل تتابع؟","Save unconfirmed. You may lose your last edit. Continue?"));
+      const leave=()=>count===saved || confirm(kept===count?tr("لم يصل آخر تعديل إلى الخادم. سيبقى مشفّرًا على هذا الجهاز وتجده عند فتح الدفتر هنا. هل تتابع؟","Your last edit has not reached the server. It stays encrypted on this device and returns when you unlock the journal here. Continue?"):tr("لم يتأكد الحفظ. قد تفقد آخر تعديل. هل تتابع؟","Save unconfirmed. You may lose your last edit. Continue?"));
       $("lock").onclick=()=>{if(leave())end();};
       $("withdraw").onclick=()=>{if(leave())end(tr("جارٍ سحب الإقرار…","Withdrawing consent…"),true);};
       $("delete").onclick=()=>{
@@ -3010,7 +3070,7 @@
         if(p.text||p.step||p.clarify)pages.unshift({day:today(),text:"",step:""});
         edit(0);$("text").focus();
       };
-      $("step").oninput=e=>{p.step=e.target.value;changed();
+      $("step").oninput=e=>{p.step=e.target.value;changed(p);
         if(controller && $("reading")&&!$("correct")){cancel();panel(tr("حُدّثت خطوتك الخاصة. لن تُرسل للتحليل.","Private step updated. It will not be sent for analysis."));}
       };
       const ref=$("reflect");
@@ -3106,8 +3166,8 @@
           $("skip").onclick=()=>{closeReading();startBox(tr("استُبعدت القراءة وبقي نصّك كما هو.","Reading dismissed. Your original words are unchanged."));};
         }catch(e){if(valid())problem(e);}
       }
-      $("text").oninput=e=>{p.text=e.target.value;changed();queue();};
-      $("clarify").oninput=e=>{p.clarify=e.target.value;changed();queue();};
+      $("text").oninput=e=>{p.text=e.target.value;changed(p);queue();};
+      $("clarify").oninput=e=>{p.clarify=e.target.value;changed(p);queue();};
       for(const el of [$("text"),$("clarify")]){
         el.oncompositionstart=()=>{composing=true;cancel();};
         el.oncompositionend=()=>{composing=false;queue();};
@@ -5477,7 +5537,8 @@
       <p style="margin:14px 0 0"><button class="btn ghost block" data-act="filmplay">${esc(u("filmAgain"))}</button></p>
       ${ADU() ? `<div style="margin-top:14px">${parentsLink()}</div>` : ""}
       <p class="sub center" style="margin:12px 0 0"><a href="privacy/${L() === "en" ? "#en" : ""}" target="_blank" rel="noopener">${esc(u("privacyL"))}</a></p>
-      <a class="card next" href="#/sources"><span class="tx"><b>${esc(u("srcT"))}</b></span><span class="arrow">→</span></a></div>`;
+      <a class="card next" href="#/sources"><span class="tx"><b>${esc(u("srcT"))}</b></span><span class="arrow">→</span></a>
+      <p class="center" style="margin:22px 0 0"><a href="https://temessek.com/" target="_blank" rel="noopener" style="display:inline-block"><img src="assets/temessek-foundation.svg?v=1" width="160" height="95" style="display:block;width:160px;height:auto" alt="${L() === "en" ? "Temessek Foundation" : "مؤسسة تمسك للبحوث والنشر والتدريب"}"></a></p></div>`;
   }
   function vFaq() {
     return `<div class="wrap"><h1 class="h" style="font-size:30px;margin:6px 0 10px">${esc(u("faqT"))}</h1>
